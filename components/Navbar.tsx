@@ -55,7 +55,7 @@ export default function Navbar() {
               <Link 
                 key={link.name} 
                 href={link.href}
-                className="text-sm font-semibold text-cognera-text-sec hover:text-cognera-primary transition-colors duration-200"
+                className="text-sm font-display font-semibold text-cognera-text-sec hover:text-cognera-primary transition-colors duration-200"
               >
                 {link.name}
               </Link>
@@ -65,13 +65,13 @@ export default function Navbar() {
           {/* Right Buttons (Desktop) */}
           <div className="hidden md:flex items-center gap-4 shrink-0">
             <Link 
-              href="#"
+              href="/login"
               className="text-sm font-semibold text-cognera-text hover:text-cognera-primary px-3 py-2 transition-colors duration-200"
             >
               Log In
             </Link>
             <Link 
-              href="#"
+              href="/login"
               className="bg-gradient-to-r from-[#4F46E5] to-[#3B82F6] text-white text-sm font-bold px-6 py-3 rounded-xl hover:shadow-[0_8px_20px_rgba(79,70,229,0.3)] hover:-translate-y-0.5 transition-all duration-300"
             >
               Request Pilot
@@ -122,14 +122,14 @@ export default function Navbar() {
                 <div className="h-px bg-cognera-border w-full my-2" />
                 <div className="flex flex-col gap-4">
                   <Link 
-                    href="#"
+                    href="/login"
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="w-full text-center text-lg font-bold text-cognera-text py-4 rounded-xl border border-cognera-border hover:bg-cognera-bg-soft transition-colors"
                   >
                     Log In
                   </Link>
                   <Link 
-                    href="#"
+                    href="/login"
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="w-full text-center bg-cognera-primary text-white text-lg font-bold py-4 rounded-xl shadow-lg shadow-indigo-500/20"
                   >

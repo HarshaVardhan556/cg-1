@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { motion, Variants } from 'framer-motion'
 import { CheckCircle2, LayoutDashboard, Database, PieChart } from 'lucide-react'
 
@@ -68,18 +69,18 @@ export default function HeroSection() {
           variants={item}
           className="flex flex-wrap justify-center gap-5 mt-4 w-full"
         >
-          <button 
-            aria-label="Request a pilot program"
+          <Link 
+            href="/login"
             className="group relative bg-gradient-to-r from-cognera-primary to-cognera-secondary text-white px-10 md:px-12 py-4.5 rounded-xl font-bold text-lg shadow-[0_8px_32px_rgba(79,70,229,0.25)] hover:shadow-[0_12px_48px_rgba(79,70,229,0.35)] hover:-translate-y-1 transition-all duration-300"
           >
             Get Started Free
-          </button>
-          <button 
-            aria-label="Book a demonstration"
+          </Link>
+          <Link 
+            href="/login"
             className="bg-white text-cognera-text font-bold text-lg px-10 md:px-12 py-4.5 rounded-xl border border-cognera-border hover:bg-cognera-bg-soft hover:shadow-sm hover:-translate-y-1 transition-all duration-300"
           >
             Book a Demo
-          </button>
+          </Link>
         </motion.div>
 
       </motion.div>

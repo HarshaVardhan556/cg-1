@@ -1,6 +1,7 @@
 'use client'
 
 import { motion, useInView, Variants } from 'framer-motion'
+import Link from 'next/link'
 import { useRef } from 'react'
 import { 
   BarChart, 
@@ -140,8 +141,8 @@ export default function DashboardPreview() {
                       </span>
                     </div>
                     <div>
-                      <p className="text-[11px] font-bold text-cognera-muted uppercase tracking-widest">{card.label}</p>
-                      <p className="text-2xl font-extrabold text-cognera-text mt-0.5">{card.value}</p>
+                      <p className="text-[11px] font-display font-bold text-cognera-muted uppercase tracking-widest">{card.label}</p>
+                      <p className="text-2xl font-display font-extrabold text-cognera-text mt-0.5">{card.value}</p>
                     </div>
                   </div>
                 ))}
@@ -196,9 +197,9 @@ export default function DashboardPreview() {
                     ))}
                   </div>
                   <div className="mt-auto pt-6 border-t border-cognera-border/40">
-                    <button className="w-full bg-cognera-bg-soft font-bold text-cognera-primary py-3 rounded-xl hover:bg-cognera-primary/5 transition-colors">
+                    <Link href="/login" className="block w-full text-center bg-cognera-bg-soft font-bold text-cognera-primary py-3 rounded-xl hover:bg-cognera-primary/5 transition-colors">
                       View Detailed Audit
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </div>
