@@ -1,0 +1,12 @@
+{
+  "name": "Cognera",
+  "short_name": "Cognera",
+  "description": "Privacy-First Behavioral Intelligence",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFBFF",
+  "theme_color": "#4F6EF7",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
