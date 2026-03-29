@@ -19,7 +19,8 @@ export default function LogoCarousel() {
   return (
     <section 
       aria-label="Trusted companies carousel"
-      className="bg-transparent py-16 md:py-24 overflow-hidden relative"
+      className="py-16 md:py-24 overflow-hidden relative border-y border-[#E2E8F0]"
+      style={{ background: '#F8FAFF' }}
     >
       <div className="max-w-7xl mx-auto px-6 mb-12 text-center">
         <h2 className="text-xs font-bold text-cognera-muted uppercase tracking-[0.25em] opacity-80">Trusted by over 10,000 teams worldwide</h2>

@@ -81,11 +81,21 @@ export default function ProblemSection() {
     }
 
   return (
-    <section className="bg-white py-24 md:py-32 px-6 overflow-x-clip">
+    <section 
+      className="py-24 md:py-32 px-6 overflow-x-clip"
+      style={{
+        background: `
+          radial-gradient(ellipse 60% 40% at 100% 50%,
+            rgba(6,182,212,0.06) 0%, transparent 60%),
+          radial-gradient(ellipse 60% 40% at 0% 50%,
+            rgba(79,110,247,0.06) 0%, transparent 60%),
+          #FFFFFF`
+      }}
+    >
       <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-start relative">
 
         {/* Left Column - Content */}
-        <div className="lg:col-span-1 lg:block hidden" /> {/* Left Margin Spacer for better centering */}
+        <div className="lg:col-span-1 lg:block hidden" />
 
         <div className="lg:col-span-4 lg:sticky lg:top-[140px] h-fit">
           <motion.div
@@ -98,9 +108,17 @@ export default function ProblemSection() {
             The Invisible Problem
           </motion.div>
 
-          <h2 className="text-4xl md:text-5xl font-display font-black text-cognera-text tracking-tighter leading-[1.1] mb-8">
+          <h2 className="text-4xl md:text-5xl font-display font-extrabold text-cognera-text tracking-tight leading-[1.1] mb-8">
             The Invisible Problem in <br />
-            <span className="bg-gradient-to-r from-cognera-primary to-indigo-400 bg-clip-text text-transparent italic">Digital Analytics</span>
+            <span style={{
+              background: 'linear-gradient(135deg, #4F6EF7 0%, #06B6D4 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+              display: 'inline-block'
+            }}>
+              Digital Analytics
+            </span>
           </h2>
 
           <div className="min-h-[160px] relative">
@@ -119,13 +137,13 @@ export default function ProblemSection() {
           </div>
 
           <div className="mt-12 flex items-center gap-4">
-            <div className="h-px w-12 bg-cognera-border" />
+            <div className="h-px w-12 bg-[#E2E8F0]" />
             <span className="text-[10px] font-display font-bold text-cognera-muted uppercase tracking-[0.2em]">The Blind Spot</span>
           </div>
         </div>
 
         {/* Right Column - Single Column Cards */}
-        <div className="lg:col-span-1 lg:block hidden" /> {/* Spacer */}
+        <div className="lg:col-span-1 lg:block hidden" />
 
         <div className="lg:col-span-6 space-y-4">
           {problemCards.map((card, idx) => (
@@ -137,27 +155,26 @@ export default function ProblemSection() {
               transition={{ delay: idx * 0.1 }}
               onMouseEnter={() => setHoveredCard(card.id)}
               onMouseLeave={() => setHoveredCard(null)}
-              className={`group relative p-8 rounded-3xl border transition-all duration-500 cursor-default
-                ${hoveredCard === card.id
-                  ? 'bg-cognera-bg-soft border-cognera-primary/30 shadow-premium translate-x-2'
-                  : 'bg-white border-cognera-border/60 hover:border-cognera-primary/20'
-                }`}
+              className={`group relative p-8 rounded-2xl border border-[#E2E8F0] bg-white transition-all duration-300 cursor-pointer
+                hover:border-[#4F6EF730] hover:-translate-y-1
+                hover:shadow-[0_8px_32px_rgba(79,110,247,0.10)]
+                ${hoveredCard === card.id ? 'border-[#4F6EF730] shadow-[0_8px_32px_rgba(79,110,247,0.10)] -translate-y-1' : ''}`}
             >
               <div className="flex gap-6 items-start">
-                <div className={`shrink-0 p-4 rounded-2xl transition-colors duration-500 
-                  ${hoveredCard === card.id ? 'bg-white shadow-sm' : card.bg}`}>
+                <div className={`shrink-0 p-4 rounded-xl transition-colors duration-500 
+                  ${hoveredCard === card.id ? 'bg-[#F8FAFF] shadow-sm' : card.bg}`}>
                   <card.icon size={24} className={card.color} />
                 </div>
 
                 <div className="flex-1">
                   <div className="flex items-center justify-between mb-2">
-                    <h3 className="text-xl font-display font-bold text-cognera-text group-hover:text-cognera-primary transition-colors">
+                    <h3 className="text-xl font-display font-bold text-cognera-text group-hover:text-[#4F6EF7] transition-colors">
                       {card.title}
                     </h3>
                     <motion.div
                       animate={{ opacity: hoveredCard === card.id ? 1 : 0, x: hoveredCard === card.id ? 0 : -10 }}
                     >
-                      <ArrowRight className="text-cognera-primary" size={20} />
+                      <ArrowRight className="text-[#4F6EF7]" size={20} />
                     </motion.div>
                   </div>
                   <p className="text-cognera-text-sec leading-relaxed text-base font-medium opacity-80">
@@ -170,24 +187,11 @@ export default function ProblemSection() {
               {hoveredCard === card.id && (
                 <motion.div
                   layoutId="active-accent"
-                  className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-12 bg-cognera-primary rounded-r-full"
+                  className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-12 bg-[#4F6EF7] rounded-r-full"
                 />
               )}
             </motion.div>
           ))}
-
-          {/* Dynamic "Life" animation - Float the whole container slightly */}
-          <motion.div
-            animate={{
-              y: [0, -5, 0],
-            }}
-            transition={{
-              duration: 4,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-            className="pointer-events-none absolute inset-0 opacity-10"
-          />
         </div>
 
       </div>

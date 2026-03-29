@@ -36,7 +36,15 @@ export default function DashboardPreview() {
   }
 
   return (
-    <section className="bg-transparent py-24 md:py-32 px-6">
+    <section 
+      className="py-24 md:py-32 px-6"
+      style={{
+        background: `
+          radial-gradient(ellipse 70% 50% at 50% 0%,
+            rgba(79,110,247,0.06) 0%, transparent 60%),
+          linear-gradient(180deg, #F8FAFF 0%, #FAFBFF 100%)`
+      }}
+    >
       <div className="max-w-[1200px] mx-auto flex flex-col items-center">
         {/* Header Section */}
         <motion.div 
@@ -61,10 +69,26 @@ export default function DashboardPreview() {
           whileInView="show"
           viewport={{ once: true, amount: 0.1 }}
           variants={fadeInScale}
-          className="w-full bg-white border border-cognera-border/60 rounded-3xl shadow-premium overflow-hidden flex flex-col md:flex-row h-[700px] lg:h-[800px]"
+          className="relative w-full bg-white border border-[#E2E8F0] rounded-3xl overflow-hidden shadow-premium flex flex-col md:flex-row h-[700px] lg:h-[800px] hover:border-[#4F6EF720] hover:shadow-[0_8px_40px_rgba(79,110,247,0.10)] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+          style={{
+            boxShadow: `
+              0 0 0 1px rgba(79,110,247,0.08),
+              0 4px 6px rgba(79,110,247,0.04),
+              0 24px 48px -12px rgba(79,110,247,0.16),
+              0 48px 80px -24px rgba(79,110,247,0.08)`
+          }}
         >
+          {/* Top Glow Line (Fix 6) */}
+          <div className="absolute top-0 left-0 right-0 h-px"
+            style={{
+              background: `linear-gradient(90deg,
+                transparent, rgba(79,110,247,0.5),
+                rgba(6,182,212,0.4), transparent)`
+            }}
+          />
+
           {/* Sidebar */}
-          <aside className="hidden md:flex flex-col w-64 bg-cognera-bg-soft/40 border-r border-cognera-border/40 p-6 gap-8">
+          <aside className="hidden md:flex flex-col w-64 bg-cognera-bg-soft/40 border-r border-[#E2E8F0] p-6 gap-8">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 bg-cognera-primary rounded-lg flex items-center justify-center text-white font-bold">C</div>
               <span className="font-display font-extrabold text-lg text-cognera-text">Cognera</span>
@@ -80,7 +104,7 @@ export default function DashboardPreview() {
               ].map((item, idx) => (
                 <div 
                   key={idx} 
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl cursor-default transition-all ${item.active ? 'bg-white shadow-sm border border-cognera-border/50 text-cognera-primary' : 'text-cognera-text-sec hover:bg-cognera-bg-soft/60'}`}
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl cursor-default transition-all ${item.active ? 'bg-white shadow-sm border border-[#E2E8F0] text-cognera-primary' : 'text-cognera-text-sec hover:bg-cognera-bg-soft/60'}`}
                 >
                   <item.icon size={18} className={item.active ? 'text-cognera-primary' : 'text-cognera-muted'} />
                   <span className="text-sm font-bold tracking-tight">{item.label}</span>
@@ -101,7 +125,7 @@ export default function DashboardPreview() {
           {/* Main Workspace */}
           <main className="flex-1 flex flex-col overflow-hidden">
             {/* Top Bar */}
-            <header className="h-18 md:h-20 bg-white border-b border-cognera-border/40 px-8 flex items-center justify-between shrink-0">
+            <header className="h-18 md:h-20 bg-white border-b border-[#E2E8F0] px-8 flex items-center justify-between shrink-0">
               <div className="relative w-64 lg:w-96">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-cognera-muted" size={16} />
                 <input 
@@ -127,11 +151,11 @@ export default function DashboardPreview() {
             </header>
 
             {/* Dashboard Content */}
-            <div className="flex-1 overflow-y-auto p-8 bg-white/50 space-y-8 custom-scrollbar">
+            <div className="flex-1 overflow-y-auto p-4 md:p-8 bg-white/50 space-y-8 custom-scrollbar">
               {/* KPIs */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {kpiCards.map((card, idx) => (
-                  <div key={idx} className="bg-white p-6 rounded-2xl border border-cognera-border/40 flex flex-col gap-4 shadow-sm hover:shadow-md transition-all">
+                  <div key={idx} className="bg-white p-6 rounded-2xl border border-[#E2E8F0] flex flex-col gap-4 shadow-sm hover:border-[#4F6EF720] hover:shadow-[0_8px_40px_rgba(79,110,247,0.10)] hover:-translate-y-1 transition-all duration-300 cursor-pointer">
                     <div className="flex items-center justify-between">
                       <div className={`p-2.5 rounded-xl ${card.bg}`}>
                         <card.icon size={18} className={card.color} />
@@ -151,12 +175,12 @@ export default function DashboardPreview() {
               {/* Main Chart + Activity */}
               <div className="grid lg:grid-cols-3 gap-8">
                 {/* Visual Chart Mock */}
-                <div className="lg:col-span-2 bg-white rounded-2xl border border-cognera-border/40 p-8 flex flex-col gap-8 h-96 relative">
+                <div className="lg:col-span-2 bg-white rounded-2xl border border-[#E2E8F0] p-8 flex flex-col gap-8 h-96 relative hover:border-[#4F6EF720] hover:shadow-[0_8px_40px_rgba(79,110,247,0.10)] hover:-translate-y-1 transition-all duration-300 cursor-pointer">
                   <div className="flex justify-between items-center">
                     <h3 className="text-lg font-bold text-cognera-text">Engagement Over Time</h3>
                     <div className="flex gap-2">
-                       <div className="px-3 py-1 bg-cognera-bg-soft/60 border border-cognera-border/40 rounded-lg text-xs font-bold text-cognera-text-sec">7 Days</div>
-                       <div className="px-3 py-1 bg-white border border-cognera-border/40 rounded-lg text-xs font-bold text-cognera-text-sec">30 Days</div>
+                       <div className="px-3 py-1 bg-cognera-bg-soft/60 border border-[#E2E8F0] rounded-lg text-xs font-bold text-cognera-text-sec">7 Days</div>
+                       <div className="px-3 py-1 bg-white border border-[#E2E8F0] rounded-lg text-xs font-bold text-cognera-text-sec">30 Days</div>
                     </div>
                   </div>
                   <div className="flex-1 flex gap-4 items-end" ref={chartRef}>
@@ -177,7 +201,7 @@ export default function DashboardPreview() {
                 </div>
 
                 {/* Right Panel - Behavioral Cycles */}
-                <div className="bg-white rounded-2xl border border-cognera-border/40 p-8 flex flex-col gap-6">
+                <div className="bg-white rounded-2xl border border-[#E2E8F0] p-8 flex flex-col gap-6 hover:border-[#4F6EF720] hover:shadow-[0_8px_40px_rgba(79,110,247,0.10)] hover:-translate-y-1 transition-all duration-300 cursor-pointer">
                   <h3 className="text-lg font-bold text-cognera-text">Privacy Insights</h3>
                   <div className="space-y-6">
                     {[
@@ -196,7 +220,7 @@ export default function DashboardPreview() {
                       </div>
                     ))}
                   </div>
-                  <div className="mt-auto pt-6 border-t border-cognera-border/40">
+                  <div className="mt-auto pt-6 border-t border-[#E2E8F0]">
                     <Link href="/login" className="block w-full text-center bg-cognera-bg-soft font-bold text-cognera-primary py-3 rounded-xl hover:bg-cognera-primary/5 transition-colors">
                       View Detailed Audit
                     </Link>

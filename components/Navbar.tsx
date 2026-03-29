@@ -31,7 +31,7 @@ export default function Navbar() {
       role="navigation"
       className="fixed top-0 left-0 w-full z-[100] transition-all duration-300 pointer-events-none"
     >
-      <div className="max-w-[1248px] mx-auto px-6 mt-4 md:mt-6">
+      <div className="max-w-[1248px] mx-auto px-6 mt-2 md:mt-6">
         <div className={`
           flex items-center justify-between
           px-6 py-3 md:py-4
