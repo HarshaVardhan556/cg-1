@@ -23,33 +23,38 @@ export default function LogoCarousel() {
       style={{ background: '#F8FAFF' }}
     >
       <div className="max-w-7xl mx-auto px-6 mb-12 text-center">
-        <h2 className="text-xs font-bold text-cognera-muted uppercase tracking-[0.25em] opacity-80">Trusted by over 10,000 teams worldwide</h2>
+        <h2 className="text-xs font-black text-cognera-muted uppercase tracking-[0.35em] opacity-80">
+           Trusted by over 10,000 teams worldwide
+        </h2>
       </div>
 
       <div className="relative overflow-hidden w-full flex">
-        {/* Edge fade masks */}
-        <div className="absolute inset-y-0 left-0 w-32 md:w-64 z-10 bg-gradient-to-r from-white to-transparent pointer-events-none" aria-hidden="true" />
-        <div className="absolute inset-y-0 right-0 w-32 md:w-64 z-10 bg-gradient-to-l from-white to-transparent pointer-events-none" aria-hidden="true" />
+        {/* Subtle Edge fade masks to blend the boxes */}
+        <div className="absolute inset-y-0 left-0 w-32 md:w-64 z-10 bg-gradient-to-r from-[#F8FAFF] to-transparent pointer-events-none" aria-hidden="true" />
+        <div className="absolute inset-y-0 right-0 w-32 md:w-64 z-10 bg-gradient-to-l from-[#F8FAFF] to-transparent pointer-events-none" aria-hidden="true" />
 
-        {/* Carousel Track */}
+        {/* Carousel Track with tighter gap for "dense" feel */}
         <motion.div
           animate={{ x: ["0%", "-50%"] }}
           transition={{ 
-            duration: 40,
+            duration: 50, // Slightly slower for better readability of boxes
             ease: "linear",
             repeat: Infinity 
           }}
-          className="flex gap-20 md:gap-32 w-max items-center"
+          className="flex gap-8 md:gap-10 w-max items-center"
         >
           {/* Companies repeated twice for seamless loop */}
           {[...companies, ...companies].map((company, index) => (
             <div 
               key={`${company.name}-${index}`} 
-              className="group flex items-center justify-center grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default"
+              className="group flex items-center justify-center transition-all duration-500 cursor-default"
             >
-              <span className="text-lg md:text-2xl font-display font-black text-cognera-text tracking-[0.15em]">
-                {company.name}
-              </span>
+               {/* Premium Box Container */}
+               <div className="bg-slate-950 border border-slate-800 rounded-2xl px-6 md:px-10 py-4 md:py-5 shadow-[0_8px_32px_rgba(0,0,0,0.2)] hover:border-[#4F6EF730] hover:shadow-[0_8px_48px_rgba(79,110,247,0.12)] hover:-translate-y-1 transition-all duration-300">
+                  <span className="text-xs md:text-sm font-display font-black text-white tracking-[0.25em] whitespace-nowrap">
+                    {company.name}
+                  </span>
+               </div>
             </div>
           ))}
         </motion.div>
