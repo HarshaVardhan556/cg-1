@@ -37,15 +37,9 @@ export default function DashboardPreview() {
 
   return (
     <section 
-      className="py-24 md:py-32 px-6"
-      style={{
-        background: `
-          radial-gradient(ellipse 70% 50% at 50% 0%,
-            rgba(79,110,247,0.06) 0%, transparent 60%),
-          linear-gradient(180deg, #F8FAFF 0%, #FAFBFF 100%)`
-      }}
+      className="py-20 md:py-28 px-6"
     >
-      <div className="max-w-[1200px] mx-auto flex flex-col items-center">
+      <div className="max-w-[1248px] mx-auto flex flex-col items-center">
         {/* Header Section */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
@@ -54,11 +48,22 @@ export default function DashboardPreview() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16 md:mb-20"
         >
-          <span className="text-cognera-primary font-bold text-sm uppercase tracking-widest mb-4 inline-block">Product in Action</span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-extrabold text-cognera-text tracking-tight mb-6">
-            Everything you need for behavioral intelligence
+          <span className="inline-flex items-center gap-1.5 bg-[#EEF2FF] text-[#4F6EF7] text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-full border border-[#4F6EF720] mb-6">
+            Product in Action
+          </span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-[#0F172A] tracking-tight mb-6 leading-tight">
+            Everything you need for <br />
+            <span style={{
+              background: 'linear-gradient(135deg, #4F6EF7, #06B6D4)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+              display: 'inline'
+            }}>
+              behavioral intelligence
+            </span>
           </h2>
-          <p className="text-cognera-text-sec text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+          <p className="text-[#475569] font-body text-lg md:text-xl max-w-2xl mx-auto leading-relaxed opacity-80">
             A comprehensive, privacy-first platform designed to help you understand user behavior without compromising identity.
           </p>
         </motion.div>

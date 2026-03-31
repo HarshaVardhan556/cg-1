@@ -33,8 +33,13 @@ export default function RadialOrbitalTimeline({
   const [rotationAngle, setRotationAngle] = useState<number>(0);
   const [autoRotate, setAutoRotate] = useState<boolean>(true);
   const [pulseEffect, setPulseEffect] = useState<Record<number, boolean>>({});
+  const [mounted, setMounted] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<Record<number, HTMLDivElement | null>>({});
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleNodeEnter = (id: number) => {
     setActiveNode(id);
@@ -119,6 +124,10 @@ export default function RadialOrbitalTimeline({
         return "text-slate-500 bg-slate-100";
     }
   };
+
+  if (!mounted) {
+    return <div className="w-full aspect-square max-w-[500px]" />;
+  }
 
   return (
     <div

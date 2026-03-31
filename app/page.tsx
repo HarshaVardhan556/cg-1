@@ -10,7 +10,7 @@ import IntegrationSection from "@/components/IntegrationSection";
 import CapabilitiesSection from "@/components/CapabilitiesSection";
 import RadialOrbitalTimeline from "@/components/ui/radial-orbital-timeline";
 import { CogneraLogo } from "@/components/ui/CogneraLogo";
-import { Database, Shield, Activity, Target, Zap, ArrowRight, MousePointer2 } from "lucide-react";
+import { Database, Shield, Activity, Target, Zap, ArrowRight } from "lucide-react";
 
 const behavioralTimeline = [
   {
@@ -86,7 +86,7 @@ export default function Home() {
     <div className="h-px max-w-6xl mx-auto"
       style={{
         background: `linear-gradient(90deg,
-          transparent, #E2E8F0, transparent)`
+          transparent, rgba(226, 232, 240, 0.4), transparent)`
       }}
     />
   );
@@ -102,97 +102,155 @@ export default function Home() {
       <Divider />
       <ProblemSection />
       
-      <Divider />
-      {/* 2-Column Responsive Product Visualization Section */}
-      <section className="bg-[#FAFBFF] py-24 md:py-32 px-6 overflow-hidden relative border-y border-slate-100">
-         {/* Background Orbs */}
-         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-indigo-50 rounded-full blur-[120px] -z-10 translate-x-1/3" />
-         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-cyan-50 rounded-full blur-[100px] -z-10 -translate-x-1/4" />
+      {/* ═══════════════════════════════════════════
+          BEHAVIOR INTELLIGENCE SECTION
+          LEFT: Heading + Dynamic Detail Card
+          RIGHT: Orbital Visualization (clean - no center overlay)
+      ═══════════════════════════════════════════ */}
+      <section className="py-20 md:py-28 px-6 overflow-hidden relative border-y border-[#E2E8F0]/50">
 
          <div className="max-w-[1248px] mx-auto">
-            <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+            <div className="grid lg:grid-cols-[0.45fr_0.55fr] gap-12 lg:gap-16 items-center">
                
-               {/* Left Column: Context & Dynamic Detail */}
+               {/* ─── LEFT COLUMN: Heading + Detail Card ─── */}
                <div className="flex flex-col gap-8">
+                  {/* Tag + Headline */}
                   <div>
-                    <span className="text-[#4F6EF7] font-bold text-xs uppercase tracking-widest mb-4 inline-block">Real-time Synthesis</span>
-                    <h2 className="text-4xl md:text-5xl font-display font-black text-slate-900 tracking-tighter mb-6 leading-[1.1]">
+                    <span className="inline-flex items-center gap-1.5 bg-[#EEF2FF] text-[#4F6EF7] text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-full border border-[#4F6EF720] mb-6">
+                      Real-time Synthesis
+                    </span>
+                    <h2 className="text-4xl md:text-5xl font-display font-bold text-[#0F172A] tracking-tighter mb-5 leading-tight">
                        Behavior Intelligence <br />
-                       <span className="bg-gradient-to-r from-[#4F6EF7] to-[#06B6D4] bg-clip-text text-transparent italic">In Motion</span>
+                       <span style={{
+                         background: 'linear-gradient(135deg, #4F6EF7, #06B6D4)',
+                         WebkitBackgroundClip: 'text',
+                         WebkitTextFillColor: 'transparent',
+                         backgroundClip: 'text',
+                         display: 'inline'
+                       }}>
+                         In Motion
+                       </span>
                     </h2>
-                    <p className="text-slate-500 font-body text-lg leading-relaxed max-w-xl">
-                       Trace the transition of a raw behavioral signal to actionable clarity. Cognera synthesizes intent without ever looking at the identity.
+                    <p className="text-[#475569] font-body text-base md:text-lg leading-relaxed opacity-80 max-w-md">
+                       Trace the transition of a raw behavioral signal to actionable clarity. Hover any node to explore the pipeline.
                     </p>
                   </div>
 
-                  {/* Dynamic Content Block */}
-                  <div className="relative min-h-[220px] bg-white border border-slate-200 rounded-3xl p-8 shadow-[0_10px_40px_rgba(79,110,247,0.06)] overflow-hidden">
-                    <AnimatePresence mode="wait">
-                      {activeNode ? (
-                        <motion.div
-                          key={activeNode.id}
-                          initial={{ opacity: 0, x: 20 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          exit={{ opacity: 0, x: -20 }}
-                          transition={{ duration: 0.3 }}
-                          className="flex flex-col gap-4"
-                        >
-                          <div className="flex items-center gap-4">
-                            <div className="p-3 bg-indigo-50 rounded-2xl text-[#4F6EF7]">
-                              <activeNode.icon size={24} />
-                            </div>
-                            <div>
-                               <p className="text-[10px] font-mono font-black text-slate-400 uppercase tracking-widest leading-none mb-1">Phase 0{activeNode.id}</p>
-                               <h3 className="text-xl font-display font-black text-slate-900 tracking-tight">{activeNode.title}</h3>
-                            </div>
+                  {/* ─── DYNAMIC DETAIL CARD ─── */}
+                  <AnimatePresence mode="wait">
+                    {activeNode ? (
+                      /* ACTIVE STATE: Full detail card */
+                      <motion.div
+                        key={activeNode.id}
+                        initial={{ opacity: 0, y: 16, scale: 0.97 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -8, scale: 0.97 }}
+                        transition={{ duration: 0.3, ease: "easeOut" }}
+                        className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-premium relative overflow-hidden"
+                      >
+                        {/* Accent top border */}
+                        <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#4F6EF7] to-[#06B6D4]" />
+                        
+                        {/* Header row */}
+                        <div className="flex items-start gap-4 mb-5">
+                          <div className="p-3 bg-[#EEF2FF] rounded-xl text-[#4F6EF7] shrink-0">
+                            <activeNode.icon size={22} />
                           </div>
-                          <p className="text-sm text-slate-500 font-medium leading-relaxed">
-                             {activeNode.longDesc}
-                          </p>
-                          <div className="flex items-center gap-6 mt-2 pt-6 border-t border-slate-100">
-                             <div>
-                                <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Latency</p>
-                                <p className="text-sm font-mono font-bold text-slate-900">{activeNode.date}</p>
-                             </div>
-                             <div>
-                                <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Integrity</p>
-                                <p className="text-sm font-mono font-bold text-emerald-600">{activeNode.energy}%</p>
-                             </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-2 mb-1 flex-wrap">
+                              <h3 className="text-lg font-display font-bold text-[#0F172A] tracking-tight">
+                                {activeNode.title}
+                              </h3>
+                              <span className={`text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full ${
+                                activeNode.status === 'completed' ? 'bg-[#4F6EF7] text-white' :
+                                activeNode.status === 'in-progress' ? 'bg-[#06B6D4] text-white' :
+                                'bg-slate-100 text-slate-500'
+                              }`}>
+                                {activeNode.status.replace('-', ' ')}
+                              </span>
+                            </div>
+                            <span className="text-[10px] font-mono text-[#94A3B8] font-semibold uppercase tracking-wider">
+                              {activeNode.category} · {activeNode.date}
+                            </span>
                           </div>
-                        </motion.div>
-                      ) : (
-                        <motion.div
-                          key="empty"
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          className="flex flex-col items-center justify-center text-center h-full py-10"
-                        >
-                           <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-6 border border-slate-100 animate-pulse">
-                              <MousePointer2 className="text-slate-300" size={24} />
-                           </div>
-                           <p className="text-sm font-display font-black text-slate-400 uppercase tracking-widest">
-                              Hover a node <span className="lowercase font-medium">to explore the signal path</span>
-                           </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
+                        </div>
 
-                  <div className="flex items-center gap-4">
-                     <div className="h-px flex-1 bg-slate-100" />
-                     <button className="flex items-center gap-2 text-[#4F6EF7] font-bold text-[10px] uppercase tracking-widest group">
-                       View API Documentation <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                     </button>
-                  </div>
+                        {/* Description */}
+                        <p className="text-[#475569] text-sm font-body leading-relaxed mb-5">
+                          {activeNode.content}
+                        </p>
+
+                        {/* Energy bar */}
+                        <div className="space-y-2">
+                          <div className="flex justify-between items-center text-[10px] font-bold text-[#94A3B8] uppercase tracking-widest">
+                            <span className="flex items-center gap-1">
+                              <Zap size={10} className="text-[#4F6EF7]" />
+                              Signal Intensity
+                            </span>
+                            <span className="text-[#0F172A]">{activeNode.energy}%</span>
+                          </div>
+                          <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                            <motion.div
+                              initial={{ width: 0 }}
+                              animate={{ width: `${activeNode.energy}%` }}
+                              transition={{ duration: 0.6, ease: "easeOut" }}
+                              className="h-full rounded-full bg-gradient-to-r from-[#4F6EF7] to-[#06B6D4]"
+                            />
+                          </div>
+                        </div>
+                      </motion.div>
+                    ) : (
+                      /* EMPTY STATE: Prompt card */
+                      <motion.div
+                        key="empty"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="bg-white/60 rounded-2xl border border-dashed border-[#CBD5E1] p-8 flex flex-col items-start gap-4"
+                      >
+                        <div className="flex gap-2">
+                          {behavioralTimeline.map((node) => (
+                            <div
+                              key={node.id}
+                              className={`w-7 h-7 rounded-lg flex items-center justify-center border ${
+                                node.status === 'completed' ? 'bg-[#EEF2FF] border-[#4F6EF720] text-[#4F6EF7]' :
+                                node.status === 'in-progress' ? 'bg-cyan-50 border-cyan-100 text-cyan-500' :
+                                'bg-slate-50 border-slate-100 text-slate-300'
+                              }`}
+                            >
+                              <node.icon size={13} />
+                            </div>
+                          ))}
+                        </div>
+                        <div>
+                          <p className="text-[11px] font-display font-black text-[#94A3B8] uppercase tracking-widest mb-1">
+                            Hover a node to explore
+                          </p>
+                          <p className="text-sm text-[#CBD5E1] font-body">
+                            Select any stage of the behavioral pipeline to see how Cognera processes signals.
+                          </p>
+                        </div>
+                        {/* Node index pills */}
+                        <div className="flex gap-2 flex-wrap mt-1">
+                          {behavioralTimeline.map((node, i) => (
+                            <span key={node.id} className="text-[9px] font-bold text-[#CBD5E1] uppercase tracking-widest bg-slate-50 px-2 py-1 rounded-full border border-slate-100">
+                              {String(i + 1).padStart(2, '0')} {node.title}
+                            </span>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                </div>
 
-               {/* Right Column: Visualization */}
-               <div className="flex justify-center lg:justify-end">
+               {/* ─── RIGHT COLUMN: Orbital Visualization ONLY (no center overlay) ─── */}
+               <div className="flex justify-center lg:justify-end relative h-[500px] md:h-[560px] w-full">
                   <RadialOrbitalTimeline 
                     timelineData={behavioralTimeline} 
                     onActiveNodeChange={setActiveNodeId}
                   />
+                  {/* NO center overlay - tooltip is handled internally by RadialOrbitalTimeline */}
                </div>
 
             </div>
@@ -204,7 +262,7 @@ export default function Home() {
       <Divider />
       <CapabilitiesSection />
       
-      {/* Premium Dark Footer (Fix 10) */}
+      {/* Premium Dark Footer */}
       <footer className="bg-[#0F172A] relative pt-24 pb-12 px-6 overflow-hidden">
         {/* Top Gradient Line */}
         <div className="absolute top-0 left-0 right-0 h-px w-full" style={{
@@ -226,14 +284,14 @@ export default function Home() {
                  Cognera
                </span>
              </div>
-             <p className="font-body text-[#475569] text-sm leading-relaxed max-w-xs">
+             <p className="font-body text-[#94A3B8] text-sm leading-relaxed max-w-xs opacity-80">
                Privacy-first behavioral intelligence platform built for modern data teams and DPDP compliance.
              </p>
           </div>
 
           <div className="flex flex-col gap-6">
             <h3 className="font-display font-bold text-white text-sm uppercase tracking-widest">Platform</h3>
-            <div className="flex flex-col gap-4 text-sm text-[#94A3B8] font-display font-semibold">
+            <div className="flex flex-col gap-4 text-sm text-[#94A3B8] font-medium">
               <a href="#" className="hover:text-white transition-colors">Behavior Analytics</a>
               <a href="#" className="hover:text-white transition-colors">User Segments</a>
               <a href="#" className="hover:text-white transition-colors">Security Controls</a>
@@ -243,7 +301,7 @@ export default function Home() {
 
           <div className="flex flex-col gap-6">
             <h3 className="font-display font-bold text-white text-sm uppercase tracking-widest">Compliance</h3>
-            <div className="flex flex-col gap-4 text-sm text-[#94A3B8] font-bold">
+            <div className="flex flex-col gap-4 text-sm text-[#94A3B8] font-medium">
               <a href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</a>
               <a href="#" className="hover:text-white transition-colors">DPDP Act 2023</a>
               <a href="#" className="hover:text-white transition-colors">GDPR Controls</a>
@@ -253,7 +311,7 @@ export default function Home() {
 
           <div className="flex flex-col gap-6">
             <h3 className="font-display font-bold text-white text-sm uppercase tracking-widest">Company</h3>
-            <div className="flex flex-col gap-4 text-sm text-[#94A3B8] font-bold">
+            <div className="flex flex-col gap-4 text-sm text-[#94A3B8] font-medium">
               <a href="#" className="hover:text-white transition-colors">About Cognera</a>
               <a href="#" className="hover:text-white transition-colors">Contact Support</a>
               <a href="mailto:hello@cognera.ai" className="hover:text-white transition-colors">hello@cognera.ai</a>
@@ -261,12 +319,12 @@ export default function Home() {
           </div>
         </div>
         
-        <div className="max-w-[1200px] mx-auto mt-20 pt-10 border-t border-[#1E293B] flex flex-col md:flex-row justify-between items-center gap-6 relative z-10">
-          <div className="text-[13px] text-[#475569] font-bold">
+        <div className="max-w-[1200px] mx-auto mt-20 pt-10 border-t border-slate-800/50 flex flex-col md:flex-row justify-between items-center gap-6 relative z-10">
+          <div className="text-[13px] text-[#94A3B8] opacity-60 font-medium">
             © {new Date().getFullYear()} Cognera Data Labs. All rights reserved.
           </div>
-          <div className="flex gap-8 text-[13px] font-bold text-[#475569] tracking-tight">
-            <span>Built in India</span>
+          <div className="flex gap-8 text-[13px] font-semibold text-[#94A3B8] tracking-tight">
+            <span className="opacity-60 text-white">Built in India</span>
             <span className="text-[#4F6EF7]">Privacy-First. Always.</span>
           </div>
         </div>
