@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import React, { useState } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
@@ -28,25 +28,39 @@ const steps = [
   }
 ]
 
-export default function IntegrationSection() {
+export default function IntegrationSection({ className = "" }: { className?: string }) {
   return (
-    <section className="bg-white py-32 px-6">
+    <section 
+      className={`py-10 md:py-16 px-6 border-y border-[#E2E8F0] ${className}`}
+    >
       <div className="max-w-[1248px] mx-auto">
         
         {/* Header */}
         <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-display font-black text-cognera-text tracking-tighter mb-6 leading-[1.1]">
-            From Integration to Intelligence
+          <span className="inline-flex items-center gap-1.5 bg-white text-[#4F6EF7] text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-full border border-[#4F6EF710] mb-6 shadow-sm">
+            Integration
+          </span>
+          <h2 className="text-4xl md:text-5xl font-display font-bold text-[#0F172A] tracking-tighter mb-6 leading-tight">
+            From Integration to <span className="font-serif italic bg-gradient-to-r from-[#4F6EF7] to-[#06B6D4] bg-clip-text text-transparent">Intelligence</span>
           </h2>
-          <p className="text-cognera-text-sec font-body text-lg md:text-xl max-w-2xl mx-auto opacity-80 leading-relaxed">
+          <p className="text-[#475569] font-body text-lg md:text-xl max-w-2xl mx-auto opacity-80 leading-relaxed">
             A four-phase architecture powering behavioral clarity at scale.
           </p>
         </div>
 
         {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <div className="flex flex-col md:flex-row gap-4 items-stretch">
           {steps.map((step, idx) => (
-            <IntegrationCard key={step.id} step={step} index={idx} />
+            <React.Fragment key={step.id}>
+              <IntegrationCard step={step} index={idx} />
+              {idx < steps.length - 1 && (
+                <div className="hidden md:flex items-start pt-12 shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-[#EEF2FF] border border-[#4F6EF720] flex items-center justify-center">
+                    <ArrowRight size={14} className="text-[#4F6EF7]" />
+                  </div>
+                </div>
+              )}
+            </React.Fragment>
           ))}
         </div>
 
@@ -66,44 +80,22 @@ function IntegrationCard({ step, index }: { step: typeof steps[0], index: number
       transition={{ delay: index * 0.1, duration: 0.5 }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group flex flex-col min-h-[140px] bg-cognera-bg-soft/40 border border-cognera-border/60 rounded-[2.5rem] p-8 transition-all duration-300 hover:bg-white hover:shadow-premium hover:-translate-y-2"
+      className="group flex flex-col min-h-[160px] bg-white border border-[#E2E8F0] rounded-2xl p-8 transition-all duration-300 hover:bg-white hover:border-[#4F6EF720] hover:shadow-premium hover:-translate-y-1 cursor-default"
     >
-      {/* Step Number */}
-      <div className="mb-4">
-        <span className="text-[10px] font-display font-black text-cognera-primary uppercase tracking-[0.2em] opacity-80">
-          STEP {step.id}
-        </span>
+      {/* Step Badge (Fix 7E) */}
+      <div className="w-8 h-8 rounded-full bg-[#EEF2FF] text-[#4F6EF7] font-bold text-sm flex items-center justify-center mb-6 shadow-sm border border-[#4F6EF710]">
+        {index + 1}
       </div>
 
       {/* Heading */}
-      <h3 className="text-2xl font-display font-black text-cognera-text tracking-tighter mb-4 leading-tight">
+      <h3 className="text-xl md:text-2xl font-display font-bold text-[#0F172A] tracking-tight mb-4 leading-tight">
         {step.title}
       </h3>
 
-      {/* Description & Link - Reveal on Hover */}
-      <AnimatePresence>
-        {isHovered && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="overflow-hidden flex flex-col gap-8"
-          >
-            <p className="text-cognera-text-sec font-body text-sm leading-relaxed opacity-80 bg-white/50 p-4 rounded-2xl border border-cognera-border/40">
-              {step.description}
-            </p>
-            
-            <Link 
-              href="/login" 
-              className="flex items-center gap-2 text-cognera-primary font-display font-black text-xs uppercase tracking-widest group/link mt-auto"
-            >
-              Explore now 
-              <ArrowRight size={14} className="group-hover/link:translate-x-1 transition-transform" />
-            </Link>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Description */}
+      <p className="text-[#475569] font-body text-sm leading-relaxed opacity-70">
+        {step.description}
+      </p>
     </motion.div>
   )
 }

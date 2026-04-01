@@ -1,0 +1,27 @@
+﻿On branch sreeja
+Your branch is up to date with 'origin/sreeja'.
+
+Unmerged paths:
+  (use "git restore --staged <file>..." to unstage)
+  (use "git add/rm <file>..." as appropriate to mark resolution)
+	both modified:   app/globals.css
+	both modified:   app/layout.tsx
+	both modified:   app/page.tsx
+	both modified:   components/CapabilitiesSection.tsx
+	both modified:   components/DashboardPreview.tsx
+	both modified:   components/HeroSection.tsx
+	both modified:   components/IntegrationSection.tsx
+	both modified:   components/LogoCarousel.tsx
+	both modified:   components/ProblemSection.tsx
+	deleted by us:   components/ui/radial-orbital-timeline.tsx
+	both modified:   tailwind.config.ts
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	components/CTASection.tsx
+	components/FAQSection.tsx
+	components/IndustriesSection.tsx
+	components/TrustSecuritySection.tsx
+	status.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")

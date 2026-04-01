@@ -10,19 +10,20 @@ const config: Config = {
     extend: {
       colors: {
         cognera: {
-          bg:        '#FFFFFF',
+          bg: '#FAF9F6',
           'bg-soft': '#F3F7FF',
-          primary:   '#4F46E5',
+          primary: '#4F46E5',
           secondary: '#3B82F6',
-          text:      '#0B1220',
+          text: '#0B1220',
           'text-sec': '#475569',
-          muted:     '#94A3B8',
-          border:    '#E5E7EB',
+          muted: '#94A3B8',
+          border: '#E5E7EB',
         }
       },
       fontFamily: {
-        display: ['var(--font-raleway)', 'sans-serif'],
-        body:    ['var(--font-merriweather)', 'serif'],
+        display: ['var(--font-jakarta)', 'sans-serif'],
+        body: ['var(--font-inter)', 'sans-serif'],
+        serif: ['var(--font-playfair)', 'Georgia', 'serif'],
       },
       spacing: {
         18: '4.5rem',
