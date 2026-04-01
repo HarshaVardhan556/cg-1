@@ -1,9 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import { ArrowRight, Link, Zap } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/Button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface TimelineItem {
@@ -195,21 +193,21 @@ export default function RadialOrbitalTimeline({
                     transition={{ duration: 0.2 }}
                     className="absolute top-14 left-1/2 -translate-x-1/2 w-64 z-[300] pointer-events-none"
                   >
-                    <Card className="bg-white border-slate-200 shadow-xl overflow-hidden">
-                      <CardHeader className="p-4 pb-2">
+                    <div className="bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden">
+                      <div className="p-4 pb-2">
                         <div className="flex justify-between items-center mb-2">
-                          <Badge className={`px-2 py-0 rounded-full text-[8px] font-black uppercase tracking-widest leading-none h-4 ${getStatusStyles(item.status)}`}>
+                          <span className={`inline-flex items-center px-2 py-0 rounded-full text-[8px] font-black uppercase tracking-widest leading-none h-4 ${getStatusStyles(item.status)}`}>
                             {item.status.replace('-', ' ')}
-                          </Badge>
+                          </span>
                           <span className="text-[9px] font-mono text-slate-400 font-bold tracking-tighter">
                             {item.date}
                           </span>
                         </div>
-                        <CardTitle className="text-xs font-display font-black text-slate-900 tracking-tight">
+                        <h3 className="text-xs font-display font-black text-slate-900 tracking-tight flex items-center">
                           {item.title}
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent className="p-4 pt-0">
+                        </h3>
+                      </div>
+                      <div className="p-4 pt-0">
                         <div className="mt-1 pt-3 border-t border-slate-100">
                           <div className="flex justify-between items-center text-[9px] font-bold uppercase tracking-wider mb-1.5 text-slate-400">
                             <span className="flex items-center gap-1">
@@ -226,8 +224,8 @@ export default function RadialOrbitalTimeline({
                             />
                           </div>
                         </div>
-                      </CardContent>
-                    </Card>
+                      </div>
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
