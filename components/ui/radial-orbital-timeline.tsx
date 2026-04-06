@@ -1,7 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
-import { ArrowRight, Link, Zap } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Zap } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface TimelineItem {
@@ -135,13 +134,20 @@ export default function RadialOrbitalTimeline({
       <div className="relative w-full h-full flex items-center justify-center">
         
         {/* Core Center - Hexagonal Grid Logic */}
-        <div className="absolute w-20 h-20 rounded-full bg-brand-navy border border-brand-violet/30 shadow-brand-glow2 flex items-center justify-center z-10">
-          <div className="absolute inset-0 bg-brand-violet/10 animate-ping rounded-full scale-110" />
-           <Zap className="text-brand-pink fill-brand-pink filter drop-shadow-[0_0_8px_rgba(210,136,242,0.6)]" size={24} />
+        <div className="absolute w-24 h-24 rounded-full bg-brand-slate border-2 border-brand-violet/40 shadow-brand-glow flex items-center justify-center z-10 transition-all duration-500">
+          <div className="absolute inset-0 bg-brand-violet/20 animate-ping rounded-full scale-125 opacity-50" />
+          <div className="absolute inset-0 bg-brand-electric/10 blur-xl rounded-full" />
+           <Zap className="text-brand-pink fill-brand-pink filter drop-shadow-[0_0_15px_rgba(210,136,242,0.9)]" size={32} />
         </div>
 
-        {/* Orbit Path - Subtle Dashed */}
-        <div className="absolute w-[360px] h-[360px] rounded-full border border-brand-violet/10 border-dashed pointer-events-none animate-orbit-spin-slow"></div>
+        {/* Multiple Orbit Paths for Depth */}
+        <div className="absolute w-[360px] h-[360px] rounded-full border border-brand-violet/20 border-dashed pointer-events-none animate-orbit-spin-slow"></div>
+        <div className="absolute w-[280px] h-[280px] rounded-full border border-brand-electric/20 border-dashed pointer-events-none animate-orbit-spin-slow-reverse"></div>
+        <div className="absolute w-[440px] h-[440px] rounded-full border border-brand-pink/10 animate-pulse pointer-events-none"></div>
+        
+        {/* Subtle Background Glows specifically for this component */}
+        <div className="absolute w-[300px] h-[300px] bg-brand-violet/10 blur-[80px] rounded-full animate-pulse pointer-events-none" />
+        <div className="absolute -inset-20 bg-[radial-gradient(circle_at_center,rgba(123,108,217,0.05),transparent_70%)] pointer-events-none" />
 
         {timelineData.map((item, index) => {
           const position = calculateNodePosition(index, timelineData.length);
@@ -224,8 +230,8 @@ export default function RadialOrbitalTimeline({
                              style={{ background: 'linear-gradient(to right, #270F59, #7B6CD9, #D288F2)' }}
                           />
                         </div>
-                      </CardContent>
-                    </Card>
+                      </div>
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>

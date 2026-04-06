@@ -9,9 +9,9 @@ import {
 
 const industries = [
   { id: 'enterprise', name: 'Enterprise', icon: Building2, accent: 'linear-gradient(135deg, #7B6CD9, #D288F2)', title: 'Behavioral Governance at Scale', description: 'Empower large-scale organizations with privacy-first intelligence. Cognera provides deep clarity into workforce tool adoption and customer engagement without compromising global compliance standards.', metrics: [{ label: 'Infrastructure Savings', value: '40%' }, { label: 'PII Isolation', value: '100%' }, { label: 'Audit Speed', value: '10x' }] },
-  { id: 'edtech', name: 'EdTech', icon: GraduationCap, accent: 'linear-gradient(135deg, #45B7D1, #4ECDC4)', title: 'Optimizing Learning Outcomes', description: 'Understand how students interact with content. Cognera identifies friction points in the learning journey, helping you boost course completion rates and student retention.', metrics: [{ label: 'Course Completion', value: '+25%' }, { label: 'Student Retention', value: '+15%' }, { label: 'Signal Latency', value: '2ms' }] },
-  { id: 'healthcare', name: 'Healthcare', icon: Stethoscope, accent: 'linear-gradient(135deg, #96CEB4, #55EFC4)', title: 'HIPAA-Compliant Patient Insight', description: 'Trace patient journeys with absolute privacy. Cognera allows healthcare providers to optimize digital portals while ensuring zero PHI ever leaves the device.', metrics: [{ label: 'Compliance Accuracy', value: '100%' }, { label: 'Journey Clarity', value: '4x' }, { label: 'Data Leakage', value: 'Zero' }] },
-  { id: 'digital', name: 'Digital Platforms', icon: Globe, accent: 'linear-gradient(135deg, #FF6B6B, #FD79A8)', title: 'Powering Global Ecosystems', description: 'Gain visibility into complex multi-app ecosystems. Cognera provides a unified view of user behavior across platforms, enabling data-driven decisions that fuel ecosystem growth.', metrics: [{ label: 'Cross-app Insights', value: 'Global' }, { label: 'Signal Depth', value: '5x' }, { label: 'Behavioral Unity', value: '100%' }] },
+  { id: 'edtech', name: 'EdTech', icon: GraduationCap, accent: 'linear-gradient(135deg, #0511F2, #7B6CD9)', title: 'Optimizing Learning Outcomes', description: 'Understand how students interact with content. Cognera identifies friction points in the learning journey, helping you boost course completion rates and student retention.', metrics: [{ label: 'Course Completion', value: '+25%' }, { label: 'Student Retention', value: '+15%' }, { label: 'Signal Latency', value: '2ms' }] },
+  { id: 'healthcare', name: 'Healthcare', icon: Stethoscope, accent: 'linear-gradient(135deg, #7B6CD9, #0511F2)', title: 'HIPAA-Compliant Patient Insight', description: 'Trace patient journeys with absolute privacy. Cognera allows healthcare providers to optimize digital portals while ensuring zero PHI ever leaves the device.', metrics: [{ label: 'Compliance Accuracy', value: '100%' }, { label: 'Journey Clarity', value: '4x' }, { label: 'Data Leakage', value: 'Zero' }] },
+  { id: 'digital', name: 'Digital Platforms', icon: Globe, accent: 'linear-gradient(135deg, #D288F2, #7B6CD9)', title: 'Powering Global Ecosystems', description: 'Gain visibility into complex multi-app ecosystems. Cognera provides a unified view of user behavior across platforms, enabling data-driven decisions that fuel ecosystem growth.', metrics: [{ label: 'Cross-app Insights', value: 'Global' }, { label: 'Signal Depth', value: '5x' }, { label: 'Behavioral Unity', value: '100%' }] },
 ]
 
 export default function IndustriesSection({ className }: { className?: string }) {
@@ -20,8 +20,8 @@ export default function IndustriesSection({ className }: { className?: string })
 
   return (
     <section
-      className={`py-24 md:py-32 px-6 relative overflow-hidden ${className}`}
-      style={{ background: 'linear-gradient(135deg, #010D26 0%, #0D0D2E 100%)' }}
+      className={`py-14 md:py-20 px-6 relative overflow-hidden ${className}`}
+      style={{ background: 'linear-gradient(135deg, #344859 0%, #1A2D3C 100%)' }}
     >
       <div className="absolute inset-0 dark-grid opacity-30 pointer-events-none" />
       <div className="absolute inset-0 noise-overlay opacity-[0.04] pointer-events-none" />
@@ -63,11 +63,11 @@ export default function IndustriesSection({ className }: { className?: string })
             animate={{ opacity: 1, y: 0,  scale: 1    }}
             exit={{ opacity: 0, y: -16, scale: 0.98 }}
             transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
-            className="rounded-2xl p-8 md:p-12 border relative overflow-hidden"
+            className="rounded-2xl p-8 md:p-12 border relative overflow-hidden shadow-2xl"
             style={{
-              background:  'rgba(255,255,255,0.03)',
+              background:  'rgba(252, 251, 247, 0.05)',
               borderColor: 'rgba(123,108,217,0.25)',
-              boxShadow:   '0 20px 60px rgba(0,0,0,0.3)',
+              backdropFilter: 'blur(16px)',
             }}
           >
             {/* Top accent line */}

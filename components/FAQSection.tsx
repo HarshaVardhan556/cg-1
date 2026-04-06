@@ -35,7 +35,7 @@ export default function FAQSection({ className }: { className?: string }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section className={`py-24 md:py-32 px-6 bg-white ${className}`}>
+    <section className={`py-14 md:py-20 px-6 bg-brand-creme ${className}`}>
       <div className="max-w-3xl mx-auto">
 
         {/* Heading */}
@@ -50,7 +50,7 @@ export default function FAQSection({ className }: { className?: string }) {
           >
             <HelpCircle size={12} /> Common Questions
           </div>
-          <h2 className="font-display font-bold text-4xl md:text-5xl text-[#0F0F23] tracking-tight leading-tight">
+          <h2 className="font-display font-bold text-4xl md:text-5xl text-brand-slate tracking-tight leading-tight">
             Behavioral Clarity{' '}
             <span className="text-gradient-brand">Frequently Asked</span>
           </h2>
@@ -69,7 +69,7 @@ export default function FAQSection({ className }: { className?: string }) {
               >
                 <span
                   className="text-lg font-display font-semibold transition-colors duration-200 pr-8"
-                  style={{ color: openIndex === idx ? '#270F59' : '#0F0F23' }}
+                  style={{ color: openIndex === idx ? '#7B6CD9' : '#344859' }}
                 >
                   {faq.question}
                 </span>

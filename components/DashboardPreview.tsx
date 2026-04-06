@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useInView, Variants } from 'framer-motion'
+import { motion, AnimatePresence, Variants } from 'framer-motion'
 import { useRef } from 'react'
 import { 
   BarChart, 
@@ -23,11 +23,12 @@ import {
   ArrowDownRight,
   Terminal,
   Send,
-  PieChart
+  PieChart,
+  Activity
 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/components/ui/Button'
 
-export default function DashboardPreview({ className = "" }: { className?: string }) {
+export default function DashboardPreview({ className = "", dark = false }: { className?: string; dark?: boolean }) {
   const chartRef = useRef(null)
   
   const fadeInScale: Variants = {
@@ -47,9 +48,16 @@ export default function DashboardPreview({ className = "" }: { className?: strin
     }
   })
 
+  const bg = dark ? 'bg-brand-slate' : 'bg-[#F8FAFC]'
+  const textPrimary = dark ? 'text-white' : 'text-[#1E293B]'
+  const textMuted = dark ? 'text-white/60' : 'text-[#64748B]'
+  const cardBg = dark ? 'bg-brand-creme/[0.08] backdrop-blur-md border-brand-violet/20 shadow-2xl' : 'bg-white border-[#E2E8F0] shadow-sm hover:shadow-md'
+  const headerBg = dark ? 'bg-brand-slate/40 border-white/5' : 'bg-white border-[#E2E8F0]'
+  const inputBg = dark ? 'bg-white/10 border-white/10 text-white placeholder-white/30' : 'bg-[#F1F5F9] border-[#E2E8F0] text-[#1E293B] placeholder-[#94A3B8]'
+
   return (
     <section 
-      className={`py-24 md:py-32 px-6 relative overflow-hidden bg-white ${className}`}
+      className={`py-16 md:py-20 px-6 relative overflow-hidden ${bg} ${className}`}
     >
       {/* Subtle Background Glows */}
       <div className="absolute top-1/4 -right-20 w-[600px] h-[600px] bg-brand-violet/5 blur-[120px] rounded-full -z-10" />
@@ -61,16 +69,16 @@ export default function DashboardPreview({ className = "" }: { className?: strin
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16 md:mb-20"
+          className={`text-center mb-12 md:mb-16`}
         >
-          <span className="inline-flex items-center gap-1.5 bg-brand-purple/5 text-brand-purple text-[10px] font-mono font-black uppercase tracking-widest px-4 py-2 rounded-full border border-brand-purple/10 mb-6">
+          <span className="inline-flex items-center gap-1.5 bg-brand-purple/10 text-brand-pink text-[10px] font-mono font-black uppercase tracking-widest px-4 py-2 rounded-full border border-brand-purple/20 mb-6">
             Product in Action
           </span>
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-brand-navy tracking-tight leading-tight">
+          <h2 className={`text-4xl md:text-5xl font-display font-bold tracking-tight leading-tight ${textPrimary}`}>
             The Hub for <br />
             <span className="text-gradient-brand">Behavioral Clarity</span>
           </h2>
-          <p className="text-[#475569] font-body text-lg md:text-xl max-w-2xl mx-auto leading-relaxed opacity-80">
+          <p className={`font-body text-lg md:text-xl max-w-2xl mx-auto leading-relaxed opacity-80 ${textMuted}`}>
             A comprehensive, privacy-first platform designed to help you understand user behavior without compromising identity.
           </p>
         </motion.div>
@@ -88,10 +96,10 @@ export default function DashboardPreview({ className = "" }: { className?: strin
                 <ShieldCheck size={20} />
              </div>
              <div>
-                <p className="text-[10px] font-mono font-black text-brand-slate/50 uppercase tracking-widest leading-none mb-1">Status</p>
+                <p className={`text-[10px] font-mono font-black uppercase tracking-widest leading-none mb-1 ${textMuted}`}>Status</p>
                 <div className="flex items-center gap-1.5">
                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                   <span className="text-[11px] font-bold text-brand-navy">PII Isolated</span>
+                   <span className={`text-[11px] font-bold ${textPrimary}`}>PII Isolated</span>
                 </div>
              </div>
           </motion.div>
@@ -102,29 +110,36 @@ export default function DashboardPreview({ className = "" }: { className?: strin
             animate="animate"
             className="absolute -left-20 top-1/2 -translate-y-1/2 hidden xl:block z-40 w-52 bg-white border border-brand-violet/20 rounded-2xl shadow-premium overflow-hidden backdrop-blur-md"
           >
-             <div className="p-3 border-b border-light-border bg-light-bg/50">
+             <div className={`p-3 border-b ${headerBg}`}>
                 <div className="flex items-center gap-2">
                    <Zap size={12} className="text-brand-violet" />
-                   <span className="text-[10px] font-mono font-black text-brand-navy uppercase tracking-widest">Live Signals</span>
+                   <span className={`text-[10px] font-mono font-black uppercase tracking-widest ${textPrimary}`}>Live Signals</span>
                 </div>
              </div>
-             <div className="h-32 relative overflow-hidden">
+             <div className="h-32 relative overflow-hidden group/ticker">
                 <motion.div 
-                  animate={{ y: [0, -160] }}
-                  transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-                  className="p-3 space-y-3"
+                  initial={{ y: 0 }}
+                  animate={{ y: [0, -280] }}
+                  transition={{ 
+                    duration: 15, 
+                    repeat: Infinity, 
+                    ease: "linear",
+                  }}
+                  className="p-3 space-y-4 group-hover/ticker:[animation-play-state:paused]"
                 >
                    {[
                      "Intent Detection", "Hesitation Seen", "Focus Switch", "App Transition",
+                     "Feature Hover", "Rapid Scroll", "Menu Depth", "Identity Clear",
+                     "Intent Detection", "Hesitation Seen", "Focus Switch", "App Transition",
                      "Feature Hover", "Rapid Scroll", "Menu Depth", "Identity Clear"
-                   ].concat(["Intent Detection", "Hesitation Seen", "Focus Switch", "App Transition"]).map((signal, i) => (
+                   ].map((signal, i) => (
                      <div key={i} className="flex items-center justify-between">
-                        <span className="text-[11px] font-bold text-brand-slate">{signal}</span>
-                        <span className="text-[9px] font-mono text-brand-slate/50">{(i % 9) + 1}ms</span>
+                        <span className={`text-[11px] font-bold ${textPrimary}`}>{signal}</span>
+                        <span className={`text-[9px] font-mono ${textMuted}`}>{(i % 8) + 1}ms</span>
                      </div>
                    ))}
                 </motion.div>
-                <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-white via-transparent to-white opacity-50" />
+                <div className={`absolute inset-0 pointer-events-none ${dark ? 'bg-gradient-to-b from-brand-slate via-transparent to-brand-slate' : 'bg-gradient-to-b from-white via-transparent to-white'} opacity-60`} />
              </div>
           </motion.div>
 
@@ -189,7 +204,7 @@ export default function DashboardPreview({ className = "" }: { className?: strin
             whileInView="show"
             viewport={{ once: true, amount: 0.1 }}
             variants={fadeInScale}
-            className="w-full bg-white border border-brand-violet/10 rounded-[2.5rem] overflow-hidden shadow-premium flex flex-col md:flex-row min-h-[600px] lg:min-h-[700px] relative"
+            className={`w-full border rounded-[2.5rem] overflow-hidden shadow-hero-ui flex flex-col md:flex-row min-h-[600px] lg:min-h-[700px] relative ${dark ? 'bg-[#223344] border-brand-violet/20' : 'bg-white border-brand-violet/10'}`}
           >
             {/* Sidebar */}
             <aside className="hidden md:flex flex-col w-56 bg-brand-navy p-6 shrink-0 border-r border-brand-violet/10">
@@ -229,18 +244,18 @@ export default function DashboardPreview({ className = "" }: { className?: strin
             </aside>
 
             {/* Main Area */}
-            <main className="flex-1 bg-light-bg flex flex-col min-w-0">
-               <header className="h-16 flex items-center justify-between px-8 border-b border-light-border bg-white shrink-0">
+            <main className={`flex-1 flex flex-col min-w-0 ${dark ? 'bg-brand-slate/20' : 'bg-light-bg'}`}>
+               <header className={`h-16 flex items-center justify-between px-8 border-b shrink-0 ${headerBg}`}>
                   <div className="flex items-center gap-2">
                      <Target size={14} className="text-brand-pink" />
-                     <span className="text-[12px] font-mono font-black text-brand-navy uppercase tracking-widest">Active Retention Board</span>
+                     <span className={`text-[12px] font-mono font-black uppercase tracking-widest ${textPrimary}`}>Active Retention Board</span>
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="relative">
-                      <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-slate/40" />
-                      <input className="bg-light-bg border border-light-border rounded-lg h-9 w-40 pl-9 text-[11px] outline-none focus:border-brand-violet/50" placeholder="Filter..." />
+                      <Search size={14} className={`absolute left-3 top-1/2 -translate-y-1/2 ${textMuted}`} />
+                      <input className={`border rounded-lg h-9 w-40 pl-9 text-[11px] outline-none focus:border-brand-violet/50 ${inputBg}`} placeholder="Filter..." />
                     </div>
-                    <Button size="sm" className="bg-brand-navy h-9 px-4 rounded-lg font-mono text-[11px] font-black uppercase tracking-widest">Deploy</Button>
+                    <Button size="sm" className="bg-brand-navy h-9 px-4 rounded-lg font-mono text-[11px] font-black uppercase tracking-widest text-white">Deploy</Button>
                   </div>
                </header>
                
@@ -253,10 +268,10 @@ export default function DashboardPreview({ className = "" }: { className?: strin
                       { label: 'App Switches', val: '12', delta: '-15%', color: 'text-emerald-500' },
                       { label: 'Avg Latency', val: '1.4ms', delta: 'stable', color: 'text-brand-blue' },
                     ].map((s, i) => (
-                      <div key={i} className="bg-white p-5 rounded-2xl border border-light-border">
-                        <p className="text-[9px] font-mono font-black text-brand-slate/40 uppercase tracking-widest mb-2">{s.label}</p>
+                      <div key={i} className={`${cardBg} p-5 rounded-2xl border transition-all duration-300`}>
+                        <p className={`text-[9px] font-mono font-black uppercase tracking-widest mb-2 ${textMuted}`}>{s.label}</p>
                         <div className="flex items-end justify-between">
-                          <p className={`text-2xl font-display font-bold text-brand-navy`}>{s.val}</p>
+                          <p className={`text-2xl font-display font-bold ${textPrimary}`}>{s.val}</p>
                           <span className={`text-[10px] font-mono font-bold ${s.delta.includes('+') ? 'text-emerald-500' : 'text-brand-slate/60'}`}>{s.delta}</span>
                         </div>
                       </div>
@@ -265,11 +280,11 @@ export default function DashboardPreview({ className = "" }: { className?: strin
 
                   {/* Main Charts */}
                   <div className="grid lg:grid-cols-2 gap-6 h-[280px]">
-                     <div className="bg-white border border-light-border rounded-[2rem] p-6 flex flex-col">
+                     <div className={`${cardBg} border rounded-[2rem] p-6 flex flex-col transition-all duration-300`}>
                         <div className="flex justify-between items-start mb-6">
                            <div>
-                              <h4 className="text-[12px] font-mono font-black text-brand-navy uppercase tracking-widest mb-1">Behavioral Volume</h4>
-                              <p className="text-[10px] text-brand-slate/50">Real-time signal stream</p>
+                              <h4 className={`text-[12px] font-mono font-black uppercase tracking-widest mb-1 ${textPrimary}`}>Behavioral Volume</h4>
+                              <p className={`text-[10px] ${textMuted}`}>Real-time signal stream</p>
                            </div>
                            <div className="flex gap-2">
                              <div className="w-2 h-2 rounded-full bg-brand-violet" />
@@ -279,11 +294,11 @@ export default function DashboardPreview({ className = "" }: { className?: strin
                         <div className="flex-1 flex items-end gap-1.5 px-2">
                            {[40, 65, 45, 80, 50, 70, 90, 60, 40, 55, 75, 45, 60, 85].map((h, i) => (
                              <motion.div 
-                               key={i}
-                               initial={{ height: 0 }}
-                               whileInView={{ height: `${h}%` }}
-                               transition={{ delay: i * 0.05, duration: 0.8 }}
-                               className="flex-1 bg-brand-violet/20 rounded-t-lg relative group cursor-pointer hover:bg-brand-violet/40 transition-colors"
+                                key={i}
+                                initial={{ height: 0 }}
+                                whileInView={{ height: `${h}%` }}
+                                transition={{ delay: i * 0.05, duration: 0.8 }}
+                                className="flex-1 bg-brand-violet/20 rounded-t-lg relative group cursor-pointer hover:bg-brand-violet/40 transition-colors"
                              >
                                 <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-brand-navy text-white text-[8px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">
                                   {h}k
@@ -293,11 +308,11 @@ export default function DashboardPreview({ className = "" }: { className?: strin
                         </div>
                      </div>
                      
-                     <div className="bg-white border border-light-border rounded-[2rem] p-6 flex flex-col">
+                     <div className={`${cardBg} border rounded-[2rem] p-6 flex flex-col transition-all duration-300`}>
                         <div className="flex justify-between items-start mb-6">
                            <div>
-                              <h4 className="text-[12px] font-mono font-black text-brand-navy uppercase tracking-widest mb-1">Category Insights</h4>
-                              <p className="text-[10px] text-brand-slate/50">Engagement by vertical</p>
+                              <h4 className={`text-[12px] font-mono font-black uppercase tracking-widest mb-1 ${textPrimary}`}>Category Insights</h4>
+                              <p className={`text-[10px] ${textMuted}`}>Engagement by vertical</p>
                            </div>
                            <PieChart size={14} className="text-brand-pink" />
                         </div>
@@ -309,10 +324,10 @@ export default function DashboardPreview({ className = "" }: { className?: strin
                            ].map((c, i) => (
                              <div key={i} className="space-y-1.5">
                                 <div className="flex justify-between items-center text-[10px] font-mono font-bold">
-                                  <span className="text-brand-navy">{c.label}</span>
-                                  <span className="text-brand-slate/60">{c.val}%</span>
+                                  <span className={textPrimary}>{c.label}</span>
+                                  <span className={textMuted}>{c.val}%</span>
                                 </div>
-                                <div className="h-1.5 bg-light-bg rounded-full overflow-hidden">
+                                <div className={`h-1.5 rounded-full overflow-hidden ${dark ? 'bg-white/10' : 'bg-light-bg'}`}>
                                    <motion.div 
                                       initial={{ width: 0 }}
                                       whileInView={{ width: `${c.val}%` }}
@@ -329,8 +344,8 @@ export default function DashboardPreview({ className = "" }: { className?: strin
 
                   {/* Actions Row */}
                   <div className="flex items-center gap-4 pt-4">
-                    <Button variant="outline" className="flex-1 h-12 rounded-xl border-light-border font-mono text-[11px] font-black uppercase tracking-widest hover:bg-white hover:border-brand-violet">Extract SDK Logs</Button>
-                    <Button className="flex-1 h-12 rounded-xl bg-brand-violet hover:bg-brand-purple text-white font-mono text-[11px] font-black uppercase tracking-widest transition-all">Generate PDF Report</Button>
+                    <Button variant="outline" className="flex-1 h-12 rounded-xl border-brand-violet/20 font-mono text-[11px] font-black uppercase tracking-widest hover:bg-white/5 transition-all text-brand-pink">Extract SDK Logs</Button>
+                    <Button className="flex-1 h-12 rounded-xl bg-gradient-to-r from-brand-violet to-brand-electric hover:shadow-brand-glow text-white font-mono font-black text-[11px] uppercase tracking-widest transition-all">Generate PDF Report</Button>
                   </div>
                </div>
             </main>

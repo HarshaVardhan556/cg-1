@@ -56,29 +56,26 @@ export default function CategoryOrbit() {
           </filter>
         </defs>
 
-        {/* ─── ORBITS ─── */}
+        {/* ─── ORBITS (Static Constellation) ─── */}
         <circle
           r="160" fill="none"
-          stroke="rgba(123,108,217,0.15)" strokeWidth="1"
-          strokeDasharray="4 4"
-          style={{ animation: 'orbitSpin 25s linear infinite', transformOrigin: 'center' }}
+          stroke="rgba(123,108,217,0.1)" strokeWidth="1"
+          strokeDasharray="4 8"
         />
         <circle
           r="240" fill="none"
-          stroke="rgba(123,108,217,0.08)" strokeWidth="1"
-          strokeDasharray="2 6"
-          style={{ animation: 'orbitSpin 40s linear infinite reverse', transformOrigin: 'center' }}
+          stroke="rgba(123,108,217,0.05)" strokeWidth="0.5"
         />
 
         {/* ─── CORE ─── */}
-        <circle r="70" fill="rgba(123,108,217,0.1)" />
-        <circle r="50" fill="rgba(123,108,217,0.18)" />
+        <circle r="70" fill="rgba(123,108,217,0.05)" />
+        <circle r="50" fill="rgba(123,108,217,0.12)" />
         <circle r="32" fill="url(#coreGradient)" filter="url(#glow)" />
         <text x="0" y="-4" textAnchor="middle" fill="white" fontFamily="monospace" fontWeight="bold" fontSize="15">15</text>
         <text x="0" y="12" textAnchor="middle" fill="rgba(255,255,255,0.5)" fontFamily="monospace" fontSize="7">categories</text>
 
         {/* ─── INNER ORBIT ORBS ─── */}
-        <g style={{ animation: 'orbitSpin 25s linear infinite', transformOrigin: 'center' }}>
+        <g>
           {innerCategories.map((cat, i) => {
             const angle = (cat.startAngle * Math.PI) / 180
             const x = Math.cos(angle) * cat.orbit
@@ -86,21 +83,18 @@ export default function CategoryOrbit() {
             const r = cat.size / 2
             return (
               <g key={cat.name} transform={`translate(${x}, ${y})`}>
-                {/* Counter-rotate so labels stay upright */}
-                <g style={{ animation: 'orbitSpin 25s linear infinite reverse', transformOrigin: 'center' }}>
-                  <circle r={r + 2} fill={`${cat.color}18`} stroke={cat.color} strokeWidth="1.2" />
-                  <circle r={4} fill={cat.color} style={{ animation: 'pulseGlow 3s ease-in-out infinite' }} />
-                  <text y={r + 12} textAnchor="middle" fill={cat.color} fontFamily="monospace" fontSize="7" fontWeight="600">
-                    {cat.name}
-                  </text>
-                </g>
+                <circle r={r + 1} fill={`${cat.color}10`} stroke={cat.color} strokeWidth="0.8" opacity="0.6" />
+                <circle r={3} fill={cat.color} style={{ animation: 'pulseGlow 4s ease-in-out infinite', animationDelay: `${i * 0.2}s` }} />
+                <text y={r + 10} textAnchor="middle" fill={cat.color} fontFamily="monospace" fontSize="7" fontWeight="600" opacity="0.4">
+                  {cat.name}
+                </text>
               </g>
             )
           })}
         </g>
 
         {/* ─── OUTER ORBIT ORBS ─── */}
-        <g style={{ animation: 'orbitSpin 40s linear infinite reverse', transformOrigin: 'center' }}>
+        <g>
           {outerCategories.map((cat, i) => {
             const angle = (cat.startAngle * Math.PI) / 180
             const x = Math.cos(angle) * cat.orbit
@@ -108,24 +102,19 @@ export default function CategoryOrbit() {
             const r = cat.size / 2
             return (
               <g key={cat.name} transform={`translate(${x}, ${y})`}>
-                <g style={{ animation: 'orbitSpin 40s linear infinite', transformOrigin: 'center' }}>
-                  <circle r={r + 1} fill={`${cat.color}18`} stroke={cat.color} strokeWidth="1" />
-                  <circle r={3} fill={cat.color} style={{ animation: 'pulseGlow 3s ease-in-out infinite' }} />
-                  <text y={r + 11} textAnchor="middle" fill={cat.color} fontFamily="monospace" fontSize="6.5">
-                    {cat.name}
-                  </text>
-                </g>
+                <circle r={r} fill={`${cat.color}08`} stroke={cat.color} strokeWidth="0.5" opacity="0.3" />
+                <circle r={2} fill={cat.color} opacity="0.5" />
               </g>
             )
           })}
         </g>
 
-        {/* ─── DATA STREAMS ─── */}
+        {/* ─── DATA STREAMS (Subtle Pulse) ─── */}
         <path
           d="M -160,0 Q -80,-80 0,0 Q 80,80 160,0"
-          fill="none" stroke="rgba(123,108,217,0.35)"
-          strokeWidth="1" strokeDasharray="1000"
-          style={{ animation: 'dataStream 5s ease-in-out infinite', strokeDashoffset: '1000' }}
+          fill="none" stroke="rgba(123,108,217,0.2)"
+          strokeWidth="0.5"
+          className="animate-pulse"
         />
         <path
           d="M 0,-160 Q 80,-80 0,0 Q -80,80 0,160"

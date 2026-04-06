@@ -50,115 +50,76 @@ const problems = [
 ]
 
 export default function ProblemSection({ className = '' }: { className?: string }) {
-  const [hovered, setHovered] = useState<string | null>(null)
-  const active = hovered ? problems.find(p => p.id === hovered) : null
+  const [hovered, setHovered] = useState<string | null>(problems[0].id)
 
   return (
     <section
-      className={`py-24 md:py-32 px-6 relative overflow-x-clip ${className}`}
-      style={{
-        background: 'linear-gradient(135deg, #FAFAFA 0%, #F5F3FF 100%)',
-      }}
+      className={`py-20 md:py-32 px-6 relative bg-brand-creme ${className}`}
     >
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-16 items-start">
+      <div className="max-w-[1248px] mx-auto grid lg:grid-cols-[0.38fr_0.62fr] gap-16 lg:gap-20 items-start">
 
-        {/* ─── LEFT: Sticky heading ─── */}
-        <div className="lg:col-span-5 lg:sticky lg:top-28 h-fit">
+        {/* ─── LEFT: Sticky Sidebar (Compact) ─── */}
+        <div className="lg:sticky lg:top-32 h-fit self-start">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 bg-red-50 text-red-500 text-[10px] font-bold uppercase tracking-widest mb-8 px-4 py-2 rounded-full border border-red-100"
+            className="inline-flex items-center gap-2 bg-red-50 text-red-500 text-[10px] font-mono font-black uppercase tracking-widest mb-6 px-4 py-2 rounded-full border border-red-100"
           >
             <AlertTriangle size={12} /> The Invisible Problem
           </motion.div>
 
-          <h2 className="font-display font-bold text-4xl md:text-5xl text-[#0F0F23] tracking-tight leading-[1.1] mb-8">
+          <h2 className="font-display font-bold text-3xl md:text-3xl lg:text-4xl text-brand-slate tracking-tighter leading-[1.1] mb-6 max-w-sm">
             The Invisible Problem in{' '}
             <span className="text-gradient-brand">Digital Analytics</span>
           </h2>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={hovered || 'default'}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25 }}
-              className="text-[#6B7280] text-lg leading-relaxed min-h-[100px]"
-            >
-              {active
-                ? active.desc
-                : "Today's analytics tools measure clicks and events. They do not understand behavioral transitions — when attention drops, when users mentally disengage, or why they switch contexts."}
-            </motion.div>
-          </AnimatePresence>
+          <p className="text-brand-slate/50 text-[15px] font-body leading-relaxed max-w-sm">
+            Users switch apps 120× per hour. Modern analytics can't detect when users are physically present but mentally absent — skewing engagement data entirely.
+          </p>
         </div>
 
-        {/* ─── RIGHT: Problem list ─── */}
-        <div className="lg:col-span-7 flex flex-col">
+        {/* ─── RIGHT: Problem list (Scrollable with Page) ─── */}
+        <div className="flex flex-col gap-4 overflow-visible">
           {problems.map((p, idx) => (
             <motion.div
               key={p.id}
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.07 }}
-              onMouseEnter={() => setHovered(p.id)}
-              onMouseLeave={() => setHovered(null)}
-              className="group relative flex items-start gap-5 py-7 border-b border-[#E8E8F0] last:border-0 transition-all duration-300 rounded-xl -mx-4 px-4 cursor-default hover:bg-[#270F59]/[0.03]"
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              onViewportEnter={() => setHovered(p.id)}
+              viewport={{ margin: "-20% 0px -20% 0px" }}
+              transition={{ duration: 0.4, delay: idx * 0.05 }}
+              className={`group relative flex items-start gap-5 p-5 border rounded-2xl transition-all duration-500 ${hovered === p.id ? 'bg-white border-brand-violet/20 shadow-xl shadow-brand-violet/5 scale-[1.01]' : 'bg-transparent border-transparent opacity-25 scale-[0.99]'}`}
             >
-              {/* Number badge */}
+              {/* Number Badge */}
               <div
-                className="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-white font-mono font-bold text-sm transition-all duration-300"
+                className="shrink-0 w-9 h-9 rounded-xl flex items-center justify-center text-white font-mono font-black text-xs transition-all duration-500"
                 style={{
                   background: hovered === p.id
-                    ? 'linear-gradient(135deg, #270F59, #7B6CD9)'
-                    : 'linear-gradient(135deg, #344859, #23518C)',
-                  boxShadow: hovered === p.id ? '0 0 20px rgba(123,108,217,0.4)' : 'none',
+                    ? 'linear-gradient(135deg, #7B6CD9, #0511F2)'
+                    : 'linear-gradient(135deg, #344859, #475569)',
                 }}
               >
                 {p.num}
               </div>
 
-              {/* Icon */}
-              <p.icon
-                size={20}
-                className="shrink-0 mt-0.5 transition-colors duration-300"
-                style={{ color: hovered === p.id ? '#7B6CD9' : '#9CA3AF' }}
-              />
-
               {/* Content */}
               <div className="flex-1">
-                <div className="flex items-center justify-between mb-1">
-                  <h3
-                    className="font-display font-semibold text-xl transition-colors duration-300"
-                    style={{ color: hovered === p.id ? '#270F59' : '#0F0F23' }}
-                  >
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="font-display font-black text-base text-brand-slate leading-tight transition-colors">
                     {p.title}
                   </h3>
-                  <ArrowRight
-                    size={18}
-                    className="transition-all duration-300"
-                    style={{
-                      color:   '#7B6CD9',
-                      opacity: hovered === p.id ? 1 : 0,
-                      transform: hovered === p.id ? 'translateX(0)' : 'translateX(-8px)',
-                    }}
+                  <p.icon
+                    size={16}
+                    className="shrink-0 transition-all duration-500"
+                    style={{ color: hovered === p.id ? '#7B6CD9' : '#9CA3AF' }}
                   />
                 </div>
-                <p className="text-[#6B7280] text-sm leading-relaxed">{p.desc}</p>
+                <p className="text-brand-slate/60 text-[13px] font-body leading-relaxed">{p.desc}</p>
               </div>
-
-              {/* Active left accent */}
-              {hovered === p.id && (
-                <motion.div
-                  layoutId="prob-accent"
-                  className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-10 rounded-r-full"
-                  style={{ background: 'linear-gradient(to bottom, #270F59, #7B6CD9)' }}
-                />
-              )}
             </motion.div>
           ))}
+          <div className="h-10 lg:h-32" />
         </div>
       </div>
     </section>

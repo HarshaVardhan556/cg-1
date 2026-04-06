@@ -30,19 +30,18 @@ const steps = [
 export default function IntegrationSection({ className = "" }: { className?: string }) {
   return (
     <section 
-      className={`py-24 md:py-32 px-6 bg-white relative overflow-hidden ${className}`}
+      className={`py-14 md:py-20 px-6 bg-brand-creme relative overflow-hidden ${className}`}
     >
       {/* Decorative Brand Accents */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-24 bg-gradient-to-b from-brand-violet/50 to-transparent" />
       
       <div className="max-w-[1248px] mx-auto">
         
-        {/* Header */}
-        <div className="text-center mb-20 md:mb-24">
-          <span className="inline-flex items-center gap-1.5 bg-brand-violet/5 text-brand-violet text-[10px] font-mono font-black uppercase tracking-widest px-4 py-2 rounded-full border border-brand-violet/10 mb-6 font-mono">
+        <div className="text-center mb-16 md:mb-20">
+          <span className="inline-flex items-center gap-1.5 bg-brand-violet/5 text-brand-violet text-[10px] font-mono font-black uppercase tracking-widest px-4 py-2 rounded-full border border-brand-violet/10 mb-6">
             Pipeline Architecture
           </span>
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-brand-navy tracking-tighter mb-6 leading-tight">
+          <h2 className="text-4xl md:text-5xl font-display font-bold text-brand-slate tracking-tighter mb-6 leading-tight">
             From Raw Signals to <br />
             <span className="text-gradient-brand">Enterprise Intelligence</span>
           </h2>
@@ -74,7 +73,7 @@ export default function IntegrationSection({ className = "" }: { className?: str
                  <p className="text-white/40 text-sm font-mono uppercase tracking-widest">DPDP Validated • ISO 27001 • SOC2</p>
               </div>
            </div>
-           <button className="px-8 py-4 bg-brand-violet hover:bg-brand-purple text-white rounded-xl font-mono font-black text-xs uppercase tracking-widest transition-all shadow-brand-glow hover:-translate-y-1">
+           <button className="px-8 py-4 bg-gradient-to-r from-brand-violet to-brand-electric hover:shadow-brand-glow text-white rounded-xl font-mono font-black text-xs uppercase tracking-widest transition-all hover:-translate-y-1">
               Start Integration Docs
            </button>
         </motion.div>
@@ -91,21 +90,21 @@ function IntegrationStep({ step, index }: { step: typeof steps[0], index: number
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.1, duration: 0.5 }}
-      className="group relative bg-light-bg border border-light-border rounded-[2rem] p-8 transition-all duration-300 hover:bg-white hover:border-brand-violet/30 hover:shadow-premium cursor-default flex flex-col"
+      className="group relative bg-white border border-brand-slate/10 rounded-[2rem] p-8 transition-all duration-300 hover:bg-brand-slate/[0.02] hover:border-brand-violet/30 hover:shadow-premium cursor-default flex flex-col"
     >
       {/* Index Badge */}
       <div className="flex justify-between items-start mb-8">
-        <div className="w-10 h-10 rounded-xl bg-white border border-brand-violet/10 flex items-center justify-center text-brand-navy shadow-sm group-hover:bg-brand-navy group-hover:text-white transition-colors duration-500">
+        <div className="w-10 h-10 rounded-xl bg-brand-slate/5 border border-brand-violet/10 flex items-center justify-center text-brand-slate shadow-sm group-hover:bg-brand-slate group-hover:text-white transition-colors duration-500">
            <span className="text-[13px] font-mono font-black">{step.id}</span>
         </div>
         <ChevronRight size={14} className="text-brand-slate/20 group-hover:text-brand-violet group-hover:translate-x-1 transition-all" />
       </div>
 
       {/* Content */}
-      <h3 className="text-[18px] font-display font-bold text-brand-navy tracking-tight mb-4 leading-tight">
+      <h3 className="text-[18px] font-display font-bold text-brand-slate tracking-tight mb-4 leading-tight">
         {step.title}
       </h3>
-      <p className="text-brand-slate text-sm leading-relaxed font-body group-hover:text-brand-navy/70 transition-colors">
+      <p className="text-brand-slate/60 text-sm leading-relaxed font-body group-hover:text-brand-slate transition-colors">
         {step.description}
       </p>
 

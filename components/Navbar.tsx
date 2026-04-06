@@ -15,13 +15,13 @@ const navLinks = [
 function HexLogo() {
   return (
     <div
-      className="w-7 h-7 flex items-center justify-center flex-shrink-0"
+      className="w-8 h-8 flex items-center justify-center flex-shrink-0"
       style={{
         clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
-        background: 'linear-gradient(135deg, #270F59 0%, #7B6CD9 100%)',
+        background: 'linear-gradient(135deg, #7B6CD9 0%, #0511F2 100%)',
       }}
     >
-      <span className="text-white font-mono font-black text-[9px] leading-none">C</span>
+      <span className="text-white font-mono font-black text-[10px] leading-none">C</span>
     </div>
   )
 }
@@ -40,19 +40,15 @@ export default function Navbar() {
     <>
       <nav
         role="navigation"
-        className="fixed top-0 left-0 right-0 z-[100] transition-all duration-500 pointer-events-auto"
-        style={{
-          background: scrolled
-            ? 'rgba(1, 13, 38, 0.92)'
-            : 'transparent',
-          backdropFilter: scrolled ? 'blur(20px)' : 'none',
-          WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
-          borderBottom: scrolled
-            ? '1px solid rgba(123, 108, 217, 0.2)'
-            : '1px solid transparent',
-        }}
+        className={`fixed top-4 left-0 right-0 z-[100] transition-all duration-500 pointer-events-none px-4 md:px-6`}
       >
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div 
+          className={`max-w-5xl mx-auto px-6 py-3 flex items-center justify-between pointer-events-auto transition-all duration-500 rounded-full border shadow-2xl ${
+            scrolled 
+              ? 'bg-brand-slate/80 backdrop-blur-xl border-brand-violet/20 scale-[0.98]' 
+              : 'bg-brand-slate/40 backdrop-blur-lg border-white/10'
+          }`}
+        >
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
@@ -76,25 +72,18 @@ export default function Navbar() {
           </div>
 
           {/* Right Side */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-6">
             <Link
               href="/login"
-              className="text-white/60 hover:text-white text-sm font-medium transition-colors"
+              className="text-white/70 hover:text-white text-sm font-medium transition-colors"
             >
               Login
             </Link>
             <Link
               href="/login"
-              className="text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-all duration-200 hover:brightness-125"
+              className="text-white font-bold text-sm px-6 py-2.5 rounded-full shadow-lg transition-all duration-300 hover:scale-[1.05] hover:shadow-brand-glow"
               style={{
-                background: 'linear-gradient(135deg, #270F59 0%, #7B6CD9 100%)',
-                boxShadow: '0 0 0 1px rgba(123,108,217,0.4)',
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 20px rgba(123,108,217,0.5), 0 0 0 1px rgba(123,108,217,0.6)'
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 0 1px rgba(123,108,217,0.4)'
+                background: 'linear-gradient(135deg, #7B6CD9 0%, #0511F2 100%)',
               }}
             >
               Request Pilot

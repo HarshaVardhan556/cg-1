@@ -9,21 +9,20 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Brand dark palette (from logo)
-        'brand-purple':   '#270F59',
-        'brand-navy':     '#010D26',
-        'brand-blue':     '#23518C',
-        'brand-slate':    '#344859',
-        'brand-violet':   '#7B6CD9',
+        // Brand Palette (User Provided)
         'brand-pink':     '#D288F2',
+        'brand-violet':   '#7B6CD9',
         'brand-electric': '#0511F2',
+        'brand-slate':    '#344859',
+        'brand-creme':    '#FCFBF7',
+        'brand-navy':     '#1A2D3C', // Deep slate for section depth
 
         // Light section palette
-        'light-bg':     '#FAFAFA',
+        'light-bg':     '#FCFBF7', // Matches brand-creme
         'light-card':   '#FFFFFF',
-        'light-border': '#E8E8F0',
-        'light-text':   '#0F0F23',
-        'light-muted':  '#6B7280',
+        'light-border': '#E2E8F0',
+        'light-text':   '#0F172A',
+        'light-muted':  '#64748B',
 
         // Category accent colors
         'cat-entertain': '#FF6B6B',
