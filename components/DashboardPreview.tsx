@@ -67,13 +67,9 @@ export default function DashboardPreview({ className = "" }: { className?: strin
 
   return (
     <section 
-      className={`py-8 md:py-12 px-6 relative overflow-hidden ${className}`}
+      className="py-20 md:py-28 px-6"
     >
-      {/* Dynamic Background Blurs */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#4F6EF7]/5 blur-[120px] rounded-full -z-10" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#06B6D4]/5 blur-[100px] rounded-full -z-10" />
-
-      <div className="max-w-[1320px] mx-auto relative">
+      <div className="max-w-[1248px] mx-auto flex flex-col items-center">
         {/* Header Section */}
         <motion.div 
           initial={{ opacity: 0, y: 10 }}
@@ -81,11 +77,11 @@ export default function DashboardPreview({ className = "" }: { className?: strin
           viewport={{ once: true }}
           className="text-center mb-10 md:mb-14"
         >
-          <span className="inline-flex items-center gap-1.5 bg-[#EEF2FF] text-[#4F6EF7] text-[10px] font-display font-black uppercase tracking-widest px-4 py-2 rounded-full border border-[#4F6EF720] mb-5">
+          <span className="inline-flex items-center gap-1.5 bg-[#EEF2FF] text-[#4F6EF7] text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-full border border-[#4F6EF720] mb-6">
             Product in Action
           </span>
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-[#0F172A] tracking-tight leading-tight">
-            The Hub for <br />
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-[#0F172A] tracking-tight mb-6 leading-tight">
+            Everything you need for <br />
             <span style={{
               background: 'linear-gradient(135deg, #4F6EF7, #06B6D4)',
               WebkitBackgroundClip: 'text',
@@ -93,144 +89,178 @@ export default function DashboardPreview({ className = "" }: { className?: strin
               backgroundClip: 'text',
               display: 'inline'
             }}>
-              Behavioral Clarity
+              behavioral intelligence
             </span>
           </h2>
+          <p className="text-[#475569] font-body text-lg md:text-xl max-w-2xl mx-auto leading-relaxed opacity-80">
+            A comprehensive, privacy-first platform designed to help you understand user behavior without compromising identity.
+          </p>
         </motion.div>
 
-        {/* ─── DASHBOARD CONTAINER ─── */}
-        <div className="relative group/dash">
-          
-          {/* A. LEFT FLOAT: PII ISOLATION GUARD (Top Left) */}
-          <motion.div 
-            variants={floatingVariants(1.5)}
-            animate="animate"
-            className="absolute -left-12 top-0 hidden xl:flex z-40 w-44 bg-white/90 backdrop-blur-xl border border-[#E2E8F0] rounded-2xl shadow-[0_15px_35px_rgba(16,185,129,0.1)] p-4 items-center gap-3"
-          >
-             <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-500">
-                <ShieldCheck size={20} />
-             </div>
-             <div>
-                <p className="text-[10px] font-display font-black text-[#94A3B8] uppercase tracking-widest leading-none mb-1">Status</p>
-                <div className="flex items-center gap-1.5">
-                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                   <span className="text-[11px] font-bold text-[#0F172A]">PII Isolated</span>
-                </div>
-             </div>
-          </motion.div>
+        {/* Realistic Product UI */}
+        <motion.div 
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={fadeInScale}
+          className="relative w-full bg-white border border-[#E2E8F0] rounded-3xl overflow-hidden shadow-premium flex flex-col md:flex-row h-[700px] lg:h-[800px] hover:border-[#4F6EF720] hover:shadow-[0_8px_40px_rgba(79,110,247,0.10)] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+          style={{
+            boxShadow: `
+              0 0 0 1px rgba(79,110,247,0.08),
+              0 4px 6px rgba(79,110,247,0.04),
+              0 24px 48px -12px rgba(79,110,247,0.16),
+              0 48px 80px -24px rgba(79,110,247,0.08)`
+          }}
+        >
+          {/* Top Glow Line (Fix 6) */}
+          <div className="absolute top-0 left-0 right-0 h-px"
+            style={{
+              background: `linear-gradient(90deg,
+                transparent, rgba(79,110,247,0.5),
+                rgba(6,182,212,0.4), transparent)`
+            }}
+          />
 
-          {/* B. LEFT FLOAT: LIVE SIGNALS TICKER (Middle Left) */}
-          <motion.div 
-            variants={floatingVariants(0.5)}
-            animate="animate"
-            className="absolute -left-16 top-1/2 -translate-y-1/2 hidden xl:block z-40 w-52 bg-white/90 backdrop-blur-xl border border-[#E2E8F0] rounded-2xl shadow-[0_20px_50px_rgba(79,110,247,0.1)] overflow-hidden"
-          >
-             <div className="p-3 border-b border-[#F1F5F9] bg-slate-50/50">
-                <div className="flex items-center gap-2">
-                   <Zap size={12} className="text-[#4F6EF7]" />
-                   <span className="text-[10px] font-display font-black text-[#0F172A] uppercase tracking-widest">Live Signals</span>
-                </div>
-             </div>
-             <div className="h-32 relative overflow-hidden">
-                <motion.div 
-                  animate={{ y: [0, -160] }}
-                  transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-                  className="p-3 space-y-3"
-                >
-                   {[
-                     "Intent Detection", "Hesitation Seen", "Focus Switch", "App Transition",
-                     "Feature Hover", "Rapid Scroll", "Menu Depth", "Identity Clear",
-                     "Intent Detection", "Hesitation Seen", "Focus Switch", "App Transition" // Duplicate for seamless scroll
-                   ].map((signal, i) => (
-                     <div key={i} className="flex items-center justify-between">
-                        <span className="text-[11px] font-bold text-[#475569]">{signal}</span>
-                        <span className="text-[9px] font-mono text-[#94A3B8]">{Math.floor(Math.random() * 9)}ms</span>
-                     </div>
-                   ))}
-                </motion.div>
-                <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-white/20 via-transparent to-white/20" />
-             </div>
-          </motion.div>
-
-          {/* C. LEFT FLOAT: BEHAVIORAL PULSE (Bottom Left) */}
-          <motion.div 
-            variants={floatingVariants(2)}
-            animate="animate"
-            className="absolute -left-10 bottom-8 hidden xl:block z-40 w-40 bg-white/90 backdrop-blur-xl border border-[#E2E8F0] rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.05)] p-4"
-          >
-             <div className="flex items-center justify-between mb-2">
-                <span className="text-[9px] font-display font-black text-[#94A3B8] uppercase tracking-widest">Pulse</span>
-                <span className="text-[10px] font-bold text-emerald-500">Active</span>
-             </div>
-             <div className="h-8 flex items-end gap-0.5">
-                {[4, 7, 3, 5, 8, 4, 6, 9, 5, 3, 7, 5].map((h, i) => (
-                   <div 
-                    key={i} 
-                    className="flex-1 bg-[#4F6EF7]/20 rounded-full" 
-                    style={{ height: `${h * 10}%` }} 
-                   />
-                ))}
-             </div>
-             <p className="text-[10px] font-bold text-[#0F172A] mt-2 tracking-tight">System Integrity: 100%</p>
-          </motion.div>
-
-          {/* 1. FLOATING SHARE MODAL (Top Right Overlay) */}
-          <motion.div 
-            variants={floatingVariants(1)}
-            animate="animate"
-            className="absolute -right-8 -top-8 hidden xl:block z-40 w-72 bg-white/95 backdrop-blur-xl border border-[#E2E8F0] rounded-[1.5rem] shadow-[0_20px_50px_rgba(79,110,247,0.15)] p-5"
-          >
-            <div className="flex items-center justify-between mb-5">
-               <h4 className="text-[13px] font-display font-black text-[#0F172A] uppercase tracking-tighter">Share this board</h4>
-               <Button variant="ghost" size="icon" className="h-6 w-6 rounded-full"><MoreVertical size={14} /></Button>
+          {/* Sidebar */}
+          <aside className="hidden md:flex flex-col w-64 bg-cognera-bg-soft/40 border-r border-[#E2E8F0] p-6 gap-8">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 bg-cognera-primary rounded-lg flex items-center justify-center text-white font-bold">C</div>
+              <span className="font-display font-extrabold text-lg text-cognera-text">Cognera</span>
             </div>
             
-            <div className="space-y-4">
-               <div>
-                  <label className="text-[10px] font-bold text-[#94A3B8] uppercase tracking-widest block mb-2">Invite Teammates</label>
-                  <div className="flex gap-2">
-                     <div className="relative flex-1">
-                        <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#CBD5E1]" />
-                        <input type="text" placeholder="Enter name or email..." className="w-full h-8 pl-8 pr-3 text-[11px] bg-slate-50 border border-[#E2E8F0] rounded-lg focus:ring-1 focus:ring-[#4F6EF7]/20 outline-none" />
-                     </div>
-                     <Button size="sm" className="h-8 bg-[#4F6EF7] text-white text-[11px] font-bold px-3">Share</Button>
-                  </div>
-               </div>
-               
-               <div className="space-y-2.5">
-                  <span className="text-[10px] font-bold text-[#94A3B8] uppercase tracking-widest block">People</span>
-                  {[
-                    { name: 'Harsha Vardhan', role: 'Creator', email: 'harsha@cognera.ai' },
-                    { name: 'Sara Chen', role: 'Viewer', email: 'sara@cognera.ai' }
-                  ].map((p, i) => (
-                    <div key={i} className="flex items-center gap-2.5">
-                       <div className="w-7 h-7 rounded-full bg-[#EEF2FF] border border-[#4F6EF710] flex items-center justify-center text-[10px] font-bold text-[#4F6EF7]">{p.name[0]}</div>
-                       <div className="flex-1 min-w-0">
-                          <p className="text-[11px] font-bold text-[#0F172A] truncate leading-none mb-0.5">{p.name}</p>
-                          <p className="text-[9px] text-[#94A3B8] truncate leading-none">{p.email}</p>
-                       </div>
-                       <span className="text-[9px] font-bold text-[#CBD5E1] uppercase">{p.role}</span>
-                    </div>
-                  ))}
-               </div>
-               
-               <div className="pt-4 border-t border-[#F1F5F9] flex items-center justify-between">
-                  <Button variant="ghost" className="h-7 text-[10px] font-bold text-[#4F6EF7] p-0"><Share2 size={12} className="mr-1.5" /> Copy URL</Button>
-                  <Button variant="ghost" className="h-7 text-[10px] font-bold text-[#94A3B8] p-0">Public Board Details</Button>
-               </div>
+            <nav className="flex flex-col gap-2">
+              {[
+                { label: 'Overview', icon: LayoutDashboard, active: true },
+                { label: 'Behavior Analytics', icon: BarChart },
+                { label: 'User Segments', icon: Users },
+                { label: 'Events Tracking', icon: MousePointer2 },
+                { label: 'Integrations', icon: Layers },
+              ].map((item, idx) => (
+                <div 
+                  key={idx} 
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl cursor-default transition-all ${item.active ? 'bg-white shadow-sm border border-[#E2E8F0] text-cognera-primary' : 'text-cognera-text-sec hover:bg-cognera-bg-soft/60'}`}
+                >
+                  <item.icon size={18} className={item.active ? 'text-cognera-primary' : 'text-cognera-muted'} />
+                  <span className="text-sm font-bold tracking-tight">{item.label}</span>
+                  {item.active && <div className="ml-auto w-1 h-3 rounded-full bg-cognera-primary" />}
+                </div>
+              ))}
+            </nav>
+
+            <div className="mt-auto p-4 bg-cognera-primary/10 rounded-2xl border border-cognera-primary/10">
+              <p className="text-xs font-bold text-cognera-primary uppercase mb-2">Current Plan</p>
+              <p className="text-sm font-bold text-cognera-text mb-1">Enterprise Plus</p>
+              <div className="flex items-center gap-2 text-xs font-bold text-cognera-primary">
+                View Usage <ChevronRight size={14} />
+              </div>
             </div>
           </motion.div>
 
-          {/* 2. FLOATING ASSISTANT BOT (Bottom Right Overlay) */}
-          <motion.div 
-            variants={floatingVariants(2.5)}
-            animate="animate"
-            className="absolute -right-12 -bottom-4 hidden xl:block z-40 w-72 bg-white/98 backdrop-blur-xl border border-[#E2E8F0] rounded-[2rem] shadow-[0_20px_50px_rgba(79,110,247,0.2)]"
-          >
-            <div className="absolute -top-3 left-6 px-3 py-1 bg-white border border-[#E2E8F0] rounded-full shadow-sm flex items-center gap-1.5">
-               <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
-               <span className="text-[9px] font-display font-black text-[#0F172A] uppercase tracking-widest">Cognera Assistant</span>
-               <span className="text-[9px] text-[#94A3B8] font-bold">AI Agent</span>
+          {/* Main Workspace */}
+          <main className="flex-1 flex flex-col overflow-hidden">
+            {/* Top Bar */}
+            <header className="h-18 md:h-20 bg-white border-b border-[#E2E8F0] px-8 flex items-center justify-between shrink-0">
+              <div className="relative w-64 lg:w-96">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-cognera-muted" size={16} />
+                <input 
+                  type="text" 
+                  placeholder="Search analytics, segments..." 
+                  className="w-full bg-cognera-bg-soft/40 border-none rounded-xl pl-10 pr-4 py-2 text-sm text-cognera-text focus:ring-1 focus:ring-cognera-primary/20"
+                />
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="relative p-2 hover:bg-cognera-bg-soft rounded-full transition-colors">
+                  <Bell size={20} className="text-cognera-text-sec" />
+                  <div className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white" />
+                </div>
+                <div className="h-8 w-px bg-cognera-border/40" />
+                <div className="flex items-center gap-3">
+                  <div className="shrink-0 w-9 h-9 bg-cognera-bg-soft rounded-full border border-cognera-border/40" />
+                  <div className="hidden sm:block">
+                    <p className="text-xs font-bold text-cognera-text">Harsha Vardhan</p>
+                    <p className="text-[10px] font-bold text-cognera-muted uppercase tracking-wider">Administrator</p>
+                  </div>
+                </div>
+              </div>
+            </header>
+
+            {/* Dashboard Content */}
+            <div className="flex-1 overflow-y-auto p-4 md:p-8 bg-white/50 space-y-8 custom-scrollbar">
+              {/* KPIs */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {kpiCards.map((card, idx) => (
+                  <div key={idx} className="bg-white p-6 rounded-2xl border border-[#E2E8F0] flex flex-col gap-4 shadow-sm hover:border-[#4F6EF720] hover:shadow-[0_8px_40px_rgba(79,110,247,0.10)] hover:-translate-y-1 transition-all duration-300 cursor-pointer">
+                    <div className="flex items-center justify-between">
+                      <div className={`p-2.5 rounded-xl ${card.bg}`}>
+                        <card.icon size={18} className={card.color} />
+                      </div>
+                      <span className={`text-xs font-bold ${card.growth.startsWith('+') ? 'text-emerald-600' : 'text-rose-500'}`}>
+                        {card.growth}
+                      </span>
+                    </div>
+                    <div>
+                      <p className="text-[11px] font-display font-bold text-cognera-muted uppercase tracking-widest">{card.label}</p>
+                      <p className="text-2xl font-display font-extrabold text-cognera-text mt-0.5">{card.value}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Main Chart + Activity */}
+              <div className="grid lg:grid-cols-3 gap-8">
+                {/* Visual Chart Mock */}
+                <div className="lg:col-span-2 bg-white rounded-2xl border border-[#E2E8F0] p-8 flex flex-col gap-8 h-96 relative hover:border-[#4F6EF720] hover:shadow-[0_8px_40px_rgba(79,110,247,0.10)] hover:-translate-y-1 transition-all duration-300 cursor-pointer">
+                  <div className="flex justify-between items-center">
+                    <h3 className="text-lg font-bold text-cognera-text">Engagement Over Time</h3>
+                    <div className="flex gap-2">
+                       <div className="px-3 py-1 bg-cognera-bg-soft/60 border border-[#E2E8F0] rounded-lg text-xs font-bold text-cognera-text-sec">7 Days</div>
+                       <div className="px-3 py-1 bg-white border border-[#E2E8F0] rounded-lg text-xs font-bold text-cognera-text-sec">30 Days</div>
+                    </div>
+                  </div>
+                  <div className="flex-1 flex gap-4 items-end" ref={chartRef}>
+                    {[40, 60, 45, 90, 75, 55, 80, 65, 95, 40, 70, 85].map((val, idx) => (
+                      <div key={idx} className="flex-1 flex flex-col items-center gap-2">
+                        <div className="w-full bg-cognera-bg-soft/40 relative h-full rounded-lg overflow-hidden">
+                          <motion.div 
+                            initial={{ height: 0 }}
+                            animate={isChartInView ? { height: `${val}%` } : {}}
+                            transition={{ duration: 1, ease: 'easeOut', delay: idx * 0.05 }}
+                            className="bg-cognera-primary absolute bottom-0 left-0 w-full rounded-lg shadow-lg shadow-indigo-500/10"
+                          />
+                        </div>
+                        <span className="text-[10px] font-bold text-cognera-muted opacity-50">{idx + 1} PM</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Right Panel - Behavioral Cycles */}
+                <div className="bg-white rounded-2xl border border-[#E2E8F0] p-8 flex flex-col gap-6 hover:border-[#4F6EF720] hover:shadow-[0_8px_40px_rgba(79,110,247,0.10)] hover:-translate-y-1 transition-all duration-300 cursor-pointer">
+                  <h3 className="text-lg font-bold text-cognera-text">Privacy Insights</h3>
+                  <div className="space-y-6">
+                    {[
+                      { title: 'SSR Patterns', detail: '24 Successful Cycles', color: 'bg-indigo-500' },
+                      { title: 'PII Isolation', detail: '100% Guaranteed', color: 'bg-emerald-500' },
+                      { title: 'DPDP Compliance', detail: 'Certified Safe', color: 'bg-blue-500' },
+                    ].map((item, idx) => (
+                      <div key={idx} className="flex gap-4">
+                        <div className={`shrink-0 w-10 h-10 ${item.color}/10 rounded-xl flex items-center justify-center`}>
+                          <CheckCircle2 size={18} className={`text-${item.color.split('-')[1]}-500`} />
+                        </div>
+                        <div>
+                          <p className="text-sm font-bold text-cognera-text">{item.title}</p>
+                          <p className="text-xs text-cognera-text-sec font-medium">{item.detail}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-auto pt-6 border-t border-[#E2E8F0]">
+                    <Link href="/login" className="block w-full text-center bg-cognera-bg-soft font-bold text-cognera-primary py-3 rounded-xl hover:bg-cognera-primary/5 transition-colors">
+                      View Detailed Audit
+                    </Link>
+                  </div>
+                </div>
+              </div>
             </div>
             
             <div className="p-6">

@@ -31,7 +31,7 @@ export default function Navbar() {
       role="navigation"
       className="fixed top-0 left-0 w-full z-[100] transition-all duration-300 pointer-events-none"
     >
-      <div className="max-w-[1248px] mx-auto px-6 mt-4 md:mt-6">
+      <div className="max-w-[1248px] mx-auto px-6 mt-2 md:mt-6">
         <div className={`
           flex items-center justify-between
           px-6 py-3 md:py-4
@@ -46,7 +46,7 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3.5 group shrink-0">
             <CogneraLogo className="w-9 h-9 md:w-11 md:h-11" />
-            <span className="font-display font-black text-2xl md:text-3xl text-cognera-text tracking-tighter shrink-0">Cognera</span>
+            <span className="font-display font-bold text-2xl md:text-3xl text-[#0F172A] tracking-tighter shrink-0">Cognera</span>
           </Link>
 
           {/* Center Links (Desktop) */}
@@ -55,7 +55,7 @@ export default function Navbar() {
               <Link 
                 key={link.name} 
                 href={link.href}
-                className="text-sm font-display font-semibold text-cognera-text-sec hover:text-cognera-primary transition-colors duration-200"
+                className="text-sm font-semibold text-[#475569] hover:text-[#4F6EF7] transition-colors duration-200"
               >
                 {link.name}
               </Link>
@@ -66,13 +66,13 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-4 shrink-0">
             <Link 
               href="/login"
-              className="text-sm font-semibold text-cognera-text hover:text-cognera-primary px-3 py-2 transition-colors duration-200"
+              className="text-sm font-bold text-[#0F172A] hover:text-[#4F6EF7] px-3 py-2 transition-colors duration-200"
             >
               Log In
             </Link>
             <Link 
               href="/login"
-              className="bg-gradient-to-r from-[#4F46E5] to-[#3B82F6] text-white text-sm font-bold px-6 py-3 rounded-xl hover:shadow-[0_8px_20px_rgba(79,70,229,0.3)] hover:-translate-y-0.5 transition-all duration-300"
+              className="bg-gradient-to-r from-[#4F6EF7] to-[#06B6D4] text-white text-sm font-bold px-6 py-3 rounded-xl hover:shadow-[0_8px_24px_rgba(79,110,247,0.25)] hover:-translate-y-0.5 transition-all duration-300"
             >
               Request Pilot
             </Link>

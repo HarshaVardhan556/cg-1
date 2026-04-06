@@ -22,8 +22,7 @@ const config: Config = {
       },
       fontFamily: {
         display: ['var(--font-jakarta)', 'sans-serif'],
-        body: ['var(--font-inter)', 'sans-serif'],
-        serif: ['var(--font-playfair)', 'Georgia', 'serif'],
+        body:    ['var(--font-inter)', 'sans-serif'],
       },
       spacing: {
         18: '4.5rem',

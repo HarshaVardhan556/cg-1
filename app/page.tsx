@@ -8,8 +8,6 @@ import DashboardPreview from "@/components/DashboardPreview";
 import ProblemSection from "@/components/ProblemSection";
 import IntegrationSection from "@/components/IntegrationSection";
 import CapabilitiesSection from "@/components/CapabilitiesSection";
-import IndustriesSection from "@/components/IndustriesSection";
-import FAQSection from "@/components/FAQSection";
 import RadialOrbitalTimeline from "@/components/ui/radial-orbital-timeline";
 import { CogneraLogo } from "@/components/ui/CogneraLogo";
 import { Database, Shield, Activity, Target, Zap, ArrowRight } from "lucide-react";
@@ -95,16 +93,21 @@ export default function Home() {
 
   return (
     <main className="flex flex-col">
-      <HeroSection className="bg-[#FAF9F6]" />
-      <LogoCarousel className="bg-white" bgFade="from-white" />
-      <DashboardPreview className="bg-[#FAF9F6]" />
+      <HeroSection />
+      <Divider />
+      <LogoCarousel />
+      <Divider />
+      <DashboardPreview />
       
-      <ProblemSection className="bg-white" />
+      <Divider />
+      <ProblemSection />
       
       {/* ═══════════════════════════════════════════
-          BEHAVIOR INTELLIGENCE SECTION (Odd: #FAF9F6)
-          ═══════════════════════════════════════════ */}
-      <section className="py-10 md:py-16 px-6 overflow-hidden relative border-y border-[#E2E8F0]/50 bg-[#FAF9F6]">
+          BEHAVIOR INTELLIGENCE SECTION
+          LEFT: Heading + Dynamic Detail Card
+          RIGHT: Orbital Visualization (clean - no center overlay)
+      ═══════════════════════════════════════════ */}
+      <section className="py-20 md:py-28 px-6 overflow-hidden relative border-y border-[#E2E8F0]/50">
 
          <div className="max-w-[1248px] mx-auto">
             <div className="grid lg:grid-cols-[0.45fr_0.55fr] gap-12 lg:gap-16 items-center">
@@ -118,9 +121,15 @@ export default function Home() {
                     </span>
                     <h2 className="text-4xl md:text-5xl font-display font-bold text-[#0F172A] tracking-tighter mb-5 leading-tight">
                        Behavior Intelligence <br />
-                        <span className="font-serif italic bg-gradient-to-r from-[#4F6EF7] to-[#06B6D4] bg-clip-text text-transparent">
-                          In Motion
-                        </span>
+                       <span style={{
+                         background: 'linear-gradient(135deg, #4F6EF7, #06B6D4)',
+                         WebkitBackgroundClip: 'text',
+                         WebkitTextFillColor: 'transparent',
+                         backgroundClip: 'text',
+                         display: 'inline'
+                       }}>
+                         In Motion
+                       </span>
                     </h2>
                     <p className="text-[#475569] font-body text-base md:text-lg leading-relaxed opacity-80 max-w-md">
                        Trace the transition of a raw behavioral signal to actionable clarity. Hover any node to explore the pipeline.
@@ -248,12 +257,10 @@ export default function Home() {
          </div>
       </section>
 
-      <IndustriesSection className="bg-white" />
-
-      <IntegrationSection className="bg-[#FAF9F6]" />
-      <CapabilitiesSection className="bg-white" />
-      
-      <FAQSection className="bg-[#FAF9F6]" />
+      <Divider />
+      <IntegrationSection />
+      <Divider />
+      <CapabilitiesSection />
       
       {/* Premium Dark Footer */}
       <footer className="bg-[#0F172A] relative pt-24 pb-12 px-6 overflow-hidden">

@@ -24,6 +24,25 @@ const FloatingProof = ({ children, className, delay = 0 }: { children: React.Rea
   </motion.div>
 )
 
+const FloatingProof = ({ children, className, delay = 0 }: { children: React.ReactNode, className: string, delay?: number }) => (
+  <motion.div
+    initial={{ opacity: 0, x: className.includes('left') ? -20 : 20 }}
+    animate={{
+      opacity: 1,
+      x: 0,
+      y: [0, -12, 0]
+    }}
+    transition={{
+      opacity: { duration: 0.8, delay: 0.6 + delay },
+      x: { duration: 0.8, delay: 0.6 + delay },
+      y: { duration: 6, repeat: Infinity, ease: "easeInOut", delay: delay }
+    }}
+    className={`hidden xl:flex flex-col gap-3 p-6 bg-white border border-slate-100/50 rounded-2xl shadow-[0_10px_40px_rgba(79,110,247,0.08)] w-64 absolute z-20 hover:shadow-[0_12px_48px_rgba(79,110,247,0.12)] hover:-translate-y-1 transition-all duration-300 pointer-events-auto ${className}`}
+  >
+    {children}
+  </motion.div>
+)
+
 export default function HeroSection({ className = "" }: { className?: string }) {
   const container: Variants = {
     hidden: { opacity: 0 },
@@ -44,7 +63,7 @@ export default function HeroSection({ className = "" }: { className?: string }) 
   return (
     <section
       role="main"
-      className={`relative flex flex-col items-center pt-32 md:pt-48 pb-10 md:pb-16 px-6 text-center overflow-hidden min-h-screen ${className}`}
+      className="relative flex flex-col items-center pt-32 md:pt-48 pb-4 px-6 text-center overflow-hidden min-h-screen"
     >
       {/* HYBRID PREMIUM BACKGROUND (Neutralized for Global Aura) */}
       <div aria-hidden="true" className="absolute inset-0 -z-10" style={{
@@ -132,10 +151,16 @@ export default function HeroSection({ className = "" }: { className?: string }) 
         {/* Headline */}
         <motion.h1
           variants={item}
-          className="font-display font-black text-4xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight text-cognera-text max-w-4xl"
+          className="font-display font-black text-5xl md:text-7xl lg:text-8xl leading-[1.05] tracking-tight text-cognera-text max-w-4xl"
         >
           Understand behavior.<br />
-          <span className="font-serif italic bg-gradient-to-r from-[#4F6EF7] to-[#06B6D4] bg-clip-text text-transparent">
+          <span style={{
+            background: 'linear-gradient(135deg, #4F6EF7 0%, #06B6D4 100%)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            backgroundClip: 'text',
+            display: 'inline-block'
+          }}>
             Respect privacy.
           </span>
         </motion.h1>

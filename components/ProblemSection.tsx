@@ -82,7 +82,7 @@ export default function ProblemSection({ className = "" }: { className?: string 
 
   return (
     <section 
-      className={`py-10 md:py-16 px-6 overflow-x-clip border-y border-[#E2E8F0] ${className}`}
+      className="py-20 md:py-28 px-6 overflow-x-clip border-y border-[#E2E8F0]"
     >
       <div className="max-w-[1248px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-start relative">
 
@@ -102,7 +102,13 @@ export default function ProblemSection({ className = "" }: { className?: string 
 
           <h2 className="text-4xl md:text-5xl font-display font-bold text-[#0F172A] tracking-tight leading-[1.1] mb-8">
             The Invisible Problem in <br />
-            <span className="font-serif italic bg-gradient-to-r from-[#4F6EF7] to-[#06B6D4] bg-clip-text text-transparent">
+            <span style={{
+              background: 'linear-gradient(135deg, #4F6EF7, #06B6D4)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+              display: 'inline'
+            }}>
               Digital Analytics
             </span>
           </h2>

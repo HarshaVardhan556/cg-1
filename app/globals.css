@@ -6,33 +6,25 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
-  font-family: var(--font-inter);
-  background-color: #FAF9F6;
-  background-image:
-    radial-gradient(circle at 20% 20%, rgba(79, 110, 247, 0.18), transparent 40%),
-    radial-gradient(circle at 80% 30%, rgba(6, 182, 212, 0.15), transparent 45%),
-    radial-gradient(circle at 70% 80%, rgba(236, 72, 153, 0.10), transparent 50%),
-    radial-gradient(circle at 30% 70%, rgba(139, 92, 246, 0.12), transparent 50%);
+body { 
+  font-family: var(--font-inter); 
+  background: #FAFBFF;
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(79,110,247,0.18), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(6,182,212,0.15), transparent 45%),
+    radial-gradient(circle at 70% 80%, rgba(236,72,153,0.10), transparent 50%),
+    radial-gradient(circle at 30% 70%, rgba(139,92,246,0.12), transparent 50%);
   background-size: 200% 200%;
   animation: gradientShift 20s ease infinite;
   background-attachment: fixed;
-  color: #0B1220;
+  color: #0B1220; 
   min-height: 100vh;
 }
 
 @keyframes gradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 /* Custom scrollbar */
@@ -80,21 +72,11 @@ body {
 }
 
 .shadow-premium {
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.06);
 }
 
 @keyframes orbFloat {
-
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-
-  33% {
-    transform: translate(20px, -20px) scale(1.03);
-  }
-
-  66% {
-    transform: translate(-15px, 15px) scale(0.97);
-  }
+  0%, 100% { transform: translate(0,0) scale(1); }
+  33% { transform: translate(20px,-20px) scale(1.03); }
+  66% { transform: translate(-15px,15px) scale(0.97); }
 }

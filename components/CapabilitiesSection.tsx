@@ -84,7 +84,7 @@ export default function CapabilitiesSection({ className = "" }: { className?: st
 
   return (
     <section 
-      className={`py-10 md:py-16 px-6 border-y border-[#E2E8F0] ${className}`}
+      className="py-20 md:py-28 px-6 border-y border-[#E2E8F0]"
     >
       <div className="max-w-[1248px] mx-auto">
         
@@ -95,7 +95,13 @@ export default function CapabilitiesSection({ className = "" }: { className?: st
           </span>
           <h2 className="text-4xl md:text-5xl font-display font-bold text-[#0F172A] tracking-tighter mb-6 leading-tight">
             Unified Platform for <br />
-            <span className="font-serif italic bg-gradient-to-r from-[#4F6EF7] to-[#06B6D4] bg-clip-text text-transparent">
+            <span style={{
+              background: 'linear-gradient(135deg, #4F6EF7, #06B6D4)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+              display: 'inline'
+            }}>
               Behavioral Intelligence
             </span>
           </h2>
@@ -123,9 +129,8 @@ export default function CapabilitiesSection({ className = "" }: { className?: st
                 {/* Active Indicator Bar */}
                 {activeIdx === i && (
                   <motion.div 
-                    layoutId="active-indicator"
-                    className="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-8 bg-gradient-to-b from-[#4F6EF7] to-[#06B6D4] rounded-r-full shadow-[0_0_12px_rgba(79,110,247,0.4)]"
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                    layoutId="active-bar"
+                    className="absolute left-0 top-3 bottom-3 w-1 bg-[#4F6EF7] rounded-r-full"
                   />
                 )}
                 
