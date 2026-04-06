@@ -5,142 +5,176 @@ import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 
-import { CogneraLogo } from './ui/CogneraLogo'
-
 const navLinks = [
-  { name: 'Features', href: '#' },
-  { name: 'Solutions', href: '#' },
+  { name: 'Features',     href: '#' },
+  { name: 'Solutions',    href: '#' },
   { name: 'Case Studies', href: '#' },
-  { name: 'Pricing', href: '#' },
+  { name: 'Pricing',      href: '#' },
 ]
 
+function HexLogo() {
+  return (
+    <div
+      className="w-7 h-7 flex items-center justify-center flex-shrink-0"
+      style={{
+        clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
+        background: 'linear-gradient(135deg, #270F59 0%, #7B6CD9 100%)',
+      }}
+    >
+      <span className="text-white font-mono font-black text-[9px] leading-none">C</span>
+    </div>
+  )
+}
+
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    const onScroll = () => setScrolled(window.scrollY > 20)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   return (
-    <nav 
-      role="navigation"
-      className="fixed top-0 left-0 w-full z-[100] transition-all duration-300 pointer-events-none"
-    >
-      <div className="max-w-[1248px] mx-auto px-6 mt-4 md:mt-6">
-        <div className={`
-          flex items-center justify-between
-          px-6 py-3 md:py-4
-          rounded-2xl
-          bg-white/75 backdrop-blur-xl
-          border border-white/40
-          shadow-[0_10px_30px_rgba(0,0,0,0.06)]
-          pointer-events-auto
-          transition-all duration-300
-          ${isScrolled ? 'md:py-3 shadow-premium' : ''}
-        `}>
+    <>
+      <nav
+        role="navigation"
+        className="fixed top-0 left-0 right-0 z-[100] transition-all duration-500 pointer-events-auto"
+        style={{
+          background: scrolled
+            ? 'rgba(1, 13, 38, 0.92)'
+            : 'transparent',
+          backdropFilter: scrolled ? 'blur(20px)' : 'none',
+          WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
+          borderBottom: scrolled
+            ? '1px solid rgba(123, 108, 217, 0.2)'
+            : '1px solid transparent',
+        }}
+      >
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3.5 group shrink-0">
-            <CogneraLogo className="w-9 h-9 md:w-11 md:h-11" />
-            <span className="font-display font-black text-2xl md:text-3xl text-cognera-text tracking-tighter shrink-0">Cognera</span>
+          <Link href="/" className="flex items-center gap-2.5 shrink-0">
+            <HexLogo />
+            <span className="font-display font-bold text-xl text-white tracking-tight">
+              Cognera
+            </span>
           </Link>
 
-          {/* Center Links (Desktop) */}
-          <div className="hidden md:flex items-center gap-10">
+          {/* Center Nav Links (Desktop) */}
+          <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
-              <Link 
-                key={link.name} 
+              <Link
+                key={link.name}
                 href={link.href}
-                className="text-sm font-display font-semibold text-cognera-text-sec hover:text-cognera-primary transition-colors duration-200"
+                className="text-white/60 hover:text-white text-sm font-medium transition-colors duration-200"
               >
                 {link.name}
               </Link>
             ))}
           </div>
 
-          {/* Right Buttons (Desktop) */}
-          <div className="hidden md:flex items-center gap-4 shrink-0">
-            <Link 
+          {/* Right Side */}
+          <div className="hidden md:flex items-center gap-4">
+            <Link
               href="/login"
-              className="text-sm font-semibold text-cognera-text hover:text-cognera-primary px-3 py-2 transition-colors duration-200"
+              className="text-white/60 hover:text-white text-sm font-medium transition-colors"
             >
-              Log In
+              Login
             </Link>
-            <Link 
+            <Link
               href="/login"
-              className="bg-gradient-to-r from-[#4F46E5] to-[#3B82F6] text-white text-sm font-bold px-6 py-3 rounded-xl hover:shadow-[0_8px_20px_rgba(79,70,229,0.3)] hover:-translate-y-0.5 transition-all duration-300"
+              className="text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-all duration-200 hover:brightness-125"
+              style={{
+                background: 'linear-gradient(135deg, #270F59 0%, #7B6CD9 100%)',
+                boxShadow: '0 0 0 1px rgba(123,108,217,0.4)',
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 20px rgba(123,108,217,0.5), 0 0 0 1px rgba(123,108,217,0.6)'
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 0 1px rgba(123,108,217,0.4)'
+              }}
             >
               Request Pilot
             </Link>
           </div>
 
           {/* Mobile Menu Button */}
-          <button 
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 text-cognera-text hover:bg-cognera-bg-soft rounded-lg transition-colors"
+          <button
+            onClick={() => setIsMobileMenuOpen(true)}
+            className="md:hidden p-2 text-white hover:bg-white/10 rounded-lg transition-colors"
             aria-label="Toggle navigation menu"
           >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            <Menu size={22} />
           </button>
         </div>
-      </div>
+      </nav>
 
-      {/* Mobile Dropdown */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <div className="fixed inset-0 top-0 left-0 bottom-0 z-[101] md:hidden pointer-events-auto">
-            <div 
-              className="absolute inset-0 bg-black/10 backdrop-blur-sm" 
-              onClick={() => setIsMobileMenuOpen(false)} 
+          <div className="fixed inset-0 z-[101] md:hidden pointer-events-auto">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 bg-[#010D26]/90 backdrop-blur-xl"
+              onClick={() => setIsMobileMenuOpen(false)}
             />
             <motion.div
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="absolute right-0 top-0 bottom-0 w-[80%] max-w-[320px] bg-white shadow-2xl p-6 flex flex-col"
+              transition={{ type: 'spring', damping: 28, stiffness: 200 }}
+              className="absolute top-0 right-0 bottom-0 w-[280px] bg-[#010D26] border-l border-[#7B6CD9]/20 px-8 pt-8 pb-12 flex flex-col"
             >
-              <div className="flex justify-between items-center mb-10">
-                <CogneraLogo className="w-10 h-10" />
-                <button onClick={() => setIsMobileMenuOpen(false)} className="p-2 transition-colors hover:bg-cognera-bg-soft rounded-full"><X size={24} /></button>
+              <div className="flex justify-between items-center mb-12">
+                <div className="flex items-center gap-2.5">
+                  <HexLogo />
+                  <span className="font-display font-bold text-xl text-white">Cognera</span>
+                </div>
+                <button
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="p-2 text-white/60 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                >
+                  <X size={20} />
+                </button>
               </div>
-              <div className="flex flex-col gap-8">
+              <div className="flex flex-col gap-2">
                 {navLinks.map((link) => (
-                  <Link 
-                    key={link.name} 
+                  <Link
+                    key={link.name}
                     href={link.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-xl font-bold text-cognera-text hover:text-cognera-primary transition-colors"
+                    className="text-lg font-semibold text-white/70 hover:text-white py-3 border-b border-white/5 transition-colors"
                   >
                     {link.name}
                   </Link>
                 ))}
-                <div className="h-px bg-cognera-border w-full my-2" />
-                <div className="flex flex-col gap-4">
-                  <Link 
-                    href="/login"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="w-full text-center text-lg font-bold text-cognera-text py-4 rounded-xl border border-cognera-border hover:bg-cognera-bg-soft transition-colors"
-                  >
-                    Log In
-                  </Link>
-                  <Link 
-                    href="/login"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="w-full text-center bg-cognera-primary text-white text-lg font-bold py-4 rounded-xl shadow-lg shadow-indigo-500/20"
-                  >
-                    Request Pilot
-                  </Link>
-                </div>
+              </div>
+              <div className="mt-auto flex flex-col gap-3">
+                <Link
+                  href="/login"
+                  className="text-center text-white/60 hover:text-white text-sm font-medium transition-colors py-3"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/login"
+                  className="text-center text-white font-semibold text-sm px-5 py-3 rounded-lg"
+                  style={{ background: 'linear-gradient(135deg, #270F59 0%, #7B6CD9 100%)' }}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Request Pilot
+                </Link>
               </div>
             </motion.div>
           </div>
         )}
       </AnimatePresence>
-    </nav>
+    </>
   )
 }

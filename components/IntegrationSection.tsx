@@ -1,101 +1,116 @@
 'use client'
 
-import React, { useState } from 'react'
-import Link from 'next/link'
-import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
+import React from 'react'
+import { motion } from 'framer-motion'
+import { ArrowRight, ChevronRight, Check } from 'lucide-react'
 
 const steps = [
   {
     id: '01',
-    title: 'Get SDK',
-    description: 'Everything you need in one package — ready when you are. No hunting, no guesswork.'
+    title: 'Initialize SDK',
+    description: 'Lightweight Android-first SDK payload. Zero impact on app performance or startup time.'
   },
   {
     id: '02',
-    title: 'Integrate SDK in app',
-    description: 'A few lines and your product is connected. We stay out of the way while staying in the loop.'
+    title: 'Map Interactions',
+    description: 'Auto-track 15 app categories including FinTech, Gaming, and Social out of the box.'
   },
   {
     id: '03',
-    title: 'Deep analytics',
-    description: 'See what actually happens when people use your product—attention, flow, and where it drops.'
+    title: 'Anonymize Flows',
+    description: 'Edge-layer PII stripping ensures data arrives 100% anonymized and DPDP ready.'
   },
   {
     id: '04',
-    title: 'Insights and dashboard',
-    description: 'One place where data becomes clarity. Spot trends, compare segments, and move with confidence.'
+    title: 'Unlock Clarity',
+    description: 'Transform raw signals into high-intent segments synced directly to your CDP.'
   }
 ]
 
 export default function IntegrationSection({ className = "" }: { className?: string }) {
   return (
     <section 
-      className={`py-10 md:py-16 px-6 border-y border-[#E2E8F0] ${className}`}
+      className={`py-24 md:py-32 px-6 bg-white relative overflow-hidden ${className}`}
     >
+      {/* Decorative Brand Accents */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-24 bg-gradient-to-b from-brand-violet/50 to-transparent" />
+      
       <div className="max-w-[1248px] mx-auto">
         
         {/* Header */}
-        <div className="text-center mb-20">
-          <span className="inline-flex items-center gap-1.5 bg-white text-[#4F6EF7] text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-full border border-[#4F6EF710] mb-6 shadow-sm">
-            Integration
+        <div className="text-center mb-20 md:mb-24">
+          <span className="inline-flex items-center gap-1.5 bg-brand-violet/5 text-brand-violet text-[10px] font-mono font-black uppercase tracking-widest px-4 py-2 rounded-full border border-brand-violet/10 mb-6 font-mono">
+            Pipeline Architecture
           </span>
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-[#0F172A] tracking-tighter mb-6 leading-tight">
-            From Integration to <span className="font-serif italic bg-gradient-to-r from-[#4F6EF7] to-[#06B6D4] bg-clip-text text-transparent">Intelligence</span>
+          <h2 className="text-4xl md:text-5xl font-display font-bold text-brand-navy tracking-tighter mb-6 leading-tight">
+            From Raw Signals to <br />
+            <span className="text-gradient-brand">Enterprise Intelligence</span>
           </h2>
-          <p className="text-[#475569] font-body text-lg md:text-xl max-w-2xl mx-auto opacity-80 leading-relaxed">
-            A four-phase architecture powering behavioral clarity at scale.
+          <p className="text-brand-slate/60 font-body text-lg max-w-2xl mx-auto leading-relaxed">
+            A secure, high-velocity infrastructure that turns mobile behavior into your competitive advantage.
           </p>
         </div>
 
-        {/* Cards Grid */}
-        <div className="flex flex-col md:flex-row gap-4 items-stretch">
+        {/* Steps Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           {steps.map((step, idx) => (
-            <React.Fragment key={step.id}>
-              <IntegrationCard step={step} index={idx} />
-              {idx < steps.length - 1 && (
-                <div className="hidden md:flex items-start pt-12 shrink-0">
-                  <div className="w-8 h-8 rounded-full bg-[#EEF2FF] border border-[#4F6EF720] flex items-center justify-center">
-                    <ArrowRight size={14} className="text-[#4F6EF7]" />
-                  </div>
-                </div>
-              )}
-            </React.Fragment>
+            <IntegrationStep key={step.id} step={step} index={idx} />
           ))}
         </div>
+
+        {/* Integration CTA */}
+        <motion.div 
+           initial={{ opacity: 0, y: 20 }}
+           whileInView={{ opacity: 1, y: 0 }}
+           viewport={{ once: true }}
+           className="mt-20 p-8 rounded-3xl bg-brand-navy border border-brand-violet/20 shadow-brand-glow2 flex flex-col md:flex-row items-center justify-between gap-8"
+        >
+           <div className="flex items-center gap-6">
+              <div className="w-14 h-14 rounded-2xl bg-brand-violet flex items-center justify-center text-white shadow-brand-glow">
+                 <Check size={28} strokeWidth={3} />
+              </div>
+              <div>
+                 <h3 className="text-xl font-display font-bold text-white mb-1">Scale with Confidence</h3>
+                 <p className="text-white/40 text-sm font-mono uppercase tracking-widest">DPDP Validated • ISO 27001 • SOC2</p>
+              </div>
+           </div>
+           <button className="px-8 py-4 bg-brand-violet hover:bg-brand-purple text-white rounded-xl font-mono font-black text-xs uppercase tracking-widest transition-all shadow-brand-glow hover:-translate-y-1">
+              Start Integration Docs
+           </button>
+        </motion.div>
 
       </div>
     </section>
   )
 }
 
-function IntegrationCard({ step, index }: { step: typeof steps[0], index: number }) {
-  const [isHovered, setIsHovered] = useState(false)
-
+function IntegrationStep({ step, index }: { step: typeof steps[0], index: number }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, scale: 0.95 }}
+      whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.1, duration: 0.5 }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className="group flex flex-col min-h-[160px] bg-white border border-[#E2E8F0] rounded-2xl p-8 transition-all duration-300 hover:bg-white hover:border-[#4F6EF720] hover:shadow-premium hover:-translate-y-1 cursor-default"
+      className="group relative bg-light-bg border border-light-border rounded-[2rem] p-8 transition-all duration-300 hover:bg-white hover:border-brand-violet/30 hover:shadow-premium cursor-default flex flex-col"
     >
-      {/* Step Badge (Fix 7E) */}
-      <div className="w-8 h-8 rounded-full bg-[#EEF2FF] text-[#4F6EF7] font-bold text-sm flex items-center justify-center mb-6 shadow-sm border border-[#4F6EF710]">
-        {index + 1}
+      {/* Index Badge */}
+      <div className="flex justify-between items-start mb-8">
+        <div className="w-10 h-10 rounded-xl bg-white border border-brand-violet/10 flex items-center justify-center text-brand-navy shadow-sm group-hover:bg-brand-navy group-hover:text-white transition-colors duration-500">
+           <span className="text-[13px] font-mono font-black">{step.id}</span>
+        </div>
+        <ChevronRight size={14} className="text-brand-slate/20 group-hover:text-brand-violet group-hover:translate-x-1 transition-all" />
       </div>
 
-      {/* Heading */}
-      <h3 className="text-xl md:text-2xl font-display font-bold text-[#0F172A] tracking-tight mb-4 leading-tight">
+      {/* Content */}
+      <h3 className="text-[18px] font-display font-bold text-brand-navy tracking-tight mb-4 leading-tight">
         {step.title}
       </h3>
-
-      {/* Description */}
-      <p className="text-[#475569] font-body text-sm leading-relaxed opacity-70">
+      <p className="text-brand-slate text-sm leading-relaxed font-body group-hover:text-brand-navy/70 transition-colors">
         {step.description}
       </p>
+
+      {/* Decorative Line (Hidden on mobile) */}
+      <div className="hidden lg:block absolute left-full top-1/2 w-6 h-px bg-brand-violet/10 -translate-y-1/2 z-[-1] ml-[-1px] group-last:hidden" />
     </motion.div>
   )
 }

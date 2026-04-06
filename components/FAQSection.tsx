@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Plus, Minus, HelpCircle } from 'lucide-react'
+import { HelpCircle, ChevronDown } from 'lucide-react'
 
 const faqs = [
   {
@@ -35,44 +35,52 @@ export default function FAQSection({ className }: { className?: string }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section className={`py-24 px-6 ${className}`}>
-      <div className="max-w-[1248px] mx-auto">
+    <section className={`py-24 md:py-32 px-6 bg-white ${className}`}>
+      <div className="max-w-3xl mx-auto">
+
+        {/* Heading */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-1.5 bg-[#4F6EF7]/5 text-[#4F6EF7] text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-full border border-[#4F6EF710] mb-6">
+          <div
+            className="inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold uppercase tracking-widest px-4 py-2 rounded-full border mb-6"
+            style={{
+              background:   'rgba(123,108,217,0.07)',
+              borderColor:  'rgba(123,108,217,0.2)',
+              color:        '#7B6CD9',
+            }}
+          >
             <HelpCircle size={12} /> Common Questions
           </div>
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-[#0F172A] tracking-tight leading-tight">
-            Behavioral Clarity <br />
-            <span className="font-serif italic bg-gradient-to-r from-[#4F6EF7] to-[#06B6D4] bg-clip-text text-transparent">
-              Frequently Asked
-            </span>
+          <h2 className="font-display font-bold text-4xl md:text-5xl text-[#0F0F23] tracking-tight leading-tight">
+            Behavioral Clarity{' '}
+            <span className="text-gradient-brand">Frequently Asked</span>
           </h2>
         </div>
 
-        <div className="max-w-3xl mx-auto space-y-4">
+        {/* Accordion */}
+        <div className="space-y-0">
           {faqs.map((faq, idx) => (
-            <div 
+            <div
               key={idx}
-              className={`rounded-2xl border transition-all duration-300 ${
-                openIndex === idx 
-                  ? 'bg-white border-[#4F6EF730] shadow-premium' 
-                  : 'bg-white border-[#E2E8F0] hover:border-[#4F6EF720]'
-              }`}
+              className="border-b border-[#E8E8F0] last:border-b-0"
             >
               <button
                 onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
-                className="w-full flex items-center justify-between p-6 text-left"
+                className="w-full flex items-center justify-between py-6 text-left group"
               >
-                <span className={`text-lg font-display font-bold transition-colors ${
-                  openIndex === idx ? 'text-[#4F6EF7]' : 'text-[#0F172A]'
-                }`}>
+                <span
+                  className="text-lg font-display font-semibold transition-colors duration-200 pr-8"
+                  style={{ color: openIndex === idx ? '#270F59' : '#0F0F23' }}
+                >
                   {faq.question}
                 </span>
-                <div className={`shrink-0 ml-4 p-1 rounded-full transition-all duration-500 ${
-                  openIndex === idx ? 'bg-[#4F6EF7] text-white rotate-0' : 'bg-[#F1F5F9] text-[#94A3B8] rotate-90'
-                }`}>
-                  {openIndex === idx ? <Minus size={18} /> : <Plus size={18} />}
-                </div>
+                <ChevronDown
+                  size={20}
+                  className="flex-shrink-0 transition-all duration-300"
+                  style={{
+                    color:     openIndex === idx ? '#7B6CD9' : '#9CA3AF',
+                    transform: openIndex === idx ? 'rotate(180deg)' : 'rotate(0deg)',
+                  }}
+                />
               </button>
 
               <AnimatePresence>
@@ -84,9 +92,9 @@ export default function FAQSection({ className }: { className?: string }) {
                     transition={{ duration: 0.3, ease: 'easeOut' }}
                     className="overflow-hidden"
                   >
-                    <div className="p-6 pt-0 text-[#475569] font-body text-base leading-relaxed opacity-80 border-t border-[#F1F5F9] mt-0">
+                    <p className="text-[#6B7280] text-base leading-relaxed pb-6">
                       {faq.answer}
-                    </div>
+                    </p>
                   </motion.div>
                 )}
               </AnimatePresence>

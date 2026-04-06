@@ -2,184 +2,164 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import {
-  Repeat,
-  BarChart,
-  Eye,
-  ArrowDownRight,
-  Shield,
-  Split,
-  AlertTriangle,
-  ArrowRight
-} from 'lucide-react'
+import { AlertTriangle, Repeat, BarChart, Eye, ArrowDownRight, Shield, Split, ArrowRight } from 'lucide-react'
 
-const problemCards = [
+const problems = [
   {
     id: 'attention',
-    title: 'Fragmented attention',
-    shortDesc: 'Users switch apps constantly, breaking focus mid-task with no way to measure it.',
-    detailedDesc: "Users switch apps an average of 120 times an hour, breaking deep work cycles. Modern analytics can't detect when a user is physically present but mentally elsewhere, leading to skewed engagement data.",
+    num: '01',
     icon: Repeat,
-    color: 'text-indigo-600',
-    bg: 'bg-indigo-50'
+    title: 'Fragmented Attention',
+    desc: 'Users switch apps 120× per hour. Modern analytics can\'t detect when users are physically present but mentally absent — skewing engagement data entirely.',
   },
   {
     id: 'metrics',
-    title: 'Vanity metrics',
-    shortDesc: 'Engagement numbers fluctuate without actionable behavioural explanations.',
-    detailedDesc: "Raw click counts and page views give a false sense of success. Without understanding the behavioral 'why' behind the action, teams optimize for noise rather than value-driven outcomes.",
+    num: '02',
     icon: BarChart,
-    color: 'text-blue-600',
-    bg: 'bg-blue-50'
+    title: 'Vanity Metrics',
+    desc: 'Raw clicks and page views create a false sense of success. Without behavioral context, teams optimize for noise instead of real value-driven outcomes.',
   },
   {
     id: 'focus',
-    title: 'No focus visibility',
-    shortDesc: 'Teams can\'t distinguish distracted browsing from deep, focused usage.',
-    detailedDesc: "Distinguishing between a 'lost' user wandering through menus and a 'focused' user completing a complex task is impossible with basic events. You lack the resolution to see intent.",
+    num: '03',
     icon: Eye,
-    color: 'text-indigo-500',
-    bg: 'bg-indigo-50'
+    title: 'No Focus Visibility',
+    desc: 'You cannot distinguish a lost user wandering menus from a focused user completing a complex task. Behavioral resolution is fundamentally missing.',
   },
   {
     id: 'dropoffs',
-    title: 'Blind drop-offs',
-    shortDesc: 'Users leave without behavioural context — you see the what, never the why.',
-    detailedDesc: "When a user leaves your app, do you know if it was out of frustration, distraction, or success? Without behavioral context, every exit looks the same, making churn impossible to solve.",
+    num: '04',
     icon: ArrowDownRight,
-    color: 'text-blue-500',
-    bg: 'bg-blue-50'
+    title: 'Blind Drop-offs',
+    desc: 'When a user leaves, do you know if it was frustration, distraction, or success? Without behavioral context every exit looks identical — churn stays unsolvable.',
   },
   {
     id: 'privacy',
-    title: 'Privacy constraints',
-    shortDesc: 'New regulations limit invasive, event-heavy tracking you once relied on.',
-    detailedDesc: "As cookies die and regulations like DPDP tighten, old-school invasive tracking is no longer an option. You need intelligence that respects identity while providing deep behavioral clarity.",
+    num: '05',
     icon: Shield,
-    color: 'text-indigo-600',
-    bg: 'bg-indigo-50'
+    title: 'Privacy Constraints',
+    desc: 'As cookies die and DPDP tightens, invasive tracking is dead. You need intelligence that respects identity while delivering deep behavioral clarity.',
   },
   {
-    id: 'half-picture',
-    title: 'Half the picture',
-    shortDesc: 'Traditional analytics show what happened — but never how or why it happened.',
-    detailedDesc: "Traditional data tells you what happened (a button was clicked). Behavioral intelligence tells you how it happened—revealing the friction, hesitation, and patterns that lead to growth.",
+    id: 'half',
+    num: '06',
     icon: Split,
-    color: 'text-blue-600',
-    bg: 'bg-blue-50'
-  }
+    title: 'Half the Picture',
+    desc: 'Traditional analytics show WHAT happened. Behavioral intelligence reveals HOW and WHY — exposing the friction and hesitation invisible to event tracking.',
+  },
 ]
 
-export default function ProblemSection({ className = "" }: { className?: string }) {
-  const [hoveredCard, setHoveredCard] = useState<string | null>(null)
-
-  const activeContent = hoveredCard
-    ? problemCards.find(c => c.id === hoveredCard)
-    : {
-      title: 'The Invisible Problem in Digital Analytics',
-      detailedDesc: "Today's analytics tools measure clicks and events. They do not understand behavioural transitions — when attention drops, when users mentally disengage, or why they switch contexts."
-    }
+export default function ProblemSection({ className = '' }: { className?: string }) {
+  const [hovered, setHovered] = useState<string | null>(null)
+  const active = hovered ? problems.find(p => p.id === hovered) : null
 
   return (
-    <section 
-      className={`py-10 md:py-16 px-6 overflow-x-clip border-y border-[#E2E8F0] ${className}`}
+    <section
+      className={`py-24 md:py-32 px-6 relative overflow-x-clip ${className}`}
+      style={{
+        background: 'linear-gradient(135deg, #FAFAFA 0%, #F5F3FF 100%)',
+      }}
     >
-      <div className="max-w-[1248px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-start relative">
+      <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-16 items-start">
 
-        {/* Left Column - Content */}
-        <div className="lg:col-span-1 lg:block hidden" />
-
-        <div className="lg:col-span-4 lg:sticky lg:top-[120px] h-fit">
+        {/* ─── LEFT: Sticky heading ─── */}
+        <div className="lg:col-span-5 lg:sticky lg:top-28 h-fit">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-1.5 bg-[#FEF2F2] text-[#EF4444] text-[10px] font-bold uppercase tracking-widest mb-8 px-4 py-2 rounded-full w-fit border border-[#EF444410]"
+            className="inline-flex items-center gap-2 bg-red-50 text-red-500 text-[10px] font-bold uppercase tracking-widest mb-8 px-4 py-2 rounded-full border border-red-100"
           >
-            <AlertTriangle size={14} />
-            The Invisible Problem
+            <AlertTriangle size={12} /> The Invisible Problem
           </motion.div>
 
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-[#0F172A] tracking-tight leading-[1.1] mb-8">
-            The Invisible Problem in <br />
-            <span className="font-serif italic bg-gradient-to-r from-[#4F6EF7] to-[#06B6D4] bg-clip-text text-transparent">
-              Digital Analytics
-            </span>
+          <h2 className="font-display font-bold text-4xl md:text-5xl text-[#0F0F23] tracking-tight leading-[1.1] mb-8">
+            The Invisible Problem in{' '}
+            <span className="text-gradient-brand">Digital Analytics</span>
           </h2>
 
-          <div className="min-h-[160px] relative">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={hoveredCard || 'default'}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
-                className="text-[#475569] font-body text-lg leading-relaxed mb-10 opacity-80"
-              >
-                {activeContent?.detailedDesc}
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          <div className="mt-12 flex items-center gap-4">
-            <div className="h-px w-12 bg-[#E2E8F0]" />
-            <span className="text-[10px] font-display font-bold text-[#94A3B8] uppercase tracking-[0.2em]">The Blind Spot</span>
-          </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={hovered || 'default'}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.25 }}
+              className="text-[#6B7280] text-lg leading-relaxed min-h-[100px]"
+            >
+              {active
+                ? active.desc
+                : "Today's analytics tools measure clicks and events. They do not understand behavioral transitions — when attention drops, when users mentally disengage, or why they switch contexts."}
+            </motion.div>
+          </AnimatePresence>
         </div>
 
-        {/* Right Column - Single Column Cards */}
-        <div className="lg:col-span-1 lg:block hidden" />
-
-        <div className="lg:col-span-6 space-y-4">
-          {problemCards.map((card, idx) => (
+        {/* ─── RIGHT: Problem list ─── */}
+        <div className="lg:col-span-7 flex flex-col">
+          {problems.map((p, idx) => (
             <motion.div
-              key={card.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              key={p.id}
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
-              onMouseEnter={() => setHoveredCard(card.id)}
-              onMouseLeave={() => setHoveredCard(null)}
-              className={`group relative p-8 rounded-2xl border border-[#E2E8F0] bg-white transition-all duration-300 cursor-default
-                hover:border-[#4F6EF730] hover:-translate-y-1
-                hover:shadow-premium
-                ${hoveredCard === card.id ? 'border-[#4F6EF730] shadow-premium -translate-y-1' : ''}`}
+              transition={{ delay: idx * 0.07 }}
+              onMouseEnter={() => setHovered(p.id)}
+              onMouseLeave={() => setHovered(null)}
+              className="group relative flex items-start gap-5 py-7 border-b border-[#E8E8F0] last:border-0 transition-all duration-300 rounded-xl -mx-4 px-4 cursor-default hover:bg-[#270F59]/[0.03]"
             >
-              <div className="flex gap-6 items-start">
-                <div className={`shrink-0 p-4 rounded-xl transition-colors duration-500 
-                  ${hoveredCard === card.id ? 'bg-[#EEF2FF] shadow-sm' : card.bg}`}>
-                  <card.icon size={24} className={card.color} />
-                </div>
-
-                <div className="flex-1 text-left">
-                  <div className="flex items-center justify-between mb-2">
-                    <h3 className="text-xl font-display font-bold text-[#0F172A] group-hover:text-[#4F6EF7] transition-colors">
-                      {card.title}
-                    </h3>
-                    <motion.div
-                      animate={{ opacity: hoveredCard === card.id ? 1 : 0, x: hoveredCard === card.id ? 0 : -10 }}
-                    >
-                      <ArrowRight className="text-[#4F6EF7]" size={20} />
-                    </motion.div>
-                  </div>
-                  <p className="text-[#475569] font-body leading-relaxed text-base opacity-70">
-                    {card.shortDesc}
-                  </p>
-                </div>
+              {/* Number badge */}
+              <div
+                className="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-white font-mono font-bold text-sm transition-all duration-300"
+                style={{
+                  background: hovered === p.id
+                    ? 'linear-gradient(135deg, #270F59, #7B6CD9)'
+                    : 'linear-gradient(135deg, #344859, #23518C)',
+                  boxShadow: hovered === p.id ? '0 0 20px rgba(123,108,217,0.4)' : 'none',
+                }}
+              >
+                {p.num}
               </div>
 
-              {/* Decorative accent for active card */}
-              {hoveredCard === card.id && (
+              {/* Icon */}
+              <p.icon
+                size={20}
+                className="shrink-0 mt-0.5 transition-colors duration-300"
+                style={{ color: hovered === p.id ? '#7B6CD9' : '#9CA3AF' }}
+              />
+
+              {/* Content */}
+              <div className="flex-1">
+                <div className="flex items-center justify-between mb-1">
+                  <h3
+                    className="font-display font-semibold text-xl transition-colors duration-300"
+                    style={{ color: hovered === p.id ? '#270F59' : '#0F0F23' }}
+                  >
+                    {p.title}
+                  </h3>
+                  <ArrowRight
+                    size={18}
+                    className="transition-all duration-300"
+                    style={{
+                      color:   '#7B6CD9',
+                      opacity: hovered === p.id ? 1 : 0,
+                      transform: hovered === p.id ? 'translateX(0)' : 'translateX(-8px)',
+                    }}
+                  />
+                </div>
+                <p className="text-[#6B7280] text-sm leading-relaxed">{p.desc}</p>
+              </div>
+
+              {/* Active left accent */}
+              {hovered === p.id && (
                 <motion.div
-                  layoutId="active-accent"
-                  className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-12 bg-[#4F6EF7] rounded-r-full"
+                  layoutId="prob-accent"
+                  className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-10 rounded-r-full"
+                  style={{ background: 'linear-gradient(to bottom, #270F59, #7B6CD9)' }}
                 />
               )}
             </motion.div>
           ))}
         </div>
-
       </div>
     </section>
   )
