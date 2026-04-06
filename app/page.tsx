@@ -10,7 +10,17 @@ import IntegrationSection from "@/components/IntegrationSection";
 import CapabilitiesSection from "@/components/CapabilitiesSection";
 import RadialOrbitalTimeline from "@/components/ui/radial-orbital-timeline";
 import { CogneraLogo } from "@/components/ui/CogneraLogo";
-import { Database, Shield, Activity, Target, Zap, ArrowRight } from "lucide-react";
+import { 
+  Database, 
+  Shield, 
+  Activity, 
+  Target, 
+  Zap, 
+  Globe,
+  Users,
+  Mail,
+  ExternalLink
+} from "lucide-react";
 
 const behavioralTimeline = [
   {
@@ -18,7 +28,6 @@ const behavioralTimeline = [
     title: "Signal Ingestion",
     date: "Real-time",
     content: "SDK captures raw behavioral signals across web and mobile platforms with zero impact on PII. Every scroll, hover, and interaction is recorded as a discrete event.",
-    longDesc: "At the moment a user interacts with your application, Cognera's edge SDK captures the signal. We focus on the 'rhythm' of interaction—speed, acceleration, and precision—which are unique to human behavior but independent of identity.",
     category: "Ingestion",
     icon: Database,
     relatedIds: [2],
@@ -30,7 +39,6 @@ const behavioralTimeline = [
     title: "Edge Anonymization",
     date: "+2ms Latency",
     content: "Signals are scrubbed of any personal identifiers directly in the browser before being transmitted. We use 256-bit rotating salt hashing for anonymized linkage.",
-    longDesc: "Privacy isn't a post-process; it's the first step. Our edge-layer stripping ensures that IP addresses, device names, and PII never leave the user's browser. What reaches our servers is pure behavioral math.",
     category: "Security",
     icon: Shield,
     relatedIds: [1, 3],
@@ -42,7 +50,6 @@ const behavioralTimeline = [
     title: "Session Stitching",
     date: "Distributed",
     content: "Behavioral patterns are connected across sessions to identify intent vs distraction cycles without tracking the individual across the web.",
-    longDesc: "Using behavioral fingerprints, Cognera connects disparate sessions into a single narrative. We identify if a user returning at 3 PM is the same 'intent profile' that left at 10 AM, without ever knowing their name or email.",
     category: "Processing",
     icon: Activity,
     relatedIds: [2, 4],
@@ -54,7 +61,6 @@ const behavioralTimeline = [
     title: "Intent Identification",
     date: "Algorithmic",
     content: "Deep learning models surface high-value users based on interaction density and rhythm. We distinguish between 'lost' browsing and 'active' evaluation.",
-    longDesc: "Our models analyze behavioral transitions. A rapid sequence of hover-to-scroll actions followed by a long pause on pricing indicates 'Active Evaluation'. We surface these intent signals directly to your marketing cloud.",
     category: "Analysis",
     icon: Target,
     relatedIds: [3, 5],
@@ -66,7 +72,6 @@ const behavioralTimeline = [
     title: "Clarity Delivery",
     date: "Optimized",
     content: "Actionable insights are pushed to your dashboard to drive product-led growth decisions. Integrate directly with Segment, HubSpot, or Mixpanel.",
-    longDesc: "The final synthesis is pushed to your existing stack. High-intent segments are automatically synced, allowing you to trigger personalized experiences the moment behavioral clarity is achieved.",
     category: "Output",
     icon: Zap,
     relatedIds: [4],
@@ -78,254 +83,262 @@ const behavioralTimeline = [
 export default function Home() {
   const [activeNodeId, setActiveNodeId] = useState<number | null>(null);
 
-  const activeNode = activeNodeId 
-    ? behavioralTimeline.find(n => n.id === activeNodeId) 
+  const activeNode = activeNodeId
+    ? behavioralTimeline.find(n => n.id === activeNodeId)
     : null;
 
-  const Divider = () => (
-    <div className="h-px max-w-6xl mx-auto"
-      style={{
-        background: `linear-gradient(90deg,
-          transparent, rgba(226, 232, 240, 0.4), transparent)`
-      }}
-    />
+  // Transition dividers
+  const DarkToLight = () => (
+    <div className="h-24 pointer-events-none" style={{ background: 'linear-gradient(to bottom, #010D26, #FFFFFF)' }} />
+  );
+  const LightToDark = () => (
+    <div className="h-24 pointer-events-none" style={{ background: 'linear-gradient(to bottom, #FFFFFF, #010D26)' }} />
+  );
+  const LightDivider = () => (
+    <div className="h-px bg-gradient-to-r from-transparent via-brand-violet/10 to-transparent max-w-6xl mx-auto" />
   );
 
   return (
-    <main className="flex flex-col">
+    <main className="flex flex-col bg-white overflow-x-hidden">
       <HeroSection />
-      <Divider />
-      <LogoCarousel />
-      <Divider />
-      <DashboardPreview />
-      
-      <Divider />
-      <ProblemSection />
-      
-      {/* ═══════════════════════════════════════════
-          BEHAVIOR INTELLIGENCE SECTION
-          LEFT: Heading + Dynamic Detail Card
-          RIGHT: Orbital Visualization (clean - no center overlay)
-      ═══════════════════════════════════════════ */}
-      <section className="py-20 md:py-28 px-6 overflow-hidden relative border-y border-[#E2E8F0]/50">
 
-         <div className="max-w-[1248px] mx-auto">
+      {/* Light: Logo Carousel */}
+      <LogoCarousel />
+
+      <LightDivider />
+
+      {/* Light: Dashboard Preview */}
+      <DashboardPreview className="relative" />
+
+      {/* Light→Dark transition */}
+      <LightToDark />
+
+      {/* Dark: Behavior Intelligence Pipeline */}
+      <section className="py-24 md:py-32 px-6 overflow-hidden relative bg-brand-navy">
+         <div className="absolute inset-0 dark-grid pointer-events-none opacity-40" />
+         <div className="absolute inset-0 noise-overlay opacity-[0.03] pointer-events-none" />
+         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_100%_50%,rgba(123,108,217,0.1),transparent)] pointer-events-none" />
+
+         <div className="max-w-[1248px] mx-auto relative z-10">
             <div className="grid lg:grid-cols-[0.45fr_0.55fr] gap-12 lg:gap-16 items-center">
                
                {/* ─── LEFT COLUMN: Heading + Detail Card ─── */}
                <div className="flex flex-col gap-8">
-                  {/* Tag + Headline */}
-                  <div>
-                    <span className="inline-flex items-center gap-1.5 bg-[#EEF2FF] text-[#4F6EF7] text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-full border border-[#4F6EF720] mb-6">
-                      Real-time Synthesis
-                    </span>
-                    <h2 className="text-4xl md:text-5xl font-display font-bold text-[#0F172A] tracking-tighter mb-5 leading-tight">
-                       Behavior Intelligence <br />
-                       <span style={{
-                         background: 'linear-gradient(135deg, #4F6EF7, #06B6D4)',
-                         WebkitBackgroundClip: 'text',
-                         WebkitTextFillColor: 'transparent',
-                         backgroundClip: 'text',
-                         display: 'inline'
-                       }}>
-                         In Motion
-                       </span>
-                    </h2>
-                    <p className="text-[#475569] font-body text-base md:text-lg leading-relaxed opacity-80 max-w-md">
-                       Trace the transition of a raw behavioral signal to actionable clarity. Hover any node to explore the pipeline.
-                    </p>
-                  </div>
+                   <div>
+                     <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-black uppercase tracking-widest px-4 py-2 rounded-full border mb-6" style={{ background: 'rgba(123,108,217,0.15)', borderColor: 'rgba(123,108,217,0.3)', color: '#D288F2' }}>
+                       Real-time Synthesis
+                     </span>
+                     <h2 className="text-4xl md:text-5xl font-display font-bold text-white tracking-tighter mb-5 leading-tight">
+                        Behavior Intelligence <br />
+                         <span className="text-gradient-brand">In Motion</span>
+                     </h2>
+                     <p className="text-white/40 font-body text-base md:text-lg leading-relaxed max-w-md">
+                        Trace the transition of a raw behavioral signal to actionable clarity. Hover any node to explore the deep-layer processing pipeline.
+                     </p>
+                   </div>
 
-                  {/* ─── DYNAMIC DETAIL CARD ─── */}
-                  <AnimatePresence mode="wait">
+                   {/* DYNAMIC DETAIL CARD */}
+                   <AnimatePresence mode="wait">
                     {activeNode ? (
-                      /* ACTIVE STATE: Full detail card */
                       <motion.div
                         key={activeNode.id}
-                        initial={{ opacity: 0, y: 16, scale: 0.97 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -8, scale: 0.97 }}
-                        transition={{ duration: 0.3, ease: "easeOut" }}
-                        className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-premium relative overflow-hidden"
+                        initial={{ opacity: 0, scale: 0.98, y: 10 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.98, y: -10 }}
+                        transition={{ duration: 0.4, ease: "easeOut" }}
+                        className="glass-dark rounded-3xl p-8 relative overflow-hidden border border-brand-violet/20"
                       >
-                        {/* Accent top border */}
-                        <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#4F6EF7] to-[#06B6D4]" />
-                        
-                        {/* Header row */}
-                        <div className="flex items-start gap-4 mb-5">
-                          <div className="p-3 bg-[#EEF2FF] rounded-xl text-[#4F6EF7] shrink-0">
-                            <activeNode.icon size={22} />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2 mb-1 flex-wrap">
-                              <h3 className="text-lg font-display font-bold text-[#0F172A] tracking-tight">
-                                {activeNode.title}
-                              </h3>
-                              <span className={`text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full ${
-                                activeNode.status === 'completed' ? 'bg-[#4F6EF7] text-white' :
-                                activeNode.status === 'in-progress' ? 'bg-[#06B6D4] text-white' :
-                                'bg-slate-100 text-slate-500'
-                              }`}>
-                                {activeNode.status.replace('-', ' ')}
-                              </span>
-                            </div>
-                            <span className="text-[10px] font-mono text-[#94A3B8] font-semibold uppercase tracking-wider">
-                              {activeNode.category} · {activeNode.date}
-                            </span>
-                          </div>
-                        </div>
+                         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-purple via-brand-violet to-brand-pink" />
+                         
+                         <div className="flex items-start gap-5 mb-8">
+                           <div className="w-12 h-12 rounded-2xl bg-brand-violet/20 text-brand-pink flex items-center justify-center border border-brand-violet/30">
+                             <activeNode.icon size={24} />
+                           </div>
+                           <div className="flex-1">
+                             <div className="flex items-center justify-between mb-1">
+                               <h3 className="text-lg font-display font-bold text-white uppercase tracking-tight">
+                                 {activeNode.title}
+                               </h3>
+                               <span className={`text-[9px] font-mono font-black uppercase tracking-widest px-3 py-1 rounded-full ${
+                                 activeNode.status === 'completed' ? 'bg-brand-purple text-white shadow-brand-glow' :
+                                 activeNode.status === 'in-progress' ? 'bg-brand-violet text-white' :
+                                 'bg-white/5 text-white/30 border border-white/10'
+                               }`}>
+                                 {activeNode.status.replace('-', ' ')}
+                               </span>
+                             </div>
+                             <p className="text-[10px] font-mono font-bold text-white/30 uppercase tracking-widest">
+                               {activeNode.category} • {activeNode.date}
+                             </p>
+                           </div>
+                         </div>
 
-                        {/* Description */}
-                        <p className="text-[#475569] text-sm font-body leading-relaxed mb-5">
-                          {activeNode.content}
-                        </p>
+                         <p className="text-white/50 text-[15px] font-body leading-relaxed mb-8">
+                           {activeNode.content}
+                         </p>
 
-                        {/* Energy bar */}
-                        <div className="space-y-2">
-                          <div className="flex justify-between items-center text-[10px] font-bold text-[#94A3B8] uppercase tracking-widest">
-                            <span className="flex items-center gap-1">
-                              <Zap size={10} className="text-[#4F6EF7]" />
-                              Signal Intensity
-                            </span>
-                            <span className="text-[#0F172A]">{activeNode.energy}%</span>
-                          </div>
-                          <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                            <motion.div
-                              initial={{ width: 0 }}
-                              animate={{ width: `${activeNode.energy}%` }}
-                              transition={{ duration: 0.6, ease: "easeOut" }}
-                              className="h-full rounded-full bg-gradient-to-r from-[#4F6EF7] to-[#06B6D4]"
-                            />
-                          </div>
-                        </div>
+                         <div className="space-y-3">
+                           <div className="flex justify-between items-center text-[10px] font-mono font-black text-white/30 uppercase tracking-widest">
+                             <span>Processing Intensity</span>
+                             <span className="text-white">{activeNode.energy}%</span>
+                           </div>
+                           <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                             <motion.div
+                               initial={{ width: 0 }}
+                               animate={{ width: `${activeNode.energy}%` }}
+                               transition={{ duration: 0.8, ease: "easeOut" }}
+                               className="h-full bg-gradient-to-r from-brand-purple to-brand-pink"
+                             />
+                           </div>
+                         </div>
                       </motion.div>
                     ) : (
-                      /* EMPTY STATE: Prompt card */
                       <motion.div
                         key="empty"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                        className="bg-white/60 rounded-2xl border border-dashed border-[#CBD5E1] p-8 flex flex-col items-start gap-4"
+                        className="glass-dark rounded-3xl border border-dashed border-brand-violet/20 p-10 flex flex-col items-center text-center gap-6"
                       >
-                        <div className="flex gap-2">
-                          {behavioralTimeline.map((node) => (
-                            <div
-                              key={node.id}
-                              className={`w-7 h-7 rounded-lg flex items-center justify-center border ${
-                                node.status === 'completed' ? 'bg-[#EEF2FF] border-[#4F6EF720] text-[#4F6EF7]' :
-                                node.status === 'in-progress' ? 'bg-cyan-50 border-cyan-100 text-cyan-500' :
-                                'bg-slate-50 border-slate-100 text-slate-300'
-                              }`}
-                            >
-                              <node.icon size={13} />
-                            </div>
-                          ))}
+                        <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center text-brand-violet animate-pulse">
+                          <Activity size={32} />
                         </div>
                         <div>
-                          <p className="text-[11px] font-display font-black text-[#94A3B8] uppercase tracking-widest mb-1">
-                            Hover a node to explore
+                          <h4 className="text-white font-display font-bold text-lg mb-2">Explore the Engine</h4>
+                          <p className="text-white/30 text-sm font-body max-w-[280px]">
+                            Hover any node in the orbital map to see how we synthesize behavioral signals.
                           </p>
-                          <p className="text-sm text-[#CBD5E1] font-body">
-                            Select any stage of the behavioral pipeline to see how Cognera processes signals.
-                          </p>
-                        </div>
-                        {/* Node index pills */}
-                        <div className="flex gap-2 flex-wrap mt-1">
-                          {behavioralTimeline.map((node, i) => (
-                            <span key={node.id} className="text-[9px] font-bold text-[#CBD5E1] uppercase tracking-widest bg-slate-50 px-2 py-1 rounded-full border border-slate-100">
-                              {String(i + 1).padStart(2, '0')} {node.title}
-                            </span>
-                          ))}
                         </div>
                       </motion.div>
                     )}
-                  </AnimatePresence>
+                   </AnimatePresence>
                </div>
 
-               {/* ─── RIGHT COLUMN: Orbital Visualization ONLY (no center overlay) ─── */}
-               <div className="flex justify-center lg:justify-end relative h-[500px] md:h-[560px] w-full">
+               {/* ─── RIGHT COLUMN: Orbital Timeline ─── */}
+               <div className="flex justify-center lg:justify-end relative h-[500px] md:h-[600px] w-full">
                   <RadialOrbitalTimeline 
                     timelineData={behavioralTimeline} 
                     onActiveNodeChange={setActiveNodeId}
                   />
-                  {/* NO center overlay - tooltip is handled internally by RadialOrbitalTimeline */}
                </div>
-
             </div>
          </div>
       </section>
 
-      <Divider />
+      {/* Dark→Light */}
+      <DarkToLight />
+
+      {/* Light: Problem (Invisible Problem) */}
+      <ProblemSection />
+
+      {/* Light→Dark */}
+      <LightToDark />
+
+      {/* Dark: Use Cases (Industries) */}
+      <IndustriesSection />
+
+      {/* Dark→Light */}
+      <DarkToLight />
+
+      {/* Light: Integration -> Capabilities -> FAQ */}
       <IntegrationSection />
-      <Divider />
+      
       <CapabilitiesSection />
       
-      {/* Premium Dark Footer */}
-      <footer className="bg-[#0F172A] relative pt-24 pb-12 px-6 overflow-hidden">
-        {/* Top Gradient Line */}
-        <div className="absolute top-0 left-0 right-0 h-px w-full" style={{
-          background: `linear-gradient(90deg,
-            transparent, rgba(79,110,247,0.4),
-            rgba(6,182,212,0.3), transparent)`
-        }} />
-
-        <div className="max-w-[1200px] mx-auto grid md:grid-cols-4 gap-12 md:gap-8 relative z-10">
-          <div className="col-span-1 md:col-span-1 flex flex-col gap-6">
-             <div className="flex items-center gap-3">
-               <CogneraLogo className="w-10 h-10" />
-               <span className="font-display font-black text-2xl tracking-tighter" style={{
-                 background: 'linear-gradient(135deg, #4F6EF7 0%, #06B6D4 100%)',
-                 WebkitBackgroundClip: 'text',
-                 WebkitTextFillColor: 'transparent',
-                 backgroundClip: 'text'
-               }}>
-                 Cognera
-               </span>
-             </div>
-             <p className="font-body text-[#94A3B8] text-sm leading-relaxed max-w-xs opacity-80">
-               Privacy-first behavioral intelligence platform built for modern data teams and DPDP compliance.
-             </p>
-          </div>
-
-          <div className="flex flex-col gap-6">
-            <h3 className="font-display font-bold text-white text-sm uppercase tracking-widest">Platform</h3>
-            <div className="flex flex-col gap-4 text-sm text-[#94A3B8] font-medium">
-              <a href="#" className="hover:text-white transition-colors">Behavior Analytics</a>
-              <a href="#" className="hover:text-white transition-colors">User Segments</a>
-              <a href="#" className="hover:text-white transition-colors">Security Controls</a>
-              <a href="#" className="hover:text-white transition-colors">Pricing</a>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-6">
-            <h3 className="font-display font-bold text-white text-sm uppercase tracking-widest">Compliance</h3>
-            <div className="flex flex-col gap-4 text-sm text-[#94A3B8] font-medium">
-              <a href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-white transition-colors">DPDP Act 2023</a>
-              <a href="#" className="hover:text-white transition-colors">GDPR Controls</a>
-              <a href="#" className="hover:text-white transition-colors">Master Terms</a>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-6">
-            <h3 className="font-display font-bold text-white text-sm uppercase tracking-widest">Company</h3>
-            <div className="flex flex-col gap-4 text-sm text-[#94A3B8] font-medium">
-              <a href="#" className="hover:text-white transition-colors">About Cognera</a>
-              <a href="#" className="hover:text-white transition-colors">Contact Support</a>
-              <a href="mailto:hello@cognera.ai" className="hover:text-white transition-colors">hello@cognera.ai</a>
-            </div>
-          </div>
-        </div>
+      <FAQSection />
+      
+      {/* ═══════════════════════════════════════════
+          ENTERPRISE BRAND FOOTER
+          ═══════════════════════════════════════════ */}
+      <footer className="bg-brand-navy relative pt-32 pb-16 px-6 overflow-hidden">
+        {/* Animated Background Mesh */}
+        <div className="absolute inset-0 dark-grid opacity-20 pointer-events-none" />
+        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-brand-violet/5 blur-[120px] rounded-full -z-10" />
         
-        <div className="max-w-[1200px] mx-auto mt-20 pt-10 border-t border-slate-800/50 flex flex-col md:flex-row justify-between items-center gap-6 relative z-10">
-          <div className="text-[13px] text-[#94A3B8] opacity-60 font-medium">
-            © {new Date().getFullYear()} Cognera Data Labs. All rights reserved.
+        {/* Top Gradient Border */}
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-violet/40 to-transparent" />
+
+        <div className="max-w-[1248px] mx-auto relative z-10">
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-12 md:gap-8 mb-20">
+            
+            {/* Column 1: Brand & Desc */}
+            <div className="col-span-2 lg:col-span-2">
+               <div className="flex flex-col gap-8">
+                  <div className="flex items-center gap-3">
+                    <CogneraLogo className="w-12 h-12" />
+                    <span className="font-display font-black text-3xl tracking-tighter text-white uppercase">
+                      Cognera
+                    </span>
+                  </div>
+                  <p className="text-white/40 font-body text-[15px] leading-relaxed max-w-sm">
+                    The behavior-first intelligence platform. Built for engineering teams who demand precision without compromising privacy.
+                  </p>
+                  <div className="flex gap-4">
+                     {[Globe, Users, Shield, Mail].map((Icon, i) => (
+                       <a key={i} href="#" className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-white/40 hover:bg-brand-violet/20 hover:text-white transition-all border border-white/5">
+                         <Icon size={18} />
+                       </a>
+                     ))}
+                  </div>
+               </div>
+            </div>
+
+            {/* Column 2: Platform */}
+            <div className="flex flex-col gap-6">
+               <h4 className="text-[11px] font-mono font-black text-brand-pink uppercase tracking-[0.2em]">Platform</h4>
+               <ul className="flex flex-col gap-4 text-sm font-bold text-white/50">
+                  <li><a href="#" className="hover:text-brand-violet transition-colors">Unified Engine</a></li>
+                  <li><a href="#" className="hover:text-brand-violet transition-colors">SDK Architecture</a></li>
+                  <li><a href="#" className="hover:text-brand-violet transition-colors">Behavior Clusters</a></li>
+                  <li><a href="#" className="hover:text-brand-violet transition-colors">Real-time CDP</a></li>
+               </ul>
+            </div>
+
+            {/* Column 3: Trust */}
+            <div className="flex flex-col gap-6">
+               <h4 className="text-[11px] font-mono font-black text-brand-pink uppercase tracking-[0.2em]">Compliance</h4>
+               <ul className="flex flex-col gap-4 text-sm font-bold text-white/50">
+                  <li><a href="#" className="hover:text-brand-violet transition-colors">Privacy Native</a></li>
+                  <li><a href="#" className="hover:text-brand-violet transition-colors">DPDP Compliance</a></li>
+                  <li><a href="#" className="hover:text-brand-violet transition-colors">ISO 27001</a></li>
+                  <li><a href="#" className="hover:text-brand-violet transition-colors">Data Residency</a></li>
+               </ul>
+            </div>
+
+            {/* Column 4: Links */}
+            <div className="flex flex-col gap-6">
+               <h4 className="text-[11px] font-mono font-black text-brand-pink uppercase tracking-[0.2em]">Company</h4>
+               <ul className="flex flex-col gap-4 text-sm font-bold text-white/50">
+                  <li><a href="#" className="hover:text-brand-violet transition-colors">Engineering Blog</a></li>
+                  <li><a href="#" className="hover:text-brand-violet transition-colors">Brand Assets</a></li>
+                  <li><a href="#" className="hover:text-brand-violet transition-colors">Careers</a></li>
+                  <li><a href="#" className="hover:text-brand-violet transition-colors">Contact</a></li>
+               </ul>
+            </div>
+
+            {/* Column 5: Status */}
+            <div className="flex flex-col gap-6">
+               <h4 className="text-[11px] font-mono font-black text-brand-pink uppercase tracking-[0.2em]">System Status</h4>
+               <div className="flex flex-col gap-2">
+                  <div className="flex items-center gap-2">
+                     <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                     <span className="text-[13px] font-bold text-white opacity-80">All Systems Functional</span>
+                  </div>
+                  <span className="text-[10px] font-mono text-white/20 uppercase tracking-widest mt-2">Latency: 1.4ms</span>
+               </div>
+            </div>
+
           </div>
-          <div className="flex gap-8 text-[13px] font-semibold text-[#94A3B8] tracking-tight">
-            <span className="opacity-60 text-white">Built in India</span>
-            <span className="text-[#4F6EF7]">Privacy-First. Always.</span>
+
+          {/* Bottom Bar */}
+          <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
+             <p className="text-[12px] font-mono text-white/20 uppercase tracking-widest">
+               © {new Date().getFullYear()} Cognera Data Labs. All rights reserved.
+             </p>
+             <div className="flex gap-8 text-[11px] font-mono font-bold text-white/30 uppercase tracking-widest">
+                <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+                <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" className="hover:text-white transition-colors">Cookie Controls</a>
+             </div>
           </div>
         </div>
       </footer>

@@ -1,82 +1,180 @@
 @import "tailwindcss";
 @config "../tailwind.config.ts";
 
-/* Base */
+/* ─── BASE ─── */
 html {
   scroll-behavior: smooth;
 }
 
-body { 
-  font-family: var(--font-inter); 
-  background: #FAFBFF;
-  background-image: 
-    radial-gradient(circle at 20% 20%, rgba(79,110,247,0.18), transparent 40%),
-    radial-gradient(circle at 80% 30%, rgba(6,182,212,0.15), transparent 45%),
-    radial-gradient(circle at 70% 80%, rgba(236,72,153,0.10), transparent 50%),
-    radial-gradient(circle at 30% 70%, rgba(139,92,246,0.12), transparent 50%);
-  background-size: 200% 200%;
-  animation: gradientShift 20s ease infinite;
-  background-attachment: fixed;
-  color: #0B1220; 
+body {
+  font-family: var(--font-inter), sans-serif;
+  background-color: #010D26;
+  color: #0F0F23;
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@keyframes gradientShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: #F3F7FF;
-}
-
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #010D26; }
 ::-webkit-scrollbar-thumb {
-  background: #4F46E560;
+  background: linear-gradient(180deg, #270F59, #7B6CD9);
   border-radius: 10px;
 }
-
-/* Selection */
-::selection {
-  background: #4F46E520;
-  color: #0B1220;
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #7B6CD9, #D288F2);
 }
 
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
+/* ─── SELECTION ─── */
+::selection {
+  background: rgba(123, 108, 217, 0.3);
+  color: #ffffff;
+}
 
-  *,
-  *::before,
-  *::after {
+/* ─── FOCUS ─── */
+:focus-visible {
+  outline: 2px solid #7B6CD9;
+  outline-offset: 2px;
+}
+
+/* ─── REDUCED MOTION ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
 }
 
-/* Focus visible */
-:focus-visible {
-  outline: 2px solid #4F46E5;
-  outline-offset: 2px;
+/* ─── GRADIENT TEXT UTILITIES ─── */
+.text-gradient-brand {
+  background: linear-gradient(135deg, #7B6CD9 0%, #D288F2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-/* Layout Utilities */
-.container-max {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
+.text-gradient-blue {
+  background: linear-gradient(135deg, #23518C 0%, #7B6CD9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.shadow-premium {
-  box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+.text-shimmer {
+  background: linear-gradient(135deg, #7B6CD9 0%, #D288F2 50%, #7B6CD9 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
 }
 
-@keyframes orbFloat {
+/* ─── KEYFRAMES ─── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50%       { opacity: 0.8; transform: scale(1.05); }
+}
+
+@keyframes categoryFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  33%       { transform: translateY(-8px) scale(1.02); }
+  66%       { transform: translateY(4px) scale(0.98); }
+}
+
+@keyframes dataStream {
+  0%   { stroke-dashoffset: 1000; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes stepReveal {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes marquee_infinite {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes meteor {
+  0%   { transform: rotate(215deg) translateX(0); opacity: 0; }
+  10%  { opacity: 1; }
+  70%  { opacity: 1; }
+  100% { transform: rotate(215deg) translateX(-1000px); opacity: 0; }
+}
+
+@keyframes orbDrift {
   0%, 100% { transform: translate(0,0) scale(1); }
-  33% { transform: translate(20px,-20px) scale(1.03); }
-  66% { transform: translate(-15px,15px) scale(0.97); }
+  25%       { transform: translate(24px,-20px) scale(1.04); }
+  50%       { transform: translate(-16px,24px) scale(0.96); }
+  75%       { transform: translate(20px,12px) scale(1.02); }
+}
+
+@keyframes progressBar {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+/* ─── UTILITY CLASSES ─── */
+.animate-float        { animation: float 6s ease-in-out infinite; }
+.animate-pulse-glow   { animation: pulseGlow 3s ease-in-out infinite; }
+.animate-orbit-spin   { animation: orbitSpin 25s linear infinite; }
+.animate-orbit-rev    { animation: orbitSpin 40s linear infinite reverse; }
+.animate-meteor       { animation: meteor 5s linear infinite; }
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee_infinite 40s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ─── DARK SECTION GRID ─── */
+.dark-grid {
+  background-image:
+    linear-gradient(rgba(123,108,217,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(123,108,217,0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ─── GLASSMORPHISM ─── */
+.glass-dark {
+  background: rgba(1, 13, 38, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(123, 108, 217, 0.2);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(232, 232, 240, 0.8);
+}
+
+/* ─── NOISE TEXTURE ─── */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px;
 }

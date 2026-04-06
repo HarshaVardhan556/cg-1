@@ -1,9 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import { ArrowRight, Link, Zap } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface TimelineItem {
@@ -79,7 +77,7 @@ export default function RadialOrbitalTimeline({
 
     if (autoRotate) {
       rotationTimer = setInterval(() => {
-        setRotationAngle((prev) => (prev + 0.25) % 360);
+        setRotationAngle((prev) => (prev + 0.2) % 360);
       }, 50);
     }
 
@@ -115,13 +113,13 @@ export default function RadialOrbitalTimeline({
   const getStatusStyles = (status: TimelineItem["status"]): string => {
     switch (status) {
       case "completed":
-        return "text-white bg-[#4F6EF7] border-transparent";
+        return "text-white bg-brand-purple border-transparent";
       case "in-progress":
-        return "text-white bg-[#06B6D4] border-transparent";
+        return "text-white bg-brand-violet border-transparent";
       case "pending":
-        return "text-slate-500 bg-slate-100 border-slate-200";
+        return "text-brand-slate/50 bg-white/5 border-brand-violet/20";
       default:
-        return "text-slate-500 bg-slate-100";
+        return "text-brand-slate/50 bg-white/5";
     }
   };
 
@@ -136,14 +134,14 @@ export default function RadialOrbitalTimeline({
     >
       <div className="relative w-full h-full flex items-center justify-center">
         
-        {/* Core Center */}
-        <div className="absolute w-16 h-16 rounded-full bg-gradient-to-br from-[#4F6EF7] to-[#06B6D4] shadow-[0_0_30px_rgba(79,110,247,0.2)] flex items-center justify-center z-10 border border-white/50">
-          <div className="absolute w-20 h-20 rounded-full border border-indigo-100 animate-ping opacity-30"></div>
-          <Zap className="text-white fill-white" size={20} />
+        {/* Core Center - Hexagonal Grid Logic */}
+        <div className="absolute w-20 h-20 rounded-full bg-brand-navy border border-brand-violet/30 shadow-brand-glow2 flex items-center justify-center z-10">
+          <div className="absolute inset-0 bg-brand-violet/10 animate-ping rounded-full scale-110" />
+           <Zap className="text-brand-pink fill-brand-pink filter drop-shadow-[0_0_8px_rgba(210,136,242,0.6)]" size={24} />
         </div>
 
-        {/* Orbit Path */}
-        <div className="absolute w-[360px] h-[360px] rounded-full border border-slate-200/60 pointer-events-none"></div>
+        {/* Orbit Path - Subtle Dashed */}
+        <div className="absolute w-[360px] h-[360px] rounded-full border border-brand-violet/10 border-dashed pointer-events-none animate-orbit-spin-slow"></div>
 
         {timelineData.map((item, index) => {
           const position = calculateNodePosition(index, timelineData.length);
@@ -163,70 +161,68 @@ export default function RadialOrbitalTimeline({
               onMouseEnter={() => handleNodeEnter(item.id)}
               onMouseLeave={handleNodeLeave}
             >
-              {/* Aura */}
+              {/* Aura - Brand Reactive */}
               <div
                 className={`absolute rounded-full -inset-4 transition-all duration-500 ${
-                  isPulsing ? "bg-indigo-500/10 scale-125" : "bg-transparent"
+                  isPulsing ? "bg-brand-violet/5 scale-125" : "bg-transparent"
                 }`}
               />
 
               <motion.div
                 animate={{ 
-                  scale: isExpanded ? 1.25 : 1,
-                  backgroundColor: isExpanded ? "#4F6EF7" : "#FFFFFF",
-                  color: isExpanded ? "#FFFFFF" : "#64748B",
+                  scale: isExpanded ? 1.3 : 1,
+                  backgroundColor: isExpanded ? "#270F59" : "rgba(1,13,38,0.8)",
+                  borderColor: isExpanded ? "#D288F2" : "rgba(123,108,217,0.2)",
+                  color: isExpanded ? "#FFFFFF" : "rgba(255,255,255,0.4)",
                 }}
                 className={`
-                  w-10 h-10 rounded-xl flex items-center justify-center
-                  border border-slate-200 shadow-sm cursor-pointer
-                  transition-colors duration-300
+                  w-11 h-11 rounded-xl flex items-center justify-center
+                  border backdrop-blur-xl shadow-brand-glow cursor-pointer
+                  transition-all duration-300
                 `}
               >
                 <Icon size={18} />
               </motion.div>
 
-              {/* Tooltip Card - Only visible on hover/expand */}
+              {/* Tooltip Card - Brand Overhaul */}
               <AnimatePresence>
                 {isExpanded && (
                   <motion.div
-                    initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                    initial={{ opacity: 0, y: 15, scale: 0.9 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 5, scale: 0.95 }}
-                    transition={{ duration: 0.2 }}
-                    className="absolute top-14 left-1/2 -translate-x-1/2 w-64 z-[300] pointer-events-none"
+                    exit={{ opacity: 0, y: 10, scale: 0.9 }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
+                    className="absolute top-16 left-1/2 -translate-x-1/2 w-64 z-[300] pointer-events-none"
                   >
-                    <Card className="bg-white border-slate-200 shadow-xl overflow-hidden">
-                      <CardHeader className="p-4 pb-2">
-                        <div className="flex justify-between items-center mb-2">
-                          <Badge className={`px-2 py-0 rounded-full text-[8px] font-black uppercase tracking-widest leading-none h-4 ${getStatusStyles(item.status)}`}>
+                    <div className="glass-dark border border-brand-violet/30 rounded-2xl shadow-brand-glow2 overflow-hidden">
+                      <div className="p-4 pb-2">
+                        <div className="flex justify-between items-center mb-3">
+                          <span className={`inline-flex items-center px-4 h-5 rounded-full text-[9px] font-mono font-black uppercase tracking-widest ${getStatusStyles(item.status)}`}>
                             {item.status.replace('-', ' ')}
-                          </Badge>
-                          <span className="text-[9px] font-mono text-slate-400 font-bold tracking-tighter">
+                          </span>
+                          <span className="text-[10px] font-mono text-white/30 font-bold uppercase tracking-widest">
                             {item.date}
                           </span>
                         </div>
-                        <CardTitle className="text-xs font-display font-black text-slate-900 tracking-tight">
+                        <h3 className="text-sm font-display font-black text-white tracking-tight">
                           {item.title}
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent className="p-4 pt-0 text-[10px] text-slate-500 leading-relaxed font-medium">
-                        <p className="line-clamp-3">{item.content}</p>
-                        
-                        <div className="mt-3 pt-3 border-t border-slate-100">
-                          <div className="flex justify-between items-center text-[9px] font-bold uppercase tracking-wider mb-1.5 text-slate-400">
-                            <span className="flex items-center gap-1">
-                              <Zap size={10} className="text-[#4F6EF7]" />
-                              Intensity
-                            </span>
-                            <span className="text-slate-900">{item.energy}%</span>
-                          </div>
-                          <div className="w-full h-1 bg-slate-100 rounded-full overflow-hidden">
-                            <motion.div
-                              initial={{ width: 0 }}
-                              animate={{ width: `${item.energy}%` }}
-                              className="h-full bg-gradient-to-r from-[#4F6EF7] to-[#06B6D4]"
-                            />
-                          </div>
+                        </h3>
+                      </div>
+                      <div className="p-4 pt-0 mt-3 border-t border-white/5">
+                        <div className="flex justify-between items-center text-[10px] font-mono font-black uppercase tracking-widest mb-2 text-white/30">
+                          <span className="flex items-center gap-2">
+                            <Zap size={10} className="text-brand-pink" />
+                            Data Volume
+                          </span>
+                          <span className="text-white">{item.energy}%</span>
+                        </div>
+                        <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                          <motion.div
+                            initial={{ width: 0 }}
+                            animate={{ width: `${item.energy}%` }}
+                            className="h-full"
+                             style={{ background: 'linear-gradient(to right, #270F59, #7B6CD9, #D288F2)' }}
+                          />
                         </div>
                       </CardContent>
                     </Card>

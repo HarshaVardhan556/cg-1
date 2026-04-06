@@ -1,227 +1,177 @@
 'use client'
 
-import React from 'react'
+import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { motion, Variants } from 'framer-motion'
-import { Quote, ShieldCheck, Zap, Activity, MousePointer2, Clock, Shield } from 'lucide-react'
+import dynamic from 'next/dynamic'
 
-const FloatingProof = ({ children, className, delay = 0 }: { children: React.ReactNode, className: string, delay?: number }) => (
-  <motion.div
-    initial={{ opacity: 0, x: className.includes('left') ? -20 : 20 }}
-    animate={{
-      opacity: 1,
-      x: 0,
-      y: [0, -12, 0]
-    }}
-    transition={{
-      opacity: { duration: 0.8, delay: 0.6 + delay },
-      x: { duration: 0.8, delay: 0.6 + delay },
-      y: { duration: 6, repeat: Infinity, ease: "easeInOut", delay: delay }
-    }}
-    className={`hidden xl:flex flex-col gap-3 p-6 bg-white border border-slate-100/50 rounded-2xl shadow-[0_10px_40px_rgba(79,110,247,0.08)] w-64 absolute z-20 hover:shadow-[0_12px_48px_rgba(79,110,247,0.12)] hover:-translate-y-1 transition-all duration-300 pointer-events-auto ${className}`}
-  >
-    {children}
-  </motion.div>
-)
+const CategoryOrbit = dynamic(() => import('./CategoryOrbit'), { ssr: false })
 
-const FloatingProof = ({ children, className, delay = 0 }: { children: React.ReactNode, className: string, delay?: number }) => (
-  <motion.div
-    initial={{ opacity: 0, x: className.includes('left') ? -20 : 20 }}
-    animate={{
-      opacity: 1,
-      x: 0,
-      y: [0, -12, 0]
-    }}
-    transition={{
-      opacity: { duration: 0.8, delay: 0.6 + delay },
-      x: { duration: 0.8, delay: 0.6 + delay },
-      y: { duration: 6, repeat: Infinity, ease: "easeInOut", delay: delay }
-    }}
-    className={`hidden xl:flex flex-col gap-3 p-6 bg-white border border-slate-100/50 rounded-2xl shadow-[0_10px_40px_rgba(79,110,247,0.08)] w-64 absolute z-20 hover:shadow-[0_12px_48px_rgba(79,110,247,0.12)] hover:-translate-y-1 transition-all duration-300 pointer-events-auto ${className}`}
-  >
-    {children}
-  </motion.div>
-)
+const words = [
+  { text: 'Analyze.', gradient: false },
+  { text: 'Protect.',  gradient: true  },
+  { text: 'Thrive.',   gradient: false },
+]
 
-export default function HeroSection({ className = "" }: { className?: string }) {
-  const container: Variants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.2,
-      }
-    }
-  }
+const stats = [
+  { num: '500M+', label: 'Sessions Analyzed' },
+  { num: '15',    label: 'App Categories' },
+  { num: '0',     label: 'PII Stored' },
+  { num: '2ms',   label: 'Signal Latency' },
+]
 
-  const item: Variants = {
-    hidden: { opacity: 0, y: 32 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
-  }
-
+export default function HeroSection() {
   return (
     <section
-      role="main"
-      className="relative flex flex-col items-center pt-32 md:pt-48 pb-4 px-6 text-center overflow-hidden min-h-screen"
+      className="relative min-h-screen flex flex-col overflow-hidden"
+      style={{
+        background: 'linear-gradient(135deg, #010D26 0%, #270F59 40%, #010D26 70%, #0A0A1A 100%)',
+      }}
     >
-      {/* HYBRID PREMIUM BACKGROUND (Neutralized for Global Aura) */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10" style={{
-        background: `transparent`
-      }} />
-
-      {/* Grid Pattern (Subtle) */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 pointer-events-none"
+      {/* ─── ANIMATED MESH GRADIENT ─── */}
+      <div
+        className="absolute inset-0 pointer-events-none"
         style={{
-          backgroundImage: `radial-gradient(
-            circle, rgba(79,110,247,0.1) 1px, transparent 1px)`,
-          backgroundSize: '40px 40px',
-          opacity: 0.4
+          backgroundImage: `
+            radial-gradient(ellipse at 20% 50%, rgba(123,108,217,0.35) 0%, transparent 55%),
+            radial-gradient(ellipse at 80% 20%, rgba(210,136,242,0.18) 0%, transparent 55%),
+            radial-gradient(ellipse at 60% 80%, rgba(35,81,140,0.4)   0%, transparent 55%)
+          `,
+          animation: 'orbDrift 18s ease-in-out infinite',
         }}
       />
 
-      {/* FLOATING SOCIAL PROOF - LEFT SIDE */}
-      <FloatingProof className="left-10 top-1/4" delay={0}>
-        <div className="flex items-center gap-3">
-          <div className="p-2 bg-indigo-50 rounded-lg text-indigo-600">
-            <Shield size={16} />
+      {/* ─── NOISE TEXTURE ─── */}
+      <div className="absolute inset-0 noise-overlay opacity-[0.06] pointer-events-none" />
+
+      {/* ─── DARK GRID ─── */}
+      <div className="absolute inset-0 dark-grid opacity-40 pointer-events-none" />
+
+      {/* ─── MAIN CONTENT ─── */}
+      <div className="relative z-10 flex-1 max-w-7xl mx-auto w-full px-6 pt-32 pb-0">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-0 items-center min-h-[80vh]">
+
+          {/* ─── LEFT: COPY ─── */}
+          <div className="flex flex-col gap-0">
+
+            {/* Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: -16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2.5 mb-8 self-start border rounded-full px-4 py-2"
+              style={{
+                borderColor: 'rgba(123,108,217,0.35)',
+                background:  'rgba(123,108,217,0.1)',
+                backdropFilter: 'blur(8px)',
+              }}
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute h-full w-full rounded-full bg-[#D288F2] opacity-75" />
+                <span className="relative h-2 w-2 rounded-full bg-[#D288F2]" />
+              </span>
+              <span className="text-xs font-mono font-semibold text-[#D288F2] uppercase tracking-[0.2em]">
+                Privacy-First Intelligence
+              </span>
+            </motion.div>
+
+            {/* Headline */}
+            <h1 className="font-display font-black tracking-tight leading-[1.0] mb-8">
+              {words.map((word, i) => (
+                <motion.span
+                  key={word.text}
+                  initial={{ opacity: 0, y: 40, filter: 'blur(10px)' }}
+                  animate={{ opacity: 1, y: 0,  filter: 'blur(0px)'  }}
+                  transition={{ duration: 0.7, delay: i * 0.12, ease: [0.16, 1, 0.3, 1] }}
+                  className={`block text-6xl md:text-7xl lg:text-8xl ${word.gradient ? 'text-shimmer' : 'text-white'}`}
+                >
+                  {word.text}
+                </motion.span>
+              ))}
+            </h1>
+
+            {/* Subtext */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.45 }}
+              className="text-white/50 text-lg md:text-xl leading-relaxed font-body font-light max-w-lg mb-10"
+            >
+              The most advanced mobile behavioral analytics SDK. Track 15 app categories 
+              with zero PII — built for enterprises who demand privacy-by-design.
+            </motion.p>
+
+            {/* CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.6 }}
+              className="flex flex-col sm:flex-row items-start gap-4 mb-12"
+            >
+              <Link
+                href="/login"
+                className="font-display font-semibold text-white px-8 py-4 rounded-xl transition-all duration-200 hover:brightness-125 hover:-translate-y-0.5"
+                style={{
+                  background:  'linear-gradient(135deg, #270F59 0%, #7B6CD9 100%)',
+                  border:      '1px solid rgba(123,108,217,0.4)',
+                  boxShadow:   '0 8px 32px rgba(123,108,217,0.35)',
+                }}
+              >
+                Get Started Free →
+              </Link>
+              <Link
+                href="#"
+                className="font-medium text-white/80 hover:text-white px-8 py-4 rounded-xl border border-white/20 hover:border-white/40 hover:bg-white/5 transition-all duration-200"
+              >
+                Explore Demo
+              </Link>
+            </motion.div>
+
+            {/* Stats */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.8 }}
+              className="border-t border-white/10 pt-8 grid grid-cols-2 sm:grid-cols-4 gap-8"
+            >
+              {stats.map((s) => (
+                <div key={s.label} className="flex flex-col gap-1">
+                  <span
+                    className="font-mono font-black text-2xl md:text-3xl"
+                    style={{
+                      background: 'linear-gradient(135deg, #7B6CD9, #D288F2)',
+                      WebkitBackgroundClip: 'text',
+                      WebkitTextFillColor: 'transparent',
+                      backgroundClip: 'text',
+                    }}
+                  >
+                    {s.num}
+                  </span>
+                  <span className="text-white/40 text-xs uppercase tracking-widest font-mono">
+                    {s.label}
+                  </span>
+                </div>
+              ))}
+            </motion.div>
           </div>
-          <span className="text-[10px] font-display font-black text-indigo-400 uppercase tracking-widest leading-none">PII Isolation</span>
-        </div>
-        <p className="text-[13px] font-body text-cognera-text text-left leading-relaxed">
-          "Guaranteed 100% PII isolation at the <span className="font-bold text-indigo-600">edge layer</span>."
-        </p>
-        <p className="text-[10px] italic text-cognera-muted text-left">— Privacy Architect</p>
-      </FloatingProof>
 
-      <FloatingProof className="left-20 top-[55%]" delay={2}>
-        <div className="flex items-center gap-3">
-          <div className="p-2 bg-indigo-50 rounded-lg text-indigo-600">
-            <Zap size={16} />
-          </div>
-          <span className="text-[10px] font-display font-black text-indigo-400 uppercase tracking-widest leading-none">Flow Detection</span>
-        </div>
-        <p className="text-[13px] font-body text-cognera-text text-left leading-relaxed">
-          Surface when users are in the zone with <span className="font-bold text-indigo-600">high-engagement</span> detection.
-        </p>
-      </FloatingProof>
-
-      {/* FLOATING SOCIAL PROOF (IMAGE 1 STYLE) - RIGHT SIDE */}
-      <FloatingProof className="right-10 top-[20%]" delay={1}>
-        <div className="flex items-center gap-3">
-          <div className="p-2 bg-indigo-50 rounded-lg text-indigo-600">
-            <Quote size={16} />
-          </div>
-          <span className="text-[10px] font-display font-black text-indigo-400 uppercase tracking-widest leading-none">Compliance</span>
-        </div>
-        <p className="text-[13px] font-body text-cognera-text text-left leading-relaxed">
-          "Zero PII identifiers. <span className="font-bold text-indigo-600">DPDP-compliant</span> by design."
-        </p>
-        <p className="text-[10px] italic text-cognera-muted text-left">— Head of Data at FinTech</p>
-      </FloatingProof>
-
-      <FloatingProof className="right-24 top-[60%]" delay={3}>
-        <div className="flex items-center gap-3">
-          <div className="p-2 bg-indigo-50 rounded-lg text-indigo-600">
-            <Activity size={16} />
-          </div>
-          <span className="text-[10px] font-display font-black text-indigo-400 uppercase tracking-widest leading-none">Behavioral Intel</span>
-        </div>
-        <p className="text-[13px] font-body text-cognera-text text-left leading-relaxed">
-          Map distraction shifts and <span className="font-bold text-indigo-600">recovery time</span> across app sessions.
-        </p>
-      </FloatingProof>
-
-      {/* HERO CONTENT */}
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="relative z-10 max-w-5xl mx-auto flex flex-col items-center gap-8 md:gap-10"
-      >
-        {/* Badge Pill */}
-        <motion.div
-          variants={item}
-          className="inline-flex items-center gap-2.5 bg-white border border-[#E2E8F0] rounded-full px-5 py-2 shadow-sm hover:shadow-[0_8px_32px_rgba(79,110,247,0.10)] hover:border-[#4F6EF730] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
-        >
-          <div className="w-2.5 h-2.5 rounded-full bg-cognera-primary animate-pulse" />
-          <span className="text-[13px] font-bold text-cognera-text tracking-wide uppercase">Privacy-First Behavioral Intelligence</span>
-        </motion.div>
-
-        {/* Headline */}
-        <motion.h1
-          variants={item}
-          className="font-display font-black text-5xl md:text-7xl lg:text-8xl leading-[1.05] tracking-tight text-cognera-text max-w-4xl"
-        >
-          Understand behavior.<br />
-          <span style={{
-            background: 'linear-gradient(135deg, #4F6EF7 0%, #06B6D4 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-            display: 'inline-block'
-          }}>
-            Respect privacy.
-          </span>
-        </motion.h1>
-
-        {/* Subtext */}
-        <motion.p
-          variants={item}
-          className="font-body font-bold text-lg md:text-xl text-cognera-text-sec max-w-2xl leading-relaxed opacity-80"
-        >
-          Unlock deep behavioral insights without storing personal identifiers.
-          Zero PII. <span className="text-black">Built for a privacy-first world.</span>
-        </motion.p>
-
-        {/* CTAs */}
-        <motion.div
-          variants={item}
-          className="flex flex-wrap justify-center gap-4 mt-4 w-full"
-        >
-          <Link
-            href="/login"
-            className="relative bg-gradient-to-r from-[#4F6EF7] to-[#6366F1] text-white px-10 md:px-12 py-[18px] rounded-xl font-bold text-base md:text-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_32px_rgba(79,110,247,0.4)]"
-            style={{
-              boxShadow: '0 4px 20px rgba(79,110,247,0.30)'
-            }}
+          {/* ─── RIGHT: CATEGORY ORBIT ─── */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.85, rotate: -10 }}
+            animate={{ opacity: 1, scale: 1,    rotate: 0 }}
+            transition={{ duration: 1.2, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="relative h-[480px] md:h-[560px] lg:h-[620px] hidden lg:flex items-center justify-center"
           >
-            Get Started Free
-          </Link>
-          <Link
-            href="/login"
-            className="bg-white/80 backdrop-blur-sm text-[#0F172A] font-bold text-base md:text-lg px-10 md:px-12 py-[18px] rounded-xl border border-[#E2E8F0] hover:border-[#4F6EF730] hover:bg-white hover:shadow-[0_8px_32px_rgba(79,110,247,0.08)] hover:-translate-y-0.5 transition-all duration-300"
-          >
-            Book a Demo
-          </Link>
-        </motion.div>
-
-        {/* Stats Row Separator */}
-        <div className="w-full max-w-2xl mx-auto h-px 
-          bg-gradient-to-r from-transparent via-[#E2E8F0] 
-          to-transparent mt-10 mb-8" />
-
-        {/* Stats Row */}
-        <div className="flex flex-wrap justify-center gap-10 md:gap-16">
-          <div className="flex flex-col items-center">
-            <span className="font-display font-black text-3xl md:text-4xl text-[#0F172A] tracking-tight">99.9%</span>
-            <span className="font-body text-xs text-[#94A3B8] uppercase tracking-widest mt-2">Privacy Safe</span>
-          </div>
-          <div className="flex flex-col items-center">
-            <span className="font-display font-black text-3xl md:text-4xl text-[#0F172A] tracking-tight">3x</span>
-            <span className="font-body text-xs text-[#94A3B8] uppercase tracking-widest mt-2">Insight Velocity</span>
-          </div>
-          <div className="flex flex-col items-center">
-            <span className="font-display font-black text-3xl md:text-4xl text-[#0F172A] tracking-tight">0</span>
-            <span className="font-body text-xs text-[#94A3B8] uppercase tracking-widest mt-2">PII Stored</span>
-          </div>
-          <div className="flex flex-col items-center">
-            <span className="font-display font-black text-3xl md:text-4xl text-[#0F172A] tracking-tight">48hr</span>
-            <span className="font-body text-xs text-[#94A3B8] uppercase tracking-widest mt-2">Time-to-Value</span>
-          </div>
+            <CategoryOrbit />
+          </motion.div>
         </div>
+      </div>
 
-      </motion.div>
+      {/* ─── WAVE TRANSITION → WHITE ─── */}
+      <div className="relative z-20 w-full overflow-hidden leading-none pointer-events-none" style={{ marginBottom: '-2px' }}>
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="w-full block" style={{ minHeight: '80px' }}>
+          <path fill="#FFFFFF" d="M0,120 C360,20 720,100 1080,40 C1260,10 1380,60 1440,80 L1440,120 L0,120 Z" />
+        </svg>
+      </div>
     </section>
   )
 }
