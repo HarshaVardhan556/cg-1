@@ -84,53 +84,56 @@ export default function CapabilitiesSection({ className = "" }: { className?: st
 
   return (
     <section 
-      className={`py-14 md:py-20 px-6 overflow-hidden ${className}`}
-      style={{ background: 'linear-gradient(135deg, #344859 0%, #1A2D3C 100%)' }}
+      className={`py-32 md:py-48 px-6 overflow-hidden relative bg-midnight-navy ${className}`}
     >
-      <div className="max-w-[1248px] mx-auto">
+      {/* Immersive Background */}
+      <div className="absolute inset-0 dark-grid opacity-10 pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] bg-luminous-emerald/5 blur-[180px] rounded-full pointer-events-none" />
+
+      <div className="max-w-[1320px] mx-auto relative z-10">
         
-        <div className="text-center mb-16 md:mb-20">
-          <span className="inline-flex items-center gap-1.5 bg-brand-violet/10 text-brand-pink text-[10px] font-mono font-black uppercase tracking-widest px-4 py-2 rounded-full border border-brand-violet/20 mb-6">
+        <div className="text-center mb-24 lg:mb-32">
+          <span className="inline-flex items-center gap-2 text-[11px] font-mono font-black uppercase tracking-[0.3em] px-5 py-2.5 rounded-full border mb-8 bg-luminous-emerald/10 border-luminous-emerald/20 text-luminous-emerald shadow-2xl">
             Core Engine
           </span>
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-white tracking-tighter mb-6 leading-tight">
-            Unified Platform for <br />
-            <span className="text-gradient-brand">Behavioral Intelligence</span>
+          <h2 className="text-4xl md:text-7xl font-display font-black text-white tracking-tighter mb-8 leading-[1]">
+            Unified Behavioral <br />
+            <span className="text-gradient-brand">Intelligence Core</span>
           </h2>
-          <p className="text-white/50 font-body text-lg max-w-2xl mx-auto leading-relaxed">
-            Six integrated analytics capabilities for understanding attention, 
-            engagement, and interaction behavior — with privacy by design.
+          <p className="text-soft-slate font-body text-xl max-w-2xl mx-auto leading-relaxed opacity-60">
+            Six integrated analytics dimensions for understanding attention, 
+            engagement, and intent — with privacy built into the DNA.
           </p>
         </div>
 
         {/* Tabbed Layout */}
-        <div className="flex flex-col lg:grid lg:grid-cols-[280px_1fr] gap-12 lg:gap-16 items-start">
+        <div className="flex flex-col lg:grid lg:grid-cols-[320px_1fr] gap-16 lg:gap-24 items-start">
           
           {/* Left Side: Navigation Tabs */}
-          <div className="w-full flex md:flex-col gap-2 overflow-x-auto pb-4 md:pb-0 scrollbar-hide">
+          <div className="w-full flex md:flex-col gap-3 overflow-x-auto pb-4 md:pb-0 scrollbar-hide">
             {capabilities.map((feature, i) => (
               <button
                 key={feature.id}
                 onClick={() => setActiveIdx(i)}
-                className={`relative flex items-center gap-4 p-4 rounded-2xl transition-all duration-300 text-left shrink-0 md:shrink border
+                className={`relative flex items-center gap-5 p-5 rounded-2xl transition-all duration-500 text-left shrink-0 md:shrink border
                   ${activeIdx === i 
-                    ? 'bg-brand-creme/10 border-brand-violet/30 shadow-lg' 
-                    : 'bg-transparent border-transparent hover:bg-white/5'
+                    ? 'bg-white/5 border-white/10 shadow-2xl scale-[1.02]' 
+                    : 'bg-transparent border-transparent hover:bg-white/5 opacity-40 hover:opacity-100'
                   }`}
               >
                 {/* Active Indicator Bar */}
                 {activeIdx === i && (
                   <motion.div 
                     layoutId="cap-active-indicator"
-                    className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-brand-violet rounded-r-full shadow-brand-glow"
+                    className="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-8 bg-luminous-emerald rounded-r-full shadow-[0_0_20px_rgba(16,185,129,0.8)]"
                     transition={{ type: "spring", stiffness: 300, damping: 30 }}
                   />
                 )}
                 
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${activeIdx === i ? 'bg-brand-violet text-white shadow-brand-glow' : 'bg-white/5 text-white/30'}`}>
-                   <feature.icon size={18} />
+                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-500 ${activeIdx === i ? 'bg-luminous-emerald text-midnight-navy shadow-[0_0_30px_rgba(16,185,129,0.3)]' : 'bg-white/5 text-white/30'}`}>
+                   <feature.icon size={22} strokeWidth={2.5} />
                 </div>
-                <span className={`font-display font-bold text-[13px] tracking-tight whitespace-nowrap ${activeIdx === i ? 'text-white' : 'text-white/40'}`}>
+                <span className={`font-display font-black text-sm tracking-tighter uppercase transition-colors ${activeIdx === i ? 'text-white' : 'text-white/40'}`}>
                   {feature.title}
                 </span>
               </button>
@@ -138,61 +141,61 @@ export default function CapabilitiesSection({ className = "" }: { className?: st
           </div>
 
           {/* Right Side: Content Panel */}
-          <div className="w-full relative">             <AnimatePresence mode="wait">
+          <div className="w-full relative">
+             <AnimatePresence mode="wait">
                 <motion.div
                    key={activeIdx}
-                   initial={{ opacity: 0, scale: 0.98 }}
-                   animate={{ opacity: 1, scale: 1 }}
-                   exit={{ opacity: 0, scale: 0.98 }}
-                   transition={{ duration: 0.4, ease: "easeOut" }}
-                   className="bg-brand-creme/[0.04] backdrop-blur-xl border border-brand-violet/20 rounded-[2.5rem] p-8 md:p-12 shadow-2xl relative overflow-hidden"
+                   initial={{ opacity: 0, y: 30 }}
+                   animate={{ opacity: 1, y: 0 }}
+                   exit={{ opacity: 0, y: -30 }}
+                   transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
+                   className="glass-premium border-white/5 rounded-[4rem] p-10 md:p-20 shadow-2xl relative overflow-hidden group"
                 >
-                  {/* Decorative Background Element */}
-                  <div className="absolute top-0 right-0 w-64 h-64 bg-brand-violet/5 blur-[80px] -z-10 rounded-full" />
+                  <div className="absolute inset-0 noise-overlay opacity-[0.02] pointer-events-none" />
                   
-                  <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10 pb-8 border-b border-white/10">
-                    <div className="flex items-center gap-4">
-                      <div className="p-4 bg-gradient-to-br from-brand-violet to-brand-electric rounded-2xl text-white shadow-brand-glow">
-                         {React.createElement(capabilities[activeIdx].icon, { size: 28 })}
+                  <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-10 mb-16 pb-12 border-b border-white/5">
+                    <div className="flex items-center gap-6">
+                      <div className="w-20 h-20 bg-gradient-to-br from-luminous-emerald to-emerald-900 rounded-[2rem] text-white flex items-center justify-center shadow-2xl">
+                         {React.createElement(capabilities[activeIdx].icon, { size: 36, strokeWidth: 2.5 })}
                       </div>
-                      <h3 className="text-2xl md:text-3xl font-display font-bold text-white tracking-tight text-left">
+                      <h3 className="text-3xl md:text-5xl font-display font-black text-white tracking-tighter leading-tight text-left">
                         {capabilities[activeIdx].title}
                       </h3>
                     </div>
-                    <div className="px-4 py-2 bg-brand-violet/20 text-brand-pink rounded-full text-[10px] font-mono font-black tracking-widest border border-brand-violet/30 uppercase">
+                    <div className="px-6 py-3 bg-white/5 text-warm-gold rounded-full text-[11px] font-mono font-black tracking-[0.2em] border border-white/10 uppercase shadow-xl">
                       {capabilities[activeIdx].metric}
                     </div>
                   </div>
 
-                  <div className="grid md:grid-cols-[0.45fr_0.55fr] gap-12 items-center">
-                    <div className="space-y-8 text-left">
-                      <p className="text-white/60 text-lg leading-relaxed font-body">
+                  <div className="grid lg:grid-cols-[0.45fr_0.55fr] gap-16 lg:gap-24 items-center">
+                    <div className="space-y-12 text-left">
+                      <p className="text-soft-slate text-xl leading-relaxed font-body opacity-80">
                         {capabilities[activeIdx].description}
                       </p>
                       
-                      <ul className="space-y-4">
+                      <ul className="grid gap-6">
                         {capabilities[activeIdx].bullets?.map((bullet, idx) => (
-                          <li key={idx} className="flex items-center gap-3 text-white font-bold text-sm">
-                            <div className="w-5 h-5 rounded-full bg-brand-violet/20 flex items-center justify-center text-brand-pink">
-                              <CheckCircle2 size={12} strokeWidth={3} />
+                          <li key={idx} className="flex items-center gap-5 text-white font-black text-sm tracking-tight">
+                            <div className="w-6 h-6 rounded-full bg-luminous-emerald/10 flex items-center justify-center text-luminous-emerald">
+                              <CheckCircle2 size={16} strokeWidth={3} />
                             </div>
                             {bullet}
                           </li>
                         ))}
                       </ul>
 
-                      <div className="pt-4 flex gap-4">
+                      <div className="pt-8 flex flex-wrap gap-6">
                         <Link 
                           href="/login" 
-                          className="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-brand-violet to-brand-electric text-white rounded-xl font-mono font-black text-[11px] uppercase tracking-widest transition-all hover:translate-y-[-2px] hover:shadow-brand-glow active:translate-y-0"
+                          className="group relative overflow-hidden px-10 py-4 bg-luminous-emerald text-midnight-navy rounded-2xl font-display font-black text-[12px] uppercase tracking-widest transition-all hover:scale-105"
                         >
-                          Explore <ArrowRight size={14} />
+                          <span className="relative z-10 flex items-center gap-2">Initiate Pulse <ArrowRight size={14} strokeWidth={3} /></span>
                         </Link>
                          <Link 
                            href="/login" 
-                           className="inline-flex items-center gap-2 px-8 py-3 bg-white/5 text-white border border-white/10 rounded-xl font-mono font-black text-[11px] uppercase tracking-widest transition-all hover:bg-white/10"
+                           className="px-10 py-4 bg-white/5 text-white border border-white/10 rounded-2xl font-mono font-black text-[12px] uppercase tracking-widest transition-all hover:bg-white/10"
                          >
-                           Docs
+                           Documentation
                          </Link>
                       </div>
                     </div>
@@ -200,16 +203,20 @@ export default function CapabilitiesSection({ className = "" }: { className?: st
                     {/* Mockup Container */}
                     <div className="relative group perspective-1000">
                        <motion.div 
-                          initial={{ rotateY: 5, rotateX: 5 }}
-                          whileHover={{ rotateY: 0, rotateX: 0 }}
-                          className="relative z-10 rounded-[2rem] overflow-hidden border border-brand-violet/10 bg-white/5 aspect-square flex items-center justify-center shadow-premium transition-transform duration-500"
+                          className="relative z-10 rounded-[3rem] overflow-hidden border border-white/5 bg-white/[0.02] aspect-square flex items-center justify-center shadow-2xl transition-transform duration-700 hover:scale-[1.02]"
                        >
-                         {capabilities[activeIdx].mockup}
+                         {/* Deep Asset Integration: Dashboard Luxury Background */}
+                         <div className="absolute inset-0 opacity-20 group-hover:opacity-40 transition-opacity duration-1000">
+                            <img src="/images/dashboard-luxury.png" alt="" className="w-full h-full object-cover scale-150 rotate-12 blur-sm" />
+                         </div>
+                         <div className="relative z-10 w-full h-full flex items-center justify-center">
+                            {capabilities[activeIdx].mockup}
+                         </div>
                        </motion.div>
                        
                        {/* Floating Accents */}
-                       <div className="absolute -top-4 -right-4 w-24 h-24 bg-brand-violet/10 blur-2xl rounded-full" />
-                       <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-brand-pink/10 blur-2xl rounded-full" />
+                       <div className="absolute -top-10 -right-10 w-40 h-40 bg-luminous-emerald/10 blur-3xl rounded-full opacity-40 group-hover:opacity-60 transition-opacity" />
+                       <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-warm-gold/5 blur-3xl rounded-full opacity-30 group-hover:opacity-50 transition-opacity" />
                     </div>
                   </div>
                 </motion.div>
@@ -222,3 +229,4 @@ export default function CapabilitiesSection({ className = "" }: { className?: st
     </section>
   )
 }
+

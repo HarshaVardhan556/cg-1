@@ -1,8 +1,9 @@
 "use client"
 
-import { useRef, useState } from 'react'
-import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { PrivacySafeMockup, FlowStateMockup, BehaviorCohortsMockup } from './CapabilityMockups'
+import { ArrowUpRight } from 'lucide-react'
 
 const features = [
   {
@@ -10,73 +11,77 @@ const features = [
     title: 'Absolute Privacy',
     description: 'Transform raw clicks into pure intentional insights. Our edge-encryption protocol ensures PII never leaves the origin. 100% GDPR and CCPA compliant without a single cookie banner.',
     Mockup: PrivacySafeMockup,
-    badge: 'ZERO PII'
+    badge: 'ZERO PII EXPOSURE',
+    accent: '#10B981' // Emerald
   },
   {
     id: 'f2',
     title: 'Flow-State Visualization',
     description: 'Watch users move through your product in real-time. Uncover friction points instantly with our fluid heatmapping architecture. Discover exactly why users drop off.',
     Mockup: FlowStateMockup,
-    badge: 'LIVE TELEMETRY'
+    badge: 'REAL-TIME TELEMETRY',
+    accent: '#F59E0B' // Gold
   },
   {
     id: 'f3',
-    title: 'Contextual Cohorting',
+    title: 'Behavioral Cohorting',
     description: 'Group users by natural behavior patterns, not arbitrary demographics. Our AI instantly surfaces the hidden signals of your most valuable power-users.',
     Mockup: BehaviorCohortsMockup,
-    badge: 'AUTO CLUSTERING'
+    badge: 'AI CLUSTERING ENGINE',
+    accent: '#10B981' // Emerald
   }
 ]
 
 export default function FeatureCarousel() {
   const containerRef = useRef<HTMLDivElement>(null)
-  const carouselRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"]
   })
 
-  // Subtle parallax move for the title
-  const titleY = useTransform(scrollYProgress, [0, 0.5], [50, 0])
+  const titleY = useTransform(scrollYProgress, [0, 0.4], [100, 0])
+  const opacity = useTransform(scrollYProgress, [0, 0.2], [0, 1])
 
   return (
     <section 
       ref={containerRef}
-      className="relative w-full bg-[#010D26] overflow-hidden py-24 md:py-32"
+      className="relative w-full bg-midnight-navy overflow-hidden py-32 md:py-48"
     >
-      {/* Dark Ambient Grid behind Carousel */}
+      {/* Premium Ambient Background */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-20">
         <div 
           className="absolute inset-0"
           style={{
             backgroundImage: `
-              linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)
+              radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0)
             `,
-            backgroundSize: '80px 80px',
-            maskImage: 'linear-gradient(to bottom, transparent, black 10%, black 90%, transparent)'
+            backgroundSize: '40px 40px',
+            maskImage: 'radial-gradient(ellipse at center, black, transparent 80%)'
           }}
         />
+        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-luminous-emerald/5 blur-[150px] rounded-full -translate-y-1/2 translate-x-1/2" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 mb-12 md:mb-20">
-        <motion.div style={{ y: titleY }}>
-          <h2 className="text-[#D288F2] font-semibold tracking-widest text-sm md:text-base uppercase mb-3">
-            Core Capabilities
+      <div className="relative z-10 max-w-[1320px] mx-auto px-6 mb-20 md:mb-32">
+        <motion.div style={{ y: titleY, opacity }}>
+          <span className="inline-flex items-center gap-2 text-[11px] font-mono font-black uppercase tracking-[0.3em] px-5 py-2.5 rounded-full border mb-8 bg-luminous-emerald/10 border-luminous-emerald/20 text-luminous-emerald shadow-2xl">
+            Core Precision
+          </span>
+          <h2 className="text-white font-display font-black text-5xl md:text-8xl tracking-tighter leading-[1] max-w-4xl mb-10">
+            Intelligence <br />
+            <span className="text-gradient-brand">Without Limits.</span>
           </h2>
-          <h3 className="text-white font-display font-bold text-4xl md:text-6xl max-w-2xl leading-[1.1]">
-            Understand it all,<br/> and act instantly!
-          </h3>
+          <p className="text-soft-slate text-xl md:text-2xl font-body max-w-2xl opacity-60 leading-relaxed">
+            Revolutionizing the way product teams see, understand, and optimize behavioral journeys.
+          </p>
         </motion.div>
       </div>
 
       {/* HORIZONTAL CAROUSEL CONTAINER */}
       <div 
-        ref={carouselRef}
-        className="relative z-10 flex overflow-x-auto snap-x snap-mandatory hide-scrollbar gap-6 md:gap-10 px-6 md:px-12 pb-16 pt-4"
+        className="relative z-10 flex overflow-x-auto snap-x snap-mandatory hide-scrollbar gap-10 md:gap-16 px-6 md:px-[calc(50vw-660px+24px)] pb-24 pt-4"
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
-        {/* Helper style to completely hide scrollbars in webkit */}
         <style dangerouslySetInnerHTML={{__html: `
           .hide-scrollbar::-webkit-scrollbar { display: none; }
         `}} />
@@ -84,45 +89,46 @@ export default function FeatureCarousel() {
         {features.map((feat, idx) => (
           <div 
             key={feat.id}
-            className="flex-shrink-0 snap-center w-[90vw] md:w-[75vw] lg:w-[65vw] max-w-[900px] h-full"
+            className="flex-shrink-0 snap-center w-[85vw] md:w-[800px] first:ml-0 last:mr-10"
           >
-            <div className="bg-white rounded-[2rem] md:rounded-[3rem] p-6 md:p-12 lg:p-16 h-full flex flex-col md:flex-row gap-10 md:gap-16 shadow-[0_32px_64px_rgba(0,0,0,0.4)] relative overflow-hidden group">
+            <div className="glass-premium rounded-[3rem] p-10 md:p-16 h-full flex flex-col md:grid md:grid-cols-2 gap-12 border-white/5 relative overflow-hidden group shadow-2xl transition-all duration-500 hover:border-white/10">
               
               {/* Content Side */}
-              <div className="flex-1 flex flex-col justify-center order-2 md:order-1 relative z-10">
-                <div className="inline-flex items-center self-start px-3 py-1 bg-[#EEF2FF] text-[#0511F2] rounded-full text-xs font-bold tracking-wider mb-6">
-                  {feat.badge}
+              <div className="flex flex-col justify-center relative z-10">
+                <div className="mb-10 w-12 h-12 rounded-2xl flex items-center justify-center bg-white/5 border border-white/10 group-hover:border-luminous-emerald/30 group-hover:bg-luminous-emerald/10 transition-all duration-500">
+                  <span className="text-white font-mono font-black text-sm group-hover:text-luminous-emerald transition-colors">0{idx + 1}</span>
                 </div>
-                <h4 className="text-3xl md:text-4xl font-display font-bold text-[#0F172A] mb-4">
+                
+                <h3 className="text-3xl md:text-4xl font-display font-black text-white mb-6 tracking-tight leading-tight">
                   {feat.title}
-                </h4>
-                <p className="text-[#475569] text-base md:text-lg leading-relaxed">
+                </h3>
+                <p className="text-soft-slate text-lg leading-relaxed opacity-60 mb-10 font-body">
                   {feat.description}
                 </p>
-                <div className="mt-8">
-                  <button className="text-[#0511F2] font-semibold text-lg flex items-center gap-2 group-hover:gap-3 transition-all duration-300">
-                    Explore feature <span className="text-xl leading-none">&rarr;</span>
-                  </button>
-                </div>
+                
+                <button className="flex items-center gap-3 text-white font-mono font-black text-xs uppercase tracking-widest group/btn hover:text-luminous-emerald transition-colors">
+                  Details <ArrowUpRight className="w-4 h-4 transition-transform group-hover/btn:-translate-y-1 group-hover/btn:translate-x-1" />
+                </button>
               </div>
 
               {/* Mockup Side */}
-              <div className="flex-1 flex items-center justify-center order-1 md:order-2 bg-[#FAFBFF] rounded-2xl md:rounded-3xl p-6 relative border border-[#E2E8F0]/60 z-10">
-                <div className="w-full h-full min-h-[250px] relative transition-transform duration-700 group-hover:scale-[1.02]">
+              <div className="flex items-center justify-center bg-white/[0.02] rounded-3xl p-8 relative border border-white/5 z-10 group-hover:bg-white/[0.04] transition-all duration-500">
+                <div className="w-full h-full min-h-[300px] relative transition-transform duration-700 group-hover:scale-[1.05]">
                   <feat.Mockup />
                 </div>
               </div>
 
-              {/* Subtle ambient light inside card */}
-              <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-gradient-to-bl from-[#EEF2FF] to-transparent opacity-50 z-0 pointer-events-none rounded-tr-[3rem]" />
+              {/* Subtle Glowing Gradient */}
+              <div 
+                className="absolute -bottom-20 -right-20 w-80 h-80 blur-[80px] rounded-full opacity-20 pointer-events-none transition-all duration-700 group-hover:opacity-40"
+                style={{ background: feat.accent }}
+              />
             </div>
           </div>
         ))}
-        
-        {/* Spacer to allow full scroll of the last item */}
-        <div className="flex-shrink-0 w-[5vw] md:w-[15vw]" />
       </div>
       
     </section>
   )
 }
+

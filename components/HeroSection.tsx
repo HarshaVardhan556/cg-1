@@ -1,27 +1,26 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
-import { useState } from 'react'
+import { useState, useRef } from 'react'
+import { ArrowRight, ShieldCheck, Zap, Globe } from 'lucide-react'
 
 const CategoryOrbit = dynamic(() => import('./CategoryOrbit'), { ssr: false })
 
-const words = [
-  { text: 'Analyze.', gradient: false },
-  { text: 'Protect.',  gradient: true  },
-  { text: 'Thrive.',   gradient: false },
-]
-
 const stats = [
-  { num: '500M+', label: 'Sessions Analyzed' },
-  { num: '15',    label: 'App Categories' },
-  { num: '0',     label: 'PII Stored' },
-  { num: '2ms',   label: 'Signal Latency' },
+  { num: '500M+', label: 'Sessions' },
+  { num: '15',    label: 'Categories' },
+  { num: 'Zero',  label: 'PII Stored' },
+  { num: '<2ms',  label: 'Latency' },
 ]
 
 export default function HeroSection() {
   const [mouse, setMouse] = useState({ x: 0, y: 0 })
+  const containerRef = useRef(null)
+  const { scrollY } = useScroll()
+  const y1 = useTransform(scrollY, [0, 500], [0, 200])
+  const opacity = useTransform(scrollY, [0, 300], [1, 0])
 
   const handleMouseMove = (e: React.MouseEvent) => {
     const { clientX, clientY } = e
@@ -30,136 +29,144 @@ export default function HeroSection() {
     const y = (clientY / innerHeight - 0.5) * 20
     setMouse({ x, y })
   }
+
   return (
     <section
+      ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="relative min-h-[90vh] flex flex-col overflow-hidden"
-      style={{
-        background: 'linear-gradient(135deg, #344859 0%, #1A2D3C 100%)',
-      }}
+      className="relative min-h-[80vh] flex flex-col items-center justify-center overflow-hidden bg-midnight-navy pt-28 pb-12"
     >
-      {/* ─── INTERACTIVE MOUSE GLOW ─── */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-30 transition-transform duration-700 ease-out"
-        style={{
-          background: `radial-gradient(600px circle at calc(50% + ${mouse.x * 2}px) calc(50% + ${mouse.y * 2}px), rgba(123,108,217,0.15), transparent 80%)`,
-        }}
-      />
+      {/* ─── LUXURY ASSETS BACKGROUND ─── */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <motion.img 
+          initial={{ opacity: 0, scale: 1.1 }}
+          animate={{ opacity: 0.25, scale: 1 }}
+          transition={{ duration: 2.5, ease: "easeOut" }}
+          src="/images/luxury-wave.png" 
+          alt="" 
+          className="w-full h-full object-cover mix-blend-screen opacity-20"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-midnight-navy via-transparent to-midnight-navy" />
+        <div className="absolute inset-0 bg-gradient-to-r from-midnight-navy/40 via-transparent to-midnight-navy/40" />
+      </div>
+      
+      {/* ─── LIQUID METAL BACKGROUND ─── */}
+      <div className="absolute inset-0 bg-holographic opacity-15 pointer-events-none" />
+      
+      {/* ─── DASHBOARD MOCKUP FLOATING ─── */}
+      <motion.div 
+        initial={{ opacity: 0, x: 100, y: 100, rotate: -5 }}
+        animate={{ opacity: 0.1, x: 0, y: 0, rotate: -10 }}
+        transition={{ duration: 3, delay: 0.8, ease: [0.23, 1, 0.32, 1] }}
+        className="absolute -bottom-40 -right-20 w-[1200px] h-[1200px] pointer-events-none z-0 hidden lg:block"
+      >
+        <img src="/images/dashboard-luxury.png" alt="" className="w-full h-full object-contain blur-[4px] opacity-30" />
+      </motion.div>
 
-      {/* ─── ANIMATED MESH GRADIENT (Subtle) ─── */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage: `
-            radial-gradient(ellipse at 20% 40%, rgba(123,108,217,0.12) 0%, transparent 50%),
-            radial-gradient(ellipse at 80% 10%, rgba(5,17,242,0.08) 0%, transparent 40%)
-          `,
-        }}
-      />
-
-      {/* ─── NOISE TEXTURE ─── */}
-      <div className="absolute inset-0 noise-overlay opacity-[0.06] pointer-events-none" />
-
-      {/* ─── DARK GRID ─── */}
-      <div className="absolute inset-0 dark-grid opacity-30 pointer-events-none" />
-
-      {/* ─── MAIN CONTENT (Static for instant load) ─── */}
-      <div className="relative z-10 flex-1 max-w-7xl mx-auto w-full px-6 pt-32 pb-0">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-0 items-center min-h-[75vh]">
-
-          {/* ─── LEFT: COPY ─── */}
-          <div className="flex flex-col gap-0 transform transition-transform duration-1000 ease-out" style={{ transform: `translate(${mouse.x * -0.2}px, ${mouse.y * -0.2}px)` }}>
-
-            {/* Badge */}
-            <div
-              className="inline-flex items-center gap-2.5 mb-8 self-start border rounded-full px-4 py-2"
-              style={{
-                borderColor: 'rgba(123,108,217,0.35)',
-                background:  'rgba(123,108,217,0.1)',
-                backdropFilter: 'blur(8px)',
-              }}
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute h-full w-full rounded-full bg-[#D288F2] opacity-75" />
-                <span className="relative h-2 w-2 rounded-full bg-[#D288F2]" />
-              </span>
-              <span className="text-xs font-mono font-semibold text-[#D288F2] uppercase tracking-[0.2em]">
-                Privacy-First Intelligence
-              </span>
-            </div>
-
-            {/* Headline */}
-            <h1 className="font-display font-black tracking-tight leading-[1.0] mb-8">
-              {words.map((word, i) => (
-                <span
-                  key={word.text}
-                  className={`block text-5xl md:text-6xl lg:text-7xl tracking-tighter ${word.gradient ? 'text-shimmer font-black' : 'text-white font-bold'}`}
-                >
-                  {word.text}
-                </span>
-              ))}
-            </h1>
-
-            {/* Subtext */}
-            <p className="text-white/50 text-lg md:text-xl leading-relaxed font-body font-light max-w-lg mb-10">
-              The most advanced mobile behavioral analytics SDK. Track 15 app categories 
-              with zero PII — built for enterprises who demand privacy-by-design.
-            </p>
-
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row items-center gap-4 mb-12">
-              <Link
-                href="/login"
-                className="w-full sm:w-auto text-center font-display font-bold text-white px-10 py-5 rounded-full shadow-2xl transition-all duration-300 hover:scale-[1.05] hover:shadow-brand-glow"
-                style={{
-                  background: 'linear-gradient(135deg, #7B6CD9 0%, #0511F2 100%)',
-                }}
-              >
-                Get Started Free →
-              </Link>
-              <Link
-                href="#"
-                className="w-full sm:w-auto text-center font-medium text-white/80 hover:text-white px-8 py-4 rounded-xl border border-white/20 hover:border-white/40 hover:bg-white/5 transition-all duration-200"
-              >
-                Explore Demo
-              </Link>
-            </div>
-
-            {/* Stats */}
-            <div className="border-t border-white/10 pt-8 grid grid-cols-2 sm:grid-cols-4 gap-8">
-              {stats.map((s) => (
-                <div key={s.label} className="flex flex-col gap-1">
-                  <span
-                    className="font-mono font-black text-2xl md:text-3xl"
-                    style={{
-                      background: 'linear-gradient(135deg, #7B6CD9, #D288F2)',
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
-                      backgroundClip: 'text',
-                    }}
-                  >
-                    {s.num}
-                  </span>
-                  <span className="text-white/40 text-xs uppercase tracking-widest font-mono">
-                    {s.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* ─── RIGHT: CATEGORY ORBIT (Subtle Parallax) ─── */}
-          <div 
-            className="relative h-[480px] md:h-[560px] lg:h-[620px] hidden lg:flex items-center justify-center transition-transform duration-1000 ease-out"
-            style={{ transform: `translate(${mouse.x * 0.4}px, ${mouse.y * 0.4}px) rotateX(${mouse.y * -0.1}deg) rotateY(${mouse.x * 0.1}deg)` }}
-          >
-            <CategoryOrbit />
-          </div>
-        </div>
+      {/* ─── SIGNATURE ELEMENTS (Animated Lines) ─── */}
+      <div className="absolute top-1/4 left-0 w-full opacity-20 pointer-events-none">
+        <div className="signature-line" style={{ animationDelay: '0s' }} />
+      </div>
+      <div className="absolute top-2/3 left-0 w-full opacity-10 pointer-events-none">
+        <div className="signature-line" style={{ animationDelay: '-4s', transform: 'scaleX(-1)' }} />
       </div>
 
-      {/* Spacer to prevent overlap with next section if needed */}
-      <div className="h-20" />
+      {/* ─── GEOMETRIC ACCENTS ─── */}
+      <div className="absolute top-20 left-10 w-4 h-4 border border-warm-gold/20 rounded-full animate-float opacity-30" />
+      <div className="absolute bottom-40 right-20 w-8 h-8 border-t border-l border-warm-gold/20 animate-orbit-spin opacity-20" />
+      <div className="absolute top-1/2 right-10 w-2 h-20 bg-gradient-to-b from-transparent via-luminous-emerald/10 to-transparent rotate-45" />
+
+      {/* ─── NOISE OVERLAY ─── */}
+      <div className="absolute inset-0 noise-overlay pointer-events-none" />
+
+      <div className="relative z-10 max-w-[1440px] mx-auto w-full px-8 md:px-12">
+        <motion.div 
+          style={{ y: y1, opacity }}
+          className="flex flex-col items-center text-center max-w-4xl mx-auto"
+        >
+          {/* Elite Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="inline-flex items-center gap-3 mb-10 px-6 py-2.5 rounded-full border border-luminous-emerald/20 bg-luminous-emerald/5 backdrop-blur-md"
+          >
+            <div className="w-2 h-2 rounded-full bg-luminous-emerald animate-pulse" />
+            <span className="text-[11px] font-mono font-black text-luminous-emerald uppercase tracking-[0.3em]">
+              The Gold Standard in Privacy
+            </span>
+          </motion.div>
+
+          {/* Luxury Headline */}
+          <motion.h1 
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="font-display font-black text-6xl md:text-8xl lg:text-[110px] leading-[0.9] tracking-tighter mb-10 text-white"
+          >
+            Behavioral <br /> 
+            <span className="text-gradient-holographic">Clarity.</span>
+          </motion.h1>
+
+          {/* Refined Subtext */}
+          <motion.p 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.7 }}
+            transition={{ delay: 0.4 }}
+            className="text-iridescent-pearl text-xl md:text-2xl font-body font-medium leading-relaxed max-w-2xl mb-10"
+          >
+            Sophisticated, privacy-first intelligence for the modern enterprise. 
+            Understand intent without compromising identity.
+          </motion.p>
+
+          {/* Premium CTAs */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6 }}
+            className="flex flex-col sm:flex-row items-center gap-6 mb-16"
+          >
+            <Link
+              href="/login"
+              className="group relative inline-flex items-center gap-2 overflow-hidden px-10 py-5 rounded-2xl bg-gradient-to-r from-luminous-emerald to-emerald-600 text-midnight-navy font-display font-black text-sm uppercase tracking-widest transition-all hover:scale-105 active:scale-95 shadow-xl shadow-luminous-emerald/20"
+            >
+              <span className="relative z-10">Start Free Trial</span>
+              <ArrowRight className="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-1" />
+              {/* Gold Shimmer Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-warm-gold/30 to-transparent -translate-x-full group-hover:animate-shimmer" />
+            </Link>
+            
+            <Link
+              href="#"
+              className="inline-flex items-center gap-2 px-10 py-5 rounded-2xl border border-white/10 text-white font-mono font-bold text-xs uppercase tracking-widest hover:bg-white/5 transition-all"
+            >
+              Request Pilot
+            </Link>
+          </motion.div>
+
+          {/* Floating Stats Display */}
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1 }}
+            className="w-full grid grid-cols-2 md:grid-cols-4 gap-12 border-t border-white/5 pt-10"
+          >
+            {stats.map((s, i) => (
+              <div key={i} className="flex flex-col items-center gap-2 group cursor-default">
+                <span className="text-3xl font-display font-black text-white group-hover:text-warm-gold transition-colors duration-500 tracking-tight">
+                  {s.num}
+                </span>
+                <span className="text-[10px] font-mono font-black text-soft-slate uppercase tracking-[0.2em]">
+                  {s.label}
+                </span>
+              </div>
+            ))}
+          </motion.div>
+        </motion.div>
+      </div>
+
+      {/* ─── FOOTER GRADIENT ─── */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-midnight-navy to-transparent pointer-events-none" />
     </section>
   )
 }
+

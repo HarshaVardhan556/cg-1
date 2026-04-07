@@ -89,38 +89,49 @@ export default function Home() {
     : null;
 
   return (
-    <main className="flex flex-col overflow-x-clip bg-brand-creme">
+    <main className="flex flex-col overflow-x-clip bg-iridescent-pearl text-midnight-navy">
       
       {/* ─── HERO & LOGOS ─── */}
       <HeroSection />
       
-      <section className="bg-brand-creme py-8 md:py-12 border-b border-brand-slate/5">
-        <LogoCarousel />
-      </section>
+      <LogoCarousel />
 
       {/* ─── DASHBOARD PREVIEW ─── */}
-      <DashboardPreview className="relative" />
+      <DashboardPreview dark={true} />
 
       {/* ─── BEHAVIOR INTELLIGENCE PIPELINE ─── */}
-      <section className="py-16 md:py-32 px-6 overflow-hidden relative bg-brand-slate" style={{ background: 'linear-gradient(180deg, #344859 0%, #1A2D3C 100%)' }}>
-          <div className="absolute inset-0 dark-grid pointer-events-none opacity-40" />
-          <div className="absolute inset-0 noise-overlay opacity-[0.03] pointer-events-none" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_100%_50%,rgba(123,108,217,0.1),transparent)] pointer-events-none" />
+      <section className="py-20 md:py-32 px-6 overflow-hidden relative bg-midnight-navy">
+          <div className="absolute inset-0 dark-grid pointer-events-none opacity-20" />
+          <div className="absolute inset-0 noise-overlay opacity-[0.02] pointer-events-none" />
+          
+          {/* Neural Core Focal Background */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] pointer-events-none opacity-30">
+            <motion.img 
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 0.4, scale: 1 }}
+              transition={{ duration: 2 }}
+              src="/images/neural-brain.jpg" 
+              alt="" 
+              className="w-full h-full object-contain blur-[40px] mix-blend-screen opacity-40"
+            />
+          </div>
 
-          <div className="max-w-[1248px] mx-auto relative z-10">
-            <div className="grid lg:grid-cols-[0.45fr_0.55fr] gap-12 lg:gap-16 items-center">
+          <div className="absolute inset-[10%] bg-luminous-emerald/5 blur-[150px] rounded-full pointer-events-none" />
+
+          <div className="max-w-[1320px] mx-auto relative z-10">
+            <div className="grid lg:grid-cols-[0.45fr_0.55fr] gap-16 lg:gap-24 items-center">
                 {/* Left Column */}
-                <div className="flex flex-col gap-8">
+                <div className="flex flex-col gap-10">
                     <div>
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-black uppercase tracking-widest px-4 py-2 rounded-full border mb-6" style={{ background: 'rgba(123,108,217,0.15)', borderColor: 'rgba(123,108,217,0.3)', color: '#D288F2' }}>
-                        Real-time Synthesis
+                      <span className="inline-flex items-center gap-2 text-[11px] font-mono font-black uppercase tracking-[0.3em] px-5 py-2.5 rounded-full border mb-8 bg-luminous-emerald/10 border-luminous-emerald/20 text-luminous-emerald">
+                        Signal Evolution
                       </span>
-                      <h2 className="text-4xl md:text-5xl font-display font-bold text-white tracking-tighter mb-5 leading-tight">
-                        Behavior Intelligence <br />
-                        <span className="text-gradient-brand">In Motion</span>
+                      <h2 className="text-4xl md:text-6xl font-display font-black text-white tracking-tighter mb-8 leading-[1.1]">
+                        Intelligence <br />
+                        <span className="text-gradient-brand">In Fluid Motion</span>
                       </h2>
-                      <p className="text-white/40 font-body text-base md:text-lg leading-relaxed max-w-md">
-                        Trace the transition of a raw behavioral signal to actionable clarity. Hover any node to explore.
+                      <p className="text-soft-slate font-body text-lg md:text-xl leading-relaxed max-w-md opacity-80">
+                        Experience the transition of a raw behavioral signal to actionable clarity. Interact with the orbital core to explore.
                       </p>
                     </div>
 
@@ -144,7 +155,7 @@ export default function Home() {
                                 <h3 className="text-lg font-display font-bold text-white uppercase tracking-tight">{activeNode.title}</h3>
                                 <span className="text-[9px] font-mono font-black uppercase tracking-widest px-3 py-1 rounded-full bg-brand-violet text-white">{activeNode.status}</span>
                               </div>
-                              <p className="text-[10px] font-mono font-bold text-white/30 uppercase tracking-widest">{activeNode.category} • {activeNode.date}</p>
+                              <p className="text-[10px] font-mono font-black text-white/30 uppercase tracking-widest">{activeNode.category} • {activeNode.date}</p>
                             </div>
                           </div>
                           <p className="text-white/50 text-[15px] font-body leading-relaxed">{activeNode.content}</p>
@@ -179,68 +190,78 @@ export default function Home() {
       {/* ─── MAIN CONTENT SECTIONS ─── */}
       <ProblemSection />
       
-      <section className="bg-brand-slate">
+      <section className="bg-brand-slate py-12 md:py-20 lg:py-24">
         <IndustriesSection />
       </section>
       
-      <section className="bg-brand-creme">
+      <section className="bg-brand-creme py-12 md:py-20 lg:py-24">
         <IntegrationSection />
       </section>
       
-      <section className="bg-brand-slate">
+      <section className="bg-brand-slate py-12 md:py-20 lg:py-24">
         <CapabilitiesSection />
       </section>
       
-      <section className="bg-brand-creme">
+      <section className="bg-brand-creme py-12 md:py-20 lg:py-24">
         <FAQSection />
       </section>
       
       {/* ─── FOOTER ─── */}
-      <footer className="bg-brand-navy relative pt-20 pb-16 px-6 overflow-hidden">
-        <div className="absolute inset-0 dark-grid opacity-20 pointer-events-none" />
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-violet/40 to-transparent" />
-        <div className="max-w-[1248px] mx-auto relative z-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-12 md:gap-8 mb-20">
+      <footer className="bg-midnight-navy relative pt-32 pb-16 px-6 overflow-hidden">
+        <div className="absolute inset-0 dark-grid opacity-10 pointer-events-none" />
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-luminous-emerald/20 to-transparent" />
+        
+        <div className="max-w-[1320px] mx-auto relative z-10">
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-16 md:gap-12 mb-24">
             <div className="col-span-2 lg:col-span-2">
-               <div className="flex flex-col gap-8">
-                  <div className="flex items-center gap-3">
-                    <CogneraLogo className="w-12 h-12" />
+               <div className="flex flex-col gap-10">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 flex items-center justify-center shrink-0">
+                      <img src="/images/cognera-logo-v2.png" alt="" className="w-full h-full object-contain" />
+                    </div>
                     <span className="font-display font-black text-3xl tracking-tighter text-white uppercase">Cognera</span>
                   </div>
-                  <p className="text-white/40 font-body text-[15px] leading-relaxed max-w-sm">
-                    Privacy-first behavioral intelligence. Precision WITHOUT compromise.
+                  <p className="text-soft-slate font-body text-base md:text-lg leading-relaxed max-w-xs opacity-60">
+                    The ultra-premium standard for behavioral intelligence. Precision WITHOUT compromise.
                   </p>
                </div>
             </div>
-            <div className="flex flex-col gap-6">
-               <h4 className="text-[11px] font-mono font-black text-brand-pink uppercase tracking-widest">Platform</h4>
-               <ul className="flex flex-col gap-4 text-sm font-bold text-white/50">
-                  <li><a href="#" className="hover:text-brand-pink">Engine</a></li>
-                  <li><a href="#" className="hover:text-brand-pink">SDK</a></li>
+            <div className="flex flex-col gap-8">
+               <h4 className="text-[11px] font-mono font-black text-luminous-emerald uppercase tracking-[0.3em]">Platform</h4>
+               <ul className="flex flex-col gap-5 text-sm font-bold text-white/40">
+                  <li><a href="#" className="hover:text-white transition-colors">Intelligence Engine</a></li>
+                  <li><a href="#" className="hover:text-white transition-colors">Anonymized SDK</a></li>
+                  <li><a href="#" className="hover:text-white transition-colors">Enterprise API</a></li>
                </ul>
             </div>
-            <div className="flex flex-col gap-6">
-               <h4 className="text-[11px] font-mono font-black text-brand-pink uppercase tracking-widest">Trust</h4>
-               <ul className="flex flex-col gap-4 text-sm font-bold text-white/50">
-                  <li><a href="#" className="hover:text-brand-pink">Privacy</a></li>
+            <div className="flex flex-col gap-8">
+               <h4 className="text-[11px] font-mono font-black text-warm-gold uppercase tracking-[0.3em]">Trust</h4>
+               <ul className="flex flex-col gap-5 text-sm font-bold text-white/40">
+                  <li><a href="#" className="hover:text-white transition-colors">Privacy Charter</a></li>
+                  <li><a href="#" className="hover:text-white transition-colors">Compliance Hub</a></li>
                </ul>
             </div>
-            <div className="flex flex-col gap-6">
-               <h4 className="text-[11px] font-mono font-black text-brand-pink uppercase tracking-widest">Company</h4>
-               <ul className="flex flex-col gap-4 text-sm font-bold text-white/50">
-                  <li><a href="#" className="hover:text-brand-pink">About</a></li>
+            <div className="flex flex-col gap-8">
+               <h4 className="text-[11px] font-mono font-black text-white/30 uppercase tracking-[0.3em]">Company</h4>
+               <ul className="flex flex-col gap-5 text-sm font-bold text-white/40">
+                  <li><a href="#" className="hover:text-white transition-colors">Our Vision</a></li>
+                  <li><a href="#" className="hover:text-white transition-colors">Careers</a></li>
                </ul>
             </div>
-            <div className="flex flex-col gap-6">
-               <h4 className="text-[11px] font-mono font-black text-brand-pink uppercase tracking-widest">Status</h4>
-               <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-[13px] font-bold text-white opacity-80">Online</span>
+            <div className="flex flex-col gap-8">
+               <h4 className="text-[11px] font-mono font-black text-white/30 uppercase tracking-[0.3em]">Status</h4>
+               <div className="flex items-center gap-3 bg-white/5 border border-white/10 px-4 py-2 rounded-xl w-fit">
+                  <div className="w-2 h-2 rounded-full bg-luminous-emerald animate-pulse shadow-[0_0_8px_rgba(16,185,129,1)]" />
+                  <span className="text-[12px] font-mono font-black text-white uppercase tracking-widest">Global Live</span>
                </div>
             </div>
           </div>
-          <div className="pt-10 border-t border-white/5 flex justify-between items-center">
-             <p className="text-[12px] font-mono text-white/20 uppercase tracking-widest">© {new Date().getFullYear()} Cognera Inc.</p>
+          <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+             <p className="text-[11px] font-mono text-white/20 uppercase tracking-[0.2em]">© {new Date().getFullYear()} Cognera Luxury Intelligence. All Rights Reserved.</p>
+             <div className="flex gap-8 text-[11px] font-mono font-black text-white/20 uppercase tracking-widest">
+               <a href="#" className="hover:text-white">Twitter</a>
+               <a href="#" className="hover:text-white">LinkedIn</a>
+             </div>
           </div>
         </div>
       </footer>

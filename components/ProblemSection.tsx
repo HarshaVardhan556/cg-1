@@ -54,33 +54,39 @@ export default function ProblemSection({ className = '' }: { className?: string 
 
   return (
     <section
-      className={`py-20 md:py-32 px-6 relative bg-brand-creme ${className}`}
+      className={`py-24 md:py-32 px-6 relative bg-iridescent-pearl overflow-hidden ${className}`}
     >
-      <div className="max-w-[1248px] mx-auto grid lg:grid-cols-[0.38fr_0.62fr] gap-16 lg:gap-20 items-start">
+      {/* Design Background: Like Hero Section */}
+      <div className="absolute inset-0 z-0 pointer-events-none opacity-20">
+        <img src="/images/luxury-wave.png" alt="" className="w-full h-full object-cover mix-blend-multiply opacity-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-iridescent-pearl via-transparent to-iridescent-pearl" />
+      </div>
+      
+      <div className="max-w-[1320px] mx-auto grid lg:grid-cols-[0.4fr_0.6fr] gap-20 lg:gap-32 items-start relative z-10">
 
         {/* ─── LEFT: Sticky Sidebar (Compact) ─── */}
-        <div className="lg:sticky lg:top-32 h-fit self-start">
+        <div className="lg:sticky lg:top-40 h-fit self-start">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 bg-red-50 text-red-500 text-[10px] font-mono font-black uppercase tracking-widest mb-6 px-4 py-2 rounded-full border border-red-100"
+            className="inline-flex items-center gap-2 bg-red-50 text-red-600 text-[11px] font-mono font-black uppercase tracking-[0.2em] mb-8 px-5 py-2.5 rounded-full border border-red-100"
           >
-            <AlertTriangle size={12} /> The Invisible Problem
+            <AlertTriangle size={14} strokeWidth={3} /> The Invisible Crisis
           </motion.div>
 
-          <h2 className="font-display font-bold text-3xl md:text-3xl lg:text-4xl text-brand-slate tracking-tighter leading-[1.1] mb-6 max-w-sm">
-            The Invisible Problem in{' '}
-            <span className="text-gradient-brand">Digital Analytics</span>
+          <h2 className="font-display font-black text-4xl md:text-5xl lg:text-6xl text-midnight-navy tracking-tighter leading-[1] mb-10">
+            The Signal Gap in{' '}
+            <span className="text-gradient-brand">Modern BI</span>
           </h2>
 
-          <p className="text-brand-slate/50 text-[15px] font-body leading-relaxed max-w-sm">
-            Users switch apps 120× per hour. Modern analytics can't detect when users are physically present but mentally absent — skewing engagement data entirely.
+          <p className="text-soft-slate text-lg md:text-xl font-body leading-relaxed max-w-sm opacity-80">
+            Traditional metrics track events. Cognera tracks intent. We reveal the behavioral friction that vanity metrics purposefully ignore.
           </p>
         </div>
 
         {/* ─── RIGHT: Problem list (Scrollable with Page) ─── */}
-        <div className="flex flex-col gap-4 overflow-visible">
+        <div className="flex flex-col gap-6 overflow-visible">
           {problems.map((p, idx) => (
             <motion.div
               key={p.id}
@@ -88,16 +94,17 @@ export default function ProblemSection({ className = '' }: { className?: string 
               whileInView={{ opacity: 1, y: 0 }}
               onViewportEnter={() => setHovered(p.id)}
               viewport={{ margin: "-20% 0px -20% 0px" }}
-              transition={{ duration: 0.4, delay: idx * 0.05 }}
-              className={`group relative flex items-start gap-5 p-5 border rounded-2xl transition-all duration-500 ${hovered === p.id ? 'bg-white border-brand-violet/20 shadow-xl shadow-brand-violet/5 scale-[1.01]' : 'bg-transparent border-transparent opacity-25 scale-[0.99]'}`}
+              transition={{ duration: 0.6, delay: idx * 0.05 }}
+              className={`group relative flex items-start gap-8 p-10 rounded-[2.5rem] transition-all duration-700 ${hovered === p.id ? 'bg-white border-white shadow-2xl shadow-midnight-navy/5 scale-[1.02]' : 'bg-transparent border-transparent opacity-20 scale-[0.98]'}`}
             >
               {/* Number Badge */}
               <div
-                className="shrink-0 w-9 h-9 rounded-xl flex items-center justify-center text-white font-mono font-black text-xs transition-all duration-500"
+                className="shrink-0 w-12 h-12 rounded-2xl flex items-center justify-center text-midnight-navy font-mono font-black text-sm transition-all duration-700 shadow-xl"
                 style={{
                   background: hovered === p.id
-                    ? 'linear-gradient(135deg, #7B6CD9, #0511F2)'
-                    : 'linear-gradient(135deg, #344859, #475569)',
+                    ? 'linear-gradient(135deg, #10B981, #064E3B)'
+                    : 'linear-gradient(135deg, #F8FAFB, #E2E8F0)',
+                  color: hovered === p.id ? '#FFFFFF' : '#64748B'
                 }}
               >
                 {p.num}
@@ -105,23 +112,24 @@ export default function ProblemSection({ className = '' }: { className?: string 
 
               {/* Content */}
               <div className="flex-1">
-                <div className="flex items-center justify-between mb-2">
-                  <h3 className="font-display font-black text-base text-brand-slate leading-tight transition-colors">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-display font-black text-xl md:text-2xl text-midnight-navy tracking-tight leading-tight transition-colors">
                     {p.title}
                   </h3>
                   <p.icon
-                    size={16}
-                    className="shrink-0 transition-all duration-500"
-                    style={{ color: hovered === p.id ? '#7B6CD9' : '#9CA3AF' }}
+                    size={22}
+                    className="shrink-0 transition-all duration-700"
+                    style={{ color: hovered === p.id ? '#10B981' : '#9CA3AF' }}
                   />
                 </div>
-                <p className="text-brand-slate/60 text-[13px] font-body leading-relaxed">{p.desc}</p>
+                <p className="text-soft-slate text-base md:text-lg font-body leading-relaxed opacity-80">{p.desc}</p>
               </div>
             </motion.div>
           ))}
-          <div className="h-10 lg:h-32" />
+          <div className="h-20 lg:h-40" />
         </div>
       </div>
     </section>
   )
 }
+

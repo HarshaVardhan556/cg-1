@@ -9,40 +9,41 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Brand Palette (User Provided)
-        'brand-pink':     '#D288F2',
-        'brand-violet':   '#7B6CD9',
-        'brand-electric': '#0511F2',
-        'brand-slate':    '#344859',
-        'brand-creme':    '#FCFBF7',
-        'brand-navy':     '#1A2D3C', // Deep slate for section depth
+        // Liquid Metal Luxury Palette
+        'midnight-navy':     '#0F172A',
+        'iridescent-pearl':  '#F8FAFB',
+        'luminous-emerald': '#10B981',
+        'warm-gold':         '#F59E0B',
+        'soft-slate':        '#64748B',
+
+        // Brand Palette (Updating to theme)
+        'brand-emerald': '#10B981',
+        'brand-gold':    '#F59E0B',
+        'brand-navy':    '#0F172A', 
 
         // Light section palette
-        'light-bg':     '#FCFBF7', // Matches brand-creme
+        'light-bg':     '#F8FAFB', 
         'light-card':   '#FFFFFF',
         'light-border': '#E2E8F0',
         'light-text':   '#0F172A',
         'light-muted':  '#64748B',
 
-        // Category accent colors
-        'cat-entertain': '#FF6B6B',
-        'cat-social':    '#4ECDC4',
-        'cat-product':   '#45B7D1',
-        'cat-gaming':    '#96CEB4',
-        'cat-finance':   '#FFEAA7',
-        'cat-health':    '#DDA0DD',
-        'cat-edu':       '#98D8C8',
+        // Legacy (mapped to new palette where possible)
+        'brand-pink':     '#10B981', // Mapped to emerald to prevent breaks
+        'brand-violet':   '#0F172A', // Mapped to navy
+        'brand-electric': '#10B981', // Mapped to emerald
+        'brand-slate':    '#64748B',
+        'brand-creme':    '#F8FAFB',
 
-        // Legacy (keep so existing classes don't break)
         cognera: {
-          bg:         '#FAFAFA',
-          'bg-soft':  '#F3F7FF',
-          primary:    '#7B6CD9',
-          secondary:  '#23518C',
-          text:       '#0F0F23',
-          'text-sec': '#475569',
+          bg:         '#0F172A',
+          'bg-soft':  '#1E293B',
+          primary:    '#10B981',
+          secondary:  '#F59E0B',
+          text:       '#F8FAFB',
+          'text-sec': '#64748B',
           muted:      '#94A3B8',
-          border:     '#E8E8F0',
+          border:     '#1E293B',
         }
       },
       fontFamily: {

@@ -8,8 +8,8 @@ html {
 
 body {
   font-family: var(--font-inter), sans-serif;
-  background-color: #010D26;
-  color: #0F0F23;
+  background-color: #0F172A;
+  color: #F8FAFB;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -19,22 +19,22 @@ body {
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: #010D26; }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #270F59, #7B6CD9);
+  background: linear-gradient(180deg, #0F172A, #10B981);
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #7B6CD9, #D288F2);
+  background: linear-gradient(180deg, #10B981, #F59E0B);
 }
 
 /* ─── SELECTION ─── */
-::selection {
-  background: rgba(123, 108, 217, 0.3);
+::-selection {
+  background: rgba(16, 185, 129, 0.3);
   color: #ffffff;
 }
 
 /* ─── FOCUS ─── */
 :focus-visible {
-  outline: 2px solid #7B6CD9;
+  outline: 2px solid #10B981;
   outline-offset: 2px;
 }
 
@@ -48,21 +48,21 @@ body {
 
 /* ─── GRADIENT TEXT UTILITIES ─── */
 .text-gradient-brand {
-  background: linear-gradient(135deg, #7B6CD9 0%, #D288F2 100%);
+  background: linear-gradient(135deg, #10B981 0%, #F59E0B 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.text-gradient-blue {
-  background: linear-gradient(135deg, #23518C 0%, #7B6CD9 100%);
+.text-gradient-holographic {
+  background: linear-gradient(135deg, #10B981 0%, #2DD4BF 50%, #06B6D4 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.text-shimmer {
-  background: linear-gradient(135deg, #7B6CD9 0%, #D288F2 50%, #7B6CD9 100%);
+.text-shimmer-gold {
+  background: linear-gradient(135deg, #F59E0B 0%, #FDE047 50%, #F59E0B 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -81,22 +81,9 @@ body {
   to   { transform: rotate(360deg); }
 }
 
-@keyframes pulseGlow {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50%       { opacity: 0.8; transform: scale(1.05); }
-}
-
-@keyframes categoryFloat {
-  0%, 100% { transform: translateY(0) scale(1); }
-  33%       { transform: translateY(-8px) scale(1.02); }
-  66%       { transform: translateY(4px) scale(0.98); }
-}
-
-@keyframes dataStream {
-  0%   { stroke-dashoffset: 1000; opacity: 0; }
-  10%  { opacity: 1; }
-  90%  { opacity: 1; }
-  100% { stroke-dashoffset: 0; opacity: 0; }
+@keyframes pulseGlowEmerald {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(1.05); }
 }
 
 @keyframes shimmer {
@@ -104,77 +91,59 @@ body {
   100% { background-position: 200% center; }
 }
 
-@keyframes stepReveal {
-  from { opacity: 0; transform: translateX(-20px); }
-  to   { opacity: 1; transform: translateX(0); }
+@keyframes holographicFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
-@keyframes marquee_infinite {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-@keyframes meteor {
-  0%   { transform: rotate(215deg) translateX(0); opacity: 0; }
-  10%  { opacity: 1; }
-  70%  { opacity: 1; }
-  100% { transform: rotate(215deg) translateX(-1000px); opacity: 0; }
-}
-
-@keyframes orbDrift {
-  0%, 100% { transform: translate(0,0) scale(1); }
-  25%       { transform: translate(24px,-20px) scale(1.04); }
-  50%       { transform: translate(-16px,24px) scale(0.96); }
-  75%       { transform: translate(20px,12px) scale(1.02); }
-}
-
-@keyframes progressBar {
-  from { width: 0%; }
-  to   { width: 100%; }
+@keyframes lineMove {
+  0%   { transform: translateX(-100%) scaleX(0.5); opacity: 0; }
+  50%  { transform: translateX(0%) scaleX(1); opacity: 1; }
+  100% { transform: translateX(100%) scaleX(0.5); opacity: 0; }
 }
 
 /* ─── UTILITY CLASSES ─── */
 .animate-float        { animation: float 6s ease-in-out infinite; }
-.animate-pulse-glow   { animation: pulseGlow 3s ease-in-out infinite; }
+.animate-pulse-glow   { animation: pulseGlowEmerald 3s ease-in-out infinite; }
 .animate-orbit-spin   { animation: orbitSpin 25s linear infinite; }
-.animate-orbit-rev    { animation: orbitSpin 40s linear infinite reverse; }
-.animate-meteor       { animation: meteor 5s linear infinite; }
 
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee_infinite 40s linear infinite;
-}
-.animate-marquee:hover {
-  animation-play-state: paused;
+.bg-holographic {
+  background: linear-gradient(-45deg, #0F172A, #134E4A, #064E3B, #0F172A);
+  background-size: 400% 400%;
+  animation: holographicFlow 15s ease infinite;
 }
 
-/* ─── DARK SECTION GRID ─── */
-.dark-grid {
-  background-image:
-    linear-gradient(rgba(123,108,217,0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(123,108,217,0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
+.glass-premium {
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(16, 185, 129, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
 }
 
-/* ─── GLASSMORPHISM ─── */
-.glass-dark {
-  background: rgba(1, 13, 38, 0.8);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(123, 108, 217, 0.2);
+.glass-light-premium {
+  background: rgba(248, 250, 251, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(16, 185, 129, 0.1);
 }
 
-.glass-light {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(232, 232, 240, 0.8);
+.hero-gradient-overlay {
+  background: radial-gradient(circle at top right, rgba(16,185,129,0.05), transparent),
+              radial-gradient(circle at bottom left, rgba(245,158,11,0.03), transparent);
 }
 
-/* ─── NOISE TEXTURE ─── */
+.signature-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #10B981, #F59E0B, #06B6D4, transparent);
+  width: 100%;
+  animation: lineMove 8s ease-in-out infinite;
+}
+
 .noise-overlay {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 256px;
+  opacity: 0.03;
 }

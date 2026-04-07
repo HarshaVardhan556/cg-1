@@ -26,9 +26,9 @@ import {
   PieChart,
   Activity
 } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui/button'
 
-export default function DashboardPreview({ className = "", dark = false }: { className?: string; dark?: boolean }) {
+export default function DashboardPreview({ className = "", dark = true }: { className?: string; dark?: boolean }) {
   const chartRef = useRef(null)
   
   const fadeInScale: Variants = {
@@ -48,20 +48,21 @@ export default function DashboardPreview({ className = "", dark = false }: { cla
     }
   })
 
-  const bg = dark ? 'bg-brand-slate' : 'bg-[#F8FAFC]'
-  const textPrimary = dark ? 'text-white' : 'text-[#1E293B]'
-  const textMuted = dark ? 'text-white/60' : 'text-[#64748B]'
-  const cardBg = dark ? 'bg-brand-creme/[0.08] backdrop-blur-md border-brand-violet/20 shadow-2xl' : 'bg-white border-[#E2E8F0] shadow-sm hover:shadow-md'
-  const headerBg = dark ? 'bg-brand-slate/40 border-white/5' : 'bg-white border-[#E2E8F0]'
-  const inputBg = dark ? 'bg-white/10 border-white/10 text-white placeholder-white/30' : 'bg-[#F1F5F9] border-[#E2E8F0] text-[#1E293B] placeholder-[#94A3B8]'
+  // Theme Constants
+  const bg = dark ? 'bg-midnight-navy' : 'bg-iridescent-pearl'
+  const textPrimary = dark ? 'text-white' : 'text-midnight-navy'
+  const textMuted = dark ? 'text-soft-slate' : 'text-soft-slate'
+  const cardBg = dark ? 'glass-premium' : 'glass-light-premium shadow-xl'
+  const headerBg = dark ? 'bg-white/5 border-white/5' : 'bg-white border-light-border'
+  const inputBg = dark ? 'bg-white/5 border-white/10 text-white placeholder-white/20' : 'bg-white border-light-border text-midnight-navy placeholder-soft-slate'
 
   return (
     <section 
-      className={`py-16 md:py-20 px-6 relative overflow-hidden ${bg} ${className}`}
+      className={`pt-16 pb-24 md:pt-20 md:pb-32 px-6 relative overflow-hidden ${bg} ${className}`}
     >
-      {/* Subtle Background Glows */}
-      <div className="absolute top-1/4 -right-20 w-[600px] h-[600px] bg-brand-violet/5 blur-[120px] rounded-full -z-10" />
-      <div className="absolute bottom-1/4 -left-20 w-[500px] h-[500px] bg-brand-blue/5 blur-[100px] rounded-full -z-10" />
+      {/* Liquid Metal Glows */}
+      <div className="absolute top-1/4 -right-20 w-[600px] h-[600px] bg-luminous-emerald/5 blur-[120px] rounded-full -z-10 animate-pulse-glow" />
+      <div className="absolute bottom-1/4 -left-20 w-[500px] h-[500px] bg-warm-gold/5 blur-[100px] rounded-full -z-10" />
 
       <div className="max-w-[1320px] mx-auto relative">
         {/* Header Section */}
@@ -69,17 +70,18 @@ export default function DashboardPreview({ className = "", dark = false }: { cla
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className={`text-center mb-12 md:mb-16`}
+          className={`text-center mb-10 md:mb-14`}
         >
-          <span className="inline-flex items-center gap-1.5 bg-brand-purple/10 text-brand-pink text-[10px] font-mono font-black uppercase tracking-widest px-4 py-2 rounded-full border border-brand-purple/20 mb-6">
-            Product in Action
+          <span className="inline-flex items-center gap-2 bg-luminous-emerald/10 text-luminous-emerald text-[11px] font-mono font-black uppercase tracking-[0.3em] px-5 py-2.5 rounded-full border border-luminous-emerald/20 mb-8">
+            Precision Console
           </span>
-          <h2 className={`text-4xl md:text-5xl font-display font-bold tracking-tight leading-tight ${textPrimary}`}>
-            The Hub for <br />
-            <span className="text-gradient-brand">Behavioral Clarity</span>
+          <h2 className={`text-4xl md:text-6xl font-display font-black tracking-tighter leading-tight mb-6 ${textPrimary}`}>
+            Luxury <br />
+            <span className="text-gradient-brand">Behavioral Intelligence</span>
           </h2>
-          <p className={`font-body text-lg md:text-xl max-w-2xl mx-auto leading-relaxed opacity-80 ${textMuted}`}>
-            A comprehensive, privacy-first platform designed to help you understand user behavior without compromising identity.
+          <p className={`font-body text-lg md:text-xl max-w-2xl mx-auto leading-relaxed opacity-60 ${textMuted}`}>
+            The industry standard for privacy-first behavioral analysis. 
+            Designed for clarity, built for enterprise scale.
           </p>
         </motion.div>
 
@@ -90,15 +92,15 @@ export default function DashboardPreview({ className = "", dark = false }: { cla
           <motion.div 
             variants={floatingVariants(1.5)}
             animate="animate"
-            className="absolute -left-16 top-10 hidden xl:flex z-40 w-44 bg-white border border-brand-violet/20 rounded-2xl shadow-premium p-4 items-center gap-3 backdrop-blur-md"
+            className="absolute -left-16 top-10 hidden xl:flex z-40 w-48 glass-premium rounded-2xl p-5 items-center gap-4"
           >
-             <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-500">
-                <ShieldCheck size={20} />
+             <div className="w-10 h-10 rounded-xl bg-luminous-emerald/10 border border-luminous-emerald/20 flex items-center justify-center text-luminous-emerald">
+                <ShieldCheck size={22} />
              </div>
              <div>
-                <p className={`text-[10px] font-mono font-black uppercase tracking-widest leading-none mb-1 ${textMuted}`}>Status</p>
-                <div className="flex items-center gap-1.5">
-                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <p className={`text-[10px] font-mono font-black uppercase tracking-widest leading-none mb-1.5 ${textMuted}`}>Signal Safety</p>
+                <div className="flex items-center gap-2">
+                   <div className="w-2 h-2 rounded-full bg-luminous-emerald animate-pulse" />
                    <span className={`text-[11px] font-bold ${textPrimary}`}>PII Isolated</span>
                 </div>
              </div>
@@ -108,12 +110,12 @@ export default function DashboardPreview({ className = "", dark = false }: { cla
           <motion.div 
             variants={floatingVariants(0.5)}
             animate="animate"
-            className="absolute -left-20 top-1/2 -translate-y-1/2 hidden xl:block z-40 w-52 bg-white border border-brand-violet/20 rounded-2xl shadow-premium overflow-hidden backdrop-blur-md"
+            className="absolute -left-20 top-1/2 -translate-y-1/2 hidden xl:block z-40 w-56 glass-premium rounded-2xl overflow-hidden"
           >
-             <div className={`p-3 border-b ${headerBg}`}>
+             <div className={`p-4 border-b ${headerBg}`}>
                 <div className="flex items-center gap-2">
-                   <Zap size={12} className="text-brand-violet" />
-                   <span className={`text-[10px] font-mono font-black uppercase tracking-widest ${textPrimary}`}>Live Signals</span>
+                   <Zap size={14} className="text-luminous-emerald" />
+                   <span className={`text-[10px] font-mono font-black uppercase tracking-widest ${textPrimary}`}>Real-time Flow</span>
                 </div>
              </div>
              <div className="h-32 relative overflow-hidden group/ticker">
@@ -125,7 +127,7 @@ export default function DashboardPreview({ className = "", dark = false }: { cla
                     repeat: Infinity, 
                     ease: "linear",
                   }}
-                  className="p-3 space-y-4 group-hover/ticker:[animation-play-state:paused]"
+                  className="p-4 space-y-4 group-hover/ticker:[animation-play-state:paused]"
                 >
                    {[
                      "Intent Detection", "Hesitation Seen", "Focus Switch", "App Transition",
@@ -135,11 +137,11 @@ export default function DashboardPreview({ className = "", dark = false }: { cla
                    ].map((signal, i) => (
                      <div key={i} className="flex items-center justify-between">
                         <span className={`text-[11px] font-bold ${textPrimary}`}>{signal}</span>
-                        <span className={`text-[9px] font-mono ${textMuted}`}>{(i % 8) + 1}ms</span>
+                        <span className={`text-[9px] font-mono text-warm-gold/60 tracking-wider`}>{(i % 8) + 1}ms</span>
                      </div>
                    ))}
                 </motion.div>
-                <div className={`absolute inset-0 pointer-events-none ${dark ? 'bg-gradient-to-b from-brand-slate via-transparent to-brand-slate' : 'bg-gradient-to-b from-white via-transparent to-white'} opacity-60`} />
+                <div className={`absolute inset-0 pointer-events-none bg-gradient-to-b from-midnight-navy via-transparent to-midnight-navy opacity-60`} />
              </div>
           </motion.div>
 
@@ -147,34 +149,36 @@ export default function DashboardPreview({ className = "", dark = false }: { cla
           <motion.div 
             variants={floatingVariants(1)}
             animate="animate"
-            className="absolute -right-16 -top-10 hidden xl:block z-40 w-72 bg-white border border-brand-violet/20 rounded-[1.5rem] shadow-premium p-6 backdrop-blur-md"
+            className="absolute -right-16 -top-10 hidden xl:block z-40 w-72 glass-premium rounded-[2rem] p-7 shadow-2xl"
           >
-            <div className="flex items-center justify-between mb-6">
-               <h4 className="text-[11px] font-mono font-black text-brand-navy uppercase tracking-widest">Share Board</h4>
-               <Button variant="ghost" size="icon" className="h-6 w-6 rounded-full"><MoreVertical size={14} /></Button>
+            <div className="flex items-center justify-between mb-8">
+               <h4 className="text-[11px] font-mono font-black text-white uppercase tracking-[0.3em]">Collaborators</h4>
+               <Button variant="ghost" size="icon" className="h-6 w-6 rounded-full hover:bg-white/5 text-white/40"><MoreVertical size={14} /></Button>
             </div>
             
-            <div className="space-y-5">
-               <div className="space-y-3">
+            <div className="space-y-6">
+               <div className="space-y-4">
                   {[
-                    { name: 'Admin', role: 'Owner', color: '#270F59' },
-                    { name: 'Product', role: 'View', color: '#7B6CD9' }
+                    { name: 'Admin', role: 'Owner', color: '#10B981' },
+                    { name: 'Product', role: 'View', color: '#F59E0B' }
                   ].map((p, i) => (
-                    <div key={i} className="flex items-center gap-3">
-                       <div className="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold text-white" style={{ background: p.color }}>{p.name[0]}</div>
+                    <div key={i} className="flex items-center gap-4">
+                       <div className="w-9 h-9 rounded-full flex items-center justify-center text-[10px] font-black text-midnight-navy" style={{ background: p.color }}>{p.name[0]}</div>
                        <div className="flex-1 min-w-0">
-                          <p className="text-[11px] font-bold text-brand-navy truncate leading-none mb-1">{p.name} Team</p>
-                          <p className="text-[9px] text-brand-slate/60 truncate leading-none">Shared Access</p>
+                          <p className="text-[12px] font-bold text-white truncate leading-none mb-1.5">{p.name} Team</p>
+                          <p className="text-[10px] text-soft-slate truncate leading-none">Access Granted</p>
                        </div>
-                       <span className="text-[9px] font-mono font-bold text-brand-slate/40 uppercase">{p.role}</span>
+                       <span className="text-[9px] font-mono font-black text-white/30 uppercase tracking-widest">{p.role}</span>
                     </div>
                   ))}
                </div>
                
-               <div className="pt-4 border-t border-light-border flex items-center justify-between">
-                  <Button variant="ghost" className="h-7 text-[10px] font-mono font-bold text-brand-violet p-0 hover:bg-transparent"><Share2 size={12} className="mr-1.5" /> Copy Link</Button>
+               <div className="pt-6 border-t border-white/5 flex items-center justify-between">
+                  <Button variant="ghost" className="h-8 text-[11px] font-mono font-black text-luminous-emerald p-0 hover:bg-transparent uppercase tracking-widest">
+                    <Share2 size={12} className="mr-2" /> Share
+                  </Button>
                   <div className="flex -space-x-2">
-                    {[1,2,3].map(i => <div key={i} className="w-6 h-6 rounded-full border-2 border-white bg-brand-slate/10" />)}
+                    {[1,2,3].map(i => <div key={i} className="w-7 h-7 rounded-full border-2 border-midnight-navy bg-white/10" />)}
                   </div>
                </div>
             </div>
@@ -184,17 +188,18 @@ export default function DashboardPreview({ className = "", dark = false }: { cla
           <motion.div 
             variants={floatingVariants(2.5)}
             animate="animate"
-            className="absolute -right-20 bottom-10 hidden xl:block z-40 w-64 bg-brand-navy border border-brand-violet/30 rounded-[1.5rem] shadow-brand-glow2 p-6"
+            className="absolute -right-20 bottom-10 hidden xl:block z-40 w-64 glass-premium rounded-[2rem] p-7 border-luminous-emerald/30"
           >
-            <div className="flex items-center gap-2 mb-4">
-               <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-               <span className="text-[10px] font-mono font-black text-white/70 uppercase tracking-widest">AI Insights</span>
+            <div className="flex items-center gap-2 mb-5">
+               <div className="w-2 h-2 bg-luminous-emerald rounded-full animate-pulse" />
+               <span className="text-[10px] font-mono font-black text-luminous-emerald uppercase tracking-[0.2em]">AI Intelligence</span>
             </div>
-            <p className="text-[12px] font-body text-white/50 leading-relaxed mb-6">
-              "Detected a 15% drop in focus during the checkout transition. Suggesting flow optimization."
+            <p className="text-[13px] font-body text-white/60 leading-relaxed mb-8">
+              "Anomalous drop detected in checkout conversion for FinTech vertical. Investigating latency."
             </p>
-            <Button className="w-full h-10 bg-brand-violet hover:bg-brand-purple text-white font-mono font-black text-[11px] uppercase tracking-widest rounded-xl transition-all">
-               View Analysis
+            <Button className="group relative w-full h-12 bg-luminous-emerald hover:bg-emerald-400 text-midnight-navy font-display font-black text-[12px] uppercase tracking-widest rounded-xl transition-all overflow-hidden">
+               <span className="relative z-10">Run Analysis</span>
+               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-warm-gold/40 to-transparent -translate-x-full group-hover:animate-shimmer" />
             </Button>
           </motion.div>
           
@@ -204,16 +209,18 @@ export default function DashboardPreview({ className = "", dark = false }: { cla
             whileInView="show"
             viewport={{ once: true, amount: 0.1 }}
             variants={fadeInScale}
-            className={`w-full border rounded-[2.5rem] overflow-hidden shadow-hero-ui flex flex-col md:flex-row min-h-[600px] lg:min-h-[700px] relative ${dark ? 'bg-[#223344] border-brand-violet/20' : 'bg-white border-brand-violet/10'}`}
+            className={`w-full border rounded-[3rem] overflow-hidden shadow-hero-ui flex flex-col md:flex-row min-h-[600px] lg:min-h-[750px] relative ${dark ? 'glass-premium border-white/5' : 'bg-white border-light-border'}`}
           >
             {/* Sidebar */}
-            <aside className="hidden md:flex flex-col w-56 bg-brand-navy p-6 shrink-0 border-r border-brand-violet/10">
-               <div className="flex items-center gap-2.5 mb-10">
-                  <div className="w-8 h-8 bg-brand-violet rounded-lg flex items-center justify-center text-white"><Terminal size={16} /></div>
-                  <span className="font-display font-black text-sm text-white uppercase tracking-wider">Cognera</span>
+            <aside className="hidden md:flex flex-col w-64 bg-midnight-navy p-8 shrink-0 border-r border-white/5">
+               <div className="flex items-center gap-3 mb-12">
+                  <div className="w-10 h-10 bg-gradient-to-br from-luminous-emerald to-emerald-800 rounded-xl flex items-center justify-center text-midnight-navy shadow-lg shadow-luminous-emerald/20">
+                    <Terminal size={18} strokeWidth={3} />
+                  </div>
+                  <span className="font-display font-black text-lg text-white uppercase tracking-tighter">Cognera</span>
                </div>
                
-               <nav className="space-y-1 mb-8">
+               <nav className="space-y-2 mb-10">
                   {[
                     { label: 'Dashboard', icon: LayoutDashboard, active: true },
                     { label: 'Metric Tree', icon: GitBranch },
@@ -224,83 +231,83 @@ export default function DashboardPreview({ className = "", dark = false }: { cla
                   ].map((item, idx) => (
                     <div 
                       key={idx} 
-                      className={`flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer transition-all ${item.active ? 'bg-brand-violet/20 text-brand-violet' : 'text-white/40 hover:text-white/70 hover:bg-white/5'}`}
+                      className={`flex items-center gap-4 px-4 py-3 rounded-2xl cursor-pointer transition-all ${item.active ? 'bg-luminous-emerald text-midnight-navy shadow-lg shadow-luminous-emerald/10' : 'text-soft-slate hover:text-white hover:bg-white/5'}`}
                     >
-                      <item.icon size={16} className={item.active ? 'text-brand-violet' : ''} />
-                      <span className="text-[12px] font-mono font-bold tracking-tight">{item.label}</span>
+                      <item.icon size={18} strokeWidth={item.active ? 3 : 2} />
+                      <span className="text-[13px] font-mono font-black uppercase tracking-widest">{item.label}</span>
                     </div>
                   ))}
                </nav>
 
-               <div className="mt-auto space-y-4">
-                  <div className="p-4 bg-brand-violet/10 rounded-2xl border border-brand-violet/20">
-                    <p className="text-[10px] font-mono font-black text-brand-violet uppercase mb-2">Usage</p>
-                    <div className="h-1 bg-brand-violet/20 rounded-full mb-2">
-                       <div className="h-full bg-brand-violet rounded-full w-2/3" />
+               <div className="mt-auto">
+                  <div className="p-5 bg-white/5 rounded-[1.5rem] border border-white/5">
+                    <p className="text-[10px] font-mono font-black text-luminous-emerald uppercase tracking-widest mb-3">API Limit</p>
+                    <div className="h-1.5 bg-white/5 rounded-full mb-3">
+                       <div className="h-full bg-luminous-emerald rounded-full w-4/5 shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
                     </div>
-                    <p className="text-[9px] font-mono text-white/40">82% of limits used</p>
+                    <p className="text-[10px] font-mono text-soft-slate font-bold">82% Processed</p>
                   </div>
                </div>
             </aside>
 
             {/* Main Area */}
-            <main className={`flex-1 flex flex-col min-w-0 ${dark ? 'bg-brand-slate/20' : 'bg-light-bg'}`}>
-               <header className={`h-16 flex items-center justify-between px-8 border-b shrink-0 ${headerBg}`}>
-                  <div className="flex items-center gap-2">
-                     <Target size={14} className="text-brand-pink" />
-                     <span className={`text-[12px] font-mono font-black uppercase tracking-widest ${textPrimary}`}>Active Retention Board</span>
+            <main className={`flex-1 flex flex-col min-w-0 ${dark ? 'bg-white/[0.02]' : 'bg-iridescent-pearl'}`}>
+               <header className={`h-20 flex items-center justify-between px-10 border-b shrink-0 ${headerBg}`}>
+                  <div className="flex items-center gap-3">
+                     <Target size={16} className="text-warm-gold" />
+                     <span className={`text-[13px] font-mono font-black uppercase tracking-[0.2em] ${textPrimary}`}>Active Signal Board</span>
                   </div>
-                  <div className="flex items-center gap-4">
-                    <div className="relative">
-                      <Search size={14} className={`absolute left-3 top-1/2 -translate-y-1/2 ${textMuted}`} />
-                      <input className={`border rounded-lg h-9 w-40 pl-9 text-[11px] outline-none focus:border-brand-violet/50 ${inputBg}`} placeholder="Filter..." />
+                  <div className="flex items-center gap-5">
+                    <div className="relative group">
+                      <Search size={14} className={`absolute left-3 top-1/2 -translate-y-1/2 ${textMuted} transition-colors group-hover:text-luminous-emerald`} />
+                      <input className={`border rounded-xl h-10 w-48 pl-10 text-[11px] font-mono outline-none focus:border-luminous-emerald/50 transition-all ${inputBg}`} placeholder="Search Signal..." />
                     </div>
-                    <Button size="sm" className="bg-brand-navy h-9 px-4 rounded-lg font-mono text-[11px] font-black uppercase tracking-widest text-white">Deploy</Button>
+                    <Button size="sm" className="bg-luminous-emerald hover:bg-emerald-400 h-10 px-6 rounded-xl font-mono text-[11px] font-black uppercase tracking-widest text-midnight-navy shadow-lg shadow-luminous-emerald/20 transition-all hover:scale-105 active:scale-95">Deploy</Button>
                   </div>
                </header>
                
-               <div className="p-8 space-y-6 overflow-hidden flex-1">
+               <div className="p-10 space-y-8 overflow-hidden flex-1">
                   {/* Stats Row */}
-                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
                     {[
-                      { label: 'Focus Score', val: '92.4', delta: '+2.1%', color: 'text-brand-violet' },
-                      { label: 'Retention', val: '48%', delta: '-0.5%', color: 'text-brand-pink' },
-                      { label: 'App Switches', val: '12', delta: '-15%', color: 'text-emerald-500' },
-                      { label: 'Avg Latency', val: '1.4ms', delta: 'stable', color: 'text-brand-blue' },
+                      { label: 'Focus Score', val: '92.4', delta: '+2.1%', color: 'text-luminous-emerald' },
+                      { label: 'Retention', val: '48%', delta: '-0.5%', color: 'text-warm-gold' },
+                      { label: 'App Switches', val: '12', delta: '-15%', color: 'text-emerald-400' },
+                      { label: 'Avg Latency', val: '1.4ms', delta: 'stable', color: 'text-white' },
                     ].map((s, i) => (
-                      <div key={i} className={`${cardBg} p-5 rounded-2xl border transition-all duration-300`}>
-                        <p className={`text-[9px] font-mono font-black uppercase tracking-widest mb-2 ${textMuted}`}>{s.label}</p>
+                      <div key={i} className={`${cardBg} p-6 rounded-[1.5rem] border border-white/5 transition-all duration-300 hover:scale-[1.02] hover:border-luminous-emerald/20 cursor-default`}>
+                        <p className={`text-[10px] font-mono font-black uppercase tracking-wider mb-3 ${textMuted}`}>{s.label}</p>
                         <div className="flex items-end justify-between">
-                          <p className={`text-2xl font-display font-bold ${textPrimary}`}>{s.val}</p>
-                          <span className={`text-[10px] font-mono font-bold ${s.delta.includes('+') ? 'text-emerald-500' : 'text-brand-slate/60'}`}>{s.delta}</span>
+                          <p className={`text-3xl font-display font-black ${textPrimary}`}>{s.val}</p>
+                          <span className={`text-[10px] font-mono font-black ${s.delta.includes('+') ? 'text-luminous-emerald' : 'text-soft-slate/60'}`}>{s.delta}</span>
                         </div>
                       </div>
                     ))}
                   </div>
 
                   {/* Main Charts */}
-                  <div className="grid lg:grid-cols-2 gap-6 h-[280px]">
-                     <div className={`${cardBg} border rounded-[2rem] p-6 flex flex-col transition-all duration-300`}>
-                        <div className="flex justify-between items-start mb-6">
+                  <div className="grid lg:grid-cols-2 gap-8 h-[300px]">
+                     <div className={`${cardBg} border-white/5 rounded-[2.5rem] p-8 flex flex-col transition-all duration-300 hover:border-luminous-emerald/10`}>
+                        <div className="flex justify-between items-start mb-8">
                            <div>
-                              <h4 className={`text-[12px] font-mono font-black uppercase tracking-widest mb-1 ${textPrimary}`}>Behavioral Volume</h4>
-                              <p className={`text-[10px] ${textMuted}`}>Real-time signal stream</p>
+                              <h4 className={`text-[13px] font-mono font-black uppercase tracking-widest mb-1.5 ${textPrimary}`}>Behavioral Density</h4>
+                              <p className={`text-[11px] font-body opacity-40 ${textMuted}`}>Global signal telemetry</p>
                            </div>
                            <div className="flex gap-2">
-                             <div className="w-2 h-2 rounded-full bg-brand-violet" />
-                             <div className="w-2 h-2 rounded-full bg-brand-blue/30" />
+                             <div className="w-2 h-2 rounded-full bg-luminous-emerald shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+                             <div className="w-2 h-2 rounded-full bg-white/10" />
                            </div>
                         </div>
-                        <div className="flex-1 flex items-end gap-1.5 px-2">
+                        <div className="flex-1 flex items-end gap-2 px-2">
                            {[40, 65, 45, 80, 50, 70, 90, 60, 40, 55, 75, 45, 60, 85].map((h, i) => (
                              <motion.div 
                                 key={i}
                                 initial={{ height: 0 }}
                                 whileInView={{ height: `${h}%` }}
                                 transition={{ delay: i * 0.05, duration: 0.8 }}
-                                className="flex-1 bg-brand-violet/20 rounded-t-lg relative group cursor-pointer hover:bg-brand-violet/40 transition-colors"
+                                className="flex-1 bg-gradient-to-t from-luminous-emerald/40 to-luminous-emerald bg-opacity-20 rounded-t-xl relative group cursor-pointer hover:from-warm-gold hover:to-gold-400 transition-all"
                              >
-                                <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-brand-navy text-white text-[8px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                                <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-white text-midnight-navy text-[10px] font-black px-2 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-all transform group-hover:-translate-y-1 shadow-xl">
                                   {h}k
                                 </div>
                              </motion.div>
@@ -308,31 +315,31 @@ export default function DashboardPreview({ className = "", dark = false }: { cla
                         </div>
                      </div>
                      
-                     <div className={`${cardBg} border rounded-[2rem] p-6 flex flex-col transition-all duration-300`}>
-                        <div className="flex justify-between items-start mb-6">
+                     <div className={`${cardBg} border-white/5 rounded-[2.5rem] p-8 flex flex-col transition-all duration-300 hover:border-warm-gold/10`}>
+                        <div className="flex justify-between items-start mb-8">
                            <div>
-                              <h4 className={`text-[12px] font-mono font-black uppercase tracking-widest mb-1 ${textPrimary}`}>Category Insights</h4>
-                              <p className={`text-[10px] ${textMuted}`}>Engagement by vertical</p>
+                              <h4 className={`text-[13px] font-mono font-black uppercase tracking-widest mb-1.5 ${textPrimary}`}>Metric Cluster</h4>
+                              <p className={`text-[11px] font-body opacity-40 ${textMuted}`}>Performance distribution</p>
                            </div>
-                           <PieChart size={14} className="text-brand-pink" />
+                           <PieChart size={16} className="text-warm-gold" />
                         </div>
-                        <div className="flex-1 flex flex-col justify-center gap-4">
+                        <div className="flex-1 flex flex-col justify-center gap-5">
                            {[
-                             { label: 'FinTech', val: 65, color: '#270F59' },
-                             { label: 'Gaming', val: 45, color: '#7B6CD9' },
-                             { label: 'Ecommerce', val: 30, color: '#D288F2' },
+                             { label: 'Enterprise', val: 65, color: '#10B981' },
+                             { label: 'Institutional', val: 45, color: '#F59E0B' },
+                             { label: 'Startup', val: 30, color: '#F8FAFB' },
                            ].map((c, i) => (
-                             <div key={i} className="space-y-1.5">
-                                <div className="flex justify-between items-center text-[10px] font-mono font-bold">
+                             <div key={i} className="space-y-2">
+                                <div className="flex justify-between items-center text-[11px] font-mono font-black uppercase tracking-widest">
                                   <span className={textPrimary}>{c.label}</span>
-                                  <span className={textMuted}>{c.val}%</span>
+                                  <span className="text-white/40">{c.val}%</span>
                                 </div>
-                                <div className={`h-1.5 rounded-full overflow-hidden ${dark ? 'bg-white/10' : 'bg-light-bg'}`}>
+                                <div className={`h-2 rounded-full overflow-hidden bg-white/5`}>
                                    <motion.div 
                                       initial={{ width: 0 }}
                                       whileInView={{ width: `${c.val}%` }}
                                       transition={{ duration: 1, delay: i * 0.2 }}
-                                      className="h-full rounded-full" 
+                                      className="h-full rounded-full shadow-[0_0_8px_rgba(255,255,255,0.1)]" 
                                       style={{ background: c.color }} 
                                    />
                                 </div>
@@ -343,9 +350,12 @@ export default function DashboardPreview({ className = "", dark = false }: { cla
                   </div>
 
                   {/* Actions Row */}
-                  <div className="flex items-center gap-4 pt-4">
-                    <Button variant="outline" className="flex-1 h-12 rounded-xl border-brand-violet/20 font-mono text-[11px] font-black uppercase tracking-widest hover:bg-white/5 transition-all text-brand-pink">Extract SDK Logs</Button>
-                    <Button className="flex-1 h-12 rounded-xl bg-gradient-to-r from-brand-violet to-brand-electric hover:shadow-brand-glow text-white font-mono font-black text-[11px] uppercase tracking-widest transition-all">Generate PDF Report</Button>
+                  <div className="flex items-center gap-6 pt-6">
+                    <Button variant="outline" className="flex-1 h-16 rounded-[1.5rem] border-white/10 font-mono text-[11px] font-black uppercase tracking-widest hover:bg-white/5 transition-all text-warm-gold hover:text-white">Export Audit Logs</Button>
+                    <Button className="group relative flex-1 h-16 rounded-[1.5rem] bg-gradient-to-r from-luminous-emerald to-emerald-600 text-midnight-navy font-display font-black text-[12px] uppercase tracking-widest transition-all hover:scale-[1.02] active:scale-95 overflow-hidden shadow-xl shadow-luminous-emerald/10">
+                       <span className="relative z-10">Generate Dossier</span>
+                       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-warm-gold/40 to-transparent -translate-x-full group-hover:animate-shimmer" />
+                    </Button>
                   </div>
                </div>
             </main>
@@ -355,3 +365,4 @@ export default function DashboardPreview({ className = "", dark = false }: { cla
   </section>
   )
 }
+
