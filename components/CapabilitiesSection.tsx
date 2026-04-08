@@ -84,7 +84,10 @@ export default function CapabilitiesSection({ className = "" }: { className?: st
 
   return (
     <section 
-      className={`py-32 md:py-48 px-6 overflow-hidden relative bg-midnight-navy ${className}`}
+      className={`py-20 md:py-24 px-6 overflow-hidden relative ${className}`}
+      style={{
+        background: 'linear-gradient(135deg, #041420 0%, #051B2C 50%, #041420 100%)',
+      }}
     >
       {/* Immersive Background */}
       <div className="absolute inset-0 dark-grid opacity-10 pointer-events-none" />
@@ -92,15 +95,15 @@ export default function CapabilitiesSection({ className = "" }: { className?: st
 
       <div className="max-w-[1320px] mx-auto relative z-10">
         
-        <div className="text-center mb-24 lg:mb-32">
+        <div className="text-center mb-12">
           <span className="inline-flex items-center gap-2 text-[11px] font-mono font-black uppercase tracking-[0.3em] px-5 py-2.5 rounded-full border mb-8 bg-luminous-emerald/10 border-luminous-emerald/20 text-luminous-emerald shadow-2xl">
             Core Engine
           </span>
-          <h2 className="text-4xl md:text-7xl font-display font-black text-white tracking-tighter mb-8 leading-[1]">
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-white tracking-tight mb-4 leading-tight">
             Unified Behavioral <br />
             <span className="text-gradient-brand">Intelligence Core</span>
           </h2>
-          <p className="text-soft-slate font-body text-xl max-w-2xl mx-auto leading-relaxed opacity-60">
+          <p className="text-white/40 font-body text-sm max-w-xl mx-auto leading-relaxed">
             Six integrated analytics dimensions for understanding attention, 
             engagement, and intent — with privacy built into the DNA.
           </p>
@@ -130,8 +133,8 @@ export default function CapabilitiesSection({ className = "" }: { className?: st
                   />
                 )}
                 
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-500 ${activeIdx === i ? 'bg-luminous-emerald text-midnight-navy shadow-[0_0_30px_rgba(16,185,129,0.3)]' : 'bg-white/5 text-white/30'}`}>
-                   <feature.icon size={22} strokeWidth={2.5} />
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-500 ${activeIdx === i ? 'bg-[#7B6CD9] text-white shadow-[0_0_20px_rgba(123,108,217,0.4)]' : 'bg-white/5 text-white/30'}`}>
+                   <feature.icon size={18} strokeWidth={2} />
                 </div>
                 <span className={`font-display font-black text-sm tracking-tighter uppercase transition-colors ${activeIdx === i ? 'text-white' : 'text-white/40'}`}>
                   {feature.title}
@@ -149,16 +152,16 @@ export default function CapabilitiesSection({ className = "" }: { className?: st
                    animate={{ opacity: 1, y: 0 }}
                    exit={{ opacity: 0, y: -30 }}
                    transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
-                   className="glass-premium border-white/5 rounded-[4rem] p-10 md:p-20 shadow-2xl relative overflow-hidden group"
+                   className="glass-premium border-white/5 rounded-2xl p-6 md:p-8 shadow-2xl relative overflow-hidden group"
                 >
                   <div className="absolute inset-0 noise-overlay opacity-[0.02] pointer-events-none" />
                   
-                  <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-10 mb-16 pb-12 border-b border-white/5">
+                  <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8 pb-8 border-b border-white/5">
                     <div className="flex items-center gap-6">
-                      <div className="w-20 h-20 bg-gradient-to-br from-luminous-emerald to-emerald-900 rounded-[2rem] text-white flex items-center justify-center shadow-2xl">
-                         {React.createElement(capabilities[activeIdx].icon, { size: 36, strokeWidth: 2.5 })}
+                       <div className="w-12 h-12 bg-gradient-to-br from-[#7B6CD9] to-[#270F59] rounded-2xl text-white flex items-center justify-center shadow-xl">
+                          {React.createElement(capabilities[activeIdx].icon, { size: 22, strokeWidth: 2 })}
                       </div>
-                      <h3 className="text-3xl md:text-5xl font-display font-black text-white tracking-tighter leading-tight text-left">
+                       <h3 className="text-xl md:text-2xl font-display font-semibold text-white tracking-tight leading-tight text-left">
                         {capabilities[activeIdx].title}
                       </h3>
                     </div>
@@ -169,7 +172,7 @@ export default function CapabilitiesSection({ className = "" }: { className?: st
 
                   <div className="grid lg:grid-cols-[0.45fr_0.55fr] gap-16 lg:gap-24 items-center">
                     <div className="space-y-12 text-left">
-                      <p className="text-soft-slate text-xl leading-relaxed font-body opacity-80">
+                       <p className="text-white/50 text-sm leading-relaxed font-body">
                         {capabilities[activeIdx].description}
                       </p>
                       

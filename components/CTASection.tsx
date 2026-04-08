@@ -14,7 +14,7 @@ const stats = [
 export default function CTASection() {
   return (
     <section
-      className="py-32 md:py-48 px-6 relative overflow-hidden bg-midnight-navy"
+      className="py-20 md:py-24 px-6 relative overflow-hidden bg-midnight-navy"
     >
       {/* Liquid Metal Glows */}
       <div
@@ -51,7 +51,7 @@ export default function CTASection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="font-display font-black text-5xl md:text-7xl lg:text-8xl text-white leading-[1] tracking-tighter mb-10"
+          className="font-display font-bold text-3xl md:text-4xl lg:text-4xl text-white leading-tight tracking-tight mb-8"
         >
           Ready to See <br className="hidden md:block" />
           the <span className="text-gradient-brand">Invisible?</span>
@@ -62,7 +62,7 @@ export default function CTASection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.2, duration: 0.8 }}
-          className="text-soft-slate text-xl md:text-2xl leading-relaxed max-w-3xl mx-auto mb-16 opacity-80"
+          className="text-soft-slate text-base leading-relaxed max-w-2xl mx-auto mb-10 opacity-70"
         >
           Join the world's most sophisticated product teams. Experience behavioral intelligence that respects identity while delivering uncompromising resolution.
         </motion.p>
@@ -73,7 +73,7 @@ export default function CTASection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.4 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-24"
+          className="flex flex-col sm:flex-row items-center justify-center gap-5 mb-12"
         >
           <Link
             href="/login"
@@ -102,9 +102,9 @@ export default function CTASection() {
           {stats.map((s) => (
             <div
               key={s.label}
-              className="flex flex-col items-center gap-2 rounded-[2rem] px-8 py-8 glass-premium border-white/5"
+              className="flex flex-col items-center gap-2 rounded-2xl px-6 py-6 glass-premium border-white/5"
             >
-              <span className="font-display font-black text-4xl text-white tracking-tighter">{s.num}</span>
+              <span className="font-display font-black text-2xl md:text-3xl text-white tracking-tighter">{s.num}</span>
               <span className="text-soft-slate text-[10px] uppercase tracking-[0.2em] font-mono font-bold opacity-60">{s.label}</span>
             </div>
           ))}

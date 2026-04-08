@@ -34,7 +34,7 @@ export default function HeroSection() {
     <section
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="relative min-h-[80vh] flex flex-col items-center justify-center overflow-hidden bg-midnight-navy pt-28 pb-12"
+      className="relative min-h-[100vh] flex flex-col items-center justify-center overflow-hidden bg-midnight-navy pt-20 pb-12"
     >
       {/* ─── LUXURY ASSETS BACKGROUND ─── */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
@@ -101,7 +101,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="font-display font-black text-6xl md:text-8xl lg:text-[110px] leading-[0.9] tracking-tighter mb-10 text-white"
+            className="font-display font-black text-5xl md:text-6xl leading-[1.05] tracking-tight mb-8 text-white"
           >
             Behavioral <br /> 
             <span className="text-gradient-holographic">Clarity.</span>
@@ -112,7 +112,7 @@ export default function HeroSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.7 }}
             transition={{ delay: 0.4 }}
-            className="text-iridescent-pearl text-xl md:text-2xl font-body font-medium leading-relaxed max-w-2xl mb-10"
+            className="text-iridescent-pearl text-base md:text-lg font-body font-normal leading-relaxed max-w-md mb-10 text-white/50"
           >
             Sophisticated, privacy-first intelligence for the modern enterprise. 
             Understand intent without compromising identity.
@@ -148,14 +148,14 @@ export default function HeroSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1 }}
-            className="w-full grid grid-cols-2 md:grid-cols-4 gap-12 border-t border-white/5 pt-10"
+            className="w-full grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/5 pt-8"
           >
             {stats.map((s, i) => (
               <div key={i} className="flex flex-col items-center gap-2 group cursor-default">
-                <span className="text-3xl font-display font-black text-white group-hover:text-warm-gold transition-colors duration-500 tracking-tight">
+                <span className="text-2xl md:text-3xl font-display font-black font-mono text-white group-hover:text-warm-gold transition-colors duration-500 tracking-tight">
                   {s.num}
                 </span>
-                <span className="text-[10px] font-mono font-black text-soft-slate uppercase tracking-[0.2em]">
+                <span className="text-xs font-mono font-normal text-soft-slate uppercase tracking-widest">
                   {s.label}
                 </span>
               </div>

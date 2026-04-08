@@ -20,7 +20,7 @@ export default function IndustriesSection({ className = '' }: { className?: stri
 
   return (
     <section
-      className={`py-24 md:py-40 px-6 relative overflow-hidden bg-midnight-navy ${className}`}
+      className={`py-20 md:py-24 px-6 relative overflow-hidden bg-midnight-navy ${className}`}
     >
       {/* Liquid Metal Accents */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-luminous-emerald/5 blur-[120px] rounded-full pointer-events-none" />
@@ -32,7 +32,7 @@ export default function IndustriesSection({ className = '' }: { className?: stri
           <div className="inline-flex items-center gap-2 text-[11px] font-mono font-black uppercase tracking-[0.3em] px-5 py-2.5 rounded-full border mb-8 bg-luminous-emerald/10 border-luminous-emerald/20 text-luminous-emerald">
             Industry Standards
           </div>
-          <h2 className="font-display font-black text-4xl md:text-6xl text-white tracking-tighter leading-tight">
+          <h2 className="font-display font-bold text-3xl md:text-4xl text-white tracking-tight leading-tight mb-6">
             Engineered for <br />
             <span className="text-gradient-brand">Critical Organizations</span>
           </h2>
@@ -64,7 +64,7 @@ export default function IndustriesSection({ className = '' }: { className?: stri
             animate={{ opacity: 1, y: 0,  scale: 1    }}
             exit={{ opacity: 0, y: -20, scale: 0.98 }}
             transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
-            className="rounded-[3rem] p-10 md:p-20 glass-premium border-white/5 relative overflow-hidden shadow-2xl"
+            className="rounded-2xl p-6 md:p-8 glass-premium border-white/5 relative overflow-hidden shadow-2xl"
           >
             {/* Top accent line */}
             <div className="absolute top-0 left-0 right-0 h-1 pointer-events-none opacity-50" style={{ background: current.accent }} />
@@ -85,10 +85,10 @@ export default function IndustriesSection({ className = '' }: { className?: stri
                     {current.name} Solutions
                   </span>
                 </div>
-                <h3 className="font-display font-black text-3xl md:text-5xl text-white mb-8 leading-[1.1] tracking-tighter">
+                 <h3 className="font-display font-semibold text-xl md:text-2xl text-white mb-6 leading-tight tracking-tight">
                   {current.title}
-                </h3>
-                <p className="text-soft-slate text-lg md:text-xl leading-relaxed opacity-60 font-body">{current.description}</p>
+                 </h3>
+                 <p className="text-white/50 text-sm leading-relaxed opacity-60 font-body">{current.description}</p>
               </div>
 
               <div className="lg:col-span-5 flex flex-col gap-10">
@@ -102,7 +102,7 @@ export default function IndustriesSection({ className = '' }: { className?: stri
                   >
                     <span className="text-[11px] font-mono font-black uppercase tracking-[0.3em] text-white/30 group-hover:text-warm-gold transition-colors">{m.label}</span>
                     <div
-                      className="text-5xl md:text-6xl font-display font-black mt-3 transition-transform group-hover:scale-105 origin-left"
+                      className="text-2xl md:text-3xl font-display font-black mt-2 transition-transform group-hover:scale-105 origin-left"
                       style={{
                         background: current.id === 'edtech' || current.id === 'healthcare' ? 'linear-gradient(135deg, #F59E0B, #B45309)' : 'linear-gradient(135deg, #10B981, #064E3B)',
                         WebkitBackgroundClip: 'text',

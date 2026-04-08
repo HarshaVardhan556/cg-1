@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { Menu, X, ArrowRight } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const navLinks = [
@@ -14,19 +14,11 @@ const navLinks = [
 
 function Logo() {
   return (
-    <div className="relative w-12 h-12 flex items-center justify-center shrink-0 group">
-      <motion.div 
-        initial={{ rotate: 0 }}
-        whileHover={{ rotate: 360 }}
-        transition={{ duration: 12, ease: "linear", repeat: Infinity }}
-        className="absolute inset-0 bg-gradient-to-tr from-luminous-emerald/20 to-warm-gold/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity"
-      />
-      <img 
-        src="/images/cognera-logo-v2.png" 
-        alt="Cognera Logo" 
-        className="relative z-10 w-full h-full object-contain drop-shadow-2xl transition-transform duration-500 group-hover:scale-110" 
-      />
-    </div>
+    <img 
+      src="/logo.png" 
+      alt="Cognera Logo" 
+      className="w-10 h-10 object-contain"
+    />
   )
 }
 
@@ -44,77 +36,82 @@ export default function Navbar() {
     <>
       <nav
         role="navigation"
-        className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-700 px-6 py-6`}
+        className="fixed top-0 left-0 right-0 z-[100] transition-all duration-500 h-16"
+        style={{
+          borderTop: '1px solid rgba(123,108,217,0.15)',
+          borderBottom: scrolled
+            ? '1px solid rgba(123,108,217,0.3)'
+            : '1px solid rgba(123,108,217,0.25)',
+          background: scrolled
+            ? 'rgba(1, 13, 38, 0.92)'
+            : 'rgba(1, 13, 38, 0.6)',
+          backdropFilter: scrolled ? 'blur(20px)' : 'blur(12px)',
+          WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'blur(12px)',
+          boxShadow: scrolled ? '0 4px 24px rgba(0,0,0,0.3)' : 'none',
+        }}
       >
-        <div 
-          className={`max-w-6xl mx-auto px-8 py-4 flex items-center justify-between transition-all duration-700 rounded-[2rem] border shadow-[0_20px_50px_rgba(0,0,0,0.3)] backdrop-blur-3xl overflow-hidden ${
-            scrolled 
-              ? 'bg-midnight-navy/80 border-luminous-emerald/20 scale-[0.98] py-3' 
-              : 'bg-midnight-navy/40 border-white/10'
-          }`}
-        >
-          {/* Animated Background Pulse */}
-          <div className="absolute inset-0 bg-gradient-to-r from-luminous-emerald/5 via-transparent to-warm-gold/5 pointer-events-none" />
-          
-          {/* Accent Line (Gold) */}
-          <AnimatePresence>
-            {scrolled && (
-              <motion.div 
-                initial={{ scaleX: 0, opacity: 0 }}
-                animate={{ scaleX: 1, opacity: 1 }}
-                exit={{ scaleX: 0, opacity: 0 }}
-                className="absolute bottom-0 left-1/4 right-1/4 h-[2px] bg-gradient-to-r from-transparent via-luminous-emerald/40 to-transparent"
-              />
-            )}
-          </AnimatePresence>
+        <div className="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
 
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-5 shrink-0 group relative z-10">
+          <Link href="/" className="flex items-center gap-3 shrink-0 group">
             <Logo />
-            <span className="font-display font-black text-3xl text-white tracking-tighter group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-luminous-emerald group-hover:to-warm-gold transition-all duration-500">
+            <span className="text-white font-bold text-lg tracking-tight group-hover:text-white/90 transition-colors">
               Cognera
             </span>
           </Link>
 
           {/* Center Nav Links (Desktop) */}
-          <div className="hidden lg:flex items-center gap-12 relative z-10">
+          <div className="hidden lg:flex items-center gap-10">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
-                className="relative text-white/50 hover:text-white text-[11px] font-mono font-black uppercase tracking-[0.2em] transition-all duration-300 group"
+                className="relative text-white/70 hover:text-white text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all duration-300 group after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#7B6CD9] after:transition-all hover:after:w-full"
               >
                 {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-gradient-to-r from-luminous-emerald to-warm-gold transition-all duration-300 group-hover:w-full" />
               </Link>
             ))}
           </div>
 
           {/* Right Side */}
-          <div className="hidden lg:flex items-center gap-8 relative z-10">
+          <div className="hidden lg:flex items-center gap-6">
             <Link
               href="/login"
-              className="text-white/40 hover:text-white text-[11px] font-mono font-black uppercase tracking-[0.2em] transition-all"
+              className="text-white/60 hover:text-white text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all"
             >
               Login
             </Link>
             <Link
               href="/login"
-              className="group relative overflow-hidden px-10 py-4 rounded-2xl bg-white text-midnight-navy font-display font-black text-[12px] uppercase tracking-widest transition-all hover:scale-105 active:scale-95 flex items-center gap-2 shadow-[0_10px_30px_rgba(255,255,255,0.1)]"
+              className="transition-all duration-200 hover:scale-[1.03] active:scale-95"
+              style={{
+                background: 'linear-gradient(135deg, #270F59, #7B6CD9)',
+                border: '1px solid rgba(123,108,217,0.5)',
+                color: 'white',
+                fontWeight: 600,
+                fontSize: 13,
+                padding: '8px 20px',
+                borderRadius: 8,
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLAnchorElement).style.boxShadow =
+                  '0 0 20px rgba(123,108,217,0.5), inset 0 0 20px rgba(123,108,217,0.1)'
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLAnchorElement).style.boxShadow = 'none'
+              }}
             >
-              <span className="relative z-10">Request Pilot</span>
-              <ArrowRight className="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-1" />
-              <div className="absolute inset-0 bg-gradient-to-r from-luminous-emerald/20 via-warm-gold/20 to-luminous-emerald/20 -translate-x-full group-hover:animate-shimmer" />
+              Request Pilot
             </Link>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(true)}
-            className="lg:hidden p-3 text-white hover:bg-white/5 rounded-2xl transition-colors border border-white/10"
+            className="lg:hidden p-2 text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-colors border border-white/10"
             aria-label="Toggle navigation menu"
           >
-            <Menu size={22} />
+            <Menu size={20} />
           </button>
         </div>
       </nav>
@@ -127,7 +124,7 @@ export default function Navbar() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-midnight-navy/95 backdrop-blur-2xl"
+              className="absolute inset-0 bg-[#010D26]/95 backdrop-blur-2xl"
               onClick={() => setIsMobileMenuOpen(false)}
             />
             <motion.div
@@ -135,33 +132,38 @@ export default function Navbar() {
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: '100%', opacity: 0 }}
               transition={{ type: 'spring', damping: 30, stiffness: 200 }}
-              className="absolute top-0 right-0 bottom-0 w-full max-w-[400px] glass-premium border-l border-luminous-emerald/10 px-10 pt-10 pb-12 flex flex-col"
+              className="absolute top-0 right-0 bottom-0 w-full max-w-[360px] border-l px-8 pt-8 pb-10 flex flex-col"
+              style={{
+                background: 'rgba(1, 13, 38, 0.97)',
+                backdropFilter: 'blur(20px)',
+                borderColor: 'rgba(123,108,217,0.2)',
+              }}
             >
-              <div className="flex justify-between items-center mb-16">
-                <div className="flex items-center gap-4">
+              <div className="flex justify-between items-center mb-12">
+                <div className="flex items-center gap-3">
                   <Logo />
-                  <span className="font-display font-black text-2xl text-white tracking-tighter">Cognera</span>
+                  <span className="font-bold text-xl text-white tracking-tight">Cognera</span>
                 </div>
                 <button
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="p-3 text-white/40 hover:text-white hover:bg-white/5 rounded-2xl transition-colors border border-white/5"
+                  className="p-2 text-white/40 hover:text-white hover:bg-white/5 rounded-lg transition-colors border border-white/10"
                 >
-                  <X size={24} />
+                  <X size={20} />
                 </button>
               </div>
 
-              <div className="flex flex-col gap-6">
+              <div className="flex flex-col gap-5">
                 {navLinks.map((link, i) => (
                   <motion.div
                     key={link.name}
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.1 }}
+                    transition={{ delay: i * 0.08 }}
                   >
                     <Link
                       href={link.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="text-3xl font-display font-black text-white/50 hover:text-luminous-emerald transition-colors"
+                      className="text-xl font-semibold text-white/60 hover:text-white transition-colors block"
                     >
                       {link.name}
                     </Link>
@@ -169,21 +171,24 @@ export default function Navbar() {
                 ))}
               </div>
 
-              <div className="mt-auto flex flex-col gap-6">
+              <div className="mt-auto flex flex-col gap-4">
                 <Link
                   href="/login"
-                  className="text-center text-soft-slate hover:text-white text-sm font-mono font-bold uppercase tracking-widest transition-all py-4 border-t border-white/5"
+                  className="text-center text-white/50 hover:text-white text-sm font-mono font-semibold uppercase tracking-widest transition-all py-3 border-t border-white/5"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   Login
                 </Link>
                 <Link
                   href="/login"
-                  className="group relative overflow-hidden text-center text-midnight-navy font-display font-black text-sm uppercase tracking-widest py-6 rounded-2xl bg-gradient-to-r from-luminous-emerald to-emerald-600 shadow-xl shadow-luminous-emerald/10"
+                  className="text-center text-white font-semibold text-sm py-4 rounded-lg"
+                  style={{
+                    background: 'linear-gradient(135deg, #270F59, #7B6CD9)',
+                    border: '1px solid rgba(123,108,217,0.4)',
+                  }}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   Request Pilot
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-warm-gold/30 to-transparent -translate-x-full group-hover:animate-shimmer" />
                 </Link>
               </div>
             </motion.div>
@@ -193,4 +198,3 @@ export default function Navbar() {
     </>
   )
 }
-

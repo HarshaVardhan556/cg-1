@@ -73,13 +73,12 @@ export function AppSwitchingMockup() {
 
 export function FlowStateMockup() {
   return (
-    <div className="w-full h-full bg-brand-navy rounded-3xl p-8 border border-brand-violet/20 flex flex-col items-center justify-center gap-8 relative overflow-hidden">
-      <div className="absolute inset-0 dark-grid opacity-20 pointer-events-none" />
+    <div className="w-full h-full bg-white rounded-3xl p-8 border border-brand-violet/10 shadow-premium flex flex-col items-center justify-center gap-8 relative overflow-hidden">
       <div className="relative z-10">
         <svg className="w-48 h-48 -rotate-90" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(123,108,217,0.1)" strokeWidth="6" />
+          <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(123,108,217,0.05)" strokeWidth="6" />
           <motion.circle 
-            cx="50" cy="50" r="42" fill="none" stroke="#D288F2" strokeWidth="6" 
+            cx="50" cy="50" r="42" fill="none" stroke="#7B6CD9" strokeWidth="6" 
             strokeDasharray="264"
             initial={{ strokeDashoffset: 264 }}
             whileInView={{ strokeDashoffset: 264 - (264 * 0.88) }}
@@ -88,14 +87,14 @@ export function FlowStateMockup() {
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center rotate-90">
-          <Zap size={32} className="text-brand-pink animate-pulse mb-1" />
-          <span className="text-3xl font-display font-black text-white tracking-tighter">88%</span>
-          <span className="text-[9px] font-mono font-black text-white/40 uppercase tracking-widest mt-1">Flow Score</span>
+          <Zap size={32} className="text-brand-violet animate-pulse mb-1" />
+          <span className="text-3xl font-display font-black text-brand-navy tracking-tighter">88%</span>
+          <span className="text-[9px] font-mono font-black text-brand-slate/40 uppercase tracking-widest mt-1">Flow Score</span>
         </div>
       </div>
       <div className="relative z-10 flex gap-2">
          <div className="w-1.5 h-1.5 rounded-full bg-brand-violet animate-pulse" />
-         <span className="text-[10px] font-mono font-bold text-white/60">High-Intensity Session</span>
+         <span className="text-[10px] font-mono font-bold text-brand-navy/60">High-Intensity Session</span>
       </div>
     </div>
   )
@@ -163,27 +162,26 @@ export function DistractionMockup() {
 
 export function PrivacySafeMockup() {
   return (
-    <div className="w-full h-full bg-brand-navy rounded-3xl p-10 flex flex-col items-center justify-center text-center gap-8 relative overflow-hidden shadow-brand-glow2">
-      <div className="absolute inset-0 dark-grid opacity-30 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-br from-brand-violet/20 to-transparent pointer-events-none" />
+    <div className="w-full h-full bg-white rounded-3xl p-10 flex flex-col items-center justify-center text-center gap-8 relative overflow-hidden border border-brand-violet/10 shadow-premium">
+      <div className="absolute inset-0 bg-gradient-to-br from-brand-violet/5 to-transparent pointer-events-none" />
       
       <motion.div 
         animate={{ scale: [1, 1.1, 1], rotate: [0, 5, 0] }} 
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        className="w-24 h-24 rounded-full bg-brand-violet/10 flex items-center justify-center relative z-10 border border-brand-violet/30"
+        className="w-24 h-24 rounded-full bg-brand-violet/5 flex items-center justify-center relative z-10 border border-brand-violet/20"
       >
-        <ShieldCheck size={56} className="text-[#D288F2] filter drop-shadow-[0_0_20px_rgba(210,136,242,0.4)]" />
+        <ShieldCheck size={56} className="text-brand-violet filter drop-shadow-[0_0_20px_rgba(123,108,217,0.2)]" />
       </motion.div>
       
       <div className="space-y-3 relative z-10">
-        <h4 className="font-display font-black text-white text-2xl tracking-tighter uppercase tracking-widest">Zero PII Native</h4>
-        <p className="font-body text-white/50 text-sm max-w-[200px] leading-relaxed mx-auto">
+        <h4 className="font-display font-black text-brand-navy text-2xl tracking-tighter uppercase tracking-widest">Zero PII Native</h4>
+        <p className="font-body text-brand-slate/60 text-sm max-w-[200px] leading-relaxed mx-auto">
           Signals are anonymized at the edge. No identities ever leave the client.
         </p>
       </div>
       
       <div className="flex gap-2 relative z-10">
-        <div className="px-5 py-2 bg-white/5 border border-white/10 rounded-full text-[10px] font-mono font-black text-white uppercase tracking-widest">DPDP Validated</div>
+        <div className="px-5 py-2 bg-brand-violet/5 border border-brand-violet/10 rounded-full text-[10px] font-mono font-black text-brand-violet uppercase tracking-widest">DPDP Validated</div>
       </div>
     </div>
   )

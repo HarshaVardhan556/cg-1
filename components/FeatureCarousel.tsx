@@ -45,7 +45,7 @@ export default function FeatureCarousel() {
   return (
     <section 
       ref={containerRef}
-      className="relative w-full bg-midnight-navy overflow-hidden py-32 md:py-48"
+      className="relative w-full bg-midnight-navy overflow-hidden py-20 md:py-24"
     >
       {/* Premium Ambient Background */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-20">
@@ -62,16 +62,16 @@ export default function FeatureCarousel() {
         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-luminous-emerald/5 blur-[150px] rounded-full -translate-y-1/2 translate-x-1/2" />
       </div>
 
-      <div className="relative z-10 max-w-[1320px] mx-auto px-6 mb-20 md:mb-32">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 mb-12 md:mb-16">
         <motion.div style={{ y: titleY, opacity }}>
           <span className="inline-flex items-center gap-2 text-[11px] font-mono font-black uppercase tracking-[0.3em] px-5 py-2.5 rounded-full border mb-8 bg-luminous-emerald/10 border-luminous-emerald/20 text-luminous-emerald shadow-2xl">
             Core Precision
           </span>
-          <h2 className="text-white font-display font-black text-5xl md:text-8xl tracking-tighter leading-[1] max-w-4xl mb-10">
+          <h2 className="text-white font-display font-bold text-3xl md:text-4xl tracking-tight leading-tight max-w-2xl mb-6">
             Intelligence <br />
             <span className="text-gradient-brand">Without Limits.</span>
           </h2>
-          <p className="text-soft-slate text-xl md:text-2xl font-body max-w-2xl opacity-60 leading-relaxed">
+          <p className="text-soft-slate text-sm md:text-base font-body max-w-lg opacity-60 leading-relaxed">
             Revolutionizing the way product teams see, understand, and optimize behavioral journeys.
           </p>
         </motion.div>
@@ -91,7 +91,7 @@ export default function FeatureCarousel() {
             key={feat.id}
             className="flex-shrink-0 snap-center w-[85vw] md:w-[800px] first:ml-0 last:mr-10"
           >
-            <div className="glass-premium rounded-[3rem] p-10 md:p-16 h-full flex flex-col md:grid md:grid-cols-2 gap-12 border-white/5 relative overflow-hidden group shadow-2xl transition-all duration-500 hover:border-white/10">
+            <div className="glass-premium rounded-2xl p-6 md:p-8 h-full flex flex-col md:grid md:grid-cols-2 gap-8 border-white/5 relative overflow-hidden group shadow-2xl transition-all duration-500 hover:border-white/10">
               
               {/* Content Side */}
               <div className="flex flex-col justify-center relative z-10">
@@ -99,10 +99,10 @@ export default function FeatureCarousel() {
                   <span className="text-white font-mono font-black text-sm group-hover:text-luminous-emerald transition-colors">0{idx + 1}</span>
                 </div>
                 
-                <h3 className="text-3xl md:text-4xl font-display font-black text-white mb-6 tracking-tight leading-tight">
+                <h3 className="text-xl md:text-xl font-display font-semibold text-white mb-4 tracking-tight leading-tight">
                   {feat.title}
                 </h3>
-                <p className="text-soft-slate text-lg leading-relaxed opacity-60 mb-10 font-body">
+                <p className="text-soft-slate text-sm leading-relaxed opacity-60 mb-8 font-body">
                   {feat.description}
                 </p>
                 

@@ -35,28 +35,49 @@ export default function FAQSection({ className = "" }: { className?: string }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section className={`py-32 md:py-48 px-6 bg-iridescent-pearl relative overflow-hidden ${className}`}>
+    <section className={`py-20 md:py-24 px-6 bg-iridescent-pearl relative overflow-hidden ${className}`}>
+      {/* Increasing Graph Background */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.4] overflow-hidden">
+        <svg 
+          viewBox="0 0 1440 320" 
+          className="absolute bottom-0 left-0 w-full h-[60%] text-white"
+          preserveAspectRatio="none"
+        >
+          <path 
+            fill="currentColor" 
+            fillOpacity="1" 
+            d="M0,288L48,272C96,256,192,224,288,197.3C384,171,480,149,576,165.3C672,181,768,235,864,229.3C960,224,1056,160,1152,138.7C1248,117,1344,139,1392,149.3L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
+          ></path>
+        </svg>
+        <div 
+          className="absolute inset-x-0 bottom-0 h-[60%] opacity-[0.05]"
+          style={{
+            backgroundImage: `repeating-linear-gradient(90deg, #64748b 0, #64748b 1px, transparent 1px, transparent 40px)`,
+          }}
+        />
+      </div>
+
       {/* Subtle Background Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-luminous-emerald/[0.02] blur-[150px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-luminous-emerald/[0.01] blur-[150px] rounded-full pointer-events-none" />
 
       <div className="max-w-3xl mx-auto relative z-10">
 
         {/* Heading */}
-        <div className="text-center mb-20">
+        <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 text-[11px] font-mono font-black uppercase tracking-[0.3em] px-5 py-2.5 rounded-full border border-midnight-navy/5 bg-midnight-navy/5 text-midnight-navy/40 mb-8 shadow-sm">
             <HelpCircle size={14} className="text-luminous-emerald" /> Information Matrix
           </div>
-          <h2 className="text-4xl md:text-6xl font-display font-black text-midnight-navy tracking-tighter leading-tight mb-8">
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-midnight-navy tracking-tight leading-tight mb-6">
             Frequently Asked <br />
             <span className="text-gradient-brand">Behavioral Matrix</span>
           </h2>
-          <p className="text-soft-slate text-lg font-body leading-relaxed opacity-60 max-w-xl mx-auto">
+          <p className="text-soft-slate text-sm font-body leading-relaxed opacity-60 max-w-xl mx-auto">
             Deep exploration of the Cognera architecture and privacy-first behavioral framework.
           </p>
         </div>
 
         {/* Accordion */}
-        <div className="space-y-6">
+        <div className="space-y-4">
           {faqs.map((faq, idx) => (
             <div
               key={idx}
@@ -64,13 +85,13 @@ export default function FAQSection({ className = "" }: { className?: string }) {
             >
               <button
                 onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
-                className="w-full flex items-center justify-between p-8 md:p-10 text-left group"
+                className="w-full flex items-center justify-between p-5 md:p-6 text-left group"
               >
-                <span className={`text-xl md:text-2xl font-display font-black tracking-tight leading-tight transition-colors duration-500 ${openIndex === idx ? 'text-midnight-navy' : 'text-midnight-navy/60 group-hover:text-midnight-navy'}`}>
+                <span className={`text-base font-display font-semibold tracking-tight leading-tight transition-colors duration-500 ${openIndex === idx ? 'text-midnight-navy' : 'text-midnight-navy/60 group-hover:text-midnight-navy'}`}>
                   {faq.question}
                 </span>
-                <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 ${openIndex === idx ? 'bg-luminous-emerald text-midnight-navy rotate-180 shadow-2xl' : 'bg-midnight-navy/5 text-midnight-navy/20 group-hover:bg-midnight-navy/10'}`}>
-                  <ChevronDown size={22} strokeWidth={3} />
+                <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-500 ${openIndex === idx ? 'bg-[#7B6CD9] text-white rotate-180 shadow-xl' : 'bg-midnight-navy/5 text-midnight-navy/20 group-hover:bg-midnight-navy/10'}`}>
+                  <ChevronDown size={16} strokeWidth={2.5} />
                 </div>
               </button>
 
@@ -83,9 +104,9 @@ export default function FAQSection({ className = "" }: { className?: string }) {
                     transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="px-8 md:px-10 pb-10">
+                    <div className="px-5 md:px-6 pb-6">
                       <div className="h-px w-full bg-gradient-to-r from-luminous-emerald/20 via-transparent to-transparent mb-8" />
-                      <p className="text-soft-slate text-lg leading-relaxed font-body opacity-80">
+                      <p className="text-soft-slate text-sm leading-relaxed font-body opacity-80">
                         {faq.answer}
                       </p>
                     </div>

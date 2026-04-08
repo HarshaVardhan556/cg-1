@@ -147,3 +147,23 @@ body {
   background-size: 256px;
   opacity: 0.03;
 }
+
+.glass-dark {
+  background: rgba(7, 4, 24, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(123, 108, 217, 0.15);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 0 40px rgba(123,108,217,0.03);
+}
+
+.dark-grid {
+  background-image:
+    linear-gradient(rgba(123,108,217,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(123,108,217,0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dot-matrix {
+  background-image: radial-gradient(rgba(123,108,217,0.12) 1px, transparent 1px);
+  background-size: 32px 32px;
+}

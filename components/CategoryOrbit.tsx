@@ -32,7 +32,7 @@ export default function CategoryOrbit() {
       <div
         className="absolute w-[340px] h-[340px] rounded-full pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse at center, rgba(123,108,217,0.12) 0%, rgba(39,15,89,0.08) 50%, transparent 70%)',
+          background: 'radial-gradient(ellipse at center, rgba(000,000,000,0.12) 0%, rgba(255, 255, 255, 0.08) 50%, transparent 70%)',
           filter: 'blur(40px)',
         }}
       />

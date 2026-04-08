@@ -29,11 +29,12 @@ const config: Config = {
         'light-muted':  '#64748B',
 
         // Legacy (mapped to new palette where possible)
-        'brand-pink':     '#10B981', // Mapped to emerald to prevent breaks
-        'brand-violet':   '#0F172A', // Mapped to navy
+        'brand-pink':     '#D288F2', // Purple-pink
+        'brand-violet':   '#7B6CD9', // Brand violet
         'brand-electric': '#10B981', // Mapped to emerald
-        'brand-slate':    '#64748B',
+        'brand-slate':    '#1E293B',
         'brand-creme':    '#F8FAFB',
+        'brand-purple':   '#270F59', // Deep purple
 
         cognera: {
           bg:         '#0F172A',

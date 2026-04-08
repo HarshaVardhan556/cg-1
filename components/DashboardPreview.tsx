@@ -58,7 +58,7 @@ export default function DashboardPreview({ className = "", dark = true }: { clas
 
   return (
     <section 
-      className={`pt-16 pb-24 md:pt-20 md:pb-32 px-6 relative overflow-hidden ${bg} ${className}`}
+      className={`pt-12 pb-20 md:pt-16 md:pb-24 px-6 relative overflow-hidden ${bg} ${className}`}
     >
       {/* Liquid Metal Glows */}
       <div className="absolute top-1/4 -right-20 w-[600px] h-[600px] bg-luminous-emerald/5 blur-[120px] rounded-full -z-10 animate-pulse-glow" />
@@ -70,16 +70,16 @@ export default function DashboardPreview({ className = "", dark = true }: { clas
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className={`text-center mb-10 md:mb-14`}
+          className={`text-center mb-8 md:mb-10`}
         >
           <span className="inline-flex items-center gap-2 bg-luminous-emerald/10 text-luminous-emerald text-[11px] font-mono font-black uppercase tracking-[0.3em] px-5 py-2.5 rounded-full border border-luminous-emerald/20 mb-8">
             Precision Console
           </span>
-          <h2 className={`text-4xl md:text-6xl font-display font-black tracking-tighter leading-tight mb-6 ${textPrimary}`}>
+          <h2 className={`text-3xl md:text-4xl font-display font-bold tracking-tight leading-tight mb-5 ${textPrimary}`}>
             Luxury <br />
             <span className="text-gradient-brand">Behavioral Intelligence</span>
           </h2>
-          <p className={`font-body text-lg md:text-xl max-w-2xl mx-auto leading-relaxed opacity-60 ${textMuted}`}>
+          <p className={`font-body text-sm max-w-xl mx-auto leading-relaxed opacity-60 ${textMuted}`}>
             The industry standard for privacy-first behavioral analysis. 
             Designed for clarity, built for enterprise scale.
           </p>
