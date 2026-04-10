@@ -54,14 +54,13 @@ export default function ProblemSection({ className = '' }: { className?: string 
 
   return (
     <section
-      className={`relative overflow-hidden ${className}`}
+      className={`relative pt-24 lg:pt-32 pb-10 ${className}`}
       style={{
-        minHeight: '200vh',
         background: 'linear-gradient(180deg, #F8FAFB 0%, #FFFFFF 100%)',
       }}
     >
       {/* Luxury wave background */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-10">
+      <div className="absolute inset-0 z-0 pointer-events-none opacity-10 overflow-hidden">
         <img src="/images/luxury-wave.png" alt="" className="w-full h-full object-cover mix-blend-multiply" />
         <div className="absolute inset-0 bg-gradient-to-b from-white/50 via-transparent to-white/50" />
       </div>
@@ -69,7 +68,7 @@ export default function ProblemSection({ className = '' }: { className?: string 
       <div className="max-w-7xl mx-auto px-6 flex items-start gap-16 lg:gap-24 relative z-10">
 
         {/* ─── LEFT: Sticky Sidebar ─── */}
-        <div className="hidden lg:block w-[40%] sticky top-0 h-screen flex flex-col justify-center pr-12">
+        <div className="hidden lg:block w-[40%] sticky top-24 h-[calc(100vh-6rem)] flex flex-col justify-center pr-12">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -87,21 +86,10 @@ export default function ProblemSection({ className = '' }: { className?: string 
           <p className="text-soft-slate text-base font-body leading-relaxed max-w-sm opacity-80">
             Traditional metrics track events. Cognera tracks intent. We reveal the behavioral friction that vanity metrics purposefully ignore.
           </p>
-          
-          <div className="mt-12 space-y-4">
-            {problems.map((p) => (
-              <div key={p.id} className="flex items-center gap-4">
-                <div className={`w-2 h-2 rounded-full transition-all duration-300 ${hovered === p.id ? 'bg-[#7B6CD9] scale-150 shadow-[0_0_10px_rgba(123,108,217,0.5)]' : 'bg-midnight-navy/10'}`} />
-                <span className={`text-[10px] font-mono font-bold uppercase tracking-widest transition-colors duration-300 ${hovered === p.id ? 'text-midnight-navy' : 'text-midnight-navy/20'}`}>
-                  {p.title}
-                </span>
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* ─── RIGHT: Problem list (scrollable) ─── */}
-        <div className="w-full lg:w-[60%] py-20 flex flex-col gap-20">
+        <div className="w-full lg:w-[60%] pt-20 pb-10 flex flex-col gap-6">
           
           {/* Mobile-only heading */}
           <div className="lg:hidden">
@@ -125,7 +113,7 @@ export default function ProblemSection({ className = '' }: { className?: string 
               onViewportEnter={() => setHovered(p.id)}
               viewport={{ amount: 0.6 }}
               transition={{ duration: 0.6 }}
-              className="min-h-[60vh] flex flex-col justify-center py-20 border-b border-midnight-navy/5 last:border-0"
+              className="min-h-[35vh] flex flex-col justify-center py-10 border-b border-midnight-navy/5 last:border-0"
             >
               {/* Number */}
               <p className={`font-mono text-sm uppercase tracking-widest mb-6 transition-colors duration-500 ${hovered === p.id ? 'text-[#7B6CD9]' : 'text-midnight-navy/20'}`}>

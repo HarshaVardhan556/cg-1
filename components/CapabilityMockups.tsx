@@ -86,7 +86,7 @@ export function FlowStateMockup() {
             strokeLinecap="round"
           />
         </svg>
-        <div className="absolute inset-0 flex flex-col items-center justify-center rotate-90">
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
           <Zap size={32} className="text-brand-violet animate-pulse mb-1" />
           <span className="text-3xl font-display font-black text-brand-navy tracking-tighter">88%</span>
           <span className="text-[9px] font-mono font-black text-brand-slate/40 uppercase tracking-widest mt-1">Flow Score</span>

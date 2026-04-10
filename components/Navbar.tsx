@@ -36,18 +36,17 @@ export default function Navbar() {
     <>
       <nav
         role="navigation"
-        className="fixed top-0 left-0 right-0 z-[100] transition-all duration-500 h-16"
+        className="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl z-[100] transition-all duration-500 h-16 rounded-2xl"
         style={{
-          borderTop: '1px solid rgba(123,108,217,0.15)',
-          borderBottom: scrolled
-            ? '1px solid rgba(123,108,217,0.3)'
-            : '1px solid rgba(123,108,217,0.25)',
+          border: scrolled
+            ? '1px solid rgba(123,108,217,0.5)'
+            : '1px solid rgba(255,255,255,0.2)',
           background: scrolled
-            ? 'rgba(1, 13, 38, 0.92)'
-            : 'rgba(1, 13, 38, 0.6)',
+            ? 'rgba(39, 15, 89, 0.95)'
+            : 'rgba(255, 255, 255, 0.12)',
           backdropFilter: scrolled ? 'blur(20px)' : 'blur(12px)',
           WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'blur(12px)',
-          boxShadow: scrolled ? '0 4px 24px rgba(0,0,0,0.3)' : 'none',
+          boxShadow: scrolled ? '0 8px 32px rgba(0,0,0,0.4)' : '0 4px 12px rgba(0,0,0,0.1)',
         }}
       >
         <div className="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
