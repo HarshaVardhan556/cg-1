@@ -8,11 +8,14 @@ import {
   BookOpen,
   Calendar,
   ChevronDown,
+  CircleHelp,
+  Command,
   Database,
   Flag,
   Headphones,
   Layers,
   Menu,
+  Search,
   Sparkles,
   Users,
   X,
@@ -137,12 +140,29 @@ function DropdownPanel({
   config,
   onNavigate,
   mobile = false,
+  searchTerm = '',
+  onSearchChange,
 }: {
   config: DropdownConfig
   onNavigate?: () => void
   mobile?: boolean
+  searchTerm?: string
+  onSearchChange?: (value: string) => void
 }) {
-  const allItems = config.sections.flatMap(s => s.items)
+  const normalizedSearch = searchTerm.trim().toLowerCase()
+  const filteredSections = normalizedSearch
+    ? config.sections
+        .map((section) => ({
+          ...section,
+          items: section.items.filter((item) => {
+            const haystack = `${item.name} ${item.description}`.toLowerCase()
+            return haystack.includes(normalizedSearch)
+          }),
+        }))
+        .filter((section) => section.items.length > 0)
+    : config.sections
+
+  const allItems = filteredSections.flatMap((s) => s.items)
   const isSolutions = config.label === 'Solutions'
   
   return (
@@ -163,7 +183,23 @@ function DropdownPanel({
       <div className={`${!mobile && 'p-8'} ${config.featured && !mobile ? 'grid grid-cols-[1fr_280px] gap-8' : ''}`}>
         {/* Main items grid */}
         <div>
-          {isSolutions ? (
+          {!mobile ? (
+            <div className="relative mb-5">
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#F8FAFB]/45" />
+              <input
+                value={searchTerm}
+                onChange={(e) => onSearchChange?.(e.target.value)}
+                placeholder={`Search ${config.label.toLowerCase()}...`}
+                className="w-full h-10 pl-9 pr-3 rounded-lg bg-white/5 border border-white/10 text-sm text-[#F8FAFB] placeholder:text-[#F8FAFB]/45 outline-none focus:border-[#7B6CD9]/70"
+              />
+            </div>
+          ) : null}
+
+          {allItems.length === 0 ? (
+            <div className="rounded-xl border border-white/10 bg-white/5 p-6 text-center text-sm text-[#F8FAFB]/75">
+              No results found. Try a different keyword.
+            </div>
+          ) : isSolutions ? (
             // Solutions: Show all 8 items in 4-column balanced grid
             <div className="grid grid-cols-4 gap-4">
               {allItems.map((item) => {
@@ -184,10 +220,10 @@ function DropdownPanel({
                 )
               })}
             </div>
-          ) : config.sections.length > 1 ? (
+          ) : filteredSections.length > 1 ? (
             // Multi-section layout with headers (Products, Resources)
             <div className="grid grid-cols-3 gap-6">
-              {config.sections.map((section) => (
+              {filteredSections.map((section) => (
                 <div key={section.header}>
                   <p className="font-mono text-xs text-[#7B6CD9] uppercase tracking-[0.12em] font-bold mb-4">{section.header}</p>
                   <div className="space-y-2.5">
@@ -217,7 +253,7 @@ function DropdownPanel({
           ) : (
             // Single section - show all items in 3-column grid
             <div className="grid grid-cols-3 gap-4">
-              {config.sections[0].items.map((item) => {
+              {filteredSections[0].items.map((item) => {
                 const Icon = item.icon
                 return (
                   <Link
@@ -267,11 +303,46 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [desktopOpen, setDesktopOpen] = useState<string | null>(null)
   const [mobileOpen, setMobileOpen] = useState<string | null>(null)
+  const [desktopSearch, setDesktopSearch] = useState('')
+  const [isShortcutHelpOpen, setIsShortcutHelpOpen] = useState(false)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null
+      const inInput = target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA' || target?.isContentEditable
+      if (inInput) return
+
+      if (event.key === '?') {
+        event.preventDefault()
+        setIsShortcutHelpOpen((prev) => !prev)
+      }
+
+      if (event.key === 'Escape') {
+        setIsShortcutHelpOpen(false)
+        setDesktopOpen(null)
+        setDesktopSearch('')
+        setIsMobileMenuOpen(false)
+      }
+
+      if (event.key.toLowerCase() === 'p') {
+        setDesktopOpen('Products')
+      }
+      if (event.key.toLowerCase() === 's') {
+        setDesktopOpen('Solutions')
+      }
+      if (event.key.toLowerCase() === 'r') {
+        setDesktopOpen('Resources')
+      }
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
   return (
@@ -298,15 +369,21 @@ export default function Navbar() {
               <div
                 key={menu.label}
                 className="relative h-full flex items-center"
-                onMouseEnter={() => setDesktopOpen(menu.label)}
-                onMouseLeave={() => setDesktopOpen((prev) => (prev === menu.label ? null : prev))}
+                onMouseEnter={() => {
+                  setDesktopOpen(menu.label)
+                  setDesktopSearch('')
+                }}
+                onMouseLeave={() => {
+                  setDesktopOpen((prev) => (prev === menu.label ? null : prev))
+                  setDesktopSearch('')
+                }}
               >
                 <button className="flex items-center gap-1 text-[#F8FAFB]/75 hover:text-[#F8FAFB] text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all duration-300">
                   {menu.label}
                   <ChevronDown className="w-3.5 h-3.5" />
                 </button>
                 <AnimatePresence>
-                  {desktopOpen === menu.label && <DropdownPanel config={menu} />}
+                  {desktopOpen === menu.label && <DropdownPanel config={menu} searchTerm={desktopSearch} onSearchChange={setDesktopSearch} />}
                 </AnimatePresence>
               </div>
             ))}
@@ -317,6 +394,14 @@ export default function Navbar() {
           </div>
 
           <div className="hidden lg:flex items-center gap-6">
+            <button
+              onClick={() => setIsShortcutHelpOpen(true)}
+              className="inline-flex items-center gap-1.5 text-[#F8FAFB]/65 hover:text-[#F8FAFB] text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all"
+              aria-label="Open keyboard shortcuts"
+            >
+              <CircleHelp className="w-3.5 h-3.5" />
+              ? Help
+            </button>
             <Link href="/login" className="link-underline text-[#F8FAFB]/65 hover:text-[#F8FAFB] text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all">
               Log In
             </Link>
@@ -353,11 +438,11 @@ export default function Navbar() {
               onClick={() => setIsMobileMenuOpen(false)}
             />
             <motion.div
-              initial={{ x: '100%', opacity: 0 }}
+              initial={{ x: '-100%', opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
-              exit={{ x: '100%', opacity: 0 }}
+              exit={{ x: '-100%', opacity: 0 }}
               transition={{ type: 'spring', damping: 30, stiffness: 200 }}
-              className="absolute top-0 right-0 bottom-0 w-full max-w-[360px] border-l px-6 pt-8 pb-10 flex flex-col"
+              className="absolute top-0 left-0 bottom-0 w-full max-w-[360px] border-r px-6 pt-8 pb-10 flex flex-col"
               style={{
                 background: 'rgba(1, 13, 38, 0.97)',
                 backdropFilter: 'blur(20px)',
@@ -434,6 +519,66 @@ export default function Navbar() {
                 >
                   Get Started {'->'}
                 </Link>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {isShortcutHelpOpen && (
+          <div className="fixed inset-0 z-[130] flex items-center justify-center p-6">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+              onClick={() => setIsShortcutHelpOpen(false)}
+            />
+            <motion.div
+              initial={{ opacity: 0, y: 20, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.96 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="relative w-full max-w-xl rounded-2xl border p-6 md:p-7"
+              style={{
+                background: 'rgba(1, 13, 38, 0.96)',
+                borderColor: 'rgba(123,108,217,0.3)',
+                boxShadow: '0 24px 64px rgba(0,0,0,0.45)',
+              }}
+            >
+              <div className="flex items-center justify-between mb-5">
+                <h3 className="text-[#F8FAFB] font-display font-bold text-xl">Keyboard Shortcuts</h3>
+                <button
+                  onClick={() => setIsShortcutHelpOpen(false)}
+                  className="p-2 rounded-lg text-[#F8FAFB]/60 hover:text-[#F8FAFB] hover:bg-white/5"
+                  aria-label="Close keyboard shortcuts"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="space-y-3 text-sm">
+                <div className="flex items-center justify-between border border-white/10 rounded-lg px-4 py-3">
+                  <span className="text-[#F8FAFB]/85">Open help overlay</span>
+                  <kbd className="inline-flex items-center gap-1 px-2 py-1 rounded bg-white/10 text-[#F8FAFB] font-mono text-xs"><Command className="w-3 h-3" /> ?</kbd>
+                </div>
+                <div className="flex items-center justify-between border border-white/10 rounded-lg px-4 py-3">
+                  <span className="text-[#F8FAFB]/85">Open Products dropdown</span>
+                  <kbd className="px-2 py-1 rounded bg-white/10 text-[#F8FAFB] font-mono text-xs">P</kbd>
+                </div>
+                <div className="flex items-center justify-between border border-white/10 rounded-lg px-4 py-3">
+                  <span className="text-[#F8FAFB]/85">Open Solutions dropdown</span>
+                  <kbd className="px-2 py-1 rounded bg-white/10 text-[#F8FAFB] font-mono text-xs">S</kbd>
+                </div>
+                <div className="flex items-center justify-between border border-white/10 rounded-lg px-4 py-3">
+                  <span className="text-[#F8FAFB]/85">Open Resources dropdown</span>
+                  <kbd className="px-2 py-1 rounded bg-white/10 text-[#F8FAFB] font-mono text-xs">R</kbd>
+                </div>
+                <div className="flex items-center justify-between border border-white/10 rounded-lg px-4 py-3">
+                  <span className="text-[#F8FAFB]/85">Close panels / help</span>
+                  <kbd className="px-2 py-1 rounded bg-white/10 text-[#F8FAFB] font-mono text-xs">Esc</kbd>
+                </div>
               </div>
             </motion.div>
           </div>
