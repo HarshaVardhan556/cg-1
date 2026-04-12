@@ -5,6 +5,7 @@ import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { useState, useRef } from 'react'
 import { ArrowRight, ShieldCheck, Zap, Globe } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 
 const CategoryOrbit = dynamic(() => import('./CategoryOrbit'), { ssr: false })
 
@@ -101,7 +102,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="font-display font-black text-5xl md:text-6xl leading-[1.05] tracking-tight mb-8 text-white"
+            className="font-display font-black text-5xl md:text-6xl leading-[1.05] tracking-[0.02em] mb-8 text-[#F8FAFB]"
           >
             Behavioral <br /> 
             <span className="text-gradient-holographic">Clarity.</span>
@@ -112,7 +113,7 @@ export default function HeroSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.7 }}
             transition={{ delay: 0.4 }}
-            className="text-iridescent-pearl text-base md:text-lg font-body font-normal leading-relaxed max-w-md mb-10 text-white/50"
+            className="text-iridescent-pearl text-base md:text-lg font-body font-normal leading-[1.6] max-w-md mb-10 text-[#F8FAFB]/55"
           >
             Sophisticated, privacy-first intelligence for the modern enterprise. 
             Understand intent without compromising identity.
@@ -125,22 +126,20 @@ export default function HeroSection() {
             transition={{ delay: 0.6 }}
             className="flex flex-col sm:flex-row items-center gap-6 mb-16"
           >
-            <Link
-              href="/login"
-              className="group relative inline-flex items-center gap-2 overflow-hidden px-10 py-5 rounded-2xl bg-gradient-to-r from-luminous-emerald to-emerald-600 text-midnight-navy font-display font-black text-sm uppercase tracking-widest transition-all hover:scale-105 active:scale-95 shadow-xl shadow-luminous-emerald/20"
-            >
-              <span className="relative z-10">Start Free Trial</span>
-              <ArrowRight className="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-1" />
-              {/* Gold Shimmer Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-warm-gold/30 to-transparent -translate-x-full group-hover:animate-shimmer" />
-            </Link>
-            
-            <Link
-              href="#"
-              className="inline-flex items-center gap-2 px-10 py-5 rounded-2xl border border-white/10 text-white font-mono font-bold text-xs uppercase tracking-widest hover:bg-white/5 transition-all"
-            >
-              Request Pilot
-            </Link>
+            <motion.div whileHover={{ scale: 1.05 }} transition={{ type: 'spring', stiffness: 320, damping: 20 }}>
+              <Button asChild variant="primary" size="hero" className="group">
+                <Link href="/login" className="inline-flex items-center gap-2">
+                  <span className="relative z-10">Start Free Trial</span>
+                  <ArrowRight className="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </Button>
+            </motion.div>
+
+            <Button asChild variant="secondary" size="hero" className="text-sm">
+              <Link href="/contact-sales" className="inline-flex items-center gap-2">
+                Request Pilot
+              </Link>
+            </Button>
           </motion.div>
 
           {/* Floating Stats Display */}
