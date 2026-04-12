@@ -1,158 +1,138 @@
 'use client'
 
+import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { CogneraLogo } from '@/components/ui/CogneraLogo'
-import { ArrowLeft, Lock, Mail, ShieldCheck, Sparkles, TrendingUp, LucideIcon } from 'lucide-react'
+import { ArrowLeft, Mail, Lock, Sparkles, ShieldCheck } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 
 export default function LoginPage() {
   return (
-    <main className="min-h-screen bg-[#F6F8FF] relative overflow-hidden px-6 py-8 md:py-12">
-      <div className="absolute top-0 left-0 right-0 h-[360px]" style={{ background: 'linear-gradient(135deg, #010D26 0%, #0D0628 60%, #152248 100%)' }} />
-      <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(123,108,217,0.18) 1px, transparent 0)', backgroundSize: '24px 24px', opacity: 0.3 }} />
+    <main className="min-h-screen bg-[#02040A] text-white flex flex-col relative overflow-hidden">
+      
+      {/* ─── MINIMAL PREMIUM BACKGROUND ─── */}
+      <div className="absolute inset-0 z-0">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-indigo-500/10 blur-[120px] rounded-full opacity-50" />
+        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/5 to-transparent" />
+        <div className="absolute inset-0 dark-grid opacity-[0.05]" />
+      </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors font-mono uppercase tracking-wider"
+      {/* ─── TOP NAVIGATION ─── */}
+      <nav className="relative z-10 p-8 flex justify-between items-center max-w-7xl mx-auto w-full">
+        <Link 
+          href="/" 
+          className="group flex items-center gap-2 text-sm text-white/40 hover:text-white transition-all font-mono uppercase tracking-[0.2em]"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
           Back to Home
         </Link>
+        <div className="flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/5 bg-white/5 backdrop-blur-md">
+          <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="text-[10px] font-mono font-bold text-white/60 uppercase tracking-widest">System Operational</span>
+        </div>
+      </nav>
 
-        <div className="mt-8 grid lg:grid-cols-[1fr_480px] gap-6 items-stretch">
-          <motion.section
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55 }}
-            className="rounded-3xl p-8 md:p-10 border text-white hidden lg:block"
-            style={{
-              background: 'linear-gradient(135deg, rgba(39,15,89,0.92), rgba(1,13,38,0.9))',
-              borderColor: 'rgba(123,108,217,0.35)',
-              boxShadow: '0 24px 64px rgba(9, 16, 45, 0.35)',
-            }}
-          >
-            <div className="flex items-center gap-3 mb-7">
-              <CogneraLogo className="w-10 h-10" />
-              <span className="font-display font-bold text-2xl">Cognera</span>
-            </div>
+      {/* ─── MAIN CONTENT ─── */}
+      <div className="flex-1 flex flex-col items-center justify-center px-6 pb-20 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="w-full max-w-[440px]"
+        >
+          {/* Header */}
+          <div className="text-center space-y-4 mb-10">
+            <motion.div 
+              initial={{ scale: 0.8 }}
+              animate={{ scale: 1 }}
+              className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white mb-2 shadow-2xl shadow-indigo-500/20"
+            >
+              <img src="/logo.png" alt="Cognera" className="w-8 h-8" />
+            </motion.div>
+            <h1 className="text-3xl font-display font-black tracking-tight">Welcome to Cognera</h1>
+            <p className="text-base text-white/40 font-body">Sign in to your behavioral intelligence workspace.</p>
+          </div>
 
-            <p className="font-mono text-xs uppercase tracking-widest text-[#D288F2] mb-4">Investor-ready analytics platform</p>
-            <h1 className="font-display text-4xl md:text-5xl font-bold leading-tight mb-5">
-              Your behavior data,
-              <span
-                className="block"
-                style={{
-                  background: 'linear-gradient(135deg, #7B6CD9, #D288F2)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                }}
-              >
-                made decision-ready
-              </span>
-            </h1>
-            <p className="text-base text-white/75 leading-relaxed max-w-md mb-8">
-              Access clean trend signals, category analytics, and retention insights built for product, growth, and investor reporting.
-            </p>
-
-            <div className="grid sm:grid-cols-2 gap-4">
-              <FeaturePill icon={ShieldCheck} text="DPDP-compliant by design" />
-              <FeaturePill icon={Sparkles} text="15 behavioral categories" />
-              <FeaturePill icon={TrendingUp} text="Realtime trend dashboards" />
-              <FeaturePill icon={Lock} text="Zero PII architecture" />
-            </div>
-          </motion.section>
-
-          <motion.section
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.08 }}
-            className="rounded-3xl border p-7 md:p-9"
-            style={{
-              background: 'linear-gradient(165deg, rgba(255,255,255,0.99), rgba(246,250,255,0.96))',
-              borderColor: 'rgba(123,108,217,0.25)',
-              boxShadow: '0 24px 52px rgba(41, 58, 92, 0.16)',
-            }}
-          >
-            <div className="mb-7 text-center lg:text-left">
-              <div className="lg:hidden flex items-center justify-center lg:justify-start gap-2 mb-4">
-                <CogneraLogo className="w-9 h-9" />
-                <span className="font-display font-bold text-xl text-[#0F172A]">Cognera</span>
-              </div>
-              <h2 className="font-display text-3xl font-bold text-[#0F172A] mb-2">Welcome back</h2>
-              <p className="text-sm text-slate-500">Sign in to continue to your analytics workspace.</p>
-            </div>
-
-            <button className="w-full flex items-center justify-center gap-3 border rounded-xl py-3.5 text-sm font-semibold text-[#0F172A] hover:bg-slate-50 transition-colors" style={{ borderColor: 'rgba(123,108,217,0.24)' }}>
-              <Sparkles className="w-4 h-4 text-[#7B6CD9]" />
+          {/* Social Auth */}
+          <div className="grid grid-cols-1 gap-4 mb-8">
+            <button className="flex items-center justify-center gap-3 w-full py-3.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all font-body font-semibold text-sm">
+              <svg className="w-5 h-5" viewBox="0 0 24 24">
+                <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.25.81-.59z" />
+                <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+              </svg>
               Continue with Google
             </button>
+          </div>
 
-            <div className="relative my-6">
-              <div className="border-t border-slate-200" />
-              <span className="absolute left-1/2 -translate-x-1/2 -top-2.5 bg-[#F8FBFF] px-3 text-xs font-mono text-slate-400 uppercase tracking-widest">or email</span>
+          {/* Divider */}
+          <div className="flex items-center gap-4 mb-8">
+            <div className="h-px flex-1 bg-white/5" />
+            <span className="text-[10px] font-mono font-bold text-white/20 uppercase tracking-[0.2em]">or use work email</span>
+            <div className="h-px flex-1 bg-white/5" />
+          </div>
+
+          {/* Credentials Form */}
+          <form onSubmit={(e) => e.preventDefault()} className="space-y-5">
+            <div className="space-y-2">
+              <label className="text-[11px] font-mono font-black text-white/30 uppercase tracking-widest ml-1">Work Email</label>
+              <div className="relative group">
+                <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-indigo-400 transition-colors" />
+                <input 
+                  type="email" 
+                  placeholder="name@company.com"
+                  className="w-full bg-[#0A0C14] border border-white/5 rounded-xl pl-12 pr-4 py-4 text-sm font-medium outline-none focus:border-indigo-500/30 focus:shadow-[0_0_20px_rgba(79,110,247,0.05)] transition-all"
+                />
+              </div>
             </div>
 
-            <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-              <InputField label="Work Email" type="email" placeholder="you@company.com" icon={Mail} />
-              <InputField label="Password" type="password" placeholder="Enter your password" icon={Lock} />
-
-              <div className="flex items-center justify-between pt-1">
-                <label className="inline-flex items-center gap-2 text-xs text-slate-500">
-                  <input type="checkbox" className="rounded border-slate-300" />
-                  Keep me signed in
-                </label>
-                <button type="button" className="text-xs font-medium text-[#7B6CD9] hover:text-[#270F59]">
-                  Forgot password?
-                </button>
+            <div className="space-y-2">
+              <div className="flex justify-between items-center ml-1">
+                <label className="text-[11px] font-mono font-black text-white/30 uppercase tracking-widest">Password</label>
+                <button type="button" className="text-[10px] font-mono font-bold text-indigo-400 hover:text-white transition-colors uppercase tracking-widest">Forgot?</button>
               </div>
+              <div className="relative group">
+                <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-indigo-400 transition-colors" />
+                <input 
+                  type="password" 
+                  placeholder="Enter your password"
+                  className="w-full bg-[#0A0C14] border border-white/5 rounded-xl pl-12 pr-4 py-4 text-sm font-medium outline-none focus:border-indigo-500/30 focus:shadow-[0_0_20px_rgba(79,110,247,0.05)] transition-all"
+                />
+              </div>
+            </div>
 
-              <button
-                type="submit"
-                className="w-full text-white text-sm font-semibold py-3.5 rounded-xl transition-all hover:shadow-lg hover:shadow-[#7B6CD9]/25"
-                style={{ background: 'linear-gradient(135deg, #270F59, #7B6CD9)' }}
-              >
-                Sign In
-              </button>
-            </form>
+            <Button className="w-full py-6 rounded-xl bg-white text-black hover:bg-white/90 font-display font-black text-xs uppercase tracking-[0.2em] shadow-xl shadow-white/5">
+              Enter Workspace
+            </Button>
+          </form>
 
-            <p className="mt-7 text-center text-sm text-slate-500">
-              New to Cognera?{' '}
-              <Link href="/get-started" className="text-[#7B6CD9] font-semibold hover:text-[#270F59] underline-offset-2 hover:underline">
-                Get started free
-              </Link>
+          {/* Footer Info */}
+          <div className="mt-10 pt-8 border-t border-white/5 flex flex-col items-center gap-6">
+            <div className="flex items-center gap-8 text-[10px] font-mono font-bold text-white/20 uppercase tracking-widest">
+              <div className="flex items-center gap-2">
+                <ShieldCheck size={14} className="text-emerald-500" />
+                SOC-2 Compliant
+              </div>
+              <div className="flex items-center gap-2">
+                <Sparkles size={14} className="text-amber-500" />
+                Privacy Verified
+              </div>
+            </div>
+            <p className="text-sm font-body text-white/40">
+              New to Cognera? {' '}
+              <Link href="/get-started" className="text-white font-bold hover:text-indigo-400 transition-colors">Start for free</Link>
             </p>
-          </motion.section>
-        </div>
+          </div>
+        </motion.div>
       </div>
+
+      {/* ─── BOTTOM DECORATION ─── */}
+      <footer className="relative z-10 p-8 text-center">
+        <p className="text-[10px] font-mono font-bold text-white/10 uppercase tracking-[0.4em]">
+          &copy; 2026 Cognera Data Labs. All rights reserved.
+        </p>
+      </footer>
     </main>
-  )
-}
-
-function InputField({ label, type, placeholder, icon: Icon }: { label: string, type: string, placeholder: string, icon: LucideIcon }) {
-  return (
-    <div className="space-y-2">
-      <label className="text-[11px] font-mono font-semibold text-slate-500 uppercase tracking-widest pl-1">
-        {label}
-      </label>
-      <div className="relative group">
-        <Icon className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#7B6CD9] transition-colors" size={18} />
-        <input
-          type={type}
-          placeholder={placeholder}
-          className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-12 pr-4 py-3.5 text-[#0F172A] font-medium focus:bg-white focus:border-[#7B6CD9]/45 focus:ring-4 focus:ring-[#7B6CD9]/10 outline-none transition-all"
-        />
-      </div>
-    </div>
-  )
-}
-
-function FeaturePill({ icon: Icon, text }: { icon: LucideIcon, text: string }) {
-  return (
-    <div className="flex items-center gap-2 rounded-xl px-3 py-3 border border-white/15 bg-white/5 text-sm">
-      <Icon size={16} className="text-[#55EFC4]" />
-      {text}
-    </div>
   )
 }

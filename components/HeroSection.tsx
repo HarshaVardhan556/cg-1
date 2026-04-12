@@ -61,7 +61,6 @@ export default function HeroSection() {
         transition={{ duration: 3, delay: 0.8, ease: [0.23, 1, 0.32, 1] }}
         className="absolute -bottom-40 -right-20 w-[1200px] h-[1200px] pointer-events-none z-0 hidden lg:block"
       >
-        <img src="/images/dashboard-luxury.png" alt="" className="w-full h-full object-contain blur-[4px] opacity-30" />
       </motion.div>
 
       {/* ─── SIGNATURE ELEMENTS (Animated Lines) ─── */}

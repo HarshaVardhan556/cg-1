@@ -296,7 +296,7 @@ function DropdownPanel({
   )
 }
 
-export default function Navbar() {
+export default function Navbar({ dark = true }: { dark?: boolean }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [desktopOpen, setDesktopOpen] = useState<string | null>(null)
@@ -315,9 +315,13 @@ export default function Navbar() {
         role="navigation"
         className="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl z-[100] transition-all duration-500 h-16 rounded-2xl"
         style={{
-          border: scrolled ? '1px solid rgba(123,108,217,0.5)' : '1px solid rgba(255,255,255,0.2)',
-          background: scrolled ? 'rgba(39, 15, 89, 0.95)' : 'rgba(255, 255, 255, 0.12)',
-          backdropFilter: scrolled ? 'blur(20px)' : 'blur(12px)',
+          border: scrolled 
+            ? '1px solid rgba(123,108,217,0.5)' 
+            : dark ? '1px solid rgba(255,255,255,0.2)' : '1px solid rgba(123,108,217,0.1)',
+          background: scrolled 
+            ? 'rgba(39, 15, 89, 0.95)' 
+            : dark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.8)',
+          backdropFilter: 'blur(20px)',
           WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'blur(12px)',
           boxShadow: scrolled ? '0 8px 32px rgba(0,0,0,0.4)' : '0 4px 12px rgba(0,0,0,0.1)',
         }}
@@ -325,7 +329,11 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3 shrink-0 group">
             <Logo />
-            <span className="text-[#F8FAFB] font-bold text-lg tracking-tight group-hover:text-[#F8FAFB]/90 transition-colors">Cognera</span>
+            <span className={`font-bold text-lg tracking-tight group-hover:opacity-90 transition-colors ${
+              scrolled || dark ? 'text-white' : 'text-[#010D26]'
+            }`}>
+              Cognera
+            </span>
           </Link>
 
           <div className="hidden lg:flex items-center gap-8 h-full">
@@ -342,7 +350,9 @@ export default function Navbar() {
                   setDesktopSearch('')
                 }}
               >
-                <button className="flex items-center gap-1 text-[#F8FAFB]/75 hover:text-[#F8FAFB] text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all duration-300">
+                <button className={`flex items-center gap-1 text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all duration-300 ${
+                  scrolled || dark ? 'text-[#F8FAFB]/75 hover:text-white' : 'text-[#010D26]/60 hover:text-[#010D26]'
+                }`}>
                   {menu.label}
                   <ChevronDown className="w-3.5 h-3.5" />
                 </button>
@@ -352,7 +362,12 @@ export default function Navbar() {
               </div>
             ))}
 
-            <Link href="/about" className="link-underline text-[#F8FAFB]/75 hover:text-[#F8FAFB] text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all duration-300">
+            <Link 
+              href="/about" 
+              className={`link-underline text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all duration-300 ${
+                scrolled || dark ? 'text-[#F8FAFB]/75 hover:text-white' : 'text-[#010D26]/60 hover:text-[#010D26]'
+              }`}
+            >
               About
             </Link>
           </div>

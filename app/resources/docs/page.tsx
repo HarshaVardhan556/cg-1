@@ -1,156 +1,215 @@
-﻿'use client'
+'use client'
 
 import { motion } from 'framer-motion'
-import { Code2, Layers, Smartphone } from 'lucide-react'
-import PageHero from '@/components/PageHero'
-import CTABanner from '@/components/CTABanner'
+import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import { 
+  BookOpen, 
+  Code2, 
+  Layers, 
+  Smartphone, 
+  CheckCircle2, 
+  ChevronRight, 
+  Search, 
+  Copy,
+  Terminal,
+  Cpu,
+  Zap,
+  ArrowUpRight
+} from 'lucide-react'
+import Link from 'next/link'
 
-const quickStarts = [
+const sidebarNav = [
   {
-    icon: Smartphone,
-    title: 'Native Android',
-    subtitle: 'Kotlin / Java',
-    step: 'Gradle dependency (AAR)',
-    time: '< 30 min',
-    cta: 'View Android docs ->',
-    accent: '#7B6CD9',
+    title: 'Getting Started',
+    links: ['Architecture Overview', 'Quick Start Guide', 'Authentication Logic', 'Environment Setup']
   },
   {
-    icon: Code2,
-    title: 'React Native',
-    subtitle: 'JavaScript / TypeScript',
-    step: 'npm install @cognera/sdk',
-    time: '< 30 min',
-    cta: 'View RN docs ->',
-    accent: '#D288F2',
+    title: 'Integrations',
+    links: ['Android Native (Kotlin)', 'React Native Library', 'Flutter Plugin', 'Unity Behavioral Hub']
   },
   {
-    icon: Layers,
-    title: 'Flutter',
-    subtitle: 'Dart',
-    step: 'pub.dev package',
-    time: '< 30 min',
-    cta: 'View Flutter docs ->',
-    accent: '#55EFC4',
+    title: 'Core Concepts',
+    links: ['Signal Processing', 'Session Integrity', 'Behavioral Clustering', 'DPDP Compliance']
   },
+  {
+    title: 'Advanced',
+    links: ['Webhook Architecture', 'Custom Event Nodes', 'Exporting Raw Signals', 'Rate Limiting']
+  }
 ]
 
-const sidebar = [
-  { heading: 'Getting Started', items: ['Overview', 'Quick Start', 'Authentication'] },
-  { heading: 'Integration Guides', items: ['Android SDK', 'React Native', 'Flutter', 'Permissions Setup'] },
-  { heading: 'Core Concepts', items: ['Session Tracking', 'App Categories', 'Privacy & Anonymisation', 'Data Model'] },
-  { heading: 'API Reference', items: ['REST API', 'Webhooks', 'Data Formats', 'Rate Limits'] },
-  { heading: 'Dashboard', items: ['Overview', 'Category Reports', 'Exporting Data'] },
+const techStacks = [
+  { icon: Smartphone, name: 'Android', lang: 'Kotlin / Java', cmd: 'implementation "com.cognera:sdk:2.4.0"', color: '#7B6CD9' },
+  { icon: Code2, name: 'React Native', lang: 'TS / JS', cmd: 'npm install @cognera-labs/sdk', color: '#D288F2' },
+  { icon: Layers, name: 'Flutter', lang: 'Dart', cmd: 'flutter pub add cognera_sdk', color: '#55EFC4' },
 ]
 
-const needs = ['Valid API key (from Cognera onboarding)', 'Android application (native, RN, or Flutter)', 'Usage Access permission setup']
-
-const steps = [
-  'Contact Cognera to receive your API key',
-  'Add SDK package to your application',
-  'Configure usage access permission',
-  'Initialise SDK with API key',
-  'Access dashboard - data appears in first sessions',
-]
-
-export default function ResourcesDocsPage() {
+export default function DocumentationPage() {
   return (
-    <main className="min-h-screen bg-[#F4F7FF] text-[#0F172A]">
-      <PageHero
-        tag="DOCUMENTATION"
-        title="Build faster with"
-        titleGradient="Cognera SDK"
-        subtitle="Everything you need to integrate Cognera into your Android, React Native, or Flutter application."
-      />
+    <main className="min-h-screen bg-white text-[#1B3A57] selection:bg-indigo-100">
+      <Navbar dark={false} />
 
-      <section className="py-20 md:py-24 px-6" style={{ background: 'linear-gradient(135deg, #F4F7FF, #EEF2FF)' }}>
-        <div className="max-w-7xl mx-auto space-y-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {quickStarts.map((card, idx) => {
-              const Icon = card.icon
-              return (
-                <motion.div
-                  key={card.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: idx * 0.08 }}
-                  className="rounded-2xl p-6 md:p-7 border"
-                  style={{ background: 'rgba(255,255,255,0.92)', borderColor: 'rgba(123,108,217,0.2)' }}
-                >
-                  <div className="w-11 h-11 rounded-xl mb-4 flex items-center justify-center" style={{ background: `${card.accent}26` }}>
-                    <Icon className="w-5 h-5" style={{ color: card.accent }} />
-                  </div>
-                  <h2 className="text-lg font-semibold mb-1">{card.title}</h2>
-                  <p className="text-xs text-slate-500 mb-3">{card.subtitle}</p>
-                  <p className="text-sm text-slate-700 mb-2">{card.step}</p>
-                  <span className="inline-block text-xs font-mono px-2 py-1 rounded-full bg-[#EEF2FF] text-[#270F59] mb-4">{card.time}</span>
-                  <p className="text-sm" style={{ color: card.accent }}>{card.cta}</p>
-                </motion.div>
-              )
-            })}
+      {/* Header / Search */}
+      <section className="pt-32 pb-12 border-b border-indigo-50 bg-[#FDFCFB]">
+        <div className="max-w-[1440px] mx-auto px-6 flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div>
+             <div className="flex items-center gap-2 text-[10px] font-mono font-black text-indigo-600/40 uppercase tracking-[0.3em] mb-4">
+               <BookOpen size={14} />
+               <span>Documentation v3.0</span>
+               <ChevronRight size={10} />
+               <span className="text-indigo-600">Quick Start</span>
+             </div>
+             <h1 className="text-4xl md:text-5xl font-display font-black tracking-tight text-[#1B3A57]">
+               Developer <span className="text-indigo-600">Blueprint.</span>
+             </h1>
           </div>
-
-          <div className="grid lg:grid-cols-[300px_1fr] gap-6">
-            <aside className="rounded-2xl p-6 border h-fit lg:sticky lg:top-24" style={{ background: 'rgba(255,255,255,0.92)', borderColor: 'rgba(123,108,217,0.2)' }}>
-              {sidebar.map((group) => (
-                <div key={group.heading} className="mb-6 last:mb-0">
-                  <p className="font-mono text-xs text-[#7B6CD9] uppercase tracking-widest mb-3">{group.heading}</p>
-                  <ul className="space-y-2">
-                    {group.items.map((item) => (
-                      <li key={item} className="text-sm text-slate-600">{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </aside>
-
-            <motion.article
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45 }}
-              className="rounded-2xl p-6 md:p-7 border"
-              style={{ background: 'rgba(255,255,255,0.92)', borderColor: 'rgba(123,108,217,0.2)' }}
-            >
-              <h2 className="font-display font-bold text-3xl mb-4">Getting Started with Cognera SDK</h2>
-              <p className="text-base text-slate-600 leading-relaxed mb-8">
-                Cognera SDK is a lightweight Android analytics integration that measures application screentime at the session level.
-                Every period of active engagement with an application is recorded as a session, enriched with a category identifier,
-                and delivered to your analytics dashboard.
-              </p>
-
-              <h3 className="font-display text-xl font-semibold mb-4">What You'll Need</h3>
-              <div className="grid md:grid-cols-3 gap-4 mb-8">
-                {needs.map((item) => (
-                  <div key={item} className="rounded-xl border p-4 text-sm text-slate-700" style={{ borderColor: 'rgba(123,108,217,0.2)', background: 'rgba(255,255,255,0.92)' }}>
-                    {item}
-                  </div>
-                ))}
-              </div>
-
-              <h3 className="font-display text-xl font-semibold mb-4">Integration Steps</h3>
-              <ol className="space-y-3 mb-8">
-                {steps.map((step, index) => (
-                  <li key={step} className="flex gap-3 text-base text-slate-700">
-                    <span className="w-6 h-6 rounded-full bg-[#7B6CD9] text-white text-xs font-mono flex items-center justify-center mt-0.5">{index + 1}</span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
-
-              <div className="rounded-xl p-6 border font-mono text-sm text-[#55EFC4]" style={{ background: '#0D0628', borderColor: 'rgba(123,108,217,0.2)' }}>
-                CogneraSDK.initialize(apiKey: "YOUR_API_KEY")
-              </div>
-            </motion.article>
+          
+          <div className="relative w-full max-w-md group">
+             <Search size={18} className="absolute left-6 top-1/2 -translate-y-1/2 text-indigo-200 group-focus-within:text-indigo-600 transition-colors" />
+             <input 
+               type="text" 
+               placeholder="Search Documentation..." 
+               className="w-full bg-white border border-indigo-50 rounded-2xl py-5 pl-16 pr-8 text-sm font-medium focus:ring-4 focus:ring-indigo-500/5 focus:border-indigo-600/30 outline-none transition-all shadow-sm"
+             />
+             <div className="absolute right-6 top-1/2 -translate-y-1/2 px-2 py-1 bg-indigo-50 border border-indigo-100 rounded text-[9px] font-mono font-black text-indigo-400">
+               K
+             </div>
           </div>
         </div>
       </section>
 
-      <CTABanner />
-      <Footer />
+      {/* Main Content Layout */}
+      <div className="max-w-[1440px] mx-auto px-6 py-16 grid lg:grid-cols-[280px_1fr_260px] gap-16">
+        
+        {/* Left Sidebar */}
+        <aside className="hidden lg:block space-y-10 sticky top-32 h-fit">
+          {sidebarNav.map((section, idx) => (
+            <div key={idx} className="space-y-4">
+              <h5 className="text-[10px] font-mono font-black text-[#1B3A57]/30 uppercase tracking-[0.3em]">{section.title}</h5>
+              <ul className="space-y-1">
+                {section.links.map((link, i) => (
+                  <li key={i}>
+                    <button className="w-full text-left px-4 py-2 rounded-xl text-sm font-medium text-[#3A6D8C] hover:bg-indigo-50 hover:text-indigo-600 transition-all group flex items-center justify-between">
+                      {link}
+                      {idx === 0 && i === 1 && <div className="w-1.5 h-1.5 rounded-full bg-indigo-600" />}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </aside>
+
+        {/* Center Content */}
+        <article className="min-w-0 space-y-20">
+          
+          {/* Quick Start Selection */}
+          <section className="space-y-8">
+            <h2 className="text-3xl font-display font-black text-[#1B3A57] tracking-tight flex items-center gap-4">
+              <div className="p-2 rounded-lg bg-indigo-50 text-indigo-600"><Zap size={24} /></div>
+              Platform Selection
+            </h2>
+            <div className="grid md:grid-cols-3 gap-6">
+              {techStacks.map((tech, i) => (
+                <motion.div 
+                  key={i}
+                  whileHover={{ y: -5 }}
+                  className="p-6 rounded-3xl border border-indigo-50 bg-[#FDFCFB] hover:border-indigo-200 transition-all group cursor-pointer"
+                >
+                  <tech.icon size={32} style={{ color: tech.color }} className="mb-6 opacity-40 group-hover:opacity-100 transition-opacity" />
+                  <h4 className="text-lg font-display font-black text-[#1B3A57] mb-1">{tech.name}</h4>
+                  <p className="text-[10px] font-mono text-[#3A6D8C]/50 uppercase tracking-widest">{tech.lang}</p>
+                </motion.div>
+              ))}
+            </div>
+          </section>
+
+          {/* Integration Guide Content */}
+          <section className="space-y-12">
+            <div className="prose prose-slate max-w-none">
+              <h2 className="text-3xl font-display font-black text-[#1B3A57] tracking-tight mb-8">Engineering Integration</h2>
+              <p className="text-lg font-body text-[#3A6D8C]/80 leading-relaxed mb-10 font-medium">
+                Cognera SDK is designed for zero-impact on your main thread. We ingest raw interaction signals, process them locally at the edge, and synchronize with our intelligence layer during background cycles.
+              </p>
+              
+              <div className="bg-[#0B1D2E] rounded-[2.5rem] overflow-hidden shadow-2xl relative group">
+                <div className="flex items-center justify-between px-8 py-4 border-b border-white/5 bg-white/[0.02]">
+                  <div className="flex gap-2">
+                    <div className="w-2.5 h-2.5 rounded-full bg-red-500/20 group-hover:bg-red-500 transition-colors" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-amber-500/20 group-hover:bg-amber-500 transition-colors" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/20 group-hover:bg-emerald-500 transition-colors" />
+                  </div>
+                  <div className="px-3 py-1 bg-white/5 rounded-lg text-[10px] font-mono text-white/40 uppercase tracking-widest">MainActivity.kt</div>
+                  <button className="text-white/20 hover:text-white transition-colors"><Copy size={16} /></button>
+                </div>
+                <div className="p-8 md:p-12 font-mono text-sm leading-relaxed overflow-x-auto">
+                   <div className="flex gap-6">
+                      <div className="text-white/10 text-right select-none pr-4 border-r border-white/5">
+                        {Array.from({length: 12}).map((_, i) => <div key={i}>{i+1}</div>)}
+                      </div>
+                      <div className="space-y-1">
+                        <div className="text-indigo-400">import</div> <div className="inline text-white">com.cognera.sdk.CogneraSDK</div>
+                        <div className="text-indigo-400">import</div> <div className="inline text-white">com.cognera.sdk.EdgeConfig</div>
+                        <br />
+                        <div className="text-white/40">{'// Initialize the intelligence engine'}</div>
+                        <div className="text-indigo-400">val</div> <div className="inline text-white">config = EdgeConfig.Builder()</div>
+                        <div className="pl-6 text-white">.setApiKey(<span className="text-emerald-400">&quot;cg_prod_8273...&quot;</span>)</div>
+                        <div className="pl-6 text-white">.enablePrivacyMode(<span className="text-warm-gold">true</span>)</div>
+                        <div className="pl-6 text-white">.build()</div>
+                        <br />
+                        <div className="text-indigo-400">CogneraSDK</div><div className="text-white">.initialize(<span className="text-indigo-300">this</span>, config)</div>
+                      </div>
+                   </div>
+                </div>
+              </div>
+            </div>
+            
+            <div className="grid md:grid-cols-2 gap-8">
+               <div className="p-10 rounded-[2.5rem] bg-indigo-50/30 border border-indigo-100 flex flex-col gap-6">
+                  <div className="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center">
+                    <CheckCircle2 size={24} />
+                  </div>
+                  <h5 className="text-xl font-display font-black text-[#1B3A57]">Zero PII Capture</h5>
+                  <p className="text-sm font-medium font-body text-[#3A6D8C]/70 leading-relaxed">
+                    Identity is never sent. Our SDK hashes identification signals locally before they ever touch our network.
+                  </p>
+               </div>
+               <div className="p-10 rounded-[2.5rem] bg-emerald-50/30 border border-emerald-100 flex flex-col gap-6">
+                  <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center">
+                    <Terminal size={24} />
+                  </div>
+                  <h5 className="text-xl font-display font-black text-[#1B3A57]">Battery Optimized</h5>
+                  <p className="text-sm font-medium font-body text-[#3A6D8C]/70 leading-relaxed">
+                    Intelligence batching happens only when CPU cycles are idle or during charging periods.
+                  </p>
+               </div>
+            </div>
+          </section>
+        </article>
+
+        {/* Right Sidebar - On this page */}
+        <aside className="hidden xl:block space-y-8 sticky top-32 h-fit">
+           <h5 className="text-[10px] font-mono font-black text-[#1B3A57]/30 uppercase tracking-[0.3em]">On this page</h5>
+           <ul className="space-y-4 border-l-2 border-indigo-50 pl-6">
+              {['Architecture', 'Native Android', 'Initialisation', 'Configuration'].map((t, i) => (
+                <li key={i} className="text-sm font-medium text-[#3A6D8C] hover:text-indigo-600 cursor-pointer transition-colors">
+                  {t}
+                </li>
+              ))}
+           </ul>
+           
+           <div className="p-8 rounded-[2rem] bg-indigo-600 text-white shadow-2xl relative overflow-hidden group">
+              <div className="absolute top-0 right-0 p-4 opacity-10"><Cpu size={64} /></div>
+              <h6 className="text-lg font-display font-black mb-2 leading-tight">Need expert deployment?</h6>
+              <p className="text-xs text-white/60 mb-6 leading-relaxed">Our implementation engineers can assist with custom nodes.</p>
+              <Link href="/contact-sales" className="inline-flex items-center gap-2 text-[10px] font-mono font-black uppercase tracking-widest bg-white text-indigo-600 px-6 py-3 rounded-xl hover:scale-105 transition-all">
+                 Request Help <ArrowUpRight size={14} />
+              </Link>
+           </div>
+        </aside>
+      </div>
+
+      <Footer dark={true} />
     </main>
   )
 }
-
