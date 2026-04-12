@@ -11,6 +11,7 @@ import CapabilitiesSection from "@/components/CapabilitiesSection";
 import IndustriesSection from "@/components/IndustriesSection";
 import FAQSection from "@/components/FAQSection";
 import RadialOrbitalTimeline from "@/components/ui/radial-orbital-timeline";
+import Footer from "@/components/Footer";
 import {
   Database,
   Shield,
@@ -219,63 +220,7 @@ export default function Home() {
       <div className="h-16 w-full" style={{ background: 'linear-gradient(to bottom, #F8FAFB, #010D26)' }} />
 
       {/* ─── FOOTER ─── */}
-      <footer className="bg-[#010D26] relative pt-20 pb-12 px-6 overflow-hidden">
-        <div className="absolute inset-0 dark-grid opacity-10 pointer-events-none" />
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#7B6CD9]/20 to-transparent" />
-
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-12 md:gap-10 mb-16">
-            <div className="col-span-2 lg:col-span-2">
-              <div className="flex flex-col gap-6">
-                <div className="flex items-center gap-3">
-                  <img src="/logo.png" alt="Cognera Logo" className="w-10 h-10 object-contain" />
-                  <span className="font-display font-bold text-xl tracking-tight text-white">Cognera</span>
-                </div>
-                <p className="text-white/40 font-body text-sm leading-relaxed max-w-xs">
-                  The premium standard for behavioral intelligence. Precision WITHOUT compromise.
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-col gap-6">
-              <h4 className="text-xs font-mono font-semibold text-[#7B6CD9] uppercase tracking-[0.15em]">Platform</h4>
-              <ul className="flex flex-col gap-4 text-sm font-normal text-white/40">
-                <li><a href="#" className="hover:text-white transition-colors">Intelligence Engine</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Anonymized SDK</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Enterprise API</a></li>
-              </ul>
-            </div>
-            <div className="flex flex-col gap-6">
-              <h4 className="text-xs font-mono font-semibold text-warm-gold uppercase tracking-[0.15em]">Trust</h4>
-              <ul className="flex flex-col gap-4 text-sm font-normal text-white/40">
-                <li><a href="#" className="hover:text-white transition-colors">Privacy Charter</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Compliance Hub</a></li>
-              </ul>
-            </div>
-            <div className="flex flex-col gap-6">
-              <h4 className="text-xs font-mono font-semibold text-white/30 uppercase tracking-[0.15em]">Company</h4>
-              <ul className="flex flex-col gap-4 text-sm font-normal text-white/40">
-                <li><a href="#" className="hover:text-white transition-colors">Our Vision</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Careers</a></li>
-              </ul>
-            </div>
-            <div className="flex flex-col gap-6">
-              <h4 className="text-xs font-mono font-semibold text-white/30 uppercase tracking-[0.15em]">Status</h4>
-              <div className="flex items-center gap-2 bg-white/5 border border-white/10 px-3 py-2 rounded-lg w-fit">
-                <div className="w-2 h-2 rounded-full bg-luminous-emerald animate-pulse shadow-[0_0_8px_rgba(16,185,129,1)]" />
-                <span className="text-xs font-mono font-semibold text-white uppercase tracking-widest">Global Live</span>
-              </div>
-            </div>
-          </div>
-          <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-5">
-            <p className="text-xs font-mono text-white/20 uppercase tracking-[0.15em]">© {new Date().getFullYear()} Cognera Intelligence. All Rights Reserved.</p>
-            <div className="flex gap-6 text-xs font-mono font-semibold text-white/20 uppercase tracking-widest">
-              <a href="#" className="hover:text-white transition-colors">Twitter</a>
-              <a href="/privacy-policy" className="hover:text-white transition-colors">Privacy</a>
-              <a href="#" className="hover:text-white transition-colors">LinkedIn</a>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }

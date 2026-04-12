@@ -1,0 +1,67 @@
+import Link from 'next/link'
+
+export default function Footer() {
+  return (
+    <footer className="bg-[#08142F] relative pt-20 pb-12 px-6 overflow-hidden">
+      <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(123,108,217,0.35) 1px, transparent 0)', backgroundSize: '20px 20px' }} />
+      <div className="absolute top-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(to right, transparent, rgba(123,108,217,0.2), transparent)' }} />
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 mb-14">
+          <div className="col-span-2 lg:col-span-1">
+            <div className="flex items-center gap-3 mb-4">
+              <img src="/logo.png" alt="Cognera Logo" className="w-10 h-10 object-contain" />
+              <span className="font-display font-bold text-xl text-white">Cognera</span>
+            </div>
+            <p className="text-sm text-white/75 max-w-xs leading-relaxed">Privacy-first behavioral intelligence for modern mobile product teams.</p>
+          </div>
+
+          <div>
+            <h4 className="font-mono text-xs text-[#7B6CD9] uppercase tracking-widest mb-4 font-bold">Products</h4>
+            <div className="space-y-3 text-sm text-white/85">
+              <Link href="/products/analytics" className="block hover:text-[#D288F2] transition-colors">Analytics</Link>
+              <Link href="/products/session-replay" className="block hover:text-[#D288F2] transition-colors">Session Replay</Link>
+              <Link href="/products/features" className="block hover:text-[#D288F2] transition-colors">Feature Flags</Link>
+              <Link href="/products/cdp" className="block hover:text-[#D288F2] transition-colors">Customer Data Platform</Link>
+              <Link href="/products/warehouse" className="block hover:text-[#D288F2] transition-colors">Warehouse Native</Link>
+            </div>
+          </div>
+
+          <div>
+            <h4 className="font-mono text-xs text-[#7B6CD9] uppercase tracking-widest mb-4 font-bold">Solutions</h4>
+            <div className="space-y-3 text-sm text-white/85">
+              <Link href="/solutions/edtech" className="block hover:text-[#D288F2] transition-colors">EdTech</Link>
+              <Link href="/solutions/ecommerce" className="block hover:text-[#D288F2] transition-colors">E-commerce</Link>
+              <Link href="/solutions/gaming" className="block hover:text-[#D288F2] transition-colors">Gaming</Link>
+              <Link href="/solutions/social" className="block hover:text-[#D288F2] transition-colors">Social</Link>
+              <Link href="/solutions/fintech" className="block hover:text-[#D288F2] transition-colors">FinTech</Link>
+              <Link href="/solutions/healthcare" className="block hover:text-[#D288F2] transition-colors">Healthcare</Link>
+            </div>
+          </div>
+
+          <div>
+            <h4 className="font-mono text-xs text-[#7B6CD9] uppercase tracking-widest mb-4 font-bold">Resources</h4>
+            <div className="space-y-3 text-sm text-white/85">
+              <Link href="/resources/docs" className="block hover:text-[#D288F2] transition-colors">Docs & Guides</Link>
+              <Link href="/resources/whats-new" className="block hover:text-[#D288F2] transition-colors">What's New</Link>
+              <Link href="/resources/blog" className="block hover:text-[#D288F2] transition-colors">Blog</Link>
+              <Link href="/resources/community" className="block hover:text-[#D288F2] transition-colors">Community</Link>
+              <Link href="/resources/events" className="block hover:text-[#D288F2] transition-colors">Events & Webinars</Link>
+              <Link href="/resources/support" className="block hover:text-[#D288F2] transition-colors">Support</Link>
+            </div>
+          </div>
+        </div>
+
+        <div className="pt-7 border-t border-white/15 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-xs text-white/60 font-mono uppercase tracking-wider">© {new Date().getFullYear()} Cognera Data Labs. All rights reserved.</p>
+          <div className="flex gap-5 text-xs text-white/75 font-mono uppercase tracking-wider">
+            <Link href="/" className="hover:text-[#D288F2] transition-colors">Home</Link>
+            <Link href="/about" className="hover:text-[#D288F2] transition-colors">About</Link>
+            <Link href="/privacy-policy" className="hover:text-[#D288F2] transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-[#D288F2] transition-colors">Terms</Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  )
+}
