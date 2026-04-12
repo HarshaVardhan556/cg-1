@@ -70,7 +70,7 @@ export default function LoginPage() {
             transition={{ duration: 0.55, delay: 0.08 }}
             className="rounded-3xl border p-7 md:p-9"
             style={{
-              background: 'rgba(255,255,255,0.98)',
+              background: 'linear-gradient(165deg, rgba(255,255,255,0.99), rgba(246,250,255,0.96))',
               borderColor: 'rgba(123,108,217,0.25)',
               boxShadow: '0 24px 52px rgba(41, 58, 92, 0.16)',
             }}
@@ -91,7 +91,7 @@ export default function LoginPage() {
 
             <div className="relative my-6">
               <div className="border-t border-slate-200" />
-              <span className="absolute left-1/2 -translate-x-1/2 -top-2.5 bg-white px-3 text-xs font-mono text-slate-400 uppercase tracking-widest">or email</span>
+              <span className="absolute left-1/2 -translate-x-1/2 -top-2.5 bg-[#F8FBFF] px-3 text-xs font-mono text-slate-400 uppercase tracking-widest">or email</span>
             </div>
 
             <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>

@@ -8,8 +8,6 @@ import {
   BookOpen,
   Calendar,
   ChevronDown,
-  CircleHelp,
-  Command,
   Database,
   Flag,
   Headphones,
@@ -304,45 +302,11 @@ export default function Navbar() {
   const [desktopOpen, setDesktopOpen] = useState<string | null>(null)
   const [mobileOpen, setMobileOpen] = useState<string | null>(null)
   const [desktopSearch, setDesktopSearch] = useState('')
-  const [isShortcutHelpOpen, setIsShortcutHelpOpen] = useState(false)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null
-      const inInput = target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA' || target?.isContentEditable
-      if (inInput) return
-
-      if (event.key === '?') {
-        event.preventDefault()
-        setIsShortcutHelpOpen((prev) => !prev)
-      }
-
-      if (event.key === 'Escape') {
-        setIsShortcutHelpOpen(false)
-        setDesktopOpen(null)
-        setDesktopSearch('')
-        setIsMobileMenuOpen(false)
-      }
-
-      if (event.key.toLowerCase() === 'p') {
-        setDesktopOpen('Products')
-      }
-      if (event.key.toLowerCase() === 's') {
-        setDesktopOpen('Solutions')
-      }
-      if (event.key.toLowerCase() === 'r') {
-        setDesktopOpen('Resources')
-      }
-    }
-
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
   return (
@@ -394,14 +358,6 @@ export default function Navbar() {
           </div>
 
           <div className="hidden lg:flex items-center gap-6">
-            <button
-              onClick={() => setIsShortcutHelpOpen(true)}
-              className="inline-flex items-center gap-1.5 text-[#F8FAFB]/65 hover:text-[#F8FAFB] text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all"
-              aria-label="Open keyboard shortcuts"
-            >
-              <CircleHelp className="w-3.5 h-3.5" />
-              ? Help
-            </button>
             <Link href="/login" className="link-underline text-[#F8FAFB]/65 hover:text-[#F8FAFB] text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all">
               Log In
             </Link>
@@ -519,66 +475,6 @@ export default function Navbar() {
                 >
                   Get Started {'->'}
                 </Link>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {isShortcutHelpOpen && (
-          <div className="fixed inset-0 z-[130] flex items-center justify-center p-6">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-              onClick={() => setIsShortcutHelpOpen(false)}
-            />
-            <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.96 }}
-              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-xl rounded-2xl border p-6 md:p-7"
-              style={{
-                background: 'rgba(1, 13, 38, 0.96)',
-                borderColor: 'rgba(123,108,217,0.3)',
-                boxShadow: '0 24px 64px rgba(0,0,0,0.45)',
-              }}
-            >
-              <div className="flex items-center justify-between mb-5">
-                <h3 className="text-[#F8FAFB] font-display font-bold text-xl">Keyboard Shortcuts</h3>
-                <button
-                  onClick={() => setIsShortcutHelpOpen(false)}
-                  className="p-2 rounded-lg text-[#F8FAFB]/60 hover:text-[#F8FAFB] hover:bg-white/5"
-                  aria-label="Close keyboard shortcuts"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              <div className="space-y-3 text-sm">
-                <div className="flex items-center justify-between border border-white/10 rounded-lg px-4 py-3">
-                  <span className="text-[#F8FAFB]/85">Open help overlay</span>
-                  <kbd className="inline-flex items-center gap-1 px-2 py-1 rounded bg-white/10 text-[#F8FAFB] font-mono text-xs"><Command className="w-3 h-3" /> ?</kbd>
-                </div>
-                <div className="flex items-center justify-between border border-white/10 rounded-lg px-4 py-3">
-                  <span className="text-[#F8FAFB]/85">Open Products dropdown</span>
-                  <kbd className="px-2 py-1 rounded bg-white/10 text-[#F8FAFB] font-mono text-xs">P</kbd>
-                </div>
-                <div className="flex items-center justify-between border border-white/10 rounded-lg px-4 py-3">
-                  <span className="text-[#F8FAFB]/85">Open Solutions dropdown</span>
-                  <kbd className="px-2 py-1 rounded bg-white/10 text-[#F8FAFB] font-mono text-xs">S</kbd>
-                </div>
-                <div className="flex items-center justify-between border border-white/10 rounded-lg px-4 py-3">
-                  <span className="text-[#F8FAFB]/85">Open Resources dropdown</span>
-                  <kbd className="px-2 py-1 rounded bg-white/10 text-[#F8FAFB] font-mono text-xs">R</kbd>
-                </div>
-                <div className="flex items-center justify-between border border-white/10 rounded-lg px-4 py-3">
-                  <span className="text-[#F8FAFB]/85">Close panels / help</span>
-                  <kbd className="px-2 py-1 rounded bg-white/10 text-[#F8FAFB] font-mono text-xs">Esc</kbd>
-                </div>
               </div>
             </motion.div>
           </div>
