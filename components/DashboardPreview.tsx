@@ -26,7 +26,7 @@ import {
   PieChart,
   Activity
 } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
+import { Button } from '@/components/ui/button'
 
 export default function DashboardPreview({ className = "", dark = true }: { className?: string; dark?: boolean }) {
   const chartRef = useRef(null)
