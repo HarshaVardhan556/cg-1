@@ -172,14 +172,14 @@ function DropdownPanel({
                   <Link
                     key={item.name}
                     href={item.href}
-                    className="group flex flex-col items-start p-4 rounded-xl hover:bg-[rgba(210,136,242,0.1)] border border-transparent hover:border-[rgba(210,136,242,0.2)] transition-all duration-200"
+                    className="interactive-card group flex flex-col items-start p-4 rounded-xl hover:bg-[rgba(210,136,242,0.1)] border border-transparent hover:border-[rgba(210,136,242,0.2)] transition-all duration-200"
                     onClick={onNavigate}
                   >
                     <span className="w-10 h-10 rounded-lg bg-[rgba(123,108,217,0.15)] flex items-center justify-center shrink-0 group-hover:bg-[rgba(210,136,242,0.2)] transition-colors duration-200 mb-3">
                       <Icon className="w-5 h-5 text-[#7B6CD9] group-hover:text-[#D288F2] transition-colors duration-200" />
                     </span>
-                    <span className="block text-sm font-semibold text-white group-hover:text-[#D288F2] transition-colors duration-200">{item.name}</span>
-                    <span className="block text-xs text-white/50 mt-1 leading-snug">{item.description}</span>
+                    <span className="block text-sm font-semibold text-[#F8FAFB] group-hover:text-[#D288F2] transition-colors duration-200">{item.name}</span>
+                    <span className="block text-xs text-[#F8FAFB]/55 mt-1 leading-snug">{item.description}</span>
                   </Link>
                 )
               })}
@@ -197,15 +197,15 @@ function DropdownPanel({
                         <Link
                           key={item.name}
                           href={item.href}
-                          className="group flex items-start gap-3 p-2 rounded-lg hover:bg-[rgba(210,136,242,0.08)] transition-all duration-200"
+                          className="interactive-card group flex items-start gap-3 p-2 rounded-lg hover:bg-[rgba(210,136,242,0.08)] transition-all duration-200"
                           onClick={onNavigate}
                         >
                           <span className="w-8 h-8 rounded-lg bg-[rgba(123,108,217,0.12)] flex items-center justify-center shrink-0 group-hover:bg-[rgba(210,136,242,0.15)] transition-colors duration-200 mt-0.5">
                             <Icon className="w-4 h-4 text-[#7B6CD9] group-hover:text-[#D288F2] transition-colors duration-200" />
                           </span>
                           <span className="flex-1">
-                            <span className="block text-sm font-semibold text-white group-hover:text-[#D288F2] transition-colors duration-200">{item.name}</span>
-                            <span className="block text-xs text-white/50 mt-0.5 leading-snug">{item.description}</span>
+                            <span className="block text-sm font-semibold text-[#F8FAFB] group-hover:text-[#D288F2] transition-colors duration-200">{item.name}</span>
+                            <span className="block text-xs text-[#F8FAFB]/55 mt-0.5 leading-snug">{item.description}</span>
                           </span>
                         </Link>
                       )
@@ -223,14 +223,14 @@ function DropdownPanel({
                   <Link
                     key={item.name}
                     href={item.href}
-                    className="group flex flex-col items-start p-4 rounded-xl hover:bg-[rgba(210,136,242,0.1)] border border-transparent hover:border-[rgba(210,136,242,0.2)] transition-all duration-200"
+                    className="interactive-card group flex flex-col items-start p-4 rounded-xl hover:bg-[rgba(210,136,242,0.1)] border border-transparent hover:border-[rgba(210,136,242,0.2)] transition-all duration-200"
                     onClick={onNavigate}
                   >
                     <span className="w-10 h-10 rounded-lg bg-[rgba(123,108,217,0.15)] flex items-center justify-center shrink-0 group-hover:bg-[rgba(210,136,242,0.2)] transition-colors duration-200 mb-3">
                       <Icon className="w-5 h-5 text-[#7B6CD9] group-hover:text-[#D288F2] transition-colors duration-200" />
                     </span>
-                    <span className="block text-sm font-semibold text-white group-hover:text-[#D288F2] transition-colors duration-200">{item.name}</span>
-                    <span className="block text-xs text-white/50 mt-1 leading-snug">{item.description}</span>
+                    <span className="block text-sm font-semibold text-[#F8FAFB] group-hover:text-[#D288F2] transition-colors duration-200">{item.name}</span>
+                    <span className="block text-xs text-[#F8FAFB]/55 mt-1 leading-snug">{item.description}</span>
                   </Link>
                 )
               })}
@@ -251,8 +251,8 @@ function DropdownPanel({
               <Sparkles className="w-4 h-4 text-[#D288F2]" />
             </div>
             <p className="text-sm font-bold text-white mb-2">{config.featured.title}</p>
-            <p className="text-xs text-white/60 leading-relaxed mb-4 flex-1">{config.featured.description}</p>
-            <Link href={config.featured.ctaHref} onClick={onNavigate} className="text-sm text-[#D288F2] font-semibold hover:text-[#E396F0] transition-colors duration-200 inline-flex items-center gap-1">
+            <p className="text-xs text-[#F8FAFB]/65 leading-relaxed mb-4 flex-1">{config.featured.description}</p>
+            <Link href={config.featured.ctaHref} onClick={onNavigate} className="text-sm text-[#D288F2] font-semibold hover:text-[#E396F0] transition-colors duration-200 inline-flex items-center gap-1 link-underline">
               {config.featured.ctaLabel}
             </Link>
           </div>
@@ -290,7 +290,7 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3 shrink-0 group">
             <Logo />
-            <span className="text-white font-bold text-lg tracking-tight group-hover:text-white/90 transition-colors">Cognera</span>
+            <span className="text-[#F8FAFB] font-bold text-lg tracking-tight group-hover:text-[#F8FAFB]/90 transition-colors">Cognera</span>
           </Link>
 
           <div className="hidden lg:flex items-center gap-8 h-full">
@@ -301,7 +301,7 @@ export default function Navbar() {
                 onMouseEnter={() => setDesktopOpen(menu.label)}
                 onMouseLeave={() => setDesktopOpen((prev) => (prev === menu.label ? null : prev))}
               >
-                <button className="flex items-center gap-1 text-white/70 hover:text-white text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all duration-300">
+                <button className="flex items-center gap-1 text-[#F8FAFB]/75 hover:text-[#F8FAFB] text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all duration-300">
                   {menu.label}
                   <ChevronDown className="w-3.5 h-3.5" />
                 </button>
@@ -311,13 +311,13 @@ export default function Navbar() {
               </div>
             ))}
 
-            <Link href="/about" className="text-white/70 hover:text-white text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all duration-300">
+            <Link href="/about" className="link-underline text-[#F8FAFB]/75 hover:text-[#F8FAFB] text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all duration-300">
               About
             </Link>
           </div>
 
           <div className="hidden lg:flex items-center gap-6">
-            <Link href="/login" className="text-white/60 hover:text-white text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all">
+            <Link href="/login" className="link-underline text-[#F8FAFB]/65 hover:text-[#F8FAFB] text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all">
               Log In
             </Link>
             <Link
