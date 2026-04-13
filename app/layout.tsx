@@ -58,7 +58,6 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${jakarta.variable} ${inter.variable} antialiased font-body`}>
         <GoogleAnalytics GA_MEASUREMENT_ID={process.env.NEXT_PUBLIC_GA_ID || "G-XXXXXXXXXX"} />
-        <Navbar />
         {children}
         <CookieBanner />
         <Analytics />

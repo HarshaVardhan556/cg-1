@@ -373,12 +373,17 @@ export default function Navbar({ dark = true }: { dark?: boolean }) {
           </div>
 
           <div className="hidden lg:flex items-center gap-6">
-            <Link href="/login" className="link-underline text-[#F8FAFB]/65 hover:text-[#F8FAFB] text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all">
+            <Link 
+              href="/login" 
+              className={`link-underline text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all ${
+                scrolled || dark ? 'text-[#F8FAFB]/65 hover:text-[#F8FAFB]' : 'text-[#010D26]/50 hover:text-[#010D26]'
+              }`}
+            >
               Log In
             </Link>
             <Link
               href="/get-started"
-              className="text-white font-semibold text-sm px-5 py-2 rounded-lg"
+              className="text-white font-semibold text-sm px-5 py-2 rounded-lg hover:scale-105 active:scale-95 transition-all"
               style={{
                 background: 'linear-gradient(135deg, #270F59, #7B6CD9)',
                 border: '1px solid rgba(123,108,217,0.5)',
@@ -390,7 +395,9 @@ export default function Navbar({ dark = true }: { dark?: boolean }) {
 
           <button
             onClick={() => setIsMobileMenuOpen(true)}
-            className="lg:hidden p-2 text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-colors border border-white/10"
+            className={`lg:hidden p-2 rounded-lg transition-colors border ${
+              scrolled || dark ? 'text-white/70 hover:text-white hover:bg-white/5 border-white/10' : 'text-[#010D26]/60 hover:text-[#010D26] hover:bg-[#010D26]/5 border-[#010D26]/10'
+            }`}
             aria-label="Toggle navigation menu"
           >
             <Menu size={20} />

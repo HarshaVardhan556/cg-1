@@ -61,7 +61,7 @@ export default function ProblemSection({ className = '' }: { className?: string 
     >
       {/* Luxury wave background */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-10 overflow-hidden">
-        <img src="/images/luxury-wave.png" alt="" className="w-full h-full object-cover mix-blend-multiply" />
+        <img src="" alt="" className="w-full h-full object-cover mix-blend-multiply" />
         <div className="absolute inset-0 bg-gradient-to-b from-white/50 via-transparent to-white/50" />
       </div>
 

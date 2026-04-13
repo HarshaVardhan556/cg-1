@@ -11,9 +11,9 @@ const CategoryOrbit = dynamic(() => import('./CategoryOrbit'), { ssr: false })
 
 const stats = [
   { num: '500M+', label: 'Sessions' },
-  { num: '15',    label: 'Categories' },
-  { num: 'Zero',  label: 'PII Stored' },
-  { num: '<2ms',  label: 'Latency' },
+  { num: '15', label: 'Categories' },
+  { num: 'Zero', label: 'PII Stored' },
+  { num: '<2ms', label: 'Latency' },
 ]
 
 export default function HeroSection() {
@@ -39,23 +39,23 @@ export default function HeroSection() {
     >
       {/* ─── LUXURY ASSETS BACKGROUND ─── */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        <motion.img 
+        <motion.img
           initial={{ opacity: 0, scale: 1.1 }}
           animate={{ opacity: 0.25, scale: 1 }}
           transition={{ duration: 2.5, ease: "easeOut" }}
-          src="/images/luxury-wave.png" 
-          alt="" 
+          src="/images/luxury-wave.png"
+          alt=""
           className="w-full h-full object-cover mix-blend-screen opacity-20"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-midnight-navy via-transparent to-midnight-navy" />
         <div className="absolute inset-0 bg-gradient-to-r from-midnight-navy/40 via-transparent to-midnight-navy/40" />
       </div>
-      
+
       {/* ─── LIQUID METAL BACKGROUND ─── */}
       <div className="absolute inset-0 bg-holographic opacity-15 pointer-events-none" />
-      
+
       {/* ─── DASHBOARD MOCKUP FLOATING ─── */}
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, x: 100, y: 100, rotate: -5 }}
         animate={{ opacity: 0.1, x: 0, y: 0, rotate: -10 }}
         transition={{ duration: 3, delay: 0.8, ease: [0.23, 1, 0.32, 1] }}
@@ -80,7 +80,7 @@ export default function HeroSection() {
       <div className="absolute inset-0 noise-overlay pointer-events-none" />
 
       <div className="relative z-10 max-w-[1440px] mx-auto w-full px-8 md:px-12">
-        <motion.div 
+        <motion.div
           style={{ y: y1, opacity }}
           className="flex flex-col items-center text-center max-w-4xl mx-auto"
         >
@@ -97,29 +97,29 @@ export default function HeroSection() {
           </motion.div>
 
           {/* Luxury Headline */}
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="font-display font-black text-5xl md:text-6xl leading-[1.05] tracking-[0.02em] mb-8 text-[#F8FAFB]"
           >
-            Behavioral <br /> 
+            Behavioral <br />
             <span className="text-gradient-holographic">Clarity.</span>
           </motion.h1>
 
           {/* Refined Subtext */}
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.7 }}
             transition={{ delay: 0.4 }}
             className="text-iridescent-pearl text-base md:text-lg font-body font-normal leading-[1.6] max-w-md mb-10 text-[#F8FAFB]/55"
           >
-            Sophisticated, privacy-first intelligence for the modern enterprise. 
+            Sophisticated, privacy-first intelligence for the modern enterprise.
             Understand intent without compromising identity.
           </motion.p>
 
           {/* Premium CTAs */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
@@ -142,7 +142,7 @@ export default function HeroSection() {
           </motion.div>
 
           {/* Floating Stats Display */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1 }}

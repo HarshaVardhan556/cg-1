@@ -11,6 +11,7 @@ import CapabilitiesSection from "@/components/CapabilitiesSection";
 import IndustriesSection from "@/components/IndustriesSection";
 import FAQSection from "@/components/FAQSection";
 import RadialOrbitalTimeline from "@/components/ui/radial-orbital-timeline";
+import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import {
   Database,
@@ -87,6 +88,7 @@ export default function Home() {
 
   return (
     <main className="flex flex-col overflow-x-clip bg-midnight-navy text-midnight-navy">
+      <Navbar dark={true} />
 
       {/* ─── HERO & LOGOS ─── */}
       <HeroSection />
