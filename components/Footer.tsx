@@ -1,64 +1,208 @@
 import Link from 'next/link'
 
-export default function Footer({ dark = true }: { dark?: boolean }) {
+const footerLinks = {
+  Products: [
+    { label: 'Analytics',        href: '/products/analytics' },
+    { label: 'Session Replay',   href: '/products/session-replay' },
+    { label: 'Feature Flags',    href: '/products/features' },
+    { label: 'Customer Data',    href: '/products/cdp' },
+    { label: 'Warehouse Native', href: '/products/warehouse' },
+  ],
+  Solutions: [
+    { label: 'EdTech',     href: '/solutions/edtech' },
+    { label: 'E-commerce', href: '/solutions/ecommerce' },
+    { label: 'Gaming',     href: '/solutions/gaming' },
+    { label: 'FinTech',    href: '/solutions/fintech' },
+    { label: 'Healthcare', href: '/solutions/healthcare' },
+    { label: 'Enterprise', href: '/solutions/enterprise' },
+  ],
+  Resources: [
+    { label: 'Documentation',     href: '/resources/docs' },
+    { label: 'API Reference',     href: '/resources/api' },
+    { label: 'Integration Guide', href: '/resources/integration' },
+    { label: 'Changelog',         href: '/resources/changelog' },
+    { label: 'Blog',              href: '/resources/blog' },
+    { label: 'Community',         href: '/resources/community' },
+  ],
+  Company: [
+    { label: 'About',        href: '/about' },
+    { label: 'Contact Sales',href: '/contact-sales' },
+    { label: 'Privacy Policy',href: '/privacy-policy' },
+    { label: 'Terms',        href: '/terms' },
+  ],
+}
+
+const socials = [
+  {
+    label: 'LinkedIn',
+    href: '#',
+    svg: (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+        <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+      </svg>
+    ),
+  },
+  {
+    label: 'Twitter / X',
+    href: '#',
+    svg: (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+      </svg>
+    ),
+  },
+  {
+    label: 'YouTube',
+    href: '#',
+    svg: (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.47a2.78 2.78 0 0 0-1.95 1.95C1 8.12 1 12 1 12s0 3.88.46 5.58a2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95C23 15.88 23 12 23 12s0-3.88-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/>
+      </svg>
+    ),
+  },
+]
+
+export default function Footer() {
   return (
-    <footer className={`relative pt-20 pb-12 px-6 overflow-hidden ${dark ? 'bg-[#08142F]' : 'bg-[#FDFCFB] border-t border-indigo-50'}`}>
-      <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(123,108,217,0.35) 1px, transparent 0)', backgroundSize: '20px 20px' }} />
-      <div className="absolute top-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(to right, transparent, rgba(123,108,217,0.2), transparent)' }} />
+    <footer
+      className="relative overflow-hidden"
+      style={{
+        background: 'linear-gradient(180deg, #081220 0%, #050C16 100%)',
+      }}
+    >
+      {/* Top accent line */}
+      <div
+        className="absolute top-0 left-0 right-0 h-px"
+        style={{
+          background: 'linear-gradient(90deg, transparent 0%, rgba(16,185,129,0.4) 35%, rgba(170,255,0,0.25) 65%, transparent 100%)',
+        }}
+      />
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 mb-14">
-          <div className="col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-3 mb-4">
-              <img src="/logo.png" alt="Cognera Logo" className="w-10 h-10 object-contain" />
-              <span className={`font-display font-bold text-xl ${dark ? 'text-white' : 'text-[#010D26]'}`}>Cognera</span>
+      {/* Subtle grid */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: `
+            linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px)
+          `,
+          backgroundSize: '56px 56px',
+        }}
+      />
+
+      <div className="relative z-10 max-w-[1320px] mx-auto px-8 md:px-16">
+
+        {/* Main grid */}
+        <div
+          className="pt-20 pb-14 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-10"
+          style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}
+        >
+          {/* Brand column */}
+          <div className="col-span-2 lg:col-span-2">
+            <Link href="/" className="flex items-center gap-3 mb-5 group w-fit">
+              <div className="relative">
+                <div className="absolute inset-0 bg-[#AAFF00]/10 blur-md rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <img src="/logo.png" alt="Cognera" className="w-9 h-9 object-contain relative z-10 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110" />
+              </div>
+              <span className="font-bold text-[18px] text-white group-hover:text-white/90 transition-colors tracking-tight">
+                Cognera
+              </span>
+            </Link>
+
+            <p className="text-white/55 text-[13px] leading-relaxed max-w-[240px] mb-8">
+              Privacy-first behavioral intelligence for modern mobile product teams. Zero PII. Built for India.
+            </p>
+
+            {/* Social icons */}
+            <div className="flex items-center gap-2 mb-10">
+              {socials.map(({ href, label, svg }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  className="w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-200 hover:bg-white/[0.1]"
+                  style={{
+                    border: '1px solid rgba(255,255,255,0.15)',
+                    color: 'rgba(255,255,255,0.55)',
+                  }}
+                  onMouseEnter={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.9)')}
+                  onMouseLeave={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.55)')}
+                >
+                  {svg}
+                </a>
+              ))}
             </div>
-            <p className={`text-sm max-w-xs leading-relaxed ${dark ? 'text-white/75' : 'text-[#010D26]/60'}`}>Privacy-first behavioral intelligence for modern mobile product teams.</p>
+
+            {/* Contact */}
+            <div>
+              <p className="text-[10px] font-mono text-white/40 uppercase tracking-[0.2em] mb-2 font-bold">
+                Contact
+              </p>
+              <a
+                href="mailto:hello@cogneradatalabs.com"
+                className="text-[13px] font-medium transition-colors duration-200"
+                style={{ color: '#AAFF00' }}
+                onMouseEnter={e => (e.currentTarget.style.opacity = '0.8')}
+                onMouseLeave={e => (e.currentTarget.style.opacity = '1')}
+              >
+                hello@cogneradatalabs.com
+              </a>
+            </div>
           </div>
 
-          <div>
-            <h4 className="font-mono text-xs text-[#7B6CD9] uppercase tracking-widest mb-4 font-bold">Products</h4>
-            <div className="space-y-3 text-sm text-white/85">
-              <Link href="/products/analytics" className="block hover:text-[#D288F2] transition-colors link-underline">Analytics</Link>
-              <Link href="/products/session-replay" className="block hover:text-[#D288F2] transition-colors link-underline">Session Replay</Link>
-              <Link href="/products/features" className="block hover:text-[#D288F2] transition-colors link-underline">Feature Flags</Link>
-              <Link href="/products/cdp" className="block hover:text-[#D288F2] transition-colors link-underline">Customer Data Platform</Link>
-              <Link href="/products/warehouse" className="block hover:text-[#D288F2] transition-colors link-underline">Warehouse Native</Link>
+          {/* Link columns */}
+          {Object.entries(footerLinks).map(([section, links]) => (
+            <div key={section}>
+              <h4
+                className="text-[10px] font-mono font-bold uppercase tracking-[0.22em] mb-5"
+                style={{ color: 'rgba(255,255,255,0.45)' }}
+              >
+                {section}
+              </h4>
+              <div className="space-y-3.5">
+                {links.map((l) => (
+                  <Link
+                    key={l.label}
+                    href={l.href}
+                    className="block text-[13px] font-medium transition-colors duration-200"
+                    style={{ color: 'rgba(255,255,255,0.58)' }}
+                    onMouseEnter={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.9)')}
+                    onMouseLeave={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.58)')}
+                  >
+                    {l.label}
+                  </Link>
+                ))}
+              </div>
             </div>
-          </div>
-
-          <div>
-            <h4 className="font-mono text-xs text-[#7B6CD9] uppercase tracking-widest mb-4 font-bold">Solutions</h4>
-            <div className={`space-y-3 text-sm ${dark ? 'text-white/85' : 'text-[#010D26]/70'}`}>
-              <Link href="/solutions/edtech" className="block hover:text-[#D288F2] transition-colors link-underline">EdTech</Link>
-              <Link href="/solutions/ecommerce" className="block hover:text-[#D288F2] transition-colors link-underline">E-commerce</Link>
-              <Link href="/solutions/gaming" className="block hover:text-[#D288F2] transition-colors link-underline">Gaming</Link>
-              <Link href="/solutions/social" className="block hover:text-[#D288F2] transition-colors link-underline">Social</Link>
-              <Link href="/solutions/fintech" className="block hover:text-[#D288F2] transition-colors link-underline">FinTech</Link>
-              <Link href="/solutions/healthcare" className="block hover:text-[#D288F2] transition-colors link-underline">Healthcare</Link>
-            </div>
-          </div>
-
-          <div>
-            <h4 className="font-mono text-xs text-[#7B6CD9] uppercase tracking-widest mb-4 font-bold">Resources</h4>
-            <div className={`space-y-3 text-sm ${dark ? 'text-white/85' : 'text-[#010D26]/70'}`}>
-              <Link href="/resources/docs" className="block hover:text-[#D288F2] transition-colors link-underline">Docs & Guides</Link>
-              <Link href="/resources/whats-new" className="block hover:text-[#D288F2] transition-colors link-underline">What's New</Link>
-              <Link href="/resources/blog" className="block hover:text-[#D288F2] transition-colors link-underline">Blog</Link>
-              <Link href="/resources/community" className="block hover:text-[#D288F2] transition-colors link-underline">Community</Link>
-              <Link href="/resources/events" className="block hover:text-[#D288F2] transition-colors link-underline">Events & Webinars</Link>
-              <Link href="/resources/support" className="block hover:text-[#D288F2] transition-colors link-underline">Support</Link>
-            </div>
-          </div>
+          ))}
         </div>
 
-        <div className={`pt-7 border-t flex flex-col md:flex-row justify-between items-center gap-4 ${dark ? 'border-white/15' : 'border-[#010D26]/10'}`}>
-          <p className={`text-xs font-mono uppercase tracking-wider ${dark ? 'text-white/60' : 'text-[#010D26]/40'}`}>© {new Date().getFullYear()} Cognera Data Labs. All rights reserved.</p>
-          <div className={`flex gap-5 text-xs font-mono uppercase tracking-wider ${dark ? 'text-white/75' : 'text-[#010D26]/60'}`}>
-            <Link href="/" className="hover:text-[#D288F2] transition-colors link-underline">Home</Link>
-            <Link href="/about" className="hover:text-[#D288F2] transition-colors link-underline">About</Link>
-            <Link href="/privacy-policy" className="hover:text-[#D288F2] transition-colors link-underline">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-[#D288F2] transition-colors link-underline">Terms</Link>
+        {/* Bottom bar */}
+        <div className="py-6 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p
+            className="text-[12px] font-mono tracking-wide"
+            style={{ color: 'rgba(255,255,255,0.35)' }}
+          >
+            Copyright Cognera Data Labs © {new Date().getFullYear()} · All Rights Reserved
+          </p>
+          <div className="flex items-center gap-6">
+            {[
+              { label: 'Privacy Policy',   href: '/privacy-policy' },
+              { label: 'Terms of Service', href: '/terms' },
+              { label: 'Technical Index',  href: '/resources/docs' },
+            ].map((l) => (
+              <Link
+                key={l.label}
+                href={l.href}
+                className="text-[12px] font-mono tracking-wide transition-colors duration-200"
+                style={{ color: 'rgba(255,255,255,0.38)' }}
+                onMouseEnter={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.72)')}
+                onMouseLeave={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.38)')}
+              >
+                {l.label}
+              </Link>
+            ))}
           </div>
         </div>
       </div>

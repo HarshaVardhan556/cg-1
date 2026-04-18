@@ -6,28 +6,28 @@ import { HelpCircle, ChevronDown } from 'lucide-react'
 
 const faqs = [
   {
-    question: "What exactly is Behavioral Intelligence?",
-    answer: "Traditional analytics tell you WHAT happened (e.g., a button was clicked). Behavioral Intelligence tells you HOW and WHY it happened. Cognera reveals the friction, hesitation, and intent behind every interaction, providing deep clarity into user journeys without invasive tracking."
+    question: "What is the Cognera Home Screen and what can I see there?",
+    answer: "The Home Screen is your executive command center. The moment you log in, it shows you a live health check of your platform — total sessions, active reports, trend summaries across Growth, Engagement, Behaviour, and Cognitive Load dimensions. It also surfaces smart Focus Highlights that flag specific reports requiring your immediate attention, so you can make decisions in seconds rather than navigating across pages."
   },
   {
-    question: "How does Cognera ensure DPDP 2023 compliance?",
-    answer: "Cognera was built with the Digital Personal Data Protection Act in mind. Our architecture is 'Zero-PII' by design—we never capture names, emails, or device IDs. All behavioral signals are anonymized directly on the user's device before being transmitted to our servers."
+    question: "What is the Business Objectives Suite and how does it help my team?",
+    answer: "The Business Objectives Suite is the analytical core of Cognera. It contains reports that directly tie user behavior to commercial outcomes: E-Commerce Intelligence (buyer journey classification, heatmaps, micro-abandonment), Cross-Platform Intelligence (trigger analysis, acquisition path tracking), Engagement Scorecards (stickiness ratios, KPI benchmarking), Attention & Cognitive Load (fatigue risk, RLI), App & Category Analysis, Temporal & Rhythm Patterns, and Per-User Behaviour Intelligence. Each report answers a specific business question."
   },
   {
-    question: "Will the Cognera SDK slow down my application performance?",
-    answer: "Not at all. The Cognera edge-SDK is ultra-lightweight and operates asynchronously. Each signal is processed with less than 2ms of latency, ensuring that your app's performance remains high while you gain deep behavioral insights."
+    question: "How does Cognera protect user privacy while still delivering deep insights?",
+    answer: "Cognera is built Zero-PII by design. All behavioral signals — screen time, session patterns, engagement depth — are anonymized directly on the user's device before being transmitted. We never collect names, emails, device IDs, or any personal identifiers. Our architecture fully complies with India's DPDP Act 2023, GDPR, and uses K-anonymity linkage and 256-bit rotating salt hashing to connect behavioral patterns across sessions without identifying anyone."
   },
   {
-    question: "Can I integrate Cognera with my existing data stack?",
-    answer: "Yes. Cognera is designed to be the missing behavioral layer in your stack. You can push Cognera's high-intent segments and behavioral signals directly into tools like Mixpanel, Amplitude, HubSpot, and Segment via our pre-built integrations."
+    question: "What does the User Intelligence section show?",
+    answer: "The User Intelligence section answers who your users are and how they're growing. It includes a Usercounts & Activity Overview for historical audience trends and churn cycles, Demographic Details that break down your audience by geography, device, OS, and age group, and User Details — a drill-down view of a single user's complete activity history, useful for customer support, account management, or investigating unusual behavior."
   },
   {
-    question: "How does anonymous session stitching work without PII?",
-    answer: "We use a proprietary behavioral fingerprinting technique combined with 256-bit rotating salt hashing. This allows us to link anonymized behavioral patterns across sessions to understand intent cycles, without ever knowing the actual identity of the user."
+    question: "Can I save and reuse my reports and dashboard configurations?",
+    answer: "Yes. The Library is your personal repository within Cognera. You can save complex multi-filter report configurations as Pinned Views for single-click access, store Custom Dashboard Configurations tailored to specific teams or stakeholders, access pre-built Template Reports for common use cases, and look up Data Dictionaries with clear definitions for every metric tracked on the platform."
   },
   {
-    question: "Who is the ideal user for the Cognera platform?",
-    answer: "Cognera is built for Product Managers who need deeper journey clarity, Data Teams who want high-fidelity behavioral signals, and Security Officers who need to maintain strict privacy standards in fast-growing digital organizations."
+    question: "What are Temporal & Rhythm Patterns and why do they matter?",
+    answer: "Temporal & Rhythm Patterns reveal when your users are most active — time of day, day of week, and engagement intensity across different windows. This section includes an automated Insights & Decisions panel that surfaces prioritized recommendations: the best days to run campaigns, release features, send push notifications, or reduce notification frequency. It turns raw timing data directly into executable action items for your team."
   }
 ]
 
@@ -36,25 +36,56 @@ export default function FAQSection({ className = "" }: { className?: string }) {
 
   return (
     <section className={`py-20 md:py-24 px-6 bg-iridescent-pearl relative overflow-hidden ${className}`}>
-      {/* Increasing Graph Background */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.4] overflow-hidden">
-        <svg 
-          viewBox="0 0 1440 320" 
-          className="absolute bottom-0 left-0 w-full h-[60%] text-white"
+      {/* Ascending graph lines background — like the reference image */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <svg
+          className="absolute inset-0 w-full h-full opacity-[0.05]"
+          viewBox="0 0 1440 600"
           preserveAspectRatio="none"
+          fill="none"
         >
-          <path 
-            fill="currentColor" 
-            fillOpacity="1" 
-            d="M0,288L48,272C96,256,192,224,288,197.3C384,171,480,149,576,165.3C672,181,768,235,864,229.3C960,224,1056,160,1152,138.7C1248,117,1344,139,1392,149.3L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
-          ></path>
+          {/* Vertical grid columns */}
+          {Array.from({ length: 22 }).map((_, i) => (
+            <line
+              key={i}
+              x1={i * 68} y1="0"
+              x2={i * 68} y2="600"
+              stroke="#0A0F1E"
+              strokeWidth="0.5"
+            />
+          ))}
+          {/* Ascending trend line */}
+          <polyline
+            points="0,560 160,470 320,390 480,315 640,250 800,192 960,142 1120,100 1280,65 1440,35"
+            stroke="#10B981"
+            strokeWidth="2.5"
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Data nodes on the trend line */}
+          {[
+            [0,560],[160,470],[320,390],[480,315],[640,250],[800,192],[960,142],[1120,100],[1280,65],[1440,35]
+          ].map(([x, y], i) => (
+            <circle key={i} cx={x} cy={y} r="3" fill="#10B981" opacity="0.5" />
+          ))}
+          {/* Bar columns underneath */}
+          {Array.from({ length: 22 }).map((_, i) => {
+            const h = 60 + (i / 21) * 220
+            return (
+              <rect
+                key={`bar-${i}`}
+                x={i * 68 + 8}
+                y={600 - h}
+                width="36"
+                height={h}
+                fill="#0A0F1E"
+                opacity="0.03"
+                rx="3"
+              />
+            )
+          })}
         </svg>
-        <div 
-          className="absolute inset-x-0 bottom-0 h-[60%] opacity-[0.05]"
-          style={{
-            backgroundImage: `repeating-linear-gradient(90deg, #64748b 0, #64748b 1px, transparent 1px, transparent 40px)`,
-          }}
-        />
       </div>
 
       {/* Subtle Background Glow */}
@@ -65,14 +96,15 @@ export default function FAQSection({ className = "" }: { className?: string }) {
         {/* Heading */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 text-[11px] font-mono font-black uppercase tracking-[0.3em] px-5 py-2.5 rounded-full border border-midnight-navy/5 bg-midnight-navy/5 text-midnight-navy/40 mb-8 shadow-sm">
-            <HelpCircle size={14} className="text-luminous-emerald" /> Information Matrix
+            <HelpCircle size={14} className="text-luminous-emerald" /> Common Questions
           </div>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-midnight-navy tracking-tight leading-tight mb-6">
-            Frequently Asked <br />
-            <span className="text-gradient-brand">Behavioral Matrix</span>
+            Frequently Asked{' '}
+            <br />
+            <span className="text-gradient-brand">Questions</span>
           </h2>
           <p className="text-soft-slate text-sm font-body leading-relaxed opacity-60 max-w-xl mx-auto">
-            Deep exploration of the Cognera architecture and privacy-first behavioral framework.
+            Everything you need to know about what Cognera shows, how it works, and how it protects your users.
           </p>
         </div>
 
@@ -120,4 +152,3 @@ export default function FAQSection({ className = "" }: { className?: string }) {
     </section>
   )
 }
-

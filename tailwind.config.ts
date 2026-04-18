@@ -9,42 +9,50 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Liquid Metal Luxury Palette
-        'midnight-navy':     '#0F172A',
-        'iridescent-pearl':  '#F8FAFB',
+        // ─── Terminal Industries Design System ───
+        'electric-lime':    '#AAFF00',  // Terminal Industries primary CTA
+        'deep-dark':        '#0A0F1E',  // Deep navy background
+        'section-light':    '#F5F4F0',  // Terminal off-white section bg
+        'section-dark':     '#051525',  // Terminal dark teal section bg
+
+        // ─── Cognera Brand ───
+        'midnight-navy':    '#0A0F1E',
+        'iridescent-pearl': '#F8FAFB',
         'luminous-emerald': '#10B981',
-        'warm-gold':         '#F59E0B',
-        'soft-slate':        '#64748B',
+        'warm-gold':        '#F59E0B',
+        'soft-slate':       '#64748B',
 
-        // Brand Palette (Updating to theme)
-        'brand-emerald': '#10B981',
-        'brand-gold':    '#F59E0B',
-        'brand-navy':    '#0F172A', 
+        // Brand aliases
+        'brand-emerald':  '#10B981',
+        'brand-gold':     '#F59E0B',
+        'brand-navy':     '#0A0F1E',
+        'brand-lime':     '#AAFF00',
 
-        // Light section palette
-        'light-bg':     '#F8FAFB', 
-        'light-card':   '#FFFFFF',
-        'light-border': '#E2E8F0',
-        'light-text':   '#0F172A',
-        'light-muted':  '#64748B',
+        // Light sections
+        'light-bg':       '#F5F4F0',
+        'light-card':     '#FFFFFF',
+        'light-border':   '#E2E8F0',
+        'light-text':     '#0A0F1E',
+        'light-muted':    '#64748B',
 
-        // Legacy (mapped to new palette where possible)
-        'brand-pink':     '#D288F2', // Purple-pink
-        'brand-violet':   '#7B6CD9', // Brand violet
-        'brand-electric': '#10B981', // Mapped to emerald
+        // Legacy
+        'brand-pink':     '#D288F2',
+        'brand-violet':   '#7B6CD9',
+        'brand-electric': '#10B981',
         'brand-slate':    '#1E293B',
         'brand-creme':    '#F8FAFB',
-        'brand-purple':   '#270F59', // Deep purple
+        'brand-purple':   '#270F59',
 
         cognera: {
-          bg:         '#0F172A',
-          'bg-soft':  '#1E293B',
+          bg:         '#0A0F1E',
+          'bg-soft':  '#0F1A2E',
           primary:    '#10B981',
-          secondary:  '#F59E0B',
+          secondary:  '#AAFF00',
+          accent:     '#F59E0B',
           text:       '#F8FAFB',
           'text-sec': '#64748B',
           muted:      '#94A3B8',
-          border:     '#1E293B',
+          border:     '#1A2540',
         }
       },
       fontFamily: {

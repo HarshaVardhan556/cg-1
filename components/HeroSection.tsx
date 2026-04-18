@@ -1,170 +1,238 @@
 'use client'
 
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useTransform, useScroll } from 'framer-motion'
 import Link from 'next/link'
-import dynamic from 'next/dynamic'
-import { useState, useRef } from 'react'
-import { ArrowRight, ShieldCheck, Zap, Globe } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-
-const CategoryOrbit = dynamic(() => import('./CategoryOrbit'), { ssr: false })
-
-const stats = [
-  { num: '500M+', label: 'Sessions' },
-  { num: '15', label: 'Categories' },
-  { num: 'Zero', label: 'PII Stored' },
-  { num: '<2ms', label: 'Latency' },
-]
+import { useRef } from 'react'
 
 export default function HeroSection() {
-  const [mouse, setMouse] = useState({ x: 0, y: 0 })
-  const containerRef = useRef(null)
+  const containerRef = useRef<HTMLDivElement>(null)
   const { scrollY } = useScroll()
-  const y1 = useTransform(scrollY, [0, 500], [0, 200])
-  const opacity = useTransform(scrollY, [0, 300], [1, 0])
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    const { clientX, clientY } = e
-    const { innerWidth, innerHeight } = window
-    const x = (clientX / innerWidth - 0.5) * 20
-    const y = (clientY / innerHeight - 0.5) * 20
-    setMouse({ x, y })
-  }
+  const imgY = useTransform(scrollY, [0, 600], [0, 100])
+  const textY = useTransform(scrollY, [0, 600], [0, -50])
+  const overallOpacity = useTransform(scrollY, [0, 450], [1, 0])
 
   return (
     <section
       ref={containerRef}
-      onMouseMove={handleMouseMove}
-      className="relative min-h-[100vh] flex flex-col items-center justify-center overflow-hidden bg-midnight-navy pt-20 pb-12"
+      className="relative w-full overflow-hidden"
+      style={{ height: '100svh', minHeight: 640 }}
     >
-      {/* ─── LUXURY ASSETS BACKGROUND ─── */}
-      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        <motion.img
-          initial={{ opacity: 0, scale: 1.1 }}
-          animate={{ opacity: 0.25, scale: 1 }}
-          transition={{ duration: 2.5, ease: "easeOut" }}
-          src="/images/luxury-wave.png"
-          alt=""
-          className="w-full h-full object-cover mix-blend-screen opacity-20"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-midnight-navy via-transparent to-midnight-navy" />
-        <div className="absolute inset-0 bg-gradient-to-r from-midnight-navy/40 via-transparent to-midnight-navy/40" />
-      </div>
+      {/* ─── CINEMATIC BACKGROUND ─── */}
+      <div
+        className="absolute inset-0 z-0"
+        style={{
+          background: `
+            radial-gradient(ellipse 80% 50% at 60% 35%, rgba(180,100,30,0.55) 0%, rgba(120,60,15,0.3) 30%, transparent 65%),
+            linear-gradient(180deg, #0D1B2A 0%, #162030 15%, #25180A 45%, #080C10 75%, #000000 100%)
+          `,
+        }}
+      />
 
-      {/* ─── LIQUID METAL BACKGROUND ─── */}
-      <div className="absolute inset-0 bg-holographic opacity-15 pointer-events-none" />
+      {/* Dark vignette edges */}
+      <div
+        className="absolute inset-0 z-0 pointer-events-none"
+        style={{
+          background: `
+            radial-gradient(ellipse 100% 100% at 0% 50%, rgba(0,0,0,0.5) 0%, transparent 50%),
+            radial-gradient(ellipse 100% 100% at 100% 50%, rgba(0,0,0,0.4) 0%, transparent 50%)
+          `,
+        }}
+      />
 
-      {/* ─── DASHBOARD MOCKUP FLOATING ─── */}
-      <motion.div
-        initial={{ opacity: 0, x: 100, y: 100, rotate: -5 }}
-        animate={{ opacity: 0.1, x: 0, y: 0, rotate: -10 }}
-        transition={{ duration: 3, delay: 0.8, ease: [0.23, 1, 0.32, 1] }}
-        className="absolute -bottom-40 -right-20 w-[1200px] h-[1200px] pointer-events-none z-0 hidden lg:block"
-      >
+      {/* Fine grid overlay */}
+      <div
+        className="absolute inset-0 z-0 pointer-events-none"
+        style={{
+          backgroundImage: `
+            linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px)
+          `,
+          backgroundSize: '72px 72px',
+        }}
+      />
+
+      {/* ─── SIGNAL VISUALIZATION ─── */}
+      <motion.div style={{ y: imgY }} className="absolute inset-0 z-[1] pointer-events-none">
+        <svg
+          className="absolute inset-0 w-full h-full"
+          viewBox="0 0 1440 900"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+        >
+          {/* Horizontal data lines */}
+          {[150, 300, 450, 600, 750].map((y, i) => (
+            <motion.line
+              key={`h${i}`}
+              x1="200" y1={y} x2="1440" y2={y}
+              stroke={i % 2 === 0 ? 'rgba(16,185,129,0.12)' : 'rgba(170,255,0,0.07)'}
+              strokeWidth="1"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 2.5 + i * 0.3, delay: 0.5, ease: 'easeOut' }}
+            />
+          ))}
+
+          {/* Signal paths - elegant curves */}
+          {[
+            { d: 'M 400 800 C 600 600 900 300 1440 180', color: 'rgba(16,185,129,0.2)', width: 1.5 },
+            { d: 'M 200 700 C 500 500 850 400 1440 350', color: 'rgba(170,255,0,0.12)', width: 1 },
+            { d: 'M 0 600 C 300 400 700 500 1100 200 T 1440 100', color: 'rgba(16,185,129,0.1)', width: 0.8 },
+          ].map((path, i) => (
+            <motion.path
+              key={`p${i}`}
+              d={path.d}
+              stroke={path.color}
+              strokeWidth={path.width}
+              fill="none"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={{ pathLength: 1, opacity: 1 }}
+              transition={{ duration: 4 + i, delay: 0.8 + i * 0.5, ease: 'easeOut' }}
+            />
+          ))}
+
+          {/* Data nodes */}
+          {[
+            { cx: 420, cy: 260 }, { cx: 750, cy: 350 }, { cx: 1080, cy: 210 },
+            { cx: 960, cy: 490 }, { cx: 580, cy: 190 }, { cx: 1240, cy: 380 },
+          ].map((node, i) => (
+            <motion.circle
+              key={`n${i}`}
+              cx={node.cx} cy={node.cy} r={i % 3 === 0 ? 2.5 : 1.8}
+              fill={i % 2 === 0 ? '#AAFF00' : '#10B981'}
+              initial={{ opacity: 0, scale: 0 }}
+              animate={{ opacity: [0, 0.9, 0.5], scale: [0, 1.8, 1] }}
+              transition={{ duration: 1.5, delay: 1.5 + i * 0.25, repeat: Infinity, repeatDelay: 4 + i * 0.5 }}
+            />
+          ))}
+        </svg>
       </motion.div>
 
-      {/* ─── SIGNATURE ELEMENTS (Animated Lines) ─── */}
-      <div className="absolute top-1/4 left-0 w-full opacity-20 pointer-events-none">
-        <div className="signature-line" style={{ animationDelay: '0s' }} />
-      </div>
-      <div className="absolute top-2/3 left-0 w-full opacity-10 pointer-events-none">
-        <div className="signature-line" style={{ animationDelay: '-4s', transform: 'scaleX(-1)' }} />
-      </div>
+      {/* ─── HERO CONTENT ─── */}
+      <motion.div
+        style={{ y: textY, opacity: overallOpacity }}
+        className="absolute inset-0 z-10 flex flex-col justify-center pt-24 pb-14 px-8 md:px-16 lg:px-20"
+      >
+        <div className="max-w-[1320px] mx-auto w-full">
 
-      {/* ─── GEOMETRIC ACCENTS ─── */}
-      <div className="absolute top-20 left-10 w-4 h-4 border border-warm-gold/20 rounded-full animate-float opacity-30" />
-      <div className="absolute bottom-40 right-20 w-8 h-8 border-t border-l border-warm-gold/20 animate-orbit-spin opacity-20" />
-      <div className="absolute top-1/2 right-10 w-2 h-20 bg-gradient-to-b from-transparent via-luminous-emerald/10 to-transparent rotate-45" />
-
-      {/* ─── NOISE OVERLAY ─── */}
-      <div className="absolute inset-0 noise-overlay pointer-events-none" />
-
-      <div className="relative z-10 max-w-[1440px] mx-auto w-full px-8 md:px-12">
-        <motion.div
-          style={{ y: y1, opacity }}
-          className="flex flex-col items-center text-center max-w-4xl mx-auto"
-        >
-          {/* Elite Badge */}
+          {/* Status badge */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-3 mb-10 px-6 py-2.5 rounded-full border border-luminous-emerald/20 bg-luminous-emerald/5 backdrop-blur-md"
+            transition={{ delay: 0.3, duration: 0.6 }}
+            className="flex items-center gap-6 mb-7"
           >
-            <div className="w-2 h-2 rounded-full bg-luminous-emerald animate-pulse" />
-            <span className="text-[11px] font-mono font-black text-luminous-emerald uppercase tracking-[0.3em]">
-              The Gold Standard in Privacy
+            <div
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full"
+              style={{
+                background: 'rgba(170,255,0,0.08)',
+                border: '1px solid rgba(170,255,0,0.22)',
+              }}
+            >
+              <div className="w-1.5 h-1.5 rounded-full bg-[#AAFF00] animate-pulse" />
+              <span className="text-[10px] font-mono font-bold text-[#AAFF00] uppercase tracking-[0.28em]">
+                Behavioral Discovery Engine
+              </span>
+            </div>
+            <span className="hidden md:block text-white/20 text-xs font-mono tracking-widest">
+              DPDP · GDPR · Zero PII
             </span>
           </motion.div>
 
-          {/* Luxury Headline */}
+          {/* Headline */}
           <motion.h1
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="font-display font-black text-5xl md:text-6xl leading-[1.05] tracking-[0.02em] mb-8 text-[#F8FAFB]"
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.85, ease: [0.23, 1, 0.32, 1] }}
+            className="text-white font-bold leading-none mb-5"
+            style={{
+              fontSize: 'clamp(40px, 6.5vw, 82px)',
+              letterSpacing: '-0.035em',
+              lineHeight: 0.95,
+            }}
           >
-            Behavioral <br />
-            <span className="text-gradient-holographic">Clarity.</span>
+            Engineered for <br />
+            <span
+              style={{
+                background: 'linear-gradient(135deg, #00E87A 0%, #AAFF00 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+              }}
+            >
+              Behavioral Intelligence.
+            </span>
           </motion.h1>
 
-          {/* Refined Subtext */}
+          {/* Subtext */}
           <motion.p
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.7 }}
-            transition={{ delay: 0.4 }}
-            className="text-iridescent-pearl text-base md:text-lg font-body font-normal leading-[1.6] max-w-md mb-10 text-[#F8FAFB]/55"
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.9, duration: 0.7 }}
+            className="font-mono text-white/45 text-sm md:text-base mb-10 max-w-xl leading-relaxed"
+            style={{ letterSpacing: '0.01em' }}
           >
-            Sophisticated, privacy-first intelligence for the modern enterprise.
-            Understand intent without compromising identity.
+            Powering decisions through privacy-first user analytics.
+            <br />
+            Cognera translates raw activity into actionable intelligence without ever storing PII.
           </motion.p>
 
-          {/* Premium CTAs */}
+          {/* CTA Row */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-            className="flex flex-col sm:flex-row items-center gap-6 mb-16"
+            transition={{ delay: 1.1, duration: 0.6 }}
+            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mt-4"
           >
-            <motion.div whileHover={{ scale: 1.05 }} transition={{ type: 'spring', stiffness: 320, damping: 20 }}>
-              <Button asChild variant="primary" size="hero" className="group">
-                <Link href="/login" className="inline-flex items-center gap-2">
-                  <span className="relative z-10">Start Free Trial</span>
-                  <ArrowRight className="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </Button>
-            </motion.div>
-
-            <Button asChild variant="secondary" size="hero" className="text-sm">
-              <Link href="/contact-sales" className="inline-flex items-center gap-2">
-                Request Pilot
-              </Link>
-            </Button>
+            <Link
+              href="/get-started"
+              className="inline-flex items-center justify-center gap-2 font-bold text-[12px] tracking-[0.14em] uppercase px-7 py-4 sm:py-3.5 rounded-xl transition-all duration-200 hover:opacity-90 active:scale-95 text-center"
+              style={{ background: '#AAFF00', color: '#080C10' }}
+            >
+              Start Free Trial
+            </Link>
+            <Link
+              href="/contact-sales"
+              className="inline-flex items-center justify-center gap-2 font-medium text-sm text-white/55 hover:text-white/85 px-6 py-4 sm:py-3.5 rounded-xl border border-white/12 hover:border-white/22 transition-all duration-200 hover:bg-white/4 text-center"
+            >
+              Request Demo
+            </Link>
           </motion.div>
 
-          {/* Floating Stats Display */}
+          {/* Stats */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 1 }}
-            className="w-full grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/5 pt-8"
+            transition={{ delay: 1.5 }}
+            className="grid grid-cols-2 md:flex md:flex-wrap items-start md:items-center gap-x-8 gap-y-8 md:gap-10 mt-14 pt-8 border-t border-white/[0.07]"
           >
-            {stats.map((s, i) => (
-              <div key={i} className="flex flex-col items-center gap-2 group cursor-default">
-                <span className="text-2xl md:text-3xl font-display font-black font-mono text-white group-hover:text-warm-gold transition-colors duration-500 tracking-tight">
-                  {s.num}
+            {[
+              { num: '500M+', label: 'Sessions Analyzed' },
+              { num: '<2ms',  label: 'Signal Latency' },
+              { num: 'Zero',  label: 'PII Stored' },
+              { num: '15+',   label: 'Verticals Served' },
+            ].map((stat, i) => (
+              <div key={i} className="flex flex-col gap-1.5">
+                <span
+                  className="font-bold text-white leading-none"
+                  style={{ fontSize: 'clamp(20px, 2.5vw, 28px)', letterSpacing: '-0.02em' }}
+                >
+                  {stat.num}
                 </span>
-                <span className="text-xs font-mono font-normal text-soft-slate uppercase tracking-widest">
-                  {s.label}
+                <span className="text-[10px] font-mono text-white/28 uppercase tracking-[0.18em] leading-tight max-w-[100px] md:max-w-none">
+                  {stat.label}
                 </span>
               </div>
             ))}
           </motion.div>
-        </motion.div>
-      </div>
+        </div>
+      </motion.div>
 
-      {/* ─── FOOTER GRADIENT ─── */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-midnight-navy to-transparent pointer-events-none" />
+      {/* Bottom fade */}
+      <div
+        className="absolute bottom-0 left-0 right-0 h-40 pointer-events-none z-[2]"
+        style={{ background: 'linear-gradient(to bottom, transparent, rgba(0,0,0,0.65))' }}
+      />
     </section>
   )
 }
-

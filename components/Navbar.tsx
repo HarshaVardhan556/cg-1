@@ -17,6 +17,7 @@ import {
   Sparkles,
   Users,
   X,
+  Phone,
 } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 
@@ -131,7 +132,19 @@ const dropdowns: DropdownConfig[] = [
 const mobileSimpleLinks = [{ name: 'About', href: '/about' }]
 
 function Logo() {
-  return <img src="/logo.png" alt="Cognera Logo" className="w-9 h-9 object-contain" />
+  return (
+    <div className="relative group">
+      {/* Background glow */}
+      <div className="absolute inset-0 bg-[#AAFF00]/20 blur-md rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <motion.div
+        animate={{ scale: [1, 1.05, 1] }}
+        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        className="relative"
+      >
+        <img src="/logo.png" alt="Cognera Logo" className="w-8 h-8 object-contain drop-shadow-[0_0_8px_rgba(170,255,0,0.3)]" />
+      </motion.div>
+    </div>
+  )
 }
 
 function DropdownPanel({
@@ -162,84 +175,81 @@ function DropdownPanel({
 
   const allItems = filteredSections.flatMap((s) => s.items)
   const isSolutions = config.label === 'Solutions'
-  
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: -12, scale: 0.95 }}
+      initial={{ opacity: 0, y: -8, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -12, scale: 0.95 }}
-      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+      exit={{ opacity: 0, y: -8, scale: 0.97 }}
+      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
       className={mobile ? 'p-2 rounded-xl' : 'absolute top-full left-1/2 -translate-x-1/2 mt-3 rounded-2xl z-[120]'}
       style={{
-        background: 'rgba(1, 13, 38, 0.98)',
+        background: 'rgba(8, 18, 40, 0.98)',
         backdropFilter: 'blur(24px)',
-        border: '1px solid rgba(123,108,217,0.25)',
-        boxShadow: '0 30px 80px rgba(39, 15, 89, 0.3), 0 0 1px rgba(123,108,217,0.1)',
-        width: mobile ? 'auto' : config.featured ? '900px' : '720px',
+        border: '1px solid rgba(255,255,255,0.08)',
+        boxShadow: '0 24px 64px rgba(0,0,0,0.5)',
+        width: mobile ? 'auto' : config.featured ? '860px' : '680px',
       }}
     >
-      <div className={`${!mobile && 'p-8'} ${config.featured && !mobile ? 'grid grid-cols-[1fr_280px] gap-8' : ''}`}>
-        {/* Main items grid */}
+      <div className={`${!mobile && 'p-6'} ${config.featured && !mobile ? 'grid grid-cols-[1fr_260px] gap-6' : ''}`}>
         <div>
           {!mobile ? (
-            <div className="relative mb-5">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#F8FAFB]/45" />
+            <div className="relative mb-4">
+              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-white/30" />
               <input
                 value={searchTerm}
                 onChange={(e) => onSearchChange?.(e.target.value)}
                 placeholder={`Search ${config.label.toLowerCase()}...`}
-                className="w-full h-10 pl-9 pr-3 rounded-lg bg-white/5 border border-white/10 text-sm text-[#F8FAFB] placeholder:text-[#F8FAFB]/45 outline-none focus:border-[#7B6CD9]/70"
+                className="w-full h-9 pl-9 pr-3 rounded-lg bg-white/5 border border-white/8 text-sm text-white/80 placeholder:text-white/25 outline-none focus:border-[#AAFF00]/40 transition-colors"
               />
             </div>
           ) : null}
 
           {allItems.length === 0 ? (
-            <div className="rounded-xl border border-white/10 bg-white/5 p-6 text-center text-sm text-[#F8FAFB]/75">
-              No results found. Try a different keyword.
+            <div className="rounded-lg border border-white/8 bg-white/3 p-5 text-center text-sm text-white/40">
+              No results found.
             </div>
           ) : isSolutions ? (
-            // Solutions: Show all 8 items in 4-column balanced grid
-            <div className="grid grid-cols-4 gap-4">
+            <div className="grid grid-cols-4 gap-3">
               {allItems.map((item) => {
                 const Icon = item.icon
                 return (
                   <Link
                     key={item.name}
                     href={item.href}
-                    className="interactive-card group flex flex-col items-start p-4 rounded-xl hover:bg-[rgba(210,136,242,0.1)] border border-transparent hover:border-[rgba(210,136,242,0.2)] transition-all duration-200"
+                    className="group flex flex-col items-start p-3 rounded-xl hover:bg-white/5 border border-transparent hover:border-white/8 transition-all duration-200"
                     onClick={onNavigate}
                   >
-                    <span className="w-10 h-10 rounded-lg bg-[rgba(123,108,217,0.15)] flex items-center justify-center shrink-0 group-hover:bg-[rgba(210,136,242,0.2)] transition-colors duration-200 mb-3">
-                      <Icon className="w-5 h-5 text-[#7B6CD9] group-hover:text-[#D288F2] transition-colors duration-200" />
+                    <span className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center shrink-0 group-hover:bg-[#AAFF00]/10 transition-colors duration-200 mb-2">
+                      <Icon className="w-4 h-4 text-white/40 group-hover:text-[#AAFF00] transition-colors duration-200" />
                     </span>
-                    <span className="block text-sm font-semibold text-[#F8FAFB] group-hover:text-[#D288F2] transition-colors duration-200">{item.name}</span>
-                    <span className="block text-xs text-[#F8FAFB]/55 mt-1 leading-snug">{item.description}</span>
+                    <span className="block text-sm font-semibold text-white/80 group-hover:text-white transition-colors duration-200">{item.name}</span>
+                    <span className="block text-xs text-white/30 mt-0.5 leading-snug">{item.description}</span>
                   </Link>
                 )
               })}
             </div>
           ) : filteredSections.length > 1 ? (
-            // Multi-section layout with headers (Products, Resources)
-            <div className="grid grid-cols-3 gap-6">
+            <div className="grid grid-cols-3 gap-5">
               {filteredSections.map((section) => (
                 <div key={section.header}>
-                  <p className="font-mono text-xs text-[#7B6CD9] uppercase tracking-[0.12em] font-bold mb-4">{section.header}</p>
-                  <div className="space-y-2.5">
+                  <p className="text-[10px] font-mono text-white/30 uppercase tracking-[0.15em] font-semibold mb-3">{section.header}</p>
+                  <div className="space-y-1">
                     {section.items.map((item) => {
                       const Icon = item.icon
                       return (
                         <Link
                           key={item.name}
                           href={item.href}
-                          className="interactive-card group flex items-start gap-3 p-2 rounded-lg hover:bg-[rgba(210,136,242,0.08)] transition-all duration-200"
+                          className="group flex items-start gap-2.5 p-2 rounded-lg hover:bg-white/5 transition-all duration-200"
                           onClick={onNavigate}
                         >
-                          <span className="w-8 h-8 rounded-lg bg-[rgba(123,108,217,0.12)] flex items-center justify-center shrink-0 group-hover:bg-[rgba(210,136,242,0.15)] transition-colors duration-200 mt-0.5">
-                            <Icon className="w-4 h-4 text-[#7B6CD9] group-hover:text-[#D288F2] transition-colors duration-200" />
+                          <span className="w-7 h-7 rounded-md bg-white/5 flex items-center justify-center shrink-0 group-hover:bg-[#AAFF00]/10 transition-colors duration-200 mt-0.5">
+                            <Icon className="w-3.5 h-3.5 text-white/35 group-hover:text-[#AAFF00] transition-colors duration-200" />
                           </span>
                           <span className="flex-1">
-                            <span className="block text-sm font-semibold text-[#F8FAFB] group-hover:text-[#D288F2] transition-colors duration-200">{item.name}</span>
-                            <span className="block text-xs text-[#F8FAFB]/55 mt-0.5 leading-snug">{item.description}</span>
+                            <span className="block text-sm font-medium text-white/75 group-hover:text-white transition-colors duration-200">{item.name}</span>
+                            <span className="block text-xs text-white/25 mt-0.5 leading-snug">{item.description}</span>
                           </span>
                         </Link>
                       )
@@ -249,22 +259,21 @@ function DropdownPanel({
               ))}
             </div>
           ) : (
-            // Single section - show all items in 3-column grid
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-3 gap-3">
               {filteredSections[0].items.map((item) => {
                 const Icon = item.icon
                 return (
                   <Link
                     key={item.name}
                     href={item.href}
-                    className="interactive-card group flex flex-col items-start p-4 rounded-xl hover:bg-[rgba(210,136,242,0.1)] border border-transparent hover:border-[rgba(210,136,242,0.2)] transition-all duration-200"
+                    className="group flex flex-col items-start p-3 rounded-xl hover:bg-white/5 border border-transparent hover:border-white/8 transition-all duration-200"
                     onClick={onNavigate}
                   >
-                    <span className="w-10 h-10 rounded-lg bg-[rgba(123,108,217,0.15)] flex items-center justify-center shrink-0 group-hover:bg-[rgba(210,136,242,0.2)] transition-colors duration-200 mb-3">
-                      <Icon className="w-5 h-5 text-[#7B6CD9] group-hover:text-[#D288F2] transition-colors duration-200" />
+                    <span className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center shrink-0 group-hover:bg-[#AAFF00]/10 transition-colors duration-200 mb-2">
+                      <Icon className="w-4 h-4 text-white/40 group-hover:text-[#AAFF00] transition-colors duration-200" />
                     </span>
-                    <span className="block text-sm font-semibold text-[#F8FAFB] group-hover:text-[#D288F2] transition-colors duration-200">{item.name}</span>
-                    <span className="block text-xs text-[#F8FAFB]/55 mt-1 leading-snug">{item.description}</span>
+                    <span className="block text-sm font-semibold text-white/80 group-hover:text-white transition-colors duration-200">{item.name}</span>
+                    <span className="block text-xs text-white/30 mt-0.5 leading-snug">{item.description}</span>
                   </Link>
                 )
               })}
@@ -272,21 +281,20 @@ function DropdownPanel({
           )}
         </div>
 
-        {/* Featured section */}
         {config.featured && !mobile && (
           <div
-            className="rounded-lg p-5 h-fit flex flex-col justify-start"
+            className="rounded-xl p-4 h-fit flex flex-col justify-start"
             style={{
-              background: 'linear-gradient(135deg, rgba(210,136,242,0.1), rgba(123,108,217,0.12))',
-              border: '1px solid rgba(210,136,242,0.2)',
+              background: 'rgba(170,255,0,0.04)',
+              border: '1px solid rgba(170,255,0,0.12)',
             }}
           >
-            <div className="w-8 h-8 rounded-lg bg-[rgba(210,136,242,0.15)] flex items-center justify-center mb-3">
-              <Sparkles className="w-4 h-4 text-[#D288F2]" />
+            <div className="w-7 h-7 rounded-md bg-[#AAFF00]/10 flex items-center justify-center mb-3">
+              <Sparkles className="w-3.5 h-3.5 text-[#AAFF00]" />
             </div>
-            <p className="text-sm font-bold text-white mb-2">{config.featured.title}</p>
-            <p className="text-xs text-[#F8FAFB]/65 leading-relaxed mb-4 flex-1">{config.featured.description}</p>
-            <Link href={config.featured.ctaHref} onClick={onNavigate} className="text-sm text-[#D288F2] font-semibold hover:text-[#E396F0] transition-colors duration-200 inline-flex items-center gap-1 link-underline">
+            <p className="text-sm font-semibold text-white/90 mb-1.5">{config.featured.title}</p>
+            <p className="text-xs text-white/35 leading-relaxed mb-4 flex-1">{config.featured.description}</p>
+            <Link href={config.featured.ctaHref} onClick={onNavigate} className="text-sm text-[#AAFF00] font-semibold hover:text-[#CCFF00] transition-colors duration-200 inline-flex items-center gap-1">
               {config.featured.ctaLabel}
             </Link>
           </div>
@@ -313,30 +321,35 @@ export default function Navbar({ dark = true }: { dark?: boolean }) {
     <>
       <nav
         role="navigation"
-        className="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl z-[100] transition-all duration-500 h-16 rounded-2xl"
+        className="fixed top-4 left-1/2 -translate-x-1/2 z-[100] transition-all duration-500"
         style={{
-          border: scrolled 
-            ? '1px solid rgba(123,108,217,0.5)' 
-            : dark ? '1px solid rgba(255,255,255,0.2)' : '1px solid rgba(123,108,217,0.1)',
-          background: scrolled 
-            ? 'rgba(39, 15, 89, 0.95)' 
-            : dark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.8)',
+          width: 'min(95vw, 960px)',
+          height: '56px',
+          borderRadius: '14px',
+          border: scrolled
+            ? '1px solid rgba(255,255,255,0.12)'
+            : '1px solid rgba(255,255,255,0.1)',
+          background: scrolled
+            ? 'rgba(10, 15, 30, 0.97)'
+            : 'rgba(20, 25, 40, 0.75)',
           backdropFilter: 'blur(20px)',
-          WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'blur(12px)',
-          boxShadow: scrolled ? '0 8px 32px rgba(0,0,0,0.4)' : '0 4px 12px rgba(0,0,0,0.1)',
+          WebkitBackdropFilter: 'blur(20px)',
+          boxShadow: scrolled
+            ? '0 8px 40px rgba(0,0,0,0.5)'
+            : '0 4px 20px rgba(0,0,0,0.25)',
         }}
       >
-        <div className="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 shrink-0 group">
+        <div className="h-full px-5 flex items-center justify-between gap-6">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
             <Logo />
-            <span className={`font-bold text-lg tracking-tight group-hover:opacity-90 transition-colors ${
-              scrolled || dark ? 'text-white' : 'text-[#010D26]'
-            }`}>
+            <span className="font-bold text-[15px] tracking-tight text-white/90 group-hover:text-white transition-colors">
               Cognera
             </span>
           </Link>
 
-          <div className="hidden lg:flex items-center gap-8 h-full">
+          {/* Desktop Nav */}
+          <div className="hidden lg:flex items-center gap-1 h-full">
             {dropdowns.map((menu) => (
               <div
                 key={menu.label}
@@ -350,61 +363,85 @@ export default function Navbar({ dark = true }: { dark?: boolean }) {
                   setDesktopSearch('')
                 }}
               >
-                <button className={`flex items-center gap-1 text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all duration-300 ${
-                  scrolled || dark ? 'text-[#F8FAFB]/75 hover:text-white' : 'text-[#010D26]/60 hover:text-[#010D26]'
-                }`}>
+                <button
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-semibold transition-all duration-200 relative group/navbtn"
+                  style={{
+                    color: desktopOpen === menu.label ? '#ffffff' : 'rgba(255,255,255,0.6)',
+                  }}
+                >
                   {menu.label}
-                  <ChevronDown className="w-3.5 h-3.5" />
+                  <ChevronDown
+                    className="w-3 h-3 transition-transform duration-200"
+                    style={{
+                      opacity: 0.5,
+                      transform: desktopOpen === menu.label ? 'rotate(180deg)' : 'rotate(0deg)',
+                    }}
+                  />
+                  {/* Hover underline */}
+                  <span
+                    className="absolute bottom-0 left-3 right-3 h-[1.5px] rounded-full transition-all duration-200"
+                    style={{
+                      background: '#AAFF00',
+                      transform: desktopOpen === menu.label ? 'scaleX(1)' : 'scaleX(0)',
+                      transformOrigin: 'left',
+                      opacity: desktopOpen === menu.label ? 1 : 0,
+                    }}
+                  />
                 </button>
                 <AnimatePresence>
-                  {desktopOpen === menu.label && <DropdownPanel config={menu} searchTerm={desktopSearch} onSearchChange={setDesktopSearch} />}
+                  {desktopOpen === menu.label && (
+                    <DropdownPanel config={menu} searchTerm={desktopSearch} onSearchChange={setDesktopSearch} />
+                  )}
                 </AnimatePresence>
               </div>
             ))}
 
-            <Link 
-              href="/about" 
-              className={`link-underline text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all duration-300 ${
-                scrolled || dark ? 'text-[#F8FAFB]/75 hover:text-white' : 'text-[#010D26]/60 hover:text-[#010D26]'
-              }`}
+            <Link
+              href="/about"
+              className="px-3 py-1.5 text-[13px] font-semibold text-white/58 hover:text-white transition-colors duration-200 relative group/aboutlink"
             >
               About
+              <span className="absolute bottom-0 left-3 right-3 h-[1.5px] rounded-full bg-[#AAFF00] scale-x-0 group-hover/aboutlink:scale-x-100 transition-transform duration-200 origin-left" />
             </Link>
           </div>
 
-          <div className="hidden lg:flex items-center gap-6">
-            <Link 
-              href="/login" 
-              className={`link-underline text-[11px] font-mono font-semibold uppercase tracking-[0.15em] transition-all ${
-                scrolled || dark ? 'text-[#F8FAFB]/65 hover:text-[#F8FAFB]' : 'text-[#010D26]/50 hover:text-[#010D26]'
-              }`}
+          {/* Desktop CTAs */}
+          <div className="hidden lg:flex items-center gap-3">
+            {/* Phone icon — Terminal Industries style */}
+            <Link
+              href="/contact-sales"
+              className="w-9 h-9 rounded-lg border border-white/12 flex items-center justify-center text-white/50 hover:text-white/80 hover:bg-white/5 hover:border-white/20 transition-all duration-200"
+              aria-label="Contact Sales"
             >
-              Log In
+              <Phone className="w-4 h-4" />
             </Link>
+
+            {/* Electric green CTA — exact Terminal Industries style */}
             <Link
               href="/get-started"
-              className="text-white font-semibold text-sm px-5 py-2 rounded-lg hover:scale-105 active:scale-95 transition-all"
+              className="px-5 h-9 rounded-lg font-bold text-[12px] tracking-[0.1em] uppercase flex items-center transition-all duration-200 hover:opacity-90 active:scale-95"
               style={{
-                background: 'linear-gradient(135deg, #270F59, #7B6CD9)',
-                border: '1px solid rgba(123,108,217,0.5)',
+                background: '#AAFF00',
+                color: '#0A0F1E',
+                letterSpacing: '0.08em',
               }}
             >
-              Get Started {'->'}
+              Get Started
             </Link>
           </div>
 
+          {/* Mobile menu button */}
           <button
             onClick={() => setIsMobileMenuOpen(true)}
-            className={`lg:hidden p-2 rounded-lg transition-colors border ${
-              scrolled || dark ? 'text-white/70 hover:text-white hover:bg-white/5 border-white/10' : 'text-[#010D26]/60 hover:text-[#010D26] hover:bg-[#010D26]/5 border-[#010D26]/10'
-            }`}
+            className="lg:hidden p-2 rounded-lg text-white/60 hover:text-white hover:bg-white/5 border border-white/10 transition-colors"
             aria-label="Toggle navigation menu"
           >
-            <Menu size={20} />
+            <Menu size={18} />
           </button>
         </div>
       </nav>
 
+      {/* Mobile Sidebar */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <div className="fixed inset-0 z-[101] lg:hidden pointer-events-auto">
@@ -412,7 +449,7 @@ export default function Navbar({ dark = true }: { dark?: boolean }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-[#010D26]/95 backdrop-blur-2xl"
+              className="absolute inset-0 bg-black/80 backdrop-blur-sm"
               onClick={() => setIsMobileMenuOpen(false)}
             />
             <motion.div
@@ -420,35 +457,35 @@ export default function Navbar({ dark = true }: { dark?: boolean }) {
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: '-100%', opacity: 0 }}
               transition={{ type: 'spring', damping: 30, stiffness: 200 }}
-              className="absolute top-0 left-0 bottom-0 w-full max-w-[360px] border-r px-6 pt-8 pb-10 flex flex-col"
+              className="absolute top-0 left-0 bottom-0 w-full max-w-[340px] px-5 pt-6 pb-8 flex flex-col"
               style={{
-                background: 'rgba(1, 13, 38, 0.97)',
+                background: 'rgba(8, 14, 30, 0.98)',
                 backdropFilter: 'blur(20px)',
-                borderColor: 'rgba(123,108,217,0.2)',
+                borderRight: '1px solid rgba(255,255,255,0.07)',
               }}
             >
-              <div className="flex justify-between items-center mb-8">
-                <div className="flex items-center gap-3">
+              <div className="flex justify-between items-center mb-7">
+                <div className="flex items-center gap-2.5">
                   <Logo />
-                  <span className="font-bold text-xl text-white tracking-tight">Cognera</span>
+                  <span className="font-bold text-base text-white tracking-tight">Cognera</span>
                 </div>
                 <button
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="p-2 text-white/40 hover:text-white hover:bg-white/5 rounded-lg transition-colors border border-white/10"
+                  className="p-1.5 text-white/35 hover:text-white hover:bg-white/5 rounded-lg transition-colors border border-white/8"
                 >
-                  <X size={20} />
+                  <X size={18} />
                 </button>
               </div>
 
-              <div className="space-y-2 overflow-y-auto">
+              <div className="space-y-1.5 overflow-y-auto flex-1">
                 {dropdowns.map((menu) => (
-                  <div key={menu.label} className="rounded-xl border border-white/10 bg-white/[0.02]">
+                  <div key={menu.label} className="rounded-xl border border-white/6 bg-white/[0.02]">
                     <button
                       onClick={() => setMobileOpen((prev) => (prev === menu.label ? null : menu.label))}
-                      className="w-full px-4 py-3 flex items-center justify-between text-sm font-semibold text-white"
+                      className="w-full px-4 py-3 flex items-center justify-between text-sm font-medium text-white/80"
                     >
                       {menu.label}
-                      <ChevronDown className={`w-4 h-4 transition-transform ${mobileOpen === menu.label ? 'rotate-180' : ''}`} />
+                      <ChevronDown className={`w-4 h-4 transition-transform text-white/30 ${mobileOpen === menu.label ? 'rotate-180' : ''}`} />
                     </button>
                     <AnimatePresence>
                       {mobileOpen === menu.label && (
@@ -471,31 +508,28 @@ export default function Navbar({ dark = true }: { dark?: boolean }) {
                     key={item.name}
                     href={item.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="block px-4 py-3 rounded-xl border border-white/10 bg-white/[0.02] text-sm font-semibold text-white"
+                    className="block px-4 py-3 rounded-xl border border-white/6 bg-white/[0.02] text-sm font-medium text-white/80"
                   >
                     {item.name}
                   </Link>
                 ))}
               </div>
 
-              <div className="mt-8 flex flex-col gap-3">
+              <div className="mt-6 flex flex-col gap-2.5">
                 <Link
                   href="/login"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-center text-white/80 border border-white/15 rounded-lg py-3 text-sm font-medium"
+                  className="text-center text-white/70 border border-white/10 rounded-xl py-3 text-sm font-medium"
                 >
                   Log In
                 </Link>
                 <Link
                   href="/get-started"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-center text-white font-semibold text-sm py-3 rounded-lg"
-                  style={{
-                    background: 'linear-gradient(135deg, #270F59, #7B6CD9)',
-                    border: '1px solid rgba(123,108,217,0.4)',
-                  }}
+                  className="text-center font-bold text-[12px] py-3 rounded-xl tracking-[0.08em] uppercase"
+                  style={{ background: '#AAFF00', color: '#0A0F1E' }}
                 >
-                  Get Started {'->'}
+                  Get Started
                 </Link>
               </div>
             </motion.div>

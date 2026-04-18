@@ -43,9 +43,12 @@ export const metadata: Metadata = {
 
   metadataBase: new URL("https://cogneradatalabs.com"),
   icons: {
-    icon: '/favicon.svg',
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/logo.png', type: 'image/png' },
+    ],
     shortcut: '/favicon.svg',
-    apple: '/favicon.svg',
+    apple: '/logo.png',
   }
 };
 

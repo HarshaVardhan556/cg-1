@@ -1,235 +1,378 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
+import { motion, useInView } from 'framer-motion'
 import Link from 'next/link'
-import { motion, AnimatePresence } from 'framer-motion'
-import { 
-  Activity, 
-  Zap, 
-  ShieldCheck, 
-  Clock, 
+import {
+  Activity,
+  Zap,
+  ShieldCheck,
+  Clock,
   Layers,
   Users,
-  ArrowRight,
-  CheckCircle2
+  CheckCircle2,
+  BarChart2,
 } from 'lucide-react'
-import { 
-  ScreenTimeMockup, 
-  AppSwitchingMockup, 
-  FlowStateMockup, 
-  BehaviorCohortsMockup, 
-  DistractionMockup, 
-  PrivacySafeMockup 
+import {
+  ScreenTimeMockup,
+  AppSwitchingMockup,
+  FlowStateMockup,
+  BehaviorCohortsMockup,
+  DistractionMockup,
+  PrivacySafeMockup,
 } from './CapabilityMockups'
 
 const capabilities = [
   {
     id: 1,
-    title: 'Screen Time Intelligence',
-    description: 'Analyse usage distribution, focus duration, and active engagement time. See exactly where attention goes across your product lifecycle.',
-    icon: Clock,
-    bullets: ['Active focus tracking', 'Session depth analysis', 'Engagement heatmaps'],
-    metric: '99.2% Capture Rate',
-    mockup: <ScreenTimeMockup />
+    step: '01',
+    title: 'Home Screen & Metric Trends',
+    description:
+      'Your executive command center. The moment you log in, see a live pulse check across Growth, Engagement, Behaviour, and Cognitive Load — with smart alerts flagging what needs your attention right now.',
+    icon: BarChart2,
+    bullets: ['Growth & retention at a glance', 'Cognitive load health indicators', 'Focus alerts & signal notifications'],
+    metric: 'Executive Command Center',
+    mockup: <ScreenTimeMockup />,
   },
   {
     id: 2,
-    title: 'App Switching Flows',
-    description: 'Identify distractions and attention shifts across sessions. Map how users move between key features and where they drop off.',
+    step: '02',
+    title: 'Business Objectives Suite',
+    description:
+      'Deep-dive reports that directly tie user behavior to commercial outcomes. E-Commerce Intelligence, Cross-Platform Triggers, Engagement Scorecards, and Attention & Cognitive Load reports — all in one place.',
     icon: Layers,
-    bullets: ['Context switch mapping', 'Exit intent signals', 'Flow velocity metrics'],
-    metric: 'Real-time Flow Mapping',
-    mockup: <AppSwitchingMockup />
+    bullets: ['Buyer journey classification', 'Micro-abandonment detection', 'KPI benchmarking vs. targets'],
+    metric: 'Commercial Intelligence',
+    mockup: <AppSwitchingMockup />,
   },
   {
     id: 3,
-    title: 'Flow State Detection',
-    description: 'Recognize deep-focus sessions and high-engagement periods. Surface when users are in "the zone" to trigger personalized interactions.',
+    step: '03',
+    title: 'Attention & Cognitive Load',
+    description:
+      'Understand whether your platform design is helping or overwhelming your users. The Attention Fatigue Index and Relative Load Index reveal when notification volume or UI complexity is working against engagement.',
     icon: Zap,
-    bullets: ['Deep-work identification', 'Interaction density', 'Rhythm analysis'],
-    metric: 'AI-Driven Detection',
-    mockup: <FlowStateMockup />
+    bullets: ['Attention Fatigue Index (AFI)', 'Relative Load Index (RLI)', 'High-load session risk scoring'],
+    metric: 'Wellbeing Analytics',
+    mockup: <FlowStateMockup />,
   },
   {
     id: 4,
-    title: 'Behaviour Cohorts',
-    description: 'Group users based on behavioural patterns, not personal data. Segment by engagement intensity and long-term retention potential.',
-    icon: Users,
-    bullets: ['Pattern-based grouping', 'Retention probability', 'Loyalty identifiers'],
-    metric: 'Zero PII Segmentation',
-    mockup: <BehaviorCohortsMockup />
+    step: '04',
+    title: 'Temporal & Rhythm Patterns',
+    description:
+      'Discover exactly when your users are most active. Time-of-day analysis, day-of-week patterns, and an automated Insights panel surfaces the best moments to push notifications, run campaigns, or release features.',
+    icon: Clock,
+    bullets: ['Peak hour identification', 'Day-of-week engagement maps', 'AI-generated timing recommendations'],
+    metric: 'Scheduling Intelligence',
+    mockup: <BehaviorCohortsMockup />,
   },
   {
     id: 5,
-    title: 'Distraction Mapping',
-    description: 'Understand how often users break focus and their recovery time. Spot interruption patterns that lead to churn.',
-    icon: Activity,
-    bullets: ['Interruption frequency', 'Recovery time ratio', 'Churn correlation'],
-    metric: 'Friction Scoring',
-    mockup: <DistractionMockup />
+    step: '05',
+    title: 'Per-User Behaviour Intelligence',
+    description:
+      'Zoom from the macro to the individual. Automatically profiles users as goal-oriented, passive browsers, distracted users, or power users — and flags surging users ready to convert and declining users at churn risk.',
+    icon: Users,
+    bullets: ['Behavioral type profiling', 'Surge & churn risk detection', 'Engagement rankings by time & depth'],
+    metric: 'Individual-Level Signals',
+    mockup: <DistractionMockup />,
   },
   {
     id: 6,
-    title: 'Privacy-Safe Analytics',
-    description: 'Zero PII. Anonymous identifiers. DPDP-compliant by design. Get rich behavioural insights without compromising user trust.',
+    step: '06',
+    title: 'User Intelligence & Library',
+    description:
+      'Audience-level demographics, device & OS breakdowns, a single-user activity drill-down for support and account management — plus a personal Library of saved views, custom dashboards, and template reports.',
     icon: ShieldCheck,
-    bullets: ['Edge-layer stripping', 'K-anonymity linkage', 'Compliance auditing'],
-    metric: 'DPDP & GDPR Validated',
-    mockup: <PrivacySafeMockup />
-  }
+    bullets: ['Demographic breakdowns & geography', 'Single-user activity history', 'Saved views & report templates'],
+    metric: 'Zero PII · DPDP Ready',
+    mockup: <PrivacySafeMockup />,
+  },
 ]
 
-export default function CapabilitiesSection({ className = "" }: { className?: string }) {
+// Individual capability row
+function CapabilityRow({
+  cap,
+  isActive,
+  onHover,
+}: {
+  cap: (typeof capabilities)[0]
+  isActive: boolean
+  onHover: () => void
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+  const isInView = useInView(ref, { margin: '-38% 0px -38% 0px' })
+  const active = isActive || isInView
+
+  return (
+    <div
+      ref={ref}
+      onMouseEnter={onHover}
+      className="group border-b border-[#0A0F1E]/8 last:border-0 py-14 cursor-default"
+    >
+      {/* Step number */}
+      <motion.p
+        animate={{ color: active ? 'rgba(16,185,129,1)' : 'rgba(10,15,30,0.2)' }}
+        transition={{ duration: 0.4 }}
+        className="text-[11px] font-mono font-bold tracking-[0.25em] mb-4"
+      >
+        {cap.step}
+      </motion.p>
+
+      {/* Title */}
+      <motion.h3
+        animate={{
+          color: active ? '#0A0F1E' : 'rgba(10,15,30,0.25)',
+        }}
+        transition={{ duration: 0.4 }}
+        className="font-bold leading-tight mb-4"
+        style={{
+          fontSize: 'clamp(26px, 3vw, 40px)',
+          letterSpacing: '-0.022em',
+        }}
+      >
+        {cap.title}
+      </motion.h3>
+
+      {/* Description */}
+      <motion.p
+        animate={{ opacity: active ? 0.7 : 0.2 }}
+        transition={{ duration: 0.4 }}
+        className="text-[#0A0F1E] text-[15px] leading-[1.7] max-w-sm mb-7"
+      >
+        {cap.description}
+      </motion.p>
+
+      {/* Bullets */}
+      <motion.ul
+        animate={{ opacity: active ? 1 : 0.18 }}
+        transition={{ duration: 0.4 }}
+        className="space-y-2.5 mb-7"
+      >
+        {cap.bullets.map((bullet, i) => (
+          <li key={i} className="flex items-center gap-3 text-[#0A0F1E] text-sm">
+            <CheckCircle2
+              size={14}
+              className="flex-shrink-0"
+              style={{ color: active ? '#10B981' : 'rgba(10,15,30,0.2)' }}
+            />
+            <span style={{ color: active ? 'rgba(10,15,30,0.75)' : 'rgba(10,15,30,0.2)' }}>
+              {bullet}
+            </span>
+          </li>
+        ))}
+      </motion.ul>
+
+      {/* Metric badge */}
+      <motion.div
+        animate={{ opacity: active ? 1 : 0.18 }}
+        transition={{ duration: 0.4 }}
+      >
+        <span
+          className="inline-flex px-4 py-2 rounded-full text-[10px] font-mono font-bold uppercase tracking-[0.18em]"
+          style={{
+            background: active ? 'rgba(16,185,129,0.1)' : 'rgba(10,15,30,0.05)',
+            border: `1px solid ${active ? 'rgba(16,185,129,0.3)' : 'rgba(10,15,30,0.1)'}`,
+            color: active ? '#10B981' : 'rgba(10,15,30,0.3)',
+            transition: 'all 0.4s',
+          }}
+        >
+          {cap.metric}
+        </span>
+      </motion.div>
+    </div>
+  )
+}
+
+export default function CapabilitiesSection({ className = '' }: { className?: string }) {
   const [activeIdx, setActiveIdx] = useState(0)
 
   return (
-    <section 
-      className={`py-20 md:py-24 px-6 overflow-hidden relative ${className}`}
-      style={{
-        background: 'linear-gradient(135deg, #041420 0%, #051B2C 50%, #041420 100%)',
-      }}
+    <section
+      className={`relative ${className}`}
+      style={{ background: '#F2F1EC' }}
     >
-      {/* Immersive Background */}
-      <div className="absolute inset-0 dark-grid opacity-10 pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] bg-luminous-emerald/5 blur-[180px] rounded-full pointer-events-none" />
+      {/* Subtle ascending graph in background */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <svg
+          className="absolute inset-0 w-full h-full opacity-[0.04]"
+          viewBox="0 0 1440 900"
+          preserveAspectRatio="none"
+          fill="none"
+        >
+          {Array.from({ length: 18 }).map((_, i) => (
+            <line
+              key={i}
+              x1={i * 84} y1="0"
+              x2={i * 84} y2="900"
+              stroke="#0A0F1E"
+              strokeWidth="0.5"
+            />
+          ))}
+          <polyline
+            points="0,850 200,700 400,560 600,430 800,320 1000,220 1200,140 1440,60"
+            stroke="#10B981"
+            strokeWidth="2"
+            fill="none"
+            strokeLinecap="round"
+          />
+        </svg>
+      </div>
 
-      <div className="max-w-[1320px] mx-auto relative z-10">
-        
-        <div className="text-center mb-12">
-          <span className="inline-flex items-center gap-2 text-[11px] font-mono font-black uppercase tracking-[0.3em] px-5 py-2.5 rounded-full border mb-8 bg-luminous-emerald/10 border-luminous-emerald/20 text-luminous-emerald shadow-2xl">
-            Core Engine
+      {/* ─── SECTION HEADER ─── */}
+      <div className="max-w-[1320px] mx-auto px-8 md:px-16 pt-28 pb-0 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          {/* Label */}
+          <span
+            className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.25em] px-4 py-2 rounded-full border mb-6"
+            style={{
+              background: 'rgba(16,185,129,0.08)',
+              borderColor: 'rgba(16,185,129,0.2)',
+              color: '#10B981',
+            }}
+          >
+            Platform Capabilities
           </span>
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-white tracking-tight mb-4 leading-tight">
-            Unified Behavioral <br />
-            <span className="text-gradient-brand">Intelligence Core</span>
+
+          {/* Headline */}
+          <h2
+            className="font-bold leading-tight mb-4"
+            style={{
+              fontSize: 'clamp(36px, 5vw, 64px)',
+              letterSpacing: '-0.03em',
+              color: '#0A0F1E',
+            }}
+          >
+            Everything your team needs{' '}
+            <span
+              style={{
+                background: 'linear-gradient(135deg, #10B981 0%, #00D97E 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+              }}
+            >
+              to understand users.
+            </span>
           </h2>
-          <p className="text-white/40 font-body text-sm max-w-xl mx-auto leading-relaxed">
-            Six integrated analytics dimensions for understanding attention, 
-            engagement, and intent — with privacy built into the DNA.
+          <p className="text-[#0A0F1E]/50 text-[15px] leading-relaxed max-w-lg">
+            Six integrated sections designed to answer every business question — from high-level executive summaries to granular individual user activity.
           </p>
-        </div>
+        </motion.div>
+      </div>
 
-        {/* Tabbed Layout */}
-        <div className="flex flex-col lg:grid lg:grid-cols-[320px_1fr] gap-16 lg:gap-24 items-start">
-          
-          {/* Left Side: Navigation Tabs */}
-          <div className="w-full flex md:flex-col gap-3 overflow-x-auto pb-4 md:pb-0 scrollbar-hide">
-            {capabilities.map((feature, i) => (
-              <button
-                key={feature.id}
-                onClick={() => setActiveIdx(i)}
-                className={`relative flex items-center gap-5 p-5 rounded-2xl transition-all duration-500 text-left shrink-0 md:shrink border
-                  ${activeIdx === i 
-                    ? 'bg-white/5 border-white/10 shadow-2xl scale-[1.02]' 
-                    : 'bg-transparent border-transparent hover:bg-white/5 opacity-40 hover:opacity-100'
-                  }`}
-              >
-                {/* Active Indicator Bar */}
-                {activeIdx === i && (
-                  <motion.div 
-                    layoutId="cap-active-indicator"
-                    className="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-8 bg-luminous-emerald rounded-r-full shadow-[0_0_20px_rgba(16,185,129,0.8)]"
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                  />
-                )}
-                
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-500 ${activeIdx === i ? 'bg-[#7B6CD9] text-white shadow-[0_0_20px_rgba(123,108,217,0.4)]' : 'bg-white/5 text-white/30'}`}>
-                   <feature.icon size={18} strokeWidth={2} />
-                </div>
-                <span className={`font-display font-black text-sm tracking-tighter uppercase transition-colors ${activeIdx === i ? 'text-white' : 'text-white/40'}`}>
-                  {feature.title}
-                </span>
-              </button>
+      {/* ─── SPLIT STICKY LAYOUT ─── */}
+      <div className="max-w-[1320px] mx-auto px-8 md:px-16 relative z-10">
+        <div className="flex gap-16 lg:gap-20 items-start">
+
+          {/* LEFT: Scrollable steps */}
+          <div className="w-full lg:w-[48%] pb-24 pt-4">
+            {capabilities.map((cap, i) => (
+              <CapabilityRow
+                key={cap.id}
+                cap={cap}
+                isActive={activeIdx === i}
+                onHover={() => setActiveIdx(i)}
+              />
             ))}
+
+            {/* Bottom CTA */}
+            <div className="flex flex-wrap gap-3 pt-6">
+              <Link
+                href="/get-started"
+                className="inline-flex items-center gap-2 font-bold text-[11px] tracking-[0.14em] uppercase px-7 py-3.5 rounded-xl transition-all duration-200 hover:opacity-90 active:scale-95"
+                style={{ background: '#0A0F1E', color: '#AAFF00' }}
+              >
+                Start Free Trial
+              </Link>
+              <Link
+                href="/resources"
+                className="inline-flex items-center gap-2 font-medium text-sm px-7 py-3.5 rounded-xl border border-[#0A0F1E]/15 text-[#0A0F1E]/55 hover:text-[#0A0F1E]/80 hover:bg-[#0A0F1E]/5 transition-all duration-200"
+              >
+                View Documentation →
+              </Link>
+            </div>
           </div>
 
-          {/* Right Side: Content Panel */}
-          <div className="w-full relative">
-             <AnimatePresence mode="wait">
-                <motion.div
-                   key={activeIdx}
-                   initial={{ opacity: 0, y: 30 }}
-                   animate={{ opacity: 1, y: 0 }}
-                   exit={{ opacity: 0, y: -30 }}
-                   transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
-                   className="glass-premium border-white/5 rounded-2xl p-6 md:p-8 shadow-2xl relative overflow-hidden group"
+          {/* RIGHT: Sticky visual panel */}
+          <div className="hidden lg:flex lg:w-[52%] sticky top-24 h-[calc(100vh-8rem)] items-center justify-center">
+            <div className="w-full relative" style={{ maxWidth: 520 }}>
+              {/* Outer device frame */}
+              <div
+                className="w-full rounded-[2rem] overflow-hidden shadow-2xl relative"
+                style={{
+                  background: 'linear-gradient(145deg, #0A1628 0%, #06111F 50%, #0A1220 100%)',
+                  border: '1px solid rgba(255,255,255,0.07)',
+                  boxShadow: '0 60px 120px rgba(0,0,0,0.3), 0 0 0 1px rgba(16,185,129,0.08), inset 0 1px 0 rgba(255,255,255,0.05)',
+                  minHeight: 480,
+                }}
+              >
+                {/* Glow orb */}
+                <div
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full blur-[90px] pointer-events-none"
+                  style={{ background: 'rgba(16,185,129,0.12)' }}
+                />
+
+                {/* Top bar — device chrome */}
+                <div
+                  className="flex items-center justify-between px-5 py-3.5 border-b"
+                  style={{ borderColor: 'rgba(255,255,255,0.06)' }}
                 >
-                  <div className="absolute inset-0 noise-overlay opacity-[0.02] pointer-events-none" />
-                  
-                  <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8 pb-8 border-b border-white/5">
-                    <div className="flex items-center gap-6">
-                       <div className="w-12 h-12 bg-gradient-to-br from-[#7B6CD9] to-[#270F59] rounded-2xl text-white flex items-center justify-center shadow-xl">
-                          {React.createElement(capabilities[activeIdx].icon, { size: 22, strokeWidth: 2 })}
-                      </div>
-                       <h3 className="text-xl md:text-2xl font-display font-semibold text-white tracking-tight leading-tight text-left">
-                        {capabilities[activeIdx].title}
-                      </h3>
-                    </div>
-                    <div className="px-6 py-3 bg-white/5 text-warm-gold rounded-full text-[11px] font-mono font-black tracking-[0.2em] border border-white/10 uppercase shadow-xl">
-                      {capabilities[activeIdx].metric}
-                    </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-[#AAFF00]/40" />
+                    <span className="text-[10px] font-mono text-white/30 tracking-widest">COGNERA PLATFORM</span>
                   </div>
+                  <span
+                    className="text-[10px] font-mono font-bold tracking-[0.15em] px-2.5 py-1 rounded-full"
+                    style={{ background: 'rgba(170,255,0,0.1)', color: '#AAFF00', border: '1px solid rgba(170,255,0,0.2)' }}
+                  >
+                    {capabilities[activeIdx].step} / 06
+                  </span>
+                </div>
 
-                  <div className="grid lg:grid-cols-[0.45fr_0.55fr] gap-16 lg:gap-24 items-center">
-                    <div className="space-y-12 text-left">
-                       <p className="text-white/50 text-sm leading-relaxed font-body">
-                        {capabilities[activeIdx].description}
-                      </p>
-                      
-                      <ul className="grid gap-6">
-                        {capabilities[activeIdx].bullets?.map((bullet, idx) => (
-                          <li key={idx} className="flex items-center gap-5 text-white font-black text-sm tracking-tight">
-                            <div className="w-6 h-6 rounded-full bg-luminous-emerald/10 flex items-center justify-center text-luminous-emerald">
-                              <CheckCircle2 size={16} strokeWidth={3} />
-                            </div>
-                            {bullet}
-                          </li>
-                        ))}
-                      </ul>
+                {/* Mockup area */}
+                <div className="relative z-10 p-8 flex items-center justify-center" style={{ minHeight: 400 }}>
+                  <motion.div
+                    key={activeIdx}
+                    initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -12, scale: 0.96 }}
+                    transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
+                    className="w-full flex items-center justify-center"
+                  >
+                    {capabilities[activeIdx].mockup}
+                  </motion.div>
+                </div>
 
-                      <div className="pt-8 flex flex-wrap gap-6">
-                        <Link 
-                          href="/login" 
-                          className="group relative overflow-hidden px-10 py-4 bg-luminous-emerald text-midnight-navy rounded-2xl font-display font-black text-[12px] uppercase tracking-widest transition-all hover:scale-105"
-                        >
-                          <span className="relative z-10 flex items-center gap-2">Initiate Pulse <ArrowRight size={14} strokeWidth={3} /></span>
-                        </Link>
-                         <Link 
-                           href="/login" 
-                           className="px-10 py-4 bg-white/5 text-white border border-white/10 rounded-2xl font-mono font-black text-[12px] uppercase tracking-widest transition-all hover:bg-white/10"
-                         >
-                           Documentation
-                         </Link>
-                      </div>
-                    </div>
+                {/* Bottom status bar */}
+                <div
+                  className="px-5 py-3 flex items-center justify-between border-t"
+                  style={{ borderColor: 'rgba(255,255,255,0.05)' }}
+                >
+                  <span className="text-[10px] font-mono text-white/25">
+                    {capabilities[activeIdx].title}
+                  </span>
+                  <span className="text-[10px] font-mono text-[#10B981]/60">
+                    {capabilities[activeIdx].metric}
+                  </span>
+                </div>
+              </div>
 
-                    {/* Mockup Container */}
-                    <div className="relative group perspective-1000">
-                       <motion.div 
-                          className="relative z-10 rounded-[3rem] overflow-hidden border border-white/5 bg-white/[0.02] aspect-square flex items-center justify-center shadow-2xl transition-transform duration-700 hover:scale-[1.02]"
-                       >
-                         {/* Deep Asset Integration: Dashboard Luxury Background */}
-                         <div className="absolute inset-0 opacity-20 group-hover:opacity-40 transition-opacity duration-1000">
-                            <img src="/images/dashboard-luxury.png" alt="" className="w-full h-full object-cover scale-150 rotate-12 blur-sm" />
-                         </div>
-                         <div className="relative z-10 w-full h-full flex items-center justify-center">
-                            {capabilities[activeIdx].mockup}
-                         </div>
-                       </motion.div>
-                       
-                       {/* Floating Accents */}
-                       <div className="absolute -top-10 -right-10 w-40 h-40 bg-luminous-emerald/10 blur-3xl rounded-full opacity-40 group-hover:opacity-60 transition-opacity" />
-                       <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-warm-gold/5 blur-3xl rounded-full opacity-30 group-hover:opacity-50 transition-opacity" />
-                    </div>
-                  </div>
-                </motion.div>
-             </AnimatePresence>
+              {/* Reflect / ground shadow */}
+              <div
+                className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-3/4 h-8 rounded-full blur-xl pointer-events-none"
+                style={{ background: 'rgba(16,185,129,0.15)' }}
+              />
+            </div>
           </div>
-
         </div>
-
       </div>
     </section>
   )
 }
-

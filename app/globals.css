@@ -7,8 +7,8 @@ html {
 }
 
 body {
-  font-family: var(--font-inter), sans-serif;
-  background-color: #0F172A;
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  background-color: #0A0F1E;
   color: #F8FAFB;
   line-height: 1.6;
   min-height: 100vh;
@@ -17,31 +17,40 @@ body {
 }
 
 /* ─── SCROLLBAR ─── */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #010D26; }
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0F1E;
+}
+
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #0F172A, #10B981);
+  background: linear-gradient(180deg, #10B981, #AAFF00);
   border-radius: 10px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #10B981, #F59E0B);
+  background: linear-gradient(180deg, #AAFF00, #10B981);
 }
 
 /* ─── SELECTION ─── */
-::-selection {
-  background: rgba(16, 185, 129, 0.3);
+::selection {
+  background: rgba(170, 255, 0, 0.2);
   color: #ffffff;
 }
 
 /* ─── FOCUS ─── */
 :focus-visible {
-  outline: 2px solid #10B981;
+  outline: 2px solid #AAFF00;
   outline-offset: 2px;
 }
 
 /* ─── REDUCED MOTION ─── */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
@@ -49,14 +58,14 @@ body {
 
 /* ─── GRADIENT TEXT UTILITIES ─── */
 .text-gradient-brand {
-  background: linear-gradient(135deg, #10B981 0%, #F59E0B 100%);
+  background: linear-gradient(135deg, #10B981 0%, #AAFF00 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .text-gradient-holographic {
-  background: linear-gradient(135deg, #10B981 0%, #2DD4BF 50%, #06B6D4 100%);
+  background: linear-gradient(135deg, #10B981 0%, #AAFF00 50%, #F59E0B 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -89,7 +98,7 @@ body {
 
 @keyframes shimmer {
   0%   { background-position: -200% center; }
-  100% { background-position: 200% center; }
+  100% { background-position:  200% center; }
 }
 
 @keyframes holographicFlow {
@@ -100,62 +109,28 @@ body {
 
 @keyframes lineMove {
   0%   { transform: translateX(-100%) scaleX(0.5); opacity: 0; }
-  50%  { transform: translateX(0%) scaleX(1); opacity: 1; }
-  100% { transform: translateX(100%) scaleX(0.5); opacity: 0; }
+  50%  { transform: translateX(0%) scaleX(1);      opacity: 1; }
+  100% { transform: translateX(100%) scaleX(0.5);  opacity: 0; }
 }
 
 @keyframes ripple {
-  0% { transform: translate(-50%, -50%) scale(0.15); opacity: 0.45; }
-  100% { transform: translate(-50%, -50%) scale(3.4); opacity: 0; }
+  0%   { transform: translate(-50%, -50%) scale(0.15); opacity: 0.45; }
+  100% { transform: translate(-50%, -50%) scale(3.4);  opacity: 0;    }
+}
+
+/* Terminal Industries signal-pulse */
+@keyframes signalPulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.4); }
 }
 
 /* ─── UTILITY CLASSES ─── */
-.animate-float        { animation: float 6s ease-in-out infinite; }
-.animate-pulse-glow   { animation: pulseGlowEmerald 3s ease-in-out infinite; }
-.animate-orbit-spin   { animation: orbitSpin 25s linear infinite; }
+.animate-float       { animation: float 6s ease-in-out infinite; }
+.animate-pulse-glow  { animation: pulseGlowEmerald 3s ease-in-out infinite; }
+.animate-orbit-spin  { animation: orbitSpin 25s linear infinite; }
+.animate-signal-pulse{ animation: signalPulse 2s ease-in-out infinite; }
 
-.label-ui {
-  font-family: var(--font-inter), sans-serif;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-.btn-ripple {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-
-.btn-ripple::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 40px;
-  height: 40px;
-  border-radius: 999px;
-  background: radial-gradient(circle, rgba(248,250,251,0.45) 0%, rgba(248,250,251,0) 70%);
-  transform: translate(-50%, -50%) scale(0.15);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.btn-ripple:active::after {
-  opacity: 1;
-  animation: ripple 200ms ease-out;
-}
-
-.interactive-card {
-  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
-}
-
-.interactive-card:hover {
-  transform: scale(1.02);
-  border-color: rgba(16,185,129,0.35);
-  box-shadow: 0 14px 28px rgba(16,185,129,0.18);
-}
-
+/* ─── TERMINAL INDUSTRIES LINK HOVER ─── */
 .link-underline {
   position: relative;
 }
@@ -169,7 +144,7 @@ body {
   height: 1px;
   transform: scaleX(0);
   transform-origin: left;
-  background: linear-gradient(90deg, #10B981, #2DD4BF);
+  background: linear-gradient(90deg, #10B981, #AAFF00);
   transition: transform 220ms ease;
 }
 
@@ -177,39 +152,31 @@ body {
   transform: scaleX(1);
 }
 
-.bg-holographic {
-  background: linear-gradient(-45deg, #0F172A, #134E4A, #064E3B, #0F172A);
-  background-size: 400% 400%;
-  animation: holographicFlow 15s ease infinite;
-}
-
+/* ─── GLASS ─── */
 .glass-premium {
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(10, 15, 30, 0.75);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(16, 185, 129, 0.1);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
 }
 
 .glass-light-premium {
-  background: rgba(248, 250, 251, 0.8);
+  background: rgba(248, 250, 251, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.08);
 }
 
-.hero-gradient-overlay {
-  background: radial-gradient(circle at top right, rgba(16,185,129,0.05), transparent),
-              radial-gradient(circle at bottom left, rgba(245,158,11,0.03), transparent);
+.glass-dark {
+  background: rgba(5, 10, 20, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
 }
 
-.signature-line {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #10B981, #F59E0B, #06B6D4, transparent);
-  width: 100%;
-  animation: lineMove 8s ease-in-out infinite;
-}
-
+/* ─── NOISE OVERLAY ─── */
 .noise-overlay {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
@@ -217,22 +184,104 @@ body {
   opacity: 0.03;
 }
 
-.glass-dark {
-  background: rgba(7, 4, 24, 0.6);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(123, 108, 217, 0.15);
-  box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 0 40px rgba(123,108,217,0.03);
-}
-
+/* ─── GRID PATTERNS ─── */
 .dark-grid {
   background-image:
-    linear-gradient(rgba(123,108,217,0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(123,108,217,0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.light-grid {
+  background-image:
+    linear-gradient(rgba(10, 15, 30, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 15, 30, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 .dot-matrix {
-  background-image: radial-gradient(rgba(123,108,217,0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
   background-size: 32px 32px;
 }
+
+/* ─── TERMINAL INDUSTRIES HERO OVERLAY ─── */
+.bg-holographic {
+  background: linear-gradient(-45deg, #0A0F1E, #0A2A1A, #051020, #0A0F1E);
+  background-size: 400% 400%;
+  animation: holographicFlow 15s ease infinite;
+}
+
+.hero-gradient-overlay {
+  background:
+    radial-gradient(circle at top right,  rgba(170,255,0,0.04),   transparent),
+    radial-gradient(circle at bottom left, rgba(16,185,129,0.04), transparent);
+}
+
+/* ─── SIGNATURE LINE ─── */
+.signature-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #10B981, #AAFF00, #F59E0B, transparent);
+  width: 100%;
+  animation: lineMove 8s ease-in-out infinite;
+}
+
+/* ─── INTERACTIVE CARD ─── */
+.interactive-card {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.interactive-card:hover {
+  transform: scale(1.015);
+  box-shadow: 0 12px 28px rgba(170, 255, 0, 0.08);
+}
+
+/* ─── BUTTON RIPPLE ─── */
+.btn-ripple {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.btn-ripple::after {
+  content: '';
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 40px; height: 40px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(248,250,251,0.4) 0%, rgba(248,250,251,0) 70%);
+  transform: translate(-50%, -50%) scale(0.15);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btn-ripple:active::after {
+  opacity: 1;
+  animation: ripple 200ms ease-out;
+}
+
+/* ─── LABEL UTILITY ─── */
+.label-ui {
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ─── OFF-WHITE LIGHT SECTIONS (Terminal Industries) ─── */
+.section-light {
+  background: #F5F4F0;
+  color: #0A0F1E;
+}
+
+/* ─── TERMINAL GREEN BUTTON ─── */
+.btn-terminal-green {
+  background: #AAFF00;
+  color: #0A0F1E;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: opacity 200ms ease, transform 100ms ease;
+}
+
+.btn-terminal-green:hover  { opacity: 0.92; }
+.btn-terminal-green:active { transform: scale(0.97); }

@@ -1,145 +1,344 @@
 'use client'
 
-import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { AlertTriangle, Repeat, BarChart, Eye, ArrowDownRight, Shield, Split } from 'lucide-react'
+import { motion, useInView } from 'framer-motion'
+import { useRef } from 'react'
+import {
+  AlertTriangle,
+  BarChart,
+  Eye,
+  ArrowDownRight,
+  Shield,
+  Split,
+  Clock,
+} from 'lucide-react'
 
 const problems = [
   {
-    id: 'attention',
+    id: 'vanity',
     num: '01',
-    icon: Repeat,
-    title: 'Fragmented Attention',
-    desc: 'Users switch apps 120× per hour. Modern analytics can\'t detect when users are physically present but mentally absent — skewing engagement data entirely.',
+    icon: BarChart,
+    title: 'Vanity Metrics Everywhere',
+    desc: "Page views, clicks, and sessions tell you that something happened — not why. Without behavioral context, teams celebrate numbers that have no connection to real business outcomes.",
   },
   {
-    id: 'metrics',
+    id: 'attention',
     num: '02',
-    icon: BarChart,
-    title: 'Vanity Metrics',
-    desc: 'Raw clicks and page views create a false sense of success. Without behavioral context, teams optimize for noise instead of real value-driven outcomes.',
+    icon: Clock,
+    title: 'No Attention Visibility',
+    desc: "You can't see whether a user is deeply focused on your product or just physically present while mentally elsewhere. Screen time without cognitive load context is meaningless.",
   },
   {
     id: 'focus',
     num: '03',
     icon: Eye,
-    title: 'No Focus Visibility',
-    desc: 'You cannot distinguish a lost user wandering menus from a focused user completing a complex task. Behavioral resolution is fundamentally missing.',
+    title: 'Blind to User Intent',
+    desc: 'Is a user browsing casually, evaluating to convert, or actively in a deep-focus session? Traditional analytics cannot distinguish between these three radically different states.',
   },
   {
     id: 'dropoffs',
     num: '04',
     icon: ArrowDownRight,
-    title: 'Blind Drop-offs',
-    desc: 'When a user leaves, do you know if it was frustration, distraction, or success? Without behavioral context every exit looks identical — churn stays unsolvable.',
+    title: 'Unexplained Drop-offs',
+    desc: "When a user abandons mid-session, was it frustration, distraction, or success? Without micro-abandonment detection, every exit looks identical — and churn stays unsolvable.",
   },
   {
     id: 'privacy',
     num: '05',
     icon: Shield,
-    title: 'Privacy Constraints',
-    desc: 'As cookies die and DPDP tightens, invasive tracking is dead. You need intelligence that respects identity while delivering deep behavioral clarity.',
+    title: 'Compliance Constraints',
+    desc: "As third-party cookies die and DPDP regulations tighten, invasive tracking is dead. You need intelligence that delivers behavioral clarity without touching personal data.",
   },
   {
     id: 'half',
     num: '06',
     icon: Split,
-    title: 'Half the Picture',
-    desc: 'Traditional analytics show WHAT happened. Behavioral intelligence reveals HOW and WHY — exposing the friction and hesitation invisible to event tracking.',
+    title: 'Missing the Full Picture',
+    desc: 'Traditional analytics show WHERE users go. Cognera reveals HOW they behave and WHEN they are truly engaged — exposing the friction and opportunity invisible to event tracking.',
   },
 ]
 
-export default function ProblemSection({ className = '' }: { className?: string }) {
-  const [hovered, setHovered] = useState<string | null>(problems[0].id)
+// ─── GIANT STATEMENT ───
+function StatementSection() {
+  const ref = useRef<HTMLDivElement>(null)
+  const isInView = useInView(ref, { once: true, margin: '-15% 0px' })
 
   return (
-    <section
-      className={`relative pt-24 lg:pt-32 pb-10 ${className}`}
-      style={{
-        background: 'linear-gradient(180deg, #F8FAFB 0%, #FFFFFF 100%)',
-      }}
+    <div
+      ref={ref}
+      className="py-36 px-8 md:px-16 relative overflow-hidden"
+      style={{ background: '#F2F1EC' }}
     >
-      {/* Luxury wave background */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-10 overflow-hidden">
-        <img src="" alt="" className="w-full h-full object-cover mix-blend-multiply" />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/50 via-transparent to-white/50" />
+      {/* Subtle ascending graph lines — like the reference image */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <svg
+          className="absolute bottom-0 left-0 w-full h-full opacity-[0.06]"
+          viewBox="0 0 1440 400"
+          preserveAspectRatio="none"
+          fill="none"
+        >
+          {/* Vertical bar columns */}
+          {Array.from({ length: 24 }).map((_, i) => (
+            <line
+              key={i}
+              x1={i * 62 + 10} y1="400"
+              x2={i * 62 + 10} y2="0"
+              stroke="#0A0F1E"
+              strokeWidth="0.5"
+            />
+          ))}
+          {/* Ascending trend line */}
+          <polyline
+            points="0,360 120,310 240,270 360,220 480,180 600,150 720,120 840,95 960,72 1080,55 1200,38 1320,22 1440,10"
+            stroke="#10B981"
+            strokeWidth="2"
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Secondary line */}
+          <polyline
+            points="0,390 120,360 240,330 360,295 480,265 600,240 720,215 840,195 960,178 1080,162 1200,148 1320,135 1440,120"
+            stroke="#0A0F1E"
+            strokeWidth="1"
+            fill="none"
+            opacity="0.4"
+          />
+        </svg>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 flex items-start gap-16 lg:gap-24 relative z-10">
-
-        {/* ─── LEFT: Sticky Sidebar ─── */}
-        <div className="hidden lg:block w-[40%] sticky top-24 h-[calc(100vh-6rem)] flex flex-col justify-center pr-12">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 bg-red-50 text-red-600 text-xs font-mono font-semibold uppercase tracking-[0.15em] mb-6 px-4 py-2 rounded-full border border-red-100 w-fit"
+      <div className="relative z-10 max-w-5xl mx-auto text-center">
+        <motion.h2
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 1, ease: [0.23, 1, 0.32, 1] }}
+          className="font-bold leading-[1.02] mx-auto"
+          style={{
+            fontSize: 'clamp(38px, 6.5vw, 86px)',
+            letterSpacing: '-0.035em',
+            color: '#0A1220',
+          }}
+        >
+          Imagine having a crystal-clear view of{' '}
+          <em
+            className="not-italic"
+            style={{
+              background: 'linear-gradient(135deg, #10B981 0%, #00D97E 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+            }}
           >
-            <AlertTriangle size={12} strokeWidth={2.5} /> The Invisible Crisis
+            every decision
+          </em>{' '}
+          your users are about to make.
+        </motion.h2>
+        <motion.div
+          initial={{ scaleX: 0 }}
+          animate={isInView ? { scaleX: 1 } : {}}
+          transition={{ delay: 0.6, duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
+          className="mx-auto mt-10 origin-left"
+          style={{
+            width: 80,
+            height: 2,
+            background: 'linear-gradient(90deg, #10B981, transparent)',
+            borderRadius: 4,
+          }}
+        />
+      </div>
+    </div>
+  )
+}
+
+// Individual problem row
+function ProblemRow({ problem }: { problem: (typeof problems)[0] }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const isActive = useInView(ref, { margin: '-35% 0px -35% 0px' })
+
+  return (
+    <div
+      ref={ref}
+      className="py-12 border-b border-[#0A0F1E]/7 last:border-0"
+    >
+      {/* Step + icon row */}
+      <div className="flex items-start gap-6 mb-5">
+        <div className="flex flex-col gap-3 pt-1 flex-shrink-0 w-8">
+          <motion.p
+            animate={{ color: isActive ? '#10B981' : 'rgba(10,15,30,0.2)' }}
+            transition={{ duration: 0.4 }}
+            className="text-[11px] font-mono font-bold tracking-[0.22em]"
+          >
+            {problem.num}
+          </motion.p>
+          <motion.div
+            animate={{ opacity: isActive ? 1 : 0.15, color: isActive ? '#10B981' : '#0A0F1E' }}
+            transition={{ duration: 0.4 }}
+          >
+            <problem.icon size={20} strokeWidth={1.5} />
           </motion.div>
-
-          <h2 className="font-display font-bold text-4xl md:text-5xl text-midnight-navy tracking-tight leading-[1.1] mb-8">
-            The Signal Gap in{' '}
-            <span className="text-gradient-brand">Modern BI</span>
-          </h2>
-
-          <p className="text-soft-slate text-base font-body leading-relaxed max-w-sm opacity-80">
-            Traditional metrics track events. Cognera tracks intent. We reveal the behavioral friction that vanity metrics purposefully ignore.
-          </p>
         </div>
 
-        {/* ─── RIGHT: Problem list (scrollable) ─── */}
-        <div className="w-full lg:w-[60%] pt-20 pb-10 flex flex-col gap-6">
-          
-          {/* Mobile-only heading */}
-          <div className="lg:hidden">
-            <div className="inline-flex items-center gap-2 bg-red-50 text-red-600 text-xs font-mono font-semibold uppercase tracking-[0.15em] mb-5 px-4 py-2 rounded-full border border-red-100">
-              <AlertTriangle size={12} strokeWidth={2.5} /> The Invisible Crisis
-            </div>
-            <h2 className="font-display font-bold text-3xl text-midnight-navy tracking-tight leading-tight mb-4">
-              The Signal Gap in{' '}
-              <span className="text-gradient-brand">Modern BI</span>
-            </h2>
-            <p className="text-soft-slate text-sm leading-relaxed opacity-80">
-              Traditional metrics track events. Cognera tracks intent.
-            </p>
-          </div>
+        <div className="flex-1">
+          <motion.h3
+            animate={{ color: isActive ? '#0A0F1E' : 'rgba(10,15,30,0.22)' }}
+            transition={{ duration: 0.4 }}
+            className="font-bold leading-tight mb-4"
+            style={{
+              fontSize: 'clamp(22px, 3vw, 36px)',
+              letterSpacing: '-0.022em',
+            }}
+          >
+            {problem.title}
+          </motion.h3>
 
-          {problems.map((p, idx) => (
+          <motion.p
+            animate={{ opacity: isActive ? 0.65 : 0.2 }}
+            transition={{ duration: 0.4 }}
+            className="text-[#0A0F1E] text-[15px] leading-[1.7] max-w-lg"
+          >
+            {problem.desc}
+          </motion.p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default function ProblemSection({ className = '' }: { className?: string }) {
+  return (
+    <div className={className}>
+      <StatementSection />
+
+      <section style={{ background: '#F2F1EC' }} className="relative">
+        {/* Subtle graph lines in the background of the problems section too */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <svg
+            className="absolute inset-0 w-full h-full opacity-[0.035]"
+            viewBox="0 0 1440 900"
+            preserveAspectRatio="none"
+            fill="none"
+          >
+            {Array.from({ length: 20 }).map((_, i) => (
+              <line
+                key={i}
+                x1={i * 76} y1="0"
+                x2={i * 76} y2="900"
+                stroke="#0A0F1E"
+                strokeWidth="0.6"
+              />
+            ))}
+            <polyline
+              points="0,800 200,650 400,520 600,400 800,300 1000,210 1200,140 1440,70"
+              stroke="#10B981"
+              strokeWidth="1.5"
+              fill="none"
+              strokeLinecap="round"
+            />
+          </svg>
+        </div>
+
+        <div className="max-w-[1320px] mx-auto px-8 md:px-16 flex items-start gap-16 lg:gap-28">
+
+          {/* LEFT sticky sidebar */}
+          <div className="hidden lg:block w-[36%] sticky top-24 h-[calc(100vh-6rem)] pt-20">
             <motion.div
-              key={p.id}
-              initial={{ opacity: 0.3 }}
-              whileInView={{ opacity: 1 }}
-              onViewportEnter={() => setHovered(p.id)}
-              viewport={{ amount: 0.6 }}
-              transition={{ duration: 0.6 }}
-              className="min-h-[35vh] flex flex-col justify-center py-10 border-b border-midnight-navy/5 last:border-0"
+              initial={{ opacity: 0, x: -16 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
             >
-              {/* Number */}
-              <p className={`font-mono text-sm uppercase tracking-widest mb-6 transition-colors duration-500 ${hovered === p.id ? 'text-[#7B6CD9]' : 'text-midnight-navy/20'}`}>
-                {p.num}
-              </p>
-
-              {/* Title row */}
-              <div className="flex items-start justify-between gap-4 mb-6">
-                <h3 className={`font-display font-bold text-2xl md:text-3xl tracking-tight leading-tight transition-all duration-500 ${hovered === p.id ? 'text-midnight-navy translate-x-2' : 'text-midnight-navy/30'}`}>
-                  {p.title}
-                </h3>
-                <p.icon
-                  size={32}
-                  className={`shrink-0 transition-all duration-500 ${hovered === p.id ? 'text-[#7B6CD9] opacity-100 scale-110' : 'text-midnight-navy/5 opacity-20'}`}
-                  strokeWidth={1.5}
-                />
+              {/* Red alert badge */}
+              <div
+                className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.18em] mb-6 px-4 py-2 rounded-full border"
+                style={{
+                  background: 'rgba(239,68,68,0.07)',
+                  borderColor: 'rgba(239,68,68,0.2)',
+                  color: 'rgba(220,50,50,0.9)',
+                }}
+              >
+                <AlertTriangle size={11} strokeWidth={2.5} />
+                The Invisible Gap
               </div>
 
-              {/* Description */}
-              <p className={`text-base md:text-lg font-body leading-relaxed max-w-xl transition-all duration-500 ${hovered === p.id ? 'text-soft-slate opacity-100' : 'text-soft-slate/20'}`}>
-                {p.desc}
+              <h2
+                className="font-bold leading-tight mb-5"
+                style={{
+                  fontSize: 'clamp(28px, 3vw, 42px)',
+                  letterSpacing: '-0.028em',
+                  color: '#0A0F1E',
+                }}
+              >
+                Why Standard Analytics{' '}
+                <span
+                  style={{
+                    background: 'linear-gradient(135deg, #10B981 0%, #00D97E 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text',
+                  }}
+                >
+                  Fall Short
+                </span>
+              </h2>
+
+              <p className="text-[#0A0F1E]/45 text-[14px] leading-relaxed max-w-[280px]">
+                Traditional tools track events. Cognera tracks behavior, intent, and cognitive state — revealing what your users are really experiencing.
               </p>
+
+              {/* Progress indicator */}
+              <div className="mt-12 space-y-2">
+                {problems.map((p, i) => (
+                  <div key={p.id} className="flex items-center gap-3">
+                    <div
+                      className="w-1.5 h-1.5 rounded-full transition-colors duration-300"
+                      style={{ background: 'rgba(10,15,30,0.15)' }}
+                    />
+                    <span className="text-[10px] font-mono text-[#0A0F1E]/25 tracking-wider">
+                      {p.num}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </motion.div>
-          ))}
+          </div>
+
+          {/* RIGHT: scrollable problems */}
+          <div className="w-full lg:w-[64%] pt-20 pb-20">
+
+            {/* Mobile header */}
+            <div className="lg:hidden mb-10">
+              <div
+                className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.18em] mb-5 px-4 py-2 rounded-full border"
+                style={{
+                  background: 'rgba(239,68,68,0.07)',
+                  borderColor: 'rgba(239,68,68,0.2)',
+                  color: 'rgba(220,50,50,0.9)',
+                }}
+              >
+                <AlertTriangle size={11} strokeWidth={2.5} />
+                The Invisible Gap
+              </div>
+              <h2
+                className="font-bold leading-tight mb-4"
+                style={{ fontSize: 'clamp(26px, 5vw, 38px)', letterSpacing: '-0.025em', color: '#0A0F1E' }}
+              >
+                Why Standard Analytics{' '}
+                <span style={{
+                  background: 'linear-gradient(135deg, #10B981 0%, #00D97E 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                }}>
+                  Fall Short
+                </span>
+              </h2>
+            </div>
+
+            {problems.map((p) => (
+              <ProblemRow key={p.id} problem={p} />
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   )
 }

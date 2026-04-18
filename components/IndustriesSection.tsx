@@ -3,117 +3,279 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  Building2, GraduationCap, Stethoscope, Globe,
-  Wallet, ShoppingBag, Gamepad2, Layers, Tv, Rocket
+  Building2,
+  GraduationCap,
+  Wallet,
+  ShoppingCart,
 } from 'lucide-react'
 
 const industries = [
-  { id: 'enterprise', name: 'Enterprise', icon: Building2, accent: 'linear-gradient(135deg, #10B981, #064E3B)', title: 'Behavioral Governance at Scale', description: 'Empower large-scale organizations with privacy-first intelligence. Cognera provides deep clarity into workforce tool adoption and customer engagement without compromising global compliance standards.', metrics: [{ label: 'Infrastructure Savings', value: '40%' }, { label: 'PII Isolation', value: '100%' }, { label: 'Audit Speed', value: '10x' }] },
-  { id: 'edtech', name: 'EdTech', icon: GraduationCap, accent: 'linear-gradient(135deg, #F59E0B, #B45309)', title: 'Optimizing Learning Outcomes', description: 'Understand how students interact with content. Cognera identifies friction points in the learning journey, helping you boost course completion rates and student retention.', metrics: [{ label: 'Course Completion', value: '+25%' }, { label: 'Student Retention', value: '+15%' }, { label: 'Signal Latency', value: '2ms' }] },
-  { id: 'healthcare', name: 'Healthcare', icon: Stethoscope, accent: 'linear-gradient(135deg, #10B981, #F59E0B)', title: 'HIPAA-Compliant Patient Insight', description: 'Trace patient journeys with absolute privacy. Cognera allows healthcare providers to optimize digital portals while ensuring zero PHI ever leaves the device.', metrics: [{ label: 'Compliance Accuracy', value: '100%' }, { label: 'Journey Clarity', value: '4x' }, { label: 'Data Leakage', value: 'Zero' }] },
-  { id: 'digital', name: 'Digital Platforms', icon: Globe, accent: 'linear-gradient(135deg, #064E3B, #10B981)', title: 'Powering Global Ecosystems', description: 'Gain visibility into complex multi-app ecosystems. Cognera provides a unified view of user behavior across platforms, enabling data-driven decisions that fuel ecosystem growth.', metrics: [{ label: 'Cross-app Insights', value: 'Global' }, { label: 'Signal Depth', value: '5x' }, { label: 'Behavioral Unity', value: '100%' }] },
+  {
+    id: 'ecommerce',
+    name: 'E-Commerce',
+    icon: ShoppingCart,
+    title: 'Understand Every Step of the Shopping Journey',
+    description:
+      'Cognera maps your users from first visit to checkout — classifying sessions into browsing, consideration, and high-intent tiers. See peak shopping hours with daily rhythm heatmaps, identify micro-abandonment moments, and understand which cross-app triggers drive purchases.',
+    metrics: [
+      { label: 'Cart Abandonment Reduction', value: '40%' },
+      { label: 'Buyer Intent Classification', value: 'Auto' },
+      { label: 'Peak Hour Accuracy', value: '99%' },
+    ],
+  },
+  {
+    id: 'edtech',
+    name: 'EdTech',
+    icon: GraduationCap,
+    title: 'Keep Learners Engaged from First Lesson to Last',
+    description:
+      'Track exactly how students interact with your content — where focus drops, which lesson sections hold attention, and when cognitive fatigue sets in. Cognera helps EdTech platforms identify friction in the learning journey and boost course completion rates.',
+    metrics: [
+      { label: 'Course Completion', value: '+28%' },
+      { label: 'Dropout Detection', value: 'Early' },
+      { label: 'Attention Resolution', value: 'Session' },
+    ],
+  },
+  {
+    id: 'fintech',
+    name: 'FinTech',
+    icon: Wallet,
+    title: 'Detect Hesitation Before Users Walk Away',
+    description:
+      'Financial decisions are high-stakes and hesitation-prone. Cognera surfaces friction in KYC flows, loan applications, and payment screens — without touching any sensitive financial or personal data. Detect abandonment moments and reduce drop-off with precision.',
+    metrics: [
+      { label: 'Conversion Lift', value: '+22%' },
+      { label: 'DPDP Compliance', value: '100%' },
+      { label: 'Churn Detection', value: 'Early' },
+    ],
+  },
+  {
+    id: 'enterprise',
+    name: 'Enterprise',
+    icon: Building2,
+    title: 'Behavioral Governance at Scale',
+    description:
+      'Give leadership teams a clear, real-time view of how digital tools are adopted across the organization. Cognera provides engagement scorecards, stickiness ratios, and KPI benchmarking — all while maintaining strict privacy compliance for global enterprise requirements.',
+    metrics: [
+      { label: 'Tool Adoption Clarity', value: '4x' },
+      { label: 'PII Isolation', value: '100%' },
+      { label: 'Audit Speed', value: '10x' },
+    ],
+  },
 ]
 
 export default function IndustriesSection({ className = '' }: { className?: string }) {
   const [activeTab, setActiveTab] = useState(industries[0].id)
-  const current = industries.find(i => i.id === activeTab) || industries[0]
+  const current = industries.find((i) => i.id === activeTab) || industries[0]
+  const CurrentIcon = current.icon
 
   return (
     <section
-      className={`py-20 md:py-24 px-6 relative overflow-hidden bg-midnight-navy ${className}`}
+      className={`relative overflow-hidden ${className}`}
+      style={{ background: '#F2F1EC' }}
     >
-      {/* Liquid Metal Accents */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-luminous-emerald/5 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-warm-gold/5 blur-[100px] rounded-full pointer-events-none" />
-      <div className="absolute inset-0 dark-grid opacity-10 pointer-events-none" />
-
-      <div className="relative z-10 max-w-[1320px] mx-auto">
-        <div className="text-center mb-20">
-          <div className="inline-flex items-center gap-2 text-[11px] font-mono font-black uppercase tracking-[0.3em] px-5 py-2.5 rounded-full border mb-8 bg-luminous-emerald/10 border-luminous-emerald/20 text-luminous-emerald">
-            Industry Standards
-          </div>
-          <h2 className="font-display font-bold text-3xl md:text-4xl text-white tracking-tight leading-tight mb-6">
-            Engineered for <br />
-            <span className="text-gradient-brand">Critical Organizations</span>
-          </h2>
-        </div>
-
-        {/* Tabs */}
-        <div className="flex flex-wrap justify-center gap-4 mb-16">
-          {industries.map((ind) => (
-            <button
-              key={ind.id}
-              onClick={() => setActiveTab(ind.id)}
-              className="px-8 py-3.5 rounded-2xl text-[12px] font-mono font-black uppercase tracking-widest transition-all duration-500 border"
-              style={
-                activeTab === ind.id
-                  ? { background: 'white', color: '#0F172A', borderColor: 'white', boxShadow: '0 0 30px rgba(16,185,129,0.2)', transform: 'scale(1.05)' }
-                  : { background: 'rgba(255,255,255,0.03)', borderColor: 'rgba(255,255,255,0.05)', color: 'rgba(255,255,255,0.4)' }
-              }
-            >
-              {ind.name}
-            </button>
+      {/* Subtle graph background */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <svg
+          className="absolute inset-0 w-full h-full opacity-[0.04]"
+          viewBox="0 0 1440 700"
+          preserveAspectRatio="none"
+          fill="none"
+        >
+          {Array.from({ length: 16 }).map((_, i) => (
+            <line
+              key={i}
+              x1={i * 96} y1="0"
+              x2={i * 96} y2="700"
+              stroke="#0A0F1E"
+              strokeWidth="0.5"
+            />
           ))}
+          <polyline
+            points="0,650 180,520 360,400 540,300 720,220 900,155 1080,100 1260,58 1440,28"
+            stroke="#10B981"
+            strokeWidth="2"
+            fill="none"
+            strokeLinecap="round"
+          />
+        </svg>
+      </div>
+
+      <div className="max-w-[1320px] mx-auto px-8 md:px-16 py-24 md:py-32 relative z-10">
+
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="mb-14"
+        >
+          <span
+            className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.22em] px-4 py-2 rounded-full border mb-6"
+            style={{
+              background: 'rgba(10,15,30,0.05)',
+              borderColor: 'rgba(10,15,30,0.1)',
+              color: 'rgba(10,15,30,0.45)',
+            }}
+          >
+            By Industry
+          </span>
+
+          <h2
+            className="font-bold leading-tight mb-4"
+            style={{
+              fontSize: 'clamp(32px, 5vw, 58px)',
+              letterSpacing: '-0.03em',
+              color: '#0A0F1E',
+            }}
+          >
+            Built for the teams and products{' '}
+            <span
+              style={{
+                background: 'linear-gradient(135deg, #10B981 0%, #00D87E 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+              }}
+            >
+              that move fast.
+            </span>
+          </h2>
+
+          <p className="text-[#0A0F1E]/45 text-[15px] max-w-xl leading-relaxed">
+            Cognera adapts to your vertical. Pre-built behavioral frameworks tailored to your specific engagement and privacy requirements.
+          </p>
+        </motion.div>
+
+        {/* Tab navigation */}
+        <div className="flex flex-wrap gap-2 mb-10">
+          {industries.map((ind) => {
+            const isActive = ind.id === activeTab
+            const TabIcon = ind.icon
+            return (
+              <button
+                key={ind.id}
+                onClick={() => setActiveTab(ind.id)}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-250"
+                style={
+                  isActive
+                    ? {
+                        background: '#0A0F1E',
+                        color: '#ffffff',
+                        border: '1px solid #0A0F1E',
+                        boxShadow: '0 4px 12px rgba(10,15,30,0.2)',
+                      }
+                    : {
+                        background: 'transparent',
+                        color: 'rgba(10,15,30,0.4)',
+                        border: '1px solid rgba(10,15,30,0.12)',
+                      }
+                }
+              >
+                <TabIcon
+                  size={14}
+                  strokeWidth={isActive ? 2 : 1.5}
+                  style={{ color: isActive ? '#AAFF00' : 'rgba(10,15,30,0.35)' }}
+                />
+                {ind.name}
+              </button>
+            )
+          })}
         </div>
 
-        {/* Content Card */}
+        {/* Content card */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, y: 20, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0,  scale: 1    }}
-            exit={{ opacity: 0, y: -20, scale: 0.98 }}
-            transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
-            className="rounded-2xl p-6 md:p-8 glass-premium border-white/5 relative overflow-hidden shadow-2xl"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -14 }}
+            transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
+            className="rounded-2xl overflow-hidden"
+            style={{
+              background: 'linear-gradient(140deg, #0C1A2E 0%, #0A1020 100%)',
+              border: '1px solid rgba(255,255,255,0.06)',
+              boxShadow: '0 32px 80px rgba(0,0,0,0.2)',
+            }}
           >
-            {/* Top accent line */}
-            <div className="absolute top-0 left-0 right-0 h-1 pointer-events-none opacity-50" style={{ background: current.accent }} />
-            <div className="absolute inset-0 noise-overlay opacity-[0.02] pointer-events-none" />
+            <div className="grid lg:grid-cols-2">
 
-            <div className="relative z-10 grid lg:grid-cols-12 gap-16 lg:gap-24 items-center">
-              <div className="lg:col-span-7">
-                <div className="flex items-center gap-6 mb-10">
+              {/* Left: description */}
+              <div className="p-8 md:p-12">
+                <div className="flex items-center gap-4 mb-8">
                   <div
-                    className="w-16 h-16 rounded-[1.5rem] flex items-center justify-center shadow-2xl"
-                    style={{ background: current.accent }}
+                    className="w-11 h-11 rounded-xl flex items-center justify-center"
+                    style={{
+                      background: 'rgba(170,255,0,0.1)',
+                      border: '1px solid rgba(170,255,0,0.2)',
+                    }}
                   >
-                    <current.icon size={30} strokeWidth={3} className="text-white" />
+                    <CurrentIcon size={20} strokeWidth={1.5} className="text-[#AAFF00]" />
                   </div>
-                  <span
-                    className="text-[13px] font-mono font-black uppercase tracking-[0.2em] text-white/40"
-                  >
-                    {current.name} Solutions
+                  <span className="text-[10px] font-mono font-bold text-white/25 uppercase tracking-[0.22em]">
+                    {current.name} Solution
                   </span>
                 </div>
-                 <h3 className="font-display font-semibold text-xl md:text-2xl text-white mb-6 leading-tight tracking-tight">
+
+                <h3
+                  className="font-bold text-white mb-5 leading-tight"
+                  style={{
+                    fontSize: 'clamp(22px, 2.5vw, 30px)',
+                    letterSpacing: '-0.022em',
+                  }}
+                >
                   {current.title}
-                 </h3>
-                 <p className="text-white/50 text-sm leading-relaxed opacity-60 font-body">{current.description}</p>
+                </h3>
+
+                <p className="text-white/40 text-[14px] leading-relaxed max-w-md">
+                  {current.description}
+                </p>
+
+                {/* Accent line */}
+                <div
+                  className="mt-10 h-px w-12"
+                  style={{ background: 'linear-gradient(90deg, #AAFF00, transparent)' }}
+                />
               </div>
 
-              <div className="lg:col-span-5 flex flex-col gap-10">
-                {current.metrics.map((m, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.2 + i * 0.1 }}
-                    className="group"
-                  >
-                    <span className="text-[11px] font-mono font-black uppercase tracking-[0.3em] text-white/30 group-hover:text-warm-gold transition-colors">{m.label}</span>
-                    <div
-                      className="text-2xl md:text-3xl font-display font-black mt-2 transition-transform group-hover:scale-105 origin-left"
-                      style={{
-                        background: current.id === 'edtech' || current.id === 'healthcare' ? 'linear-gradient(135deg, #F59E0B, #B45309)' : 'linear-gradient(135deg, #10B981, #064E3B)',
-                        WebkitBackgroundClip: 'text',
-                        WebkitTextFillColor: 'transparent',
-                        backgroundClip: 'text',
-                      }}
+              {/* Right: metrics */}
+              <div
+                className="p-8 md:p-12 flex flex-col justify-between"
+                style={{ borderLeft: '1px solid rgba(255,255,255,0.05)' }}
+              >
+                <div className="space-y-9">
+                  {current.metrics.map((m, i) => (
+                    <motion.div
+                      key={`${activeTab}-${i}`}
+                      initial={{ opacity: 0, x: 14 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.08 + i * 0.1, ease: [0.23, 1, 0.32, 1] }}
                     >
-                      {m.value}
-                    </div>
-                  </motion.div>
-                ))}
+                      <p className="text-[10px] font-mono text-white/25 uppercase tracking-[0.18em] mb-2">
+                        {m.label}
+                      </p>
+                      <p
+                        className="font-bold tracking-tight leading-none"
+                        style={{
+                          fontSize: 'clamp(30px, 4vw, 48px)',
+                          background: 'linear-gradient(135deg, #10B981 0%, #AAFF00 100%)',
+                          WebkitBackgroundClip: 'text',
+                          WebkitTextFillColor: 'transparent',
+                          backgroundClip: 'text',
+                          letterSpacing: '-0.03em',
+                        }}
+                      >
+                        {m.value}
+                      </p>
+                    </motion.div>
+                  ))}
+                </div>
+
+                {/* CTA */}
+                <p className="text-[10px] font-mono text-white/20 mt-10 tracking-wider">
+                  DPDP VALIDATED · ZERO PII · GDPR READY
+                </p>
               </div>
             </div>
           </motion.div>
@@ -122,4 +284,3 @@ export default function IndustriesSection({ className = '' }: { className?: stri
     </section>
   )
 }
-
