@@ -177,7 +177,7 @@ export default function IntegrationsPage() {
         </div>
       </section>
 
-      <Footer dark={false} />
+      <Footer />
     </main>
   )
 }

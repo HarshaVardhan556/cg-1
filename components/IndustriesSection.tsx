@@ -2,11 +2,13 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import Link from 'next/link'
 import {
   Building2,
   GraduationCap,
   Wallet,
   ShoppingCart,
+  ChevronRight,
 } from 'lucide-react'
 
 const industries = [
@@ -232,11 +234,22 @@ export default function IndustriesSection({ className = '' }: { className?: stri
                   {current.description}
                 </p>
 
-                {/* Accent line */}
-                <div
-                  className="mt-10 h-px w-12"
-                  style={{ background: 'linear-gradient(90deg, #AAFF00, transparent)' }}
-                />
+                {/* Accent line & CTA */}
+                <div className="mt-10 flex flex-col sm:flex-row items-center gap-6">
+                  <div
+                    className="h-px w-12 hidden sm:block"
+                    style={{ background: 'linear-gradient(90deg, #AAFF00, transparent)' }}
+                  />
+                  <Link 
+                    href={`/solutions/${current.id}`}
+                    className="inline-flex items-center gap-2 text-[11px] font-mono font-bold text-[#AAFF00] uppercase tracking-[0.2em] group/btn"
+                  >
+                    Explore {current.name} Solutions
+                    <div className="w-5 h-5 rounded-full border border-[#AAFF00]/40 flex items-center justify-center group-hover/btn:bg-[#AAFF00] group-hover/btn:text-[#0A1020] transition-all duration-300">
+                      <ChevronRight size={12} strokeWidth={3} />
+                    </div>
+                  </Link>
+                </div>
               </div>
 
               {/* Right: metrics */}

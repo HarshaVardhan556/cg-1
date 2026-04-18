@@ -9,9 +9,9 @@ export default function EdTechPage() {
       subtitle="Cognera maps every learning session — where attention holds, where cognitive load spikes, and when students are truly in a deep-focus state. Build courses that adapt to real behavior, not assumed behavior."
       challenge="Traditional LMS dashboards tell you who completed a module — not whether they were actually learning. Without behavioral data, EdTech teams guess about engagement, redesign content blindly, and lose students to preventable friction points."
       outcomes={[
-        { metric: '2.8x', label: 'Course completion rate improvement' },
-        { metric: 'Early', label: 'Dropout detection before churn' },
-        { metric: '99%', label: 'Signal capture without PII' },
+        { metric: '2.8x', label: 'Course completion rate improvement', color: '#55EFC4' },
+        { metric: 'Early', label: 'Dropout detection before churn', color: '#A78BFA' },
+        { metric: '99%', label: 'Signal capture without PII', color: '#AAFF00' },
       ]}
       bullets={[
         'See exactly which lesson sections lose attention mid-session',

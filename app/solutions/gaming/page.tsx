@@ -9,9 +9,9 @@ export default function GamingPage() {
       subtitle="Cognera gives game studios per-level behavioral intelligence: where players achieve flow state, exactly when they get frustrated and leave, and which game modes create the highest re-engagement rates. Build games players can't put down."
       challenge="Game studios track play time, level completion, and IAP revenue. What they miss is the behavioral truth: was a player in a flow state during that session, or grinding through friction? Why do 40% of players quit on level 7 and not level 6? Without behavioral resolution, every redesign is a guess."
       outcomes={[
-        { metric: '3x', label: 'Average session length improvement' },
-        { metric: 'Flow', label: 'State detection per player per level' },
-        { metric: 'Early', label: 'Churn risk detection before players leave' },
+        { metric: '3x', label: 'Average session length improvement', color: '#FF6B6B' },
+        { metric: 'Flow', label: 'State detection per player per level', color: '#10B981' },
+        { metric: 'Early', label: 'Churn risk detection before players leave', color: '#AAFF00' },
       ]}
       bullets={[
         'Per-level screen time and session depth analysis',

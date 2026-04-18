@@ -186,6 +186,7 @@ export default function HeroSection() {
           >
             <Link
               href="/get-started"
+              aria-label="Start your free trial of Cognera"
               className="inline-flex items-center justify-center gap-2 font-bold text-[12px] tracking-[0.14em] uppercase px-7 py-4 sm:py-3.5 rounded-xl transition-all duration-200 hover:opacity-90 active:scale-95 text-center"
               style={{ background: '#AAFF00', color: '#080C10' }}
             >
@@ -193,6 +194,7 @@ export default function HeroSection() {
             </Link>
             <Link
               href="/contact-sales"
+              aria-label="Request a personalized demo from our sales team"
               className="inline-flex items-center justify-center gap-2 font-medium text-sm text-white/55 hover:text-white/85 px-6 py-4 sm:py-3.5 rounded-xl border border-white/12 hover:border-white/22 transition-all duration-200 hover:bg-white/4 text-center"
             >
               Request Demo

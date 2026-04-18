@@ -249,7 +249,7 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      <Footer dark={true} />
+      <Footer />
     </main>
   )
 }

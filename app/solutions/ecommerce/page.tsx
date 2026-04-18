@@ -9,9 +9,9 @@ export default function EcommercePage() {
       subtitle="Cognera automatically classifies sessions into browsing, consideration, and high-intent purchasing modes. See when shoppers are ready to buy, when they're distracted, and what triggers them to convert — or abandon."
       challenge="Cart abandonment analysis tells you the WHERE, not the WHY. Without behavioral intelligence, teams can't distinguish between a casual browser and a high-intent buyer, miss the micro-moment when purchase intent peaks, and waste budget on users who were never close to converting."
       outcomes={[
-        { metric: '40%', label: 'Cart abandonment reduction' },
-        { metric: 'Auto', label: 'Buyer intent classification' },
-        { metric: 'Real-time', label: 'Purchase trigger identification' },
+        { metric: '40%', label: 'Cart abandonment reduction', color: '#FFEAA7' },
+        { metric: 'Auto', label: 'Buyer intent classification', color: '#10B981' },
+        { metric: 'Real-time', label: 'Purchase trigger identification', color: '#AAFF00' },
       ]}
       bullets={[
         'Classify sessions as browsing, consideration, or ready-to-buy automatically',

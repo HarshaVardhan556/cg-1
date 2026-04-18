@@ -2,6 +2,7 @@
 
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
+import Link from 'next/link'
 import {
   AlertTriangle,
   BarChart,
@@ -336,6 +337,30 @@ export default function ProblemSection({ className = '' }: { className?: string 
             {problems.map((p) => (
               <ProblemRow key={p.id} problem={p} />
             ))}
+
+            {/* Final "Solve This" CTA */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="mt-16 p-8 rounded-2xl bg-[#0A0F1E] border border-white/5 relative overflow-hidden group"
+            >
+              <div className="absolute top-0 right-0 w-64 h-64 bg-[#10B981]/10 blur-[80px] rounded-full pointer-events-none" />
+              <div className="relative z-10">
+                <h3 className="text-white font-bold text-xl mb-3 tracking-tight">Stop Flying Blind.</h3>
+                <p className="text-white/40 text-sm leading-relaxed max-w-md mb-8">
+                  Bridge the invisible gap between what your users do and why they do it. Start capturing behavioral signals in minutes.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <Link href="/get-started" className="px-6 py-3 rounded-xl bg-[#AAFF00] text-[#0A0F1E] font-bold text-xs uppercase tracking-widest hover:opacity-90 transition-all">
+                    Start Free Trial
+                  </Link>
+                  <Link href="/contact-sales" className="px-6 py-3 rounded-xl border border-white/10 text-white/60 text-xs font-semibold hover:bg-white/5 transition-all">
+                    Talk to Sales
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>

@@ -1,3 +1,4 @@
+'use client'
 import Link from 'next/link'
 
 const footerLinks = {
@@ -26,6 +27,7 @@ const footerLinks = {
   ],
   Company: [
     { label: 'About',        href: '/about' },
+    { label: 'Trust Center', href: '/privacy-policy' },
     { label: 'Contact Sales',href: '/contact-sales' },
     { label: 'Privacy Policy',href: '/privacy-policy' },
     { label: 'Terms',        href: '/terms' },

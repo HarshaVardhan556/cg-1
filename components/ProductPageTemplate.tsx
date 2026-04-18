@@ -1,11 +1,11 @@
 'use client'
 
-import { motion, useInView } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef, type ReactNode } from 'react'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import { ArrowRight, CheckCircle2, ChevronRight } from 'lucide-react'
+import { ArrowRight, Sparkles, ChevronRight, BarChart3, Zap, ShieldCheck } from 'lucide-react'
 
 /* ─── Types ─── */
 export interface ProductFeature {
@@ -41,188 +41,218 @@ export interface ProductPageProps {
   accentColor: string
 }
 
-/* ─── Shared section fade-in ─── */
-function FadeIn({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const isInView = useInView(ref, { once: true, margin: '-10% 0px' })
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 24 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.7, delay, ease: [0.23, 1, 0.32, 1] }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  )
-}
-
 export default function ProductPageTemplate({
   badge, headline, headlineAccent, subhead,
   stats, featuresTitle, features, steps,
   ctaTitle, ctaDesc, gradientFrom, gradientTo, accentColor,
 }: ProductPageProps) {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const { scrollY } = useScroll()
+  
+  const heroOpacity = useTransform(scrollY, [0, 400], [1, 0])
+  const heroY = useTransform(scrollY, [0, 400], [0, 100])
+
   return (
-    <main className="min-h-screen" style={{ background: '#06111E' }}>
+    <main className="min-h-screen bg-[#080A12] overflow-x-hidden selection:bg-[#AAFF00]/20 selection:text-[#080A12]" ref={containerRef}>
       <Navbar />
 
-      {/* ─── HERO ─── */}
-      <section className="relative overflow-hidden pt-36 pb-24">
-        {/* BG glow */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] rounded-full blur-[160px]"
-            style={{ background: `radial-gradient(ellipse, ${gradientFrom}22 0%, transparent 70%)` }} />
-        </div>
-        {/* Grid */}
-        <div className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage: 'linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px)',
-            backgroundSize: '56px 56px',
-          }} />
+      {/* ─── WORLD CLASS CINEMATIC HERO ─── */}
+      <section className="relative pt-44 pb-32 overflow-hidden border-b border-white/[0.03]">
+        <motion.div style={{ opacity: heroOpacity, y: heroY }} className="absolute inset-0 z-0">
+          <div className="ambient-glow top-0 left-0 bg-[#10B981]/15" />
+          <div className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-[#AAFF00]/5 blur-[130px] rounded-full" />
+          <div className="absolute inset-0 dark-grid opacity-[0.2]" />
+          <div className="absolute inset-0 noise-overlay opacity-[0.03]" />
+        </motion.div>
 
-        <div className="relative z-10 max-w-[1320px] mx-auto px-8 md:px-16">
+        <div className="relative z-10 max-w-[1360px] mx-auto px-8 md:px-16 lg:px-20">
           <motion.div
-            initial={{ opacity: 0, y: 32 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.23, 1, 0.32, 1] }}
+            transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
           >
-            {/* Badge */}
-            <span className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.26em] px-4 py-1.5 rounded-full mb-8"
-              style={{ background: `${accentColor}14`, border: `1px solid ${accentColor}30`, color: accentColor }}>
-              <span className="w-1.5 h-1.5 rounded-full animate-pulse inline-block" style={{ background: accentColor }} />
+            <span className="inline-flex items-center gap-3 text-[10px] font-mono font-black uppercase tracking-[0.4em] px-5 py-2 rounded-full border border-white/10 bg-white/5 text-white/50 mb-10">
+              <Sparkles size={12} className="text-[#AAFF00]" />
               {badge}
             </span>
 
-            {/* Headline */}
-            <h1 className="font-bold text-white mb-6 leading-none"
-              style={{ fontSize: 'clamp(44px, 7vw, 88px)', letterSpacing: '-0.038em', lineHeight: 0.93 }}>
-              {headline}{' '}
-              <span style={{
-                background: `linear-gradient(135deg, ${gradientFrom} 0%, ${gradientTo} 100%)`,
-                WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-              }}>{headlineAccent}</span>
+            <h1 className="text-white font-bold leading-[0.92] mb-10 text-balance max-w-4xl animate-reveal"
+              style={{ fontSize: 'clamp(44px, 8vw, 84px)', letterSpacing: '-0.045em' }}>
+              {headline} <br />
+              <span className="text-gradient-brand italic">
+                {headlineAccent}
+              </span>
             </h1>
 
-            <p className="text-white/45 text-[16px] leading-relaxed max-w-2xl mb-12">{subhead}</p>
+            <p className="text-white/40 text-lg md:text-xl leading-relaxed max-w-2xl mb-14 font-medium">
+              {subhead}
+            </p>
 
-            {/* CTAs */}
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-6">
               <Link href="/get-started"
-                className="inline-flex items-center gap-2 font-bold text-[12px] tracking-[0.12em] uppercase px-8 py-4 rounded-xl transition-all hover:opacity-90 active:scale-95"
-                style={{ background: accentColor, color: '#06111E' }}>
-                Get Started Free <ArrowRight size={15} />
+                className="btn-terminal-green h-15 px-12 rounded-2xl flex items-center justify-center gap-4 text-base shadow-[0_0_30px_rgba(170,255,0,0.25)] group"
+              >
+                Initalize Free Trial 
+                <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link href="/contact-sales"
-                className="inline-flex items-center font-medium text-sm text-white/55 hover:text-white/85 px-8 py-4 rounded-xl border border-white/12 hover:bg-white/[0.05] transition-all">
-                Talk to Sales
+                className="h-15 px-10 rounded-2xl border border-white/10 text-white/40 font-bold hover:bg-white/5 hover:text-white transition-all flex items-center justify-center text-sm uppercase tracking-widest"
+              >
+                Request Access
               </Link>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* ─── STATS ─── */}
-      <section className="border-y" style={{ borderColor: 'rgba(255,255,255,0.06)', background: 'rgba(255,255,255,0.02)' }}>
-        <div className="max-w-[1320px] mx-auto px-8 md:px-16 py-12">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+      {/* ─── KINETIC STATS ─── */}
+      <section className="py-24 px-8 md:px-16 lg:px-20 bg-[#060810] border-b border-white/[0.03]">
+        <div className="max-w-[1360px] mx-auto">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-12">
             {stats.map((s, i) => (
-              <FadeIn key={i} delay={i * 0.1}>
-                <p className="font-bold text-white mb-1" style={{ fontSize: 'clamp(28px, 4vw, 44px)', letterSpacing: '-0.025em' }}>{s.num}</p>
-                <p className="text-[10px] font-mono uppercase tracking-[0.18em]" style={{ color: 'rgba(255,255,255,0.32)' }}>{s.label}</p>
-              </FadeIn>
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+              >
+                <p className="text-4xl md:text-6xl font-bold mb-4 tracking-tighter text-white">
+                  {s.num}
+                </p>
+                <div className="flex items-center gap-3">
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#AAFF00] shadow-[0_0_8px_#AAFF00]" />
+                  <p className="text-[11px] font-mono font-black uppercase tracking-[0.2em] text-white/20 truncate">
+                    {s.label}
+                  </p>
+                </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── FEATURES ─── */}
-      <section className="py-24 md:py-32">
-        <div className="max-w-[1320px] mx-auto px-8 md:px-16">
-          <FadeIn>
-            <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-[0.22em] mb-4"
-              style={{ color: accentColor }}>Core Capabilities</span>
-            <h2 className="font-bold text-white mb-16" style={{ fontSize: 'clamp(28px, 4vw, 48px)', letterSpacing: '-0.028em' }}>
+      {/* ─── FEATURE RADIANCE ─── */}
+      <section className="py-40 px-8 md:px-16 lg:px-20 bg-[#080A12]">
+        <div className="max-w-[1360px] mx-auto">
+          <div className="max-w-3xl mb-32 text-center md:text-left">
+            <span className="text-[#AAFF00] font-mono text-[11px] font-black uppercase tracking-[0.5em] mb-8 block">Capability Suite</span>
+            <h2 className="text-white font-bold text-4xl md:text-6xl tracking-tighter leading-[1.05] animate-reveal">
               {featuresTitle}
             </h2>
-          </FadeIn>
+          </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map((f, i) => (
-              <FadeIn key={i} delay={i * 0.1}>
-                <div className="group p-8 rounded-2xl h-full transition-all duration-300 hover:scale-[1.01]"
-                  style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)' }}>
-                  <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110"
-                    style={{ background: `${accentColor}15`, border: `1px solid ${accentColor}25` }}>
-                    <span style={{ color: accentColor }}>{f.icon}</span>
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, scale: 0.98 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+                className="glass-card p-12 group hover:bg-white/[0.04] transition-all duration-500"
+              >
+                <div className="w-16 h-16 rounded-[1.25rem] bg-white/5 border border-white/10 flex items-center justify-center mb-10 group-hover:bg-[#AAFF00]/10 group-hover:border-[#AAFF00]/30 transition-all duration-500">
+                  <div className="text-white/30 group-hover:text-[#AAFF00] transition-colors">
+                    {f.icon}
                   </div>
-                  <h3 className="font-bold text-white mb-3 text-[17px]">{f.title}</h3>
-                  <p className="text-[14px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.48)' }}>{f.desc}</p>
                 </div>
-              </FadeIn>
+                <h3 className="text-white font-bold text-2xl mb-5 tracking-tight group-hover:text-white transition-colors">
+                  {f.title}
+                </h3>
+                <p className="text-white/35 text-[17px] leading-relaxed group-hover:text-white/50 transition-colors">
+                  {f.desc}
+                </p>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── HOW IT WORKS ─── */}
-      <section className="py-20 md:py-28" style={{ background: 'rgba(255,255,255,0.018)' }}>
-        <div className="max-w-[1320px] mx-auto px-8 md:px-16">
-          <FadeIn>
-            <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-[0.22em] mb-4"
-              style={{ color: accentColor }}>How It Works</span>
-            <h2 className="font-bold text-white mb-16" style={{ fontSize: 'clamp(28px, 4vw, 48px)', letterSpacing: '-0.028em' }}>
-              Three steps to clarity
+      {/* ─── PROCEDURAL WORKFLOW ─── */}
+      <section className="py-40 px-8 md:px-16 lg:px-20 bg-[#060810] border-y border-white/[0.03]">
+        <div className="max-w-[1360px] mx-auto grid lg:grid-cols-[1fr_2fr] gap-32 items-start">
+          <div className="sticky top-32">
+            <span className="text-[#AAFF00] font-mono text-[11px] font-black uppercase tracking-[0.4em] mb-8 block font-black">Implementation</span>
+            <h2 className="text-white font-bold text-4xl md:text-6xl tracking-tighter leading-[1.05]">
+              Rapid deployment <br />protocol
             </h2>
-          </FadeIn>
+            <p className="text-white/40 text-xl leading-relaxed mt-10 max-w-sm font-medium">
+              Our engineering-first approach ensures you go from integration to first insight in under 12 minutes.
+            </p>
+            
+            <div className="mt-14 inline-flex items-center gap-4 px-6 py-3 rounded-2xl border border-[#AAFF00]/10 bg-[#AAFF00]/5">
+              <ShieldCheck size={20} className="text-[#AAFF00]" />
+              <p className="text-[10px] font-mono font-black text-white/40 uppercase tracking-[0.25em]">Validated Sync Protocol</p>
+            </div>
+          </div>
 
-          <div className="space-y-px">
+          <div className="space-y-6">
             {steps.map((step, i) => (
-              <FadeIn key={i} delay={i * 0.12}>
-                <div className="flex items-start gap-8 py-10 border-b"
-                  style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
-                  <span className="text-[11px] font-mono font-bold shrink-0 mt-1" style={{ color: accentColor }}>{step.num}</span>
-                  <div className="flex-1">
-                    <h3 className="font-bold text-white text-[20px] mb-3" style={{ letterSpacing: '-0.015em' }}>{step.title}</h3>
-                    <p className="text-[14px] leading-relaxed max-w-2xl" style={{ color: 'rgba(255,255,255,0.48)' }}>{step.desc}</p>
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="surface-elevated p-12 rounded-[2.5rem] hover:bg-white/[0.04] hover:border-[#AAFF00]/20 transition-all duration-500 group"
+              >
+                <div className="flex items-start gap-10">
+                  <div className="text-4xl font-black text-white/[0.04] group-hover:text-[#AAFF00]/10 transition-colors font-mono shrink-0">
+                    {step.num}
                   </div>
-                  <ChevronRight size={18} style={{ color: 'rgba(255,255,255,0.15)' }} className="shrink-0 mt-1.5" />
+                  <div className="flex-1">
+                    <h3 className="text-white font-bold text-2xl mb-4 tracking-tight group-hover:text-white transition-colors">
+                      {step.title}
+                    </h3>
+                    <p className="text-white/35 text-[17px] leading-relaxed group-hover:text-white/50 transition-colors font-medium">
+                      {step.desc}
+                    </p>
+                  </div>
+                  <ChevronRight size={28} className="text-white/5 mt-1 group-hover:translate-x-1 group-hover:text-[#AAFF00]/30 transition-all" />
                 </div>
-              </FadeIn>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── CTA ─── */}
-      <section className="py-24 md:py-32">
-        <div className="max-w-[1320px] mx-auto px-8 md:px-16">
-          <FadeIn>
-            <div className="rounded-2xl p-12 md:p-16 overflow-hidden relative"
-              style={{ background: 'linear-gradient(140deg, #0C1828 0%, #081420 100%)', border: '1px solid rgba(255,255,255,0.07)' }}>
-              <div className="absolute top-1/2 right-0 -translate-y-1/2 w-96 h-96 rounded-full blur-[120px] pointer-events-none"
-                style={{ background: `${accentColor}18` }} />
-              <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-10">
-                <div>
-                  <h2 className="font-bold text-white mb-4" style={{ fontSize: 'clamp(24px, 3.5vw, 40px)', letterSpacing: '-0.025em' }}>
-                    {ctaTitle}
-                  </h2>
-                  <p className="text-white/42 text-[15px] leading-relaxed max-w-lg">{ctaDesc}</p>
-                </div>
-                <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+      {/* ─── FINAL ACTION PACK ─── */}
+      <section className="py-48 px-8 md:px-16 lg:px-20 relative overflow-hidden bg-[#080A12]">
+        <div className="max-w-[1360px] mx-auto">
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.98 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="surface-elevated p-20 md:p-32 rounded-[4rem] relative overflow-hidden border-white/[0.03] shadow-2xl text-center group"
+          >
+            <div className="ambient-glow top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#AAFF00]/10 pointer-events-none group-hover:scale-110 transition-transform duration-1000" />
+            
+            <div className="relative z-10">
+              <h2 className="text-white font-bold mb-10 leading-[0.95] tracking-tighter" style={{ fontSize: 'clamp(40px, 7vw, 84px)' }}>
+                {ctaTitle}
+              </h2>
+              <p className="text-white/40 text-xl md:text-2xl leading-relaxed mb-16 max-w-3xl mx-auto font-medium">
+                {ctaDesc}
+              </p>
+              
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Link href="/get-started"
-                    className="inline-flex items-center gap-2 font-bold text-[12px] tracking-[0.12em] uppercase px-8 py-4 rounded-xl transition-all hover:opacity-90"
-                    style={{ background: accentColor, color: '#06111E' }}>
-                    Start Free Trial
+                    className="btn-terminal-green h-20 px-16 rounded-[2rem] flex items-center justify-center gap-5 text-xl shadow-[0_0_50px_rgba(170,255,0,0.3)] group-hover:shadow-[0_0_70px_rgba(170,255,0,0.4)] transition-all"
+                  >
+                    Start Your Journey
+                    <Zap size={24} />
                   </Link>
-                  <Link href="/contact-sales"
-                    className="inline-flex items-center font-medium text-sm text-white/55 hover:text-white px-8 py-4 rounded-xl border border-white/12 hover:bg-white/[0.05] transition-all">
-                    Book a Demo
-                  </Link>
-                </div>
+                </motion.div>
+                <Link href="/contact-sales"
+                  className="h-20 px-14 rounded-[2rem] border border-white/10 text-white/40 font-bold hover:bg-white/5 hover:text-white transition-all flex items-center justify-center text-sm uppercase tracking-[0.3em] font-black"
+                >
+                  Book Protocol Demo
+                </Link>
               </div>
             </div>
-          </FadeIn>
+          </motion.div>
         </div>
       </section>
 

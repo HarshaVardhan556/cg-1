@@ -9,9 +9,9 @@ export default function HealthcarePage() {
       subtitle="Understand how patients interact with health apps — adherence patterns, content drop-offs, care journey friction — all from anonymized behavioral signals. Zero PHI. Zero PII. Complete behavioral clarity."
       challenge="Healthcare apps struggle to understand why patients disengage. Did they stop using the app because they recovered, got confused, or simply forgot? Without behavioral resolution, product teams guess about adherence, compliance teams can't audit engagement quality, and patients fall through the gaps in digital care journeys."
       outcomes={[
-        { metric: '60%', label: 'Improvement in app adherence rates' },
-        { metric: 'Zero', label: 'PHI or PII ever collected or stored' },
-        { metric: 'HIPAA', label: 'Aligned, DPDP validated, GDPR ready' },
+        { metric: '60%', label: 'Improvement in app adherence rates', color: '#96CEB4' },
+        { metric: 'Zero', label: 'PHI or PII ever collected or stored', color: '#10B981' },
+        { metric: 'HIPAA', label: 'Aligned, DPDP validated, GDPR ready', color: '#AAFF00' },
       ]}
       bullets={[
         'Track care journey adherence without any personal health information',

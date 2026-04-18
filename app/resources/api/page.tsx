@@ -194,7 +194,7 @@ export default function ApiReferencePage() {
         </section>
       </div>
 
-      <Footer dark={true} />
+      <Footer />
     </main>
   )
 }

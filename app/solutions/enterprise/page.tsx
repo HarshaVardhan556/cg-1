@@ -9,9 +9,9 @@ export default function EnterprisePage() {
       subtitle="Give leadership a live view of how digital tools are adopted, how engaged employees or customers really are, and which platforms are sticky enough to justify continued investment. All in real time. All privacy-safe."
       challenge="Enterprise analytics tools generate dashboards full of activity data — logins, sessions, click streams. But leadership needs to know which tools are actually moving the needle: Is engagement growing or declining? Are power users concentrating in one team? Are platforms at churn risk? Standard tools can't answer these questions without invasive tracking."
       outcomes={[
-        { metric: '4x', label: 'Clarity on platform adoption across teams' },
-        { metric: '100%', label: 'PII isolation. ISO 27001 + SOC2 Type II.' },
-        { metric: '10x', label: 'Faster compliance audit generation' },
+        { metric: '4x', label: 'Clarity on platform adoption across teams', color: '#74B9FF' },
+        { metric: '100%', label: 'PII isolation. ISO 27001 + SOC2 Type II.', color: '#10B981' },
+        { metric: '10x', label: 'Faster compliance audit generation', color: '#AAFF00' },
       ]}
       bullets={[
         'Engagement scorecards with pass/fail vs. KPI targets for any product',

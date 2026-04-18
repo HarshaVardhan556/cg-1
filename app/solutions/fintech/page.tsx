@@ -9,9 +9,9 @@ export default function FintechPage() {
       subtitle="Financial decisions are high-stakes and hesitation-prone. Cognera surfaces friction in KYC flows, loan applications, and payment screens — without touching any financial or personal data — so your team can reduce drop-off and improve conversion with surgical precision."
       challenge="FinTech platforms lose users at critical decision points — the KYC form, the loan review screen, the payment confirmation step. Traditional analytics show you the drop-off rate. What they can't tell you is whether the user left because of frustration, distraction, or simply needing more time. Cognera knows the difference."
       outcomes={[
-        { metric: '50%', label: 'Churn reduction at key drop-off points' },
-        { metric: '100%', label: 'DPDP & GDPR compliant. Zero PII.' },
-        { metric: '+22%', label: 'Flow completion rate improvement' },
+        { metric: '50%', label: 'Churn reduction at key drop-off points', color: '#7B6CD9' },
+        { metric: '100%', label: 'DPDP & GDPR compliant. Zero PII.', color: '#10B981' },
+        { metric: '+22%', label: 'Flow completion rate improvement', color: '#AAFF00' },
       ]}
       bullets={[
         'Map hesitation and pause patterns in KYC and onboarding flows',

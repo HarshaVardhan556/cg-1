@@ -43,7 +43,7 @@ const solutions = [
     title: 'EdTech',
     tagline: 'Keep learners engaged from first lesson to graduation',
     description:
-      'See exactly where students lose focus — which lesson types hold attention, when cognitive fatigue sets in, and why learners drop out at specific milestones. Cognera's screen time intelligence and session depth analysis helps you redesign content pathways for measurably better completion rates.',
+      `See exactly where students lose focus — which lesson types hold attention, when cognitive fatigue sets in, and why learners drop out at specific milestones. Cognera's screen time intelligence and session depth analysis helps you redesign content pathways for measurably better completion rates.`,
     highlights: [
       'Screen time tracking per lesson and content type',
       'Cognitive load index during study sessions',

@@ -285,7 +285,7 @@ function DropdownPanel({
           <div
             className="rounded-xl p-4 h-fit flex flex-col justify-start"
             style={{
-              background: 'rgba(170,255,0,0.04)',
+              background: 'rgba(255, 255, 255, 0.04)',
               border: '1px solid rgba(170,255,0,0.12)',
             }}
           >
@@ -328,7 +328,7 @@ export default function Navbar({ dark = true }: { dark?: boolean }) {
           borderRadius: '14px',
           border: scrolled
             ? '1px solid rgba(255,255,255,0.12)'
-            : '1px solid rgba(255,255,255,0.1)',
+            : '1px solid rgba(255, 255, 255, 0.1)',
           background: scrolled
             ? 'rgba(10, 15, 30, 0.97)'
             : 'rgba(20, 25, 40, 0.75)',
@@ -434,7 +434,8 @@ export default function Navbar({ dark = true }: { dark?: boolean }) {
           <button
             onClick={() => setIsMobileMenuOpen(true)}
             className="lg:hidden p-2 rounded-lg text-white/60 hover:text-white hover:bg-white/5 border border-white/10 transition-colors"
-            aria-label="Toggle navigation menu"
+            aria-label="Open mobile navigation menu"
+            aria-expanded={isMobileMenuOpen}
           >
             <Menu size={18} />
           </button>
@@ -472,6 +473,7 @@ export default function Navbar({ dark = true }: { dark?: boolean }) {
                 <button
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="p-1.5 text-white/35 hover:text-white hover:bg-white/5 rounded-lg transition-colors border border-white/8"
+                  aria-label="Close mobile navigation menu"
                 >
                   <X size={18} />
                 </button>

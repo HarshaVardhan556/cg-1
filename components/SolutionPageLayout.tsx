@@ -1,10 +1,11 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
 import Link from 'next/link'
+import { useRef } from 'react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import { CheckCircle2, ArrowRight, ShieldCheck, Zap, ChevronLeft } from 'lucide-react'
+import { CheckCircle2, ArrowRight, ShieldCheck, Zap, ChevronLeft, Target, Sparkles, BarChart3, ChevronRight } from 'lucide-react'
 
 interface SolutionPageProps {
   badge: string
@@ -31,237 +32,270 @@ export default function SolutionPageLayout({
   bullets,
   accent,
 }: SolutionPageProps) {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const { scrollY } = useScroll()
+  
+  const heroOpacity = useTransform(scrollY, [0, 400], [1, 0])
+  const heroScale = useTransform(scrollY, [0, 400], [1, 1.05])
+  const heroY = useTransform(scrollY, [0, 400], [0, 100])
+
   return (
-    <main className="min-h-screen" style={{ background: '#06111E' }}>
+    <main className="min-h-screen bg-[#080A12] overflow-x-hidden selection:bg-[#AAFF00]/20" ref={containerRef}>
       <Navbar />
 
-      {/* ─── HERO ─── */}
-      <section className="relative pt-36 pb-20 overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 right-0 w-[700px] h-[500px] blur-[160px] opacity-40"
-            style={{ background: `radial-gradient(ellipse, ${accent}22 0%, transparent 70%)` }} />
-          <div className="absolute inset-0"
-            style={{
-              backgroundImage: 'linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px)',
-              backgroundSize: '48px 48px',
-            }} />
-          {/* Ascending trend line */}
-          <svg className="absolute bottom-0 left-0 w-full h-48 opacity-[0.08]" viewBox="0 0 1440 200" preserveAspectRatio="none" fill="none">
-            <polyline
-              points="0,180 200,140 400,100 600,72 800,50 1000,32 1200,18 1440,8"
-              stroke="#10B981" strokeWidth="2" strokeLinecap="round"
-            />
-          </svg>
+      {/* ─── WORLD-CLASS CINEMATIC HERO ─── */}
+      <section className="relative pt-44 pb-32 overflow-hidden border-b border-white/[0.03]">
+        {/* Animated Background Layers */}
+        <div className="absolute inset-0 z-0">
+          <motion.div 
+            style={{ opacity: heroOpacity, scale: heroScale, y: heroY }}
+            className="absolute inset-0"
+          >
+            <div className="absolute top-[-10%] right-[-10%] w-[800px] h-[800px] rounded-full blur-[140px] opacity-20"
+              style={{ background: `radial-gradient(circle, ${accent} 0%, transparent 70%)` }} />
+            <div className="ambient-glow top-0 left-0 bg-[#AAFF00]/20" />
+            
+            {/* Fine Grid & Noise */}
+            <div className="absolute inset-0 dark-grid opacity-[0.2]" />
+            <div className="absolute inset-0 noise-overlay opacity-[0.03]" />
+          </motion.div>
         </div>
 
-        <div className="relative z-10 max-w-[1320px] mx-auto px-8 md:px-16">
-          {/* Back link */}
-          <Link href="/solutions" className="inline-flex items-center gap-1.5 text-[12px] font-mono mb-10 transition-opacity hover:opacity-70"
-            style={{ color: 'rgba(255,255,255,0.35)' }}>
-            <ChevronLeft size={13} /> All Solutions
+        <div className="relative z-10 max-w-[1360px] mx-auto px-8 md:px-16 lg:px-20">
+          <Link 
+            href="/solutions" 
+            className="group inline-flex items-center gap-2 text-[11px] font-mono font-black uppercase tracking-[0.4em] mb-12 text-white/30 hover:text-[#AAFF00] transition-all duration-300"
+          >
+            <ChevronLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
+            <span className="link-underline">Protocol Index</span>
           </Link>
 
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            <span className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.25em] px-4 py-1.5 rounded-full mb-7"
-              style={{ background: `${accent}15`, border: `1px solid ${accent}35`, color: accent }}>
-              {badge}
-            </span>
+          <div className="max-w-4xl">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
+            >
+              <div className="flex items-center gap-4 mb-10">
+                <span className="inline-flex items-center gap-3 text-[10px] font-mono font-black uppercase tracking-[0.4em] px-5 py-2 rounded-full border border-white/10 bg-white/5 text-white/50">
+                  <Sparkles size={12} className="text-[#AAFF00]" />
+                  {badge}
+                </span>
+              </div>
 
-            <h1 className="font-bold text-white leading-none mb-6"
-              style={{ fontSize: 'clamp(38px, 6vw, 78px)', letterSpacing: '-0.035em', lineHeight: 1.0 }}>
-              {title}{' '}
-              <span style={{
-                background: `linear-gradient(135deg, #10B981 0%, #AAFF00 100%)`,
-                WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-              }}>
-                {titleAccent}
-              </span>
-            </h1>
+              <h1 className="text-white font-bold leading-[0.92] mb-10 text-balance animate-reveal"
+                style={{ fontSize: 'clamp(44px, 8vw, 92px)', letterSpacing: '-0.045em' }}>
+                {title} <br />
+                <span className="text-gradient-brand">
+                  {titleAccent}
+                </span>
+              </h1>
 
-            <p className="text-white/45 text-[16px] leading-relaxed max-w-2xl mb-10">
-              {subtitle}
-            </p>
+              <p className="text-white/40 text-lg md:text-xl leading-relaxed max-w-2xl mb-14 font-medium">
+                {subtitle}
+              </p>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <Link href="/get-started"
-                className="inline-flex items-center justify-center gap-2 font-bold text-[12px] tracking-[0.14em] uppercase px-7 py-4 sm:py-3.5 rounded-xl transition-all hover:opacity-90 text-center"
-                style={{ background: '#AAFF00', color: '#06111E' }}>
-                Start Free Trial <ArrowRight size={14} />
-              </Link>
-              <Link href="/contact-sales"
-                className="inline-flex items-center justify-center gap-2 font-medium text-sm px-7 py-4 sm:py-3.5 rounded-xl border border-white/10 text-white/50 hover:text-white/80 hover:bg-white/5 transition-all text-center">
-                Talk to Sales
-              </Link>
-            </div>
-          </motion.div>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-6">
+                <Link href="/get-started"
+                  className="btn-terminal-green h-15 px-12 rounded-2xl flex items-center justify-center gap-4 text-base shadow-[0_0_30px_rgba(170,255,0,0.2)] group"
+                >
+                  Initiate Trial 
+                  <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <Link href="/contact-sales"
+                  className="h-15 px-10 rounded-2xl border border-white/10 text-white/40 font-bold hover:bg-white/5 hover:text-white transition-all flex items-center justify-center text-sm uppercase tracking-widest"
+                >
+                  Architecture Review
+                </Link>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* ─── OUTCOMES ─── */}
-      <section className="py-20 px-8 md:px-16" style={{ background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
-        <div className="max-w-[1320px] mx-auto">
-          <p className="text-[10px] font-mono font-bold uppercase tracking-[0.25em] mb-10 text-center md:text-left" style={{ color: 'rgba(255,255,255,0.3)' }}>
-            Proven outcomes
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+      {/* ─── OUTCOMES: HIGH-FIDELITY BENTO ─── */}
+      <section className="py-32 px-8 md:px-16 lg:px-20 relative overflow-hidden bg-[#060810] border-y border-white/[0.04]">
+        <div className="max-w-[1360px] mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-24">
+            <div>
+              <p className="text-[11px] font-mono font-black uppercase tracking-[0.4em] text-[#10B981] mb-6">Strategic Yield</p>
+              <h2 className="text-white font-bold text-4xl md:text-6xl tracking-tight leading-[1.1]">Institutional grade <br />behavioral outcomes</h2>
+            </div>
+            <div className="flex items-center gap-4 text-white/20 font-mono text-[10px] uppercase font-black tracking-[0.3em] hidden md:flex">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#AAFF00] shadow-[0_0_10px_#AAFF00]" />
+              Sync: Verified
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {outcomes.map((o, i) => (
-              <motion.div key={i}
-                initial={{ opacity: 0, y: 16 }}
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.6 }}
+                className="glass-card p-12 relative group overflow-hidden"
+              >
+                <p className="text-6xl md:text-7xl font-bold mb-6 tracking-tighter text-white">
+                  {o.metric}
+                </p>
+                <p className="text-sm font-mono font-black uppercase tracking-[0.3em] text-white/30 group-hover:text-[#AAFF00] transition-colors">
+                  {o.label}
+                </p>
+                
+                {/* Decorative background element */}
+                <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-[#10B981]/5 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-1000" />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── THE CHALLENGE: CINEMATIC SPLIT ─── */}
+      <section className="py-40 px-8 md:px-16 lg:px-20 relative overflow-hidden bg-[#080A12]">
+        <div className="absolute inset-0 z-0">
+          <div className="absolute top-1/2 left-0 w-[400px] h-[400px] bg-[#AAFF00]/5 blur-[120px] rounded-full" />
+        </div>
+
+        <div className="relative z-10 max-w-[1360px] mx-auto grid lg:grid-cols-2 gap-32 items-start">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="sticky top-32"
+          >
+            <div className="inline-flex items-center gap-3 px-5 py-2 rounded-xl bg-red-500/5 border border-red-500/20 text-red-500 text-[10px] font-mono font-black uppercase tracking-[0.3em] mb-10">
+              <ShieldCheck size={14} /> Intelligence Gap
+            </div>
+            <h2 className="text-white font-bold text-4xl md:text-6xl tracking-tighter mb-10 leading-[1.05]">
+              Standard event <br />tracking <span className="text-white/20 italic">fails</span>
+            </h2>
+            <p className="text-white/40 text-xl leading-relaxed max-w-xl font-medium">
+              {challenge}
+            </p>
+          </motion.div>
+
+          <div className="grid gap-6">
+            {bullets.map((b, i) => (
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="p-7 rounded-2xl"
-                style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)' }}>
-                <p className="font-bold mb-2 leading-none"
-                  style={{
-                    fontSize: 'clamp(32px, 4vw, 52px)',
-                    background: `linear-gradient(135deg, #10B981, #AAFF00)`,
-                    WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-                    letterSpacing: '-0.03em',
-                  }}>
-                  {o.metric}
-                </p>
-                <p className="text-[13px] font-mono" style={{ color: 'rgba(255,255,255,0.4)' }}>{o.label}</p>
+                className="surface-elevated p-10 rounded-[2rem] hover:bg-white/[0.04] hover:border-[#AAFF00]/20 transition-all duration-500 group"
+              >
+                <div className="flex items-start gap-6">
+                  <div className="w-8 h-8 rounded-xl bg-[#10B981]/10 flex items-center justify-center shrink-0 group-hover:bg-[#10B981]/30 transition-all">
+                    <CheckCircle2 size={16} className="text-[#10B981]" />
+                  </div>
+                  <span className="text-white/50 text-[17px] font-bold leading-relaxed group-hover:text-white transition-colors">{b}</span>
+                </div>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── THE CHALLENGE ─── */}
-      <section className="py-20 px-8 md:px-16">
-        <div className="max-w-[1320px] mx-auto grid lg:grid-cols-2 gap-16 items-center">
-          <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-            <span className="inline-flex text-[10px] font-mono font-bold uppercase tracking-[0.22em] mb-4 px-4 py-1.5 rounded-full"
-              style={{ background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)', color: 'rgba(239,68,68,0.9)' }}>
-              The Challenge
-            </span>
-            <h2 className="font-bold text-white mb-5 leading-tight"
-              style={{ fontSize: 'clamp(24px, 3vw, 40px)', letterSpacing: '-0.025em' }}>
-              What does standard analytics miss?
+      {/* ─── HOW IT WORKS: RADIANT STEPS ─── */}
+      <section className="py-40 px-8 md:px-16 lg:px-20 bg-[#060810] border-y border-white/[0.03]">
+        <div className="max-w-[1360px] mx-auto">
+          <div className="max-w-3xl mb-32">
+            <p className="text-[11px] font-mono font-black uppercase tracking-[0.4em] text-[#AAFF00] mb-8">Engine Architecture</p>
+            <h2 className="text-white font-bold text-4xl md:text-6xl tracking-tight leading-[1.1]">
+              A three-phase protocol for <br />behavioral clarity
             </h2>
-            <p className="text-white/45 text-[15px] leading-relaxed">{challenge}</p>
-          </motion.div>
-          <div className="space-y-4">
-            {bullets.map((b, i) => (
-              <motion.div key={i}
-                initial={{ opacity: 0, x: 16 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.07 }}
-                className="flex items-start gap-3 p-4 rounded-xl"
-                style={{ background: 'rgba(16,185,129,0.05)', border: '1px solid rgba(16,185,129,0.12)' }}>
-                <CheckCircle2 size={16} className="mt-0.5 flex-shrink-0 text-[#10B981]" />
-                <span className="text-white/65 text-[14px] leading-relaxed">{b}</span>
-              </motion.div>
-            ))}
           </div>
-        </div>
-      </section>
 
-      {/* ─── USE CASES ─── */}
-      <section className="py-20 px-8 md:px-16" style={{ background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(255,255,255,0.05)', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-        <div className="max-w-[1320px] mx-auto">
-          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-12">
-            <span className="inline-flex text-[10px] font-mono font-bold uppercase tracking-[0.22em] mb-5 px-4 py-1.5 rounded-full"
-              style={{ background: `${accent}12`, border: `1px solid ${accent}30`, color: accent }}>
-              Use Cases
-            </span>
-            <h2 className="font-bold text-white"
-              style={{ fontSize: 'clamp(24px, 3.5vw, 44px)', letterSpacing: '-0.028em' }}>
-              Specific answers for your team
-            </h2>
-          </motion.div>
-          <div className="grid md:grid-cols-2 gap-6">
-            {useCases.map((uc, i) => (
-              <motion.div key={i}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                className="p-7 rounded-2xl"
-                style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)' }}>
-                <h3 className="text-white font-bold text-[16px] mb-3" style={{ letterSpacing: '-0.015em' }}>
-                  {uc.title}
-                </h3>
-                <p className="text-white/45 text-[14px] leading-relaxed">{uc.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── HOW IT WORKS ─── */}
-      <section className="py-20 px-8 md:px-16">
-        <div className="max-w-[1320px] mx-auto">
-          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-12">
-            <span className="inline-flex text-[10px] font-mono font-bold uppercase tracking-[0.22em] mb-5 px-4 py-1.5 rounded-full"
-              style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.4)' }}>
-              How it Works
-            </span>
-            <h2 className="font-bold text-white"
-              style={{ fontSize: 'clamp(24px, 3.5vw, 44px)', letterSpacing: '-0.028em' }}>
-              Three steps to behavioral clarity
-            </h2>
-          </motion.div>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-16 relative">
             {howItWorks.map((step, i) => (
-              <motion.div key={i}
-                initial={{ opacity: 0, y: 16 }}
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.12 }}>
-                <div className="text-[42px] font-bold mb-5 leading-none"
-                  style={{
-                    background: 'linear-gradient(135deg, #10B981, #AAFF00)',
-                    WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-                    letterSpacing: '-0.04em',
-                  }}>
+                transition={{ delay: i * 0.2, duration: 0.8 }}
+                className="relative group"
+              >
+                <div className="text-[100px] font-bold absolute -top-20 -left-6 text-white/[0.03] group-hover:text-[#AAFF00]/5 transition-colors font-mono pointer-events-none">
                   {step.step}
                 </div>
-                <h3 className="text-white font-bold text-[17px] mb-3" style={{ letterSpacing: '-0.015em' }}>
+                <h3 className="text-white font-bold text-2xl mb-6 tracking-tight group-hover:text-[#AAFF00] transition-colors">
                   {step.title}
                 </h3>
-                <p className="text-white/45 text-[14px] leading-relaxed">{step.desc}</p>
+                <p className="text-white/30 text-lg leading-relaxed group-hover:text-white/50 transition-colors">
+                  {step.desc}
+                </p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── BOTTOM CTA ─── */}
-      <section className="py-20 px-8 md:px-16 relative overflow-hidden" style={{ background: 'linear-gradient(180deg, #06111E 0%, #041220 100%)' }}>
-        <div className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage: 'linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)',
-            backgroundSize: '56px 56px',
-          }} />
-        <div className="max-w-3xl mx-auto text-center relative z-10">
-          <div className="flex justify-center mb-6">
-            <ShieldCheck size={32} className="text-[#10B981]/60" strokeWidth={1.5} />
+      {/* ─── USE CASES: GLASS GRID ─── */}
+      <section className="py-40 px-8 md:px-16 lg:px-20 bg-[#080A12]">
+        <div className="max-w-[1360px] mx-auto">
+          <div className="text-center mb-24">
+            <span className="text-[10px] font-mono font-black uppercase tracking-[0.5em] text-white/20">Operational Modules</span>
+            <h2 className="text-white font-bold text-4xl md:text-6xl tracking-tighter mt-8 leading-[1.1] animate-reveal">Specific answers for <br />high-growth teams</h2>
           </div>
-          <h2 className="font-bold text-white mb-4" style={{ fontSize: 'clamp(28px, 4vw, 50px)', letterSpacing: '-0.03em' }}>
-            Ready to see this in action?
-          </h2>
-          <p className="text-white/40 text-[15px] leading-relaxed mb-10 max-w-xl mx-auto">
-            Start your free trial or schedule a demo with our team. Zero credit card. Zero PII. Live in minutes.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/get-started"
-              className="inline-flex items-center gap-2 font-bold text-[12px] tracking-[0.12em] uppercase px-8 py-4 rounded-xl transition-all hover:opacity-90"
-              style={{ background: '#AAFF00', color: '#06111E' }}>
-              Start Free Trial <ArrowRight size={14} />
-            </Link>
-            <Link href="/contact-sales"
-              className="inline-flex items-center gap-2 font-medium text-sm px-8 py-4 rounded-xl border border-white/10 text-white/50 hover:text-white/80 hover:bg-white/5 transition-all">
-              Schedule a Demo
-            </Link>
-          </div>
-          <div className="flex justify-center items-center gap-6 mt-8">
-            {['DPDP Validated', 'Zero PII', '<2ms Latency'].map((t, i) => (
-              <span key={i} className="text-[10px] font-mono text-white/25 uppercase tracking-[0.18em]">{t}</span>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {useCases.map((uc, i) => (
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, scale: 0.98 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="surface-elevated p-12 hover:bg-white/[0.04] transition-all duration-500 cursor-default rounded-[2.5rem] group"
+              >
+                <Zap size={22} className="text-[#AAFF00] mb-10 opacity-30 group-hover:opacity-100 group-hover:scale-110 transition-all" />
+                <h3 className="text-white font-bold text-2xl mb-5 tracking-tight group-hover:text-white">
+                  {uc.title}
+                </h3>
+                <p className="text-white/40 text-lg leading-relaxed group-hover:text-white/60 transition-colors">
+                  {uc.desc}
+                </p>
+              </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ─── FINAL ACTION ─── */}
+      <section className="py-48 px-8 md:px-16 lg:px-20 relative overflow-hidden bg-[#060810]">
+        <div className="absolute inset-0 z-0">
+          <div className="ambient-glow top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#10B981]/15" />
+        </div>
+
+        <div className="max-w-5xl mx-auto text-center relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-white font-bold mb-10 leading-[0.95]" style={{ fontSize: 'clamp(40px, 7vw, 84px)', letterSpacing: '-0.045em' }}>
+              Engineered for the <br /><span className="text-gradient-brand italic">Behavioral Future</span>
+            </h2>
+            <p className="text-white/40 text-xl md:text-2xl leading-relaxed mb-16 max-w-3xl mx-auto font-medium">
+              Join the new generation of product teams using high-fidelity behavioral signals to drive sustainable, cross-platform growth.
+            </p>
+            
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+              <Link href="/get-started"
+                className="btn-terminal-green h-16 px-14 rounded-2xl flex items-center justify-center gap-5 text-xl shadow-[0_0_40px_rgba(170,255,0,0.3)] group"
+              >
+                Initalize Protocol <ArrowRight size={24} className="group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <Link href="/contact-sales"
+                className="h-16 px-12 rounded-2xl border border-white/10 text-white/40 font-bold hover:bg-white/5 hover:text-white transition-all flex items-center justify-center text-sm uppercase tracking-[0.2em]"
+              >
+                Schedule Architecture Review
+              </Link>
+            </div>
+          </motion.div>
         </div>
       </section>
 
