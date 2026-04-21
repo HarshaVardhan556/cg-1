@@ -55,6 +55,7 @@ export default function EcommercePage() {
           desc: 'Use the E-Commerce Intelligence section to benchmark conversion behavior, spot mid-funnel friction, and align campaign timing with peak buyer activity.',
         },
       ]}
+      layoutVariant={1}
       accent="#FFEAA7"
     />
   )

@@ -109,11 +109,11 @@ function CapabilityRow({
     <div
       ref={ref}
       onMouseEnter={onHover}
-      className="group border-b border-[#0A0F1E]/8 last:border-0 py-14 cursor-default"
+      className="group border-b border-white/10 last:border-0 py-14 cursor-default"
     >
       {/* Step number */}
       <motion.p
-        animate={{ color: active ? 'rgba(16,185,129,1)' : 'rgba(10,15,30,0.2)' }}
+        animate={{ color: active ? 'rgba(16,185,129,1)' : 'rgba(255,255,255,0.2)' }}
         transition={{ duration: 0.4 }}
         className="text-[11px] font-mono font-bold tracking-[0.25em] mb-4"
       >
@@ -123,7 +123,7 @@ function CapabilityRow({
       {/* Title */}
       <motion.h3
         animate={{
-          color: active ? '#0A0F1E' : 'rgba(10,15,30,0.25)',
+          color: active ? '#FFFFFF' : 'rgba(255,255,255,0.25)',
         }}
         transition={{ duration: 0.4 }}
         className="font-bold leading-tight mb-4"
@@ -139,7 +139,7 @@ function CapabilityRow({
       <motion.p
         animate={{ opacity: active ? 0.7 : 0.2 }}
         transition={{ duration: 0.4 }}
-        className="text-[#0A0F1E] text-[15px] leading-[1.7] max-w-sm mb-7"
+        className="text-white text-[15px] leading-[1.7] max-w-sm mb-7"
       >
         {cap.description}
       </motion.p>
@@ -151,13 +151,13 @@ function CapabilityRow({
         className="space-y-2.5 mb-7"
       >
         {cap.bullets.map((bullet, i) => (
-          <li key={i} className="flex items-center gap-3 text-[#0A0F1E] text-sm">
+          <li key={i} className="flex items-center gap-3 text-white text-sm">
             <CheckCircle2
               size={14}
               className="flex-shrink-0"
-              style={{ color: active ? '#10B981' : 'rgba(10,15,30,0.2)' }}
+              style={{ color: active ? '#10B981' : 'rgba(255,255,255,0.2)' }}
             />
-            <span style={{ color: active ? 'rgba(10,15,30,0.75)' : 'rgba(10,15,30,0.2)' }}>
+            <span style={{ color: active ? 'rgba(255,255,255,0.75)' : 'rgba(255,255,255,0.2)' }}>
               {bullet}
             </span>
           </li>
@@ -172,9 +172,9 @@ function CapabilityRow({
         <span
           className="inline-flex px-4 py-2 rounded-full text-[10px] font-mono font-bold uppercase tracking-[0.18em]"
           style={{
-            background: active ? 'rgba(16,185,129,0.1)' : 'rgba(10,15,30,0.05)',
-            border: `1px solid ${active ? 'rgba(16,185,129,0.3)' : 'rgba(10,15,30,0.1)'}`,
-            color: active ? '#10B981' : 'rgba(10,15,30,0.3)',
+            background: active ? 'rgba(16,185,129,0.1)' : 'rgba(255,255,255,0.05)',
+            border: `1px solid ${active ? 'rgba(16,185,129,0.3)' : 'rgba(255,255,255,0.1)'}`,
+            color: active ? '#10B981' : 'rgba(255,255,255,0.3)',
             transition: 'all 0.4s',
           }}
         >
@@ -191,7 +191,7 @@ export default function CapabilitiesSection({ className = '' }: { className?: st
   return (
     <section
       className={`relative ${className}`}
-      style={{ background: '#F2F1EC' }}
+      style={{ background: '#040816' }}
     >
       {/* Subtle ascending graph in background */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -206,7 +206,7 @@ export default function CapabilitiesSection({ className = '' }: { className?: st
               key={i}
               x1={i * 84} y1="0"
               x2={i * 84} y2="900"
-              stroke="#0A0F1E"
+              stroke="#FFFFFF"
               strokeWidth="0.5"
             />
           ))}
@@ -246,7 +246,7 @@ export default function CapabilitiesSection({ className = '' }: { className?: st
             style={{
               fontSize: 'clamp(36px, 5vw, 64px)',
               letterSpacing: '-0.03em',
-              color: '#0A0F1E',
+              color: '#FFFFFF',
             }}
           >
             Everything your team needs{' '}
@@ -261,7 +261,7 @@ export default function CapabilitiesSection({ className = '' }: { className?: st
               to understand users.
             </span>
           </h2>
-          <p className="text-[#0A0F1E]/50 text-[15px] leading-relaxed max-w-lg">
+          <p className="text-white/50 text-[15px] leading-relaxed max-w-lg">
             Six integrated sections designed to answer every business question — from high-level executive summaries to granular individual user activity.
           </p>
         </motion.div>
@@ -287,13 +287,13 @@ export default function CapabilitiesSection({ className = '' }: { className?: st
               <Link
                 href="/get-started"
                 className="inline-flex items-center gap-2 font-bold text-[11px] tracking-[0.14em] uppercase px-7 py-3.5 rounded-xl transition-all duration-200 hover:opacity-90 active:scale-95"
-                style={{ background: '#0A0F1E', color: '#AAFF00' }}
+                style={{ background: '#10B981', color: '#010614' }}
               >
                 Start Free Trial
               </Link>
               <Link
                 href="/resources"
-                className="inline-flex items-center gap-2 font-medium text-sm px-7 py-3.5 rounded-xl border border-[#0A0F1E]/15 text-[#0A0F1E]/55 hover:text-[#0A0F1E]/80 hover:bg-[#0A0F1E]/5 transition-all duration-200"
+                className="inline-flex items-center gap-2 font-medium text-sm px-7 py-3.5 rounded-xl border border-white/15 text-white/60 hover:text-white/90 hover:bg-white/5 transition-all duration-200"
               >
                 View Documentation →
               </Link>

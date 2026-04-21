@@ -35,7 +35,7 @@ export default function FAQSection({ className = "" }: { className?: string }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section className={`py-20 md:py-24 px-6 bg-iridescent-pearl relative overflow-hidden ${className}`}>
+    <section className={`py-20 md:py-24 px-6 bg-[#02061A] relative overflow-hidden ${className}`}>
       {/* Ascending graph lines background — like the reference image */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <svg
@@ -50,7 +50,8 @@ export default function FAQSection({ className = "" }: { className?: string }) {
               key={i}
               x1={i * 68} y1="0"
               x2={i * 68} y2="600"
-              stroke="#0A0F1E"
+              stroke="#FFFFFF"
+              strokeOpacity="0.05"
               strokeWidth="0.5"
             />
           ))}
@@ -79,8 +80,8 @@ export default function FAQSection({ className = "" }: { className?: string }) {
                 y={600 - h}
                 width="36"
                 height={h}
-                fill="#0A0F1E"
-                opacity="0.03"
+                fill="#FFFFFF"
+                opacity="0.02"
                 rx="3"
               />
             )
@@ -95,10 +96,10 @@ export default function FAQSection({ className = "" }: { className?: string }) {
 
         {/* Heading */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 text-[11px] font-mono font-black uppercase tracking-[0.3em] px-5 py-2.5 rounded-full border border-midnight-navy/5 bg-midnight-navy/5 text-midnight-navy/40 mb-8 shadow-sm">
+          <div className="inline-flex items-center gap-2 text-[11px] font-mono font-black uppercase tracking-[0.3em] px-5 py-2.5 rounded-full border border-white/10 bg-white/5 text-white/40 mb-8 shadow-sm">
             <HelpCircle size={14} className="text-luminous-emerald" /> Common Questions
           </div>
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-midnight-navy tracking-tight leading-tight mb-6">
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-white tracking-tight leading-tight mb-6">
             Frequently Asked{' '}
             <br />
             <span className="text-gradient-brand">Questions</span>
@@ -113,16 +114,16 @@ export default function FAQSection({ className = "" }: { className?: string }) {
           {faqs.map((faq, idx) => (
             <div
               key={idx}
-              className={`rounded-3xl border transition-all duration-500 overflow-hidden ${openIndex === idx ? 'bg-white border-luminous-emerald/20 shadow-2xl scale-[1.02]' : 'bg-transparent border-midnight-navy/5 hover:border-midnight-navy/10 hover:bg-white/50'}`}
+              className={`rounded-3xl border transition-all duration-500 overflow-hidden ${openIndex === idx ? 'bg-[#040816] border-[#10B981]/20 shadow-2xl scale-[1.02]' : 'bg-transparent border-white/5 hover:border-white/10 hover:bg-white/5'}`}
             >
               <button
                 onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
                 className="w-full flex items-center justify-between p-5 md:p-6 text-left group"
               >
-                <span className={`text-base font-display font-semibold tracking-tight leading-tight transition-colors duration-500 ${openIndex === idx ? 'text-midnight-navy' : 'text-midnight-navy/60 group-hover:text-midnight-navy'}`}>
+                <span className={`text-base font-display font-semibold tracking-tight leading-tight transition-colors duration-500 ${openIndex === idx ? 'text-white' : 'text-white/60 group-hover:text-white'}`}>
                   {faq.question}
                 </span>
-                <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-500 ${openIndex === idx ? 'bg-[#7B6CD9] text-white rotate-180 shadow-xl' : 'bg-midnight-navy/5 text-midnight-navy/20 group-hover:bg-midnight-navy/10'}`}>
+                <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-500 ${openIndex === idx ? 'bg-[#7B6CD9] text-white rotate-180 shadow-xl' : 'bg-white/5 text-white/20 group-hover:bg-white/10'}`}>
                   <ChevronDown size={16} strokeWidth={2.5} />
                 </div>
               </button>

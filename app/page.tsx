@@ -10,6 +10,7 @@ import IntegrationSection from "@/components/IntegrationSection";
 import CapabilitiesSection from "@/components/CapabilitiesSection";
 import IndustriesSection from "@/components/IndustriesSection";
 import FAQSection from "@/components/FAQSection";
+import TrustSecuritySection from "@/components/TrustSecuritySection";
 import RadialOrbitalTimeline from "@/components/ui/radial-orbital-timeline";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -98,7 +99,8 @@ export default function Home() {
       {/* ─── DASHBOARD PREVIEW ─── */}
       <DashboardPreview dark={true} />
 
-      {/* Transition: dark → dark (no break needed) */}
+      {/* Transition: dark → dark */}
+      <div className="h-16 w-full" style={{ background: 'linear-gradient(to bottom, #081220, #010D26)' }} />
 
       {/* ─── BEHAVIOR INTELLIGENCE PIPELINE / ORBIT ─── */}
       <section
@@ -209,17 +211,26 @@ export default function Home() {
       {/* ─── PIPELINE ARCHITECTURE ─── */}
       <IntegrationSection />
 
+      {/* Transition to Capabilities */}
+      <div className="h-16 w-full" style={{ background: 'linear-gradient(to bottom, #010D26, #040816)' }} />
+
       {/* ─── CAPABILITIES SECTION ─── */}
       <CapabilitiesSection />
 
-      {/* Transition: dark → light (FAQ) */}
-      <div className="h-16 w-full" style={{ background: 'linear-gradient(to bottom, #041420, #F8FAFB)' }} />
+      {/* Transition to Trust */}
+      <div className="h-16 w-full" style={{ background: 'linear-gradient(to bottom, #040816, #010309)' }} />
+
+      {/* ─── TRUST & SECURITY SECTION ─── */}
+      <TrustSecuritySection />
+
+      {/* Transition to FAQ */}
+      <div className="h-16 w-full" style={{ background: 'linear-gradient(to bottom, #010309, #02061A)' }} />
 
       {/* ─── FAQ SECTION ─── */}
       <FAQSection />
 
-      {/* Transition: light → dark (footer) */}
-      <div className="h-16 w-full" style={{ background: 'linear-gradient(to bottom, #F8FAFB, #010D26)' }} />
+      {/* Transition to Footer */}
+      <div className="h-16 w-full" style={{ background: 'linear-gradient(to bottom, #02061A, #010D26)' }} />
 
       {/* ─── FOOTER ─── */}
       <Footer />

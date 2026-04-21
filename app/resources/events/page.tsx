@@ -14,6 +14,7 @@ export default function EventsPage() {
       headline="Learn Live."
       headlineAccent="Build Better."
       subhead="Monthly webinars with product leaders, technical deep dives with the Cognera engineering team, and in-person meetups across India's top tech hubs."
+      layoutVariant={1}
       accentColor="#F59E0B"
       gradientFrom="#F59E0B"
       gradientTo="#EF4444"

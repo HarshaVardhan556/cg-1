@@ -39,39 +39,39 @@ const integrations = [
 
 export default function IntegrationsPage() {
   return (
-    <main className="min-h-screen bg-white text-[#1B3A57] selection:bg-indigo-100 overflow-hidden">
-      <Navbar dark={false} />
+    <main className="min-h-screen bg-[#040812] text-white selection:bg-indigo-500/30 overflow-hidden">
+      <Navbar />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 px-6 overflow-hidden bg-[#FDFCFB]">
+      <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 px-6 overflow-hidden bg-[#040812]">
         <div className="absolute inset-0 z-0 opacity-10 light-grid" />
-        <div className="absolute top-0 right-1/2 translate-x-1/2 w-[800px] h-[800px] bg-indigo-500/5 blur-[120px] rounded-full" />
+        <div className="absolute top-0 right-1/2 translate-x-1/2 w-[800px] h-[800px] bg-indigo-500/10 blur-[120px] rounded-full" />
         
         <div className="max-w-7xl mx-auto relative z-10 text-center flex flex-col items-center">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 mb-8 px-5 py-2 rounded-full border border-indigo-100 bg-white text-indigo-600 shadow-sm shadow-indigo-500/5"
+            className="inline-flex items-center gap-2 mb-8 px-5 py-2 rounded-full border border-white/10 bg-white/5 text-indigo-400 shadow-sm shadow-indigo-500/5"
           >
              <Puzzle size={16} />
-             <span className="text-[10px] font-mono font-black uppercase tracking-[0.4em]">Ecosystem & Plugins</span>
+             <span className="text-[10px] font-mono font-black uppercase tracking-[0.4em] text-white/50">Ecosystem & Plugins</span>
           </motion.div>
           
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-5xl md:text-8xl font-display font-black tracking-tighter leading-[0.9] mb-12"
+            className="text-5xl md:text-8xl font-display font-black tracking-tighter leading-[0.9] mb-12 text-white"
           >
             Connect your <br />
-            <span className="text-indigo-600">Intelligence Layers.</span>
+            <span className="text-indigo-400">Intelligence Layers.</span>
           </motion.h1>
           
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-xl md:text-2xl font-body font-medium leading-relaxed text-[#3A6D8C]/60 mb-12 max-w-2xl"
+            className="text-xl md:text-2xl font-body font-medium leading-relaxed text-white/50 mb-12 max-w-2xl"
           >
             Move behavioral signals seamlessly across your stack. No silos. No custom plumbing. Just instant data accessibility.
           </motion.p>
@@ -80,26 +80,26 @@ export default function IntegrationsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="flex items-center bg-white border border-indigo-50 rounded-[2rem] p-2 pl-8 shadow-2xl w-full max-w-xl group focus-within:ring-4 focus:ring-indigo-500/5 transition-all"
+            className="flex items-center bg-[#070D1F] border border-white/10 rounded-[2rem] p-2 pl-8 shadow-2xl w-full max-w-xl group focus-within:ring-4 focus:ring-indigo-500/20 transition-all"
           >
-             <Search size={20} className="text-indigo-200" />
-             <input type="text" placeholder="Search 200+ Integrations..." className="flex-1 bg-transparent border-none text-sm font-medium px-4 outline-none placeholder:text-indigo-200 text-[#1B3A57]" />
-             <button className="px-8 py-4 rounded-2xl bg-indigo-600 text-white font-display font-black text-xs uppercase tracking-widest hover:bg-indigo-500 transition-all">Filter</button>
+             <Search size={20} className="text-white/30" />
+             <input type="text" placeholder="Search 200+ Integrations..." className="flex-1 bg-transparent border-none text-sm font-medium px-4 outline-none placeholder:text-white/30 text-white" />
+             <button className="px-8 py-4 rounded-2xl bg-indigo-500 text-white font-display font-black text-xs uppercase tracking-widest hover:bg-indigo-400 transition-all">Filter</button>
           </motion.div>
         </div>
       </section>
 
       {/* Integration Display */}
-      <section className="py-24 px-6 bg-white relative">
+      <section className="py-24 px-6 bg-[#040812] relative">
         <div className="max-w-7xl mx-auto space-y-32">
           
           {integrations.map((group, idx) => (
             <div key={idx} className="space-y-12">
                <div className="flex items-center gap-6">
-                <h3 className="text-[10px] font-mono font-black uppercase tracking-[0.4em] text-indigo-200/60 whitespace-nowrap">
+                <h3 className="text-[10px] font-mono font-black uppercase tracking-[0.4em] text-white/40 whitespace-nowrap">
                   {group.category}
                 </h3>
-                <div className="h-px w-full bg-indigo-50" />
+                <div className="h-px w-full bg-white/5" />
               </div>
 
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -107,41 +107,41 @@ export default function IntegrationsPage() {
                    <motion.div
                     key={i}
                     whileHover={{ y: -8 }}
-                    className="p-10 rounded-[2.5rem] bg-[#FDFCFB] border border-indigo-50 hover:border-indigo-200 hover:shadow-2xl transition-all duration-500 group relative overflow-hidden"
+                    className="p-10 rounded-[2.5rem] bg-[#070D1F] border border-white/5 hover:border-indigo-500/30 hover:shadow-2xl transition-all duration-500 group relative overflow-hidden"
                    >
                      <div className="absolute top-0 right-0 p-8 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <ArrowUpRight size={24} className="text-indigo-600" />
+                        <ArrowUpRight size={24} className="text-indigo-400" />
                      </div>
                      
                      <div className="flex flex-col h-full">
-                        <div className="w-16 h-16 rounded-2xl bg-white shadow-xl border border-indigo-50 flex items-center justify-center mb-10 group-hover:scale-110 transition-transform duration-500">
-                           <item.icon size={28} className="text-indigo-600" />
+                        <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 shadow-xl border border-white/10 flex items-center justify-center mb-10 group-hover:scale-110 transition-transform duration-500">
+                           <item.icon size={28} className="text-indigo-400" />
                         </div>
                         
                         <div className="space-y-4 mb-10 min-h-[100px]">
-                           <h4 className="text-2xl font-display font-black text-[#1B3A57] tracking-tight">{item.name}</h4>
-                           <p className="text-sm font-body text-[#3A6D8C]/60 leading-relaxed font-medium">{item.desc}</p>
+                           <h4 className="text-2xl font-display font-black text-white tracking-tight">{item.name}</h4>
+                           <p className="text-sm font-body text-white/50 leading-relaxed font-medium">{item.desc}</p>
                         </div>
                         
-                        <div className="flex items-center justify-between pt-8 border-t border-indigo-50 mt-auto">
+                        <div className="flex items-center justify-between pt-8 border-t border-white/5 mt-auto">
                            <div className="flex items-center gap-2">
-                             <CheckCircle2 size={14} className="text-emerald-500" />
-                             <span className="text-[10px] font-mono font-black text-[#1B3A57]/40 uppercase tracking-widest">{item.status}</span>
+                             <CheckCircle2 size={14} className="text-emerald-400" />
+                             <span className="text-[10px] font-mono font-black text-white/40 uppercase tracking-widest">{item.status}</span>
                            </div>
-                           <button className="text-[10px] font-mono font-black text-indigo-600 uppercase tracking-widest hover:underline">Configuration</button>
+                           <button className="text-[10px] font-mono font-black text-indigo-400 uppercase tracking-widest hover:underline">Configuration</button>
                         </div>
                      </div>
                    </motion.div>
                  ))}
                  
                  {/* Empty / Add custom card */}
-                 <div className="p-10 rounded-[2.5rem] border border-dashed border-indigo-100 flex flex-col items-center justify-center text-center gap-6 group hover:bg-indigo-50/10 transition-colors">
-                    <div className="w-16 h-16 rounded-full border border-dashed border-indigo-200 flex items-center justify-center text-indigo-300">
+                 <div className="p-10 rounded-[2.5rem] border border-dashed border-white/10 flex flex-col items-center justify-center text-center gap-6 group hover:bg-white/5 transition-colors">
+                    <div className="w-16 h-16 rounded-full border border-dashed border-white/20 flex items-center justify-center text-white/30">
                        <Plus size={32} />
                     </div>
                     <div className="space-y-2">
-                       <h5 className="text-lg font-display font-black text-[#1B3A57]">Build Custom Adapter</h5>
-                       <p className="text-xs font-body text-[#3A6D8C]/40">Use our SDK hooks to pipe signals anywhere.</p>
+                       <h5 className="text-lg font-display font-black text-white">Build Custom Adapter</h5>
+                       <p className="text-xs font-body text-white/40">Use our SDK hooks to pipe signals anywhere.</p>
                     </div>
                  </div>
               </div>

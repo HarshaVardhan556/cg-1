@@ -14,6 +14,7 @@ export default function WhatsNewPage() {
       headline="Constantly Getting"
       headlineAccent="Sharper."
       subhead="The Cognera product team ships every two weeks. Every release makes behavioral intelligence more precise, more performant, and more privacy-safe."
+      layoutVariant={4}
       accentColor="#AAFF00"
       gradientFrom="#10B981"
       gradientTo="#AAFF00"

@@ -210,9 +210,9 @@ export default function HeroSection() {
           >
             {[
               { num: '500M+', label: 'Sessions Analyzed' },
-              { num: '<2ms',  label: 'Signal Latency' },
-              { num: 'Zero',  label: 'PII Stored' },
-              { num: '15+',   label: 'Verticals Served' },
+              { num: '<2ms', label: 'Signal Latency' },
+              { num: 'Zero', label: 'PII Stored' },
+              { num: '15+', label: 'Verticals Served' },
             ].map((stat, i) => (
               <div key={i} className="flex flex-col gap-1.5">
                 <span

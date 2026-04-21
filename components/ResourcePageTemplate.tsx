@@ -30,23 +30,33 @@ export interface ResourcePageProps {
   featuredCta?: string
   featuredHref?: string
   children?: ReactNode
+  layoutVariant?: number
 }
 
 export default function ResourcePageTemplate({
   badge, headline, headlineAccent, subhead, accentColor, gradientFrom, gradientTo,
-  cards, featuredTitle, featuredDesc, featuredCta, featuredHref, children,
+  cards, featuredTitle, featuredDesc, featuredCta, featuredHref, children, layoutVariant = 1
 }: ResourcePageProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const { scrollY } = useScroll()
   const heroY = useTransform(scrollY, [0, 500], [0, 150])
   const heroOpacity = useTransform(scrollY, [0, 400], [1, 0])
 
+  const layouts: Record<number, string[]> = {
+    1: ['hero', 'cards', 'extra', 'featured'],
+    2: ['hero', 'extra', 'cards', 'featured'],
+    3: ['hero', 'featured', 'cards', 'extra'],
+    4: ['hero', 'cards', 'featured', 'extra'],
+  };
+  const currentLayout = layouts[layoutVariant] || layouts[1];
+  const getOrder = (id: string) => currentLayout.indexOf(id) + 1;
+
   return (
-    <main className="min-h-screen bg-[#080A12] selection:bg-[#AAFF00]/20 selection:text-[#080A12]" ref={containerRef}>
-      <Navbar />
+    <main className="min-h-screen bg-[#080A12] selection:bg-[#AAFF00]/20 selection:text-[#080A12] flex flex-col" ref={containerRef}>
+      <div style={{ order: 0 }}><Navbar /></div>
 
       {/* ─── WORLD CLASS CINEMATIC HERO ─── */}
-      <section className="relative pt-44 pb-32 overflow-hidden border-b border-white/[0.03]">
+      <section className="relative pt-44 pb-32 overflow-hidden border-b border-white/[0.03]" style={{ order: getOrder('hero') }}>
         <motion.div style={{ y: heroY, opacity: heroOpacity }} className="absolute inset-0 z-0">
           <div className="ambient-glow top-0 left-1/2 -translate-x-1/2 bg-[#10B981]/15 blur-[160px]" />
           <div className="absolute inset-0 dark-grid opacity-[0.2]" />
@@ -90,7 +100,7 @@ export default function ResourcePageTemplate({
       </section>
 
       {/* ─── KNOWLEDGE GRID: ELEVATED BENTO ─── */}
-      <section className="py-24 px-8 md:px-16 lg:px-20 bg-[#060810] border-b border-white/[0.03]">
+      <section className="py-24 px-8 md:px-16 lg:px-20 bg-[#060810] border-b border-white/[0.03]" style={{ order: getOrder('cards') }}>
         <div className="max-w-[1360px] mx-auto">
           <div className="flex items-center justify-between mb-20">
             <div className="flex items-center gap-4 text-white/20 text-[11px] font-mono font-black uppercase tracking-[0.3em]">
@@ -153,7 +163,7 @@ export default function ResourcePageTemplate({
 
       {/* ─── EXTRA CONTENT SLOT ─── */}
       {children && (
-        <section className="bg-[#080A12] py-20 relative overflow-hidden">
+        <section className="bg-[#080A12] py-20 relative overflow-hidden" style={{ order: getOrder('extra') }}>
           <div className="ambient-glow bottom-0 left-0 bg-[#10B981]/5" />
           <div className="relative z-10">{children}</div>
         </section>
@@ -161,7 +171,7 @@ export default function ResourcePageTemplate({
 
       {/* ─── FEATURED HUB ACTION ─── */}
       {featuredTitle && (
-        <section className="py-40 px-8 md:px-16 lg:px-20 relative overflow-hidden bg-[#060810] border-t border-white/[0.03]">
+        <section className="py-40 px-8 md:px-16 lg:px-20 relative overflow-hidden bg-[#060810] border-t border-white/[0.03]" style={{ order: getOrder('featured') }}>
           <div className="max-w-[1360px] mx-auto">
             <motion.div 
               initial={{ opacity: 0, y: 30 }}
@@ -198,7 +208,7 @@ export default function ResourcePageTemplate({
         </section>
       )}
 
-      <Footer />
+      <div style={{ order: 10 }}><Footer /></div>
     </main>
   )
 }

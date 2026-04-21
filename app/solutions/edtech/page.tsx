@@ -55,6 +55,7 @@ export default function EdTechPage() {
           desc: 'Use the Home Screen command center for daily health checks. Dive into Business Objectives reports for specific content decisions. Export cohort insights directly to your CRM.',
         },
       ]}
+      layoutVariant={2}
       accent="#55EFC4"
     />
   )

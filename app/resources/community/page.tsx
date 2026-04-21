@@ -14,6 +14,7 @@ export default function CommunityPage() {
       headline="Build Together."
       headlineAccent="Grow Together."
       subhead="A community of product engineers, behavioral researchers, and growth professionals building the future of privacy-first intelligence. Join 8,000+ members."
+      layoutVariant={3}
       accentColor="#A78BFA"
       gradientFrom="#A78BFA"
       gradientTo="#7C3AED"

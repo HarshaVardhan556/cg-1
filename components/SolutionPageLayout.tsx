@@ -18,6 +18,7 @@ interface SolutionPageProps {
   howItWorks: { step: string; title: string; desc: string }[]
   bullets: string[]
   accent: string
+  layoutVariant?: number
 }
 
 export default function SolutionPageLayout({
@@ -31,6 +32,7 @@ export default function SolutionPageLayout({
   howItWorks,
   bullets,
   accent,
+  layoutVariant = 1,
 }: SolutionPageProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const { scrollY } = useScroll()
@@ -39,12 +41,25 @@ export default function SolutionPageLayout({
   const heroScale = useTransform(scrollY, [0, 400], [1, 1.05])
   const heroY = useTransform(scrollY, [0, 400], [0, 100])
 
+  const layouts: Record<number, string[]> = {
+    1: ['hero', 'outcomes', 'challenge', 'how', 'usecases', 'cta'],
+    2: ['hero', 'usecases', 'outcomes', 'challenge', 'how', 'cta'],
+    3: ['hero', 'challenge', 'how', 'outcomes', 'usecases', 'cta'],
+    4: ['hero', 'how', 'challenge', 'usecases', 'outcomes', 'cta'],
+    5: ['hero', 'outcomes', 'usecases', 'challenge', 'how', 'cta'],
+    6: ['hero', 'usecases', 'challenge', 'how', 'outcomes', 'cta'],
+    7: ['hero', 'challenge', 'usecases', 'outcomes', 'how', 'cta'],
+    8: ['hero', 'how', 'usecases', 'challenge', 'outcomes', 'cta'],
+  };
+  const currentLayout = layouts[layoutVariant] || layouts[1];
+  const getOrder = (id: string) => currentLayout.indexOf(id) + 1;
+
   return (
-    <main className="min-h-screen bg-[#080A12] overflow-x-hidden selection:bg-[#AAFF00]/20" ref={containerRef}>
-      <Navbar />
+    <main className="min-h-screen bg-[#080A12] overflow-x-hidden selection:bg-[#AAFF00]/20 flex flex-col" ref={containerRef}>
+      <div style={{ order: 0 }}><Navbar /></div>
 
       {/* ─── WORLD-CLASS CINEMATIC HERO ─── */}
-      <section className="relative pt-44 pb-32 overflow-hidden border-b border-white/[0.03]">
+      <section className="relative pt-44 pb-32 overflow-hidden border-b border-white/[0.03]" style={{ order: getOrder('hero') }}>
         {/* Animated Background Layers */}
         <div className="absolute inset-0 z-0">
           <motion.div 
@@ -114,7 +129,7 @@ export default function SolutionPageLayout({
       </section>
 
       {/* ─── OUTCOMES: HIGH-FIDELITY BENTO ─── */}
-      <section className="py-32 px-8 md:px-16 lg:px-20 relative overflow-hidden bg-[#060810] border-y border-white/[0.04]">
+      <section className="py-32 px-8 md:px-16 lg:px-20 relative overflow-hidden bg-[#060810] border-y border-white/[0.04]" style={{ order: getOrder('outcomes') }}>
         <div className="max-w-[1360px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-24">
             <div>
@@ -153,7 +168,7 @@ export default function SolutionPageLayout({
       </section>
 
       {/* ─── THE CHALLENGE: CINEMATIC SPLIT ─── */}
-      <section className="py-40 px-8 md:px-16 lg:px-20 relative overflow-hidden bg-[#080A12]">
+      <section className="py-40 px-8 md:px-16 lg:px-20 relative overflow-hidden bg-[#080A12]" style={{ order: getOrder('challenge') }}>
         <div className="absolute inset-0 z-0">
           <div className="absolute top-1/2 left-0 w-[400px] h-[400px] bg-[#AAFF00]/5 blur-[120px] rounded-full" />
         </div>
@@ -199,7 +214,7 @@ export default function SolutionPageLayout({
       </section>
 
       {/* ─── HOW IT WORKS: RADIANT STEPS ─── */}
-      <section className="py-40 px-8 md:px-16 lg:px-20 bg-[#060810] border-y border-white/[0.03]">
+      <section className="py-40 px-8 md:px-16 lg:px-20 bg-[#060810] border-y border-white/[0.03]" style={{ order: getOrder('how') }}>
         <div className="max-w-[1360px] mx-auto">
           <div className="max-w-3xl mb-32">
             <p className="text-[11px] font-mono font-black uppercase tracking-[0.4em] text-[#AAFF00] mb-8">Engine Architecture</p>
@@ -234,7 +249,7 @@ export default function SolutionPageLayout({
       </section>
 
       {/* ─── USE CASES: GLASS GRID ─── */}
-      <section className="py-40 px-8 md:px-16 lg:px-20 bg-[#080A12]">
+      <section className="py-40 px-8 md:px-16 lg:px-20 bg-[#080A12]" style={{ order: getOrder('usecases') }}>
         <div className="max-w-[1360px] mx-auto">
           <div className="text-center mb-24">
             <span className="text-[10px] font-mono font-black uppercase tracking-[0.5em] text-white/20">Operational Modules</span>
@@ -265,7 +280,7 @@ export default function SolutionPageLayout({
       </section>
 
       {/* ─── FINAL ACTION ─── */}
-      <section className="py-48 px-8 md:px-16 lg:px-20 relative overflow-hidden bg-[#060810]">
+      <section className="py-48 px-8 md:px-16 lg:px-20 relative overflow-hidden bg-[#060810]" style={{ order: getOrder('cta') }}>
         <div className="absolute inset-0 z-0">
           <div className="ambient-glow top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#10B981]/15" />
         </div>
@@ -299,7 +314,7 @@ export default function SolutionPageLayout({
         </div>
       </section>
 
-      <Footer />
+      <div style={{ order: 10 }}><Footer /></div>
     </main>
   )
 }

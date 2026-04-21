@@ -55,6 +55,7 @@ export default function HealthcarePage() {
           desc: 'Use Temporal Patterns to optimize reminder timing. Use Per-User Intelligence to identify at-risk patients. Export behavioral risk cohorts to your patient engagement platform.',
         },
       ]}
+      layoutVariant={6}
       accent="#96CEB4"
     />
   )

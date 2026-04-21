@@ -55,6 +55,7 @@ export default function FintechPage() {
           desc: 'Push behavioral segments directly to Salesforce, HubSpot, or your CRM. Trigger re-engagement campaigns within the critical decision window.',
         },
       ]}
+      layoutVariant={4}
       accent="#7B6CD9"
     />
   )

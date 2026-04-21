@@ -55,6 +55,7 @@ export default function GamingPage() {
           desc: 'View results in the Home Screen dashboard, set KPI benchmarks in Business Objectives, and export player behavioral cohorts for live ops targeting.',
         },
       ]}
+      layoutVariant={5}
       accent="#FF6B6B"
     />
   )

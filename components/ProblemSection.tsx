@@ -67,7 +67,7 @@ function StatementSection() {
     <div
       ref={ref}
       className="py-36 px-8 md:px-16 relative overflow-hidden"
-      style={{ background: '#F2F1EC' }}
+      style={{ background: '#010D26' }}
     >
       {/* Subtle ascending graph lines — like the reference image */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -83,7 +83,8 @@ function StatementSection() {
               key={i}
               x1={i * 62 + 10} y1="400"
               x2={i * 62 + 10} y2="0"
-              stroke="#0A0F1E"
+              stroke="#FFFFFF"
+              strokeOpacity="0.05"
               strokeWidth="0.5"
             />
           ))}
@@ -99,10 +100,10 @@ function StatementSection() {
           {/* Secondary line */}
           <polyline
             points="0,390 120,360 240,330 360,295 480,265 600,240 720,215 840,195 960,178 1080,162 1200,148 1320,135 1440,120"
-            stroke="#0A0F1E"
+            stroke="#FFFFFF"
             strokeWidth="1"
             fill="none"
-            opacity="0.4"
+            opacity="0.1"
           />
         </svg>
       </div>
@@ -116,7 +117,7 @@ function StatementSection() {
           style={{
             fontSize: 'clamp(38px, 6.5vw, 86px)',
             letterSpacing: '-0.035em',
-            color: '#0A1220',
+            color: '#FFFFFF',
           }}
         >
           Imagine having a crystal-clear view of{' '}
@@ -158,20 +159,20 @@ function ProblemRow({ problem }: { problem: (typeof problems)[0] }) {
   return (
     <div
       ref={ref}
-      className="py-12 border-b border-[#0A0F1E]/7 last:border-0"
+      className="py-12 border-b border-white/10 last:border-0"
     >
       {/* Step + icon row */}
       <div className="flex items-start gap-6 mb-5">
         <div className="flex flex-col gap-3 pt-1 flex-shrink-0 w-8">
           <motion.p
-            animate={{ color: isActive ? '#10B981' : 'rgba(10,15,30,0.2)' }}
+            animate={{ color: isActive ? '#10B981' : 'rgba(255,255,255,0.2)' }}
             transition={{ duration: 0.4 }}
             className="text-[11px] font-mono font-bold tracking-[0.22em]"
           >
             {problem.num}
           </motion.p>
           <motion.div
-            animate={{ opacity: isActive ? 1 : 0.15, color: isActive ? '#10B981' : '#0A0F1E' }}
+            animate={{ opacity: isActive ? 1 : 0.15, color: isActive ? '#10B981' : '#FFFFFF' }}
             transition={{ duration: 0.4 }}
           >
             <problem.icon size={20} strokeWidth={1.5} />
@@ -180,7 +181,7 @@ function ProblemRow({ problem }: { problem: (typeof problems)[0] }) {
 
         <div className="flex-1">
           <motion.h3
-            animate={{ color: isActive ? '#0A0F1E' : 'rgba(10,15,30,0.22)' }}
+            animate={{ color: isActive ? '#FFFFFF' : 'rgba(255,255,255,0.22)' }}
             transition={{ duration: 0.4 }}
             className="font-bold leading-tight mb-4"
             style={{
@@ -194,7 +195,7 @@ function ProblemRow({ problem }: { problem: (typeof problems)[0] }) {
           <motion.p
             animate={{ opacity: isActive ? 0.65 : 0.2 }}
             transition={{ duration: 0.4 }}
-            className="text-[#0A0F1E] text-[15px] leading-[1.7] max-w-lg"
+            className="text-white text-[15px] leading-[1.7] max-w-lg"
           >
             {problem.desc}
           </motion.p>
@@ -209,7 +210,7 @@ export default function ProblemSection({ className = '' }: { className?: string 
     <div className={className}>
       <StatementSection />
 
-      <section style={{ background: '#F2F1EC' }} className="relative">
+      <section style={{ background: '#010D26' }} className="relative">
         {/* Subtle graph lines in the background of the problems section too */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <svg
@@ -223,7 +224,8 @@ export default function ProblemSection({ className = '' }: { className?: string 
                 key={i}
                 x1={i * 76} y1="0"
                 x2={i * 76} y2="900"
-                stroke="#0A0F1E"
+                stroke="#FFFFFF"
+                strokeOpacity="0.05"
                 strokeWidth="0.6"
               />
             ))}
@@ -265,7 +267,7 @@ export default function ProblemSection({ className = '' }: { className?: string 
                 style={{
                   fontSize: 'clamp(28px, 3vw, 42px)',
                   letterSpacing: '-0.028em',
-                  color: '#0A0F1E',
+                  color: '#FFFFFF',
                 }}
               >
                 Why Standard Analytics{' '}
@@ -281,7 +283,7 @@ export default function ProblemSection({ className = '' }: { className?: string 
                 </span>
               </h2>
 
-              <p className="text-[#0A0F1E]/45 text-[14px] leading-relaxed max-w-[280px]">
+              <p className="text-white/50 text-[14px] leading-relaxed max-w-[280px]">
                 Traditional tools track events. Cognera tracks behavior, intent, and cognitive state — revealing what your users are really experiencing.
               </p>
 
@@ -291,9 +293,9 @@ export default function ProblemSection({ className = '' }: { className?: string 
                   <div key={p.id} className="flex items-center gap-3">
                     <div
                       className="w-1.5 h-1.5 rounded-full transition-colors duration-300"
-                      style={{ background: 'rgba(10,15,30,0.15)' }}
+                      style={{ background: 'rgba(255,255,255,0.15)' }}
                     />
-                    <span className="text-[10px] font-mono text-[#0A0F1E]/25 tracking-wider">
+                    <span className="text-[10px] font-mono text-white/30 tracking-wider">
                       {p.num}
                     </span>
                   </div>
@@ -320,7 +322,7 @@ export default function ProblemSection({ className = '' }: { className?: string 
               </div>
               <h2
                 className="font-bold leading-tight mb-4"
-                style={{ fontSize: 'clamp(26px, 5vw, 38px)', letterSpacing: '-0.025em', color: '#0A0F1E' }}
+                style={{ fontSize: 'clamp(26px, 5vw, 38px)', letterSpacing: '-0.025em', color: '#FFFFFF' }}
               >
                 Why Standard Analytics{' '}
                 <span style={{
@@ -352,7 +354,7 @@ export default function ProblemSection({ className = '' }: { className?: string 
                   Bridge the invisible gap between what your users do and why they do it. Start capturing behavioral signals in minutes.
                 </p>
                 <div className="flex flex-wrap gap-3">
-                  <Link href="/get-started" className="px-6 py-3 rounded-xl bg-[#AAFF00] text-[#0A0F1E] font-bold text-xs uppercase tracking-widest hover:opacity-90 transition-all">
+                  <Link href="/get-started" className="px-6 py-3 rounded-xl bg-[#10B981] text-[#010614] font-bold text-xs uppercase tracking-widest hover:opacity-90 transition-all">
                     Start Free Trial
                   </Link>
                   <Link href="/contact-sales" className="px-6 py-3 rounded-xl border border-white/10 text-white/60 text-xs font-semibold hover:bg-white/5 transition-all">

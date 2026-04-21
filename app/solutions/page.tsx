@@ -4,12 +4,8 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import {
   ArrowRight,
-  GraduationCap,
-  HeartPulse,
   ShoppingCart,
   TrendingUp,
-  Building2,
-  Gamepad2,
   BarChart2,
   Clock,
   Target,
@@ -17,211 +13,184 @@ import {
   Zap,
   Shield,
   ChevronRight,
+  BrainCircuit,
+  Grid,
+  Activity
 } from 'lucide-react'
-import PageHero from '@/components/PageHero'
-import CTABanner from '@/components/CTABanner'
+import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import CTABanner from '@/components/CTABanner'
 
 const solutions = [
   {
-    title: 'E-Commerce',
-    tagline: 'Understand every step of the shopping journey',
-    description:
-      'Cognera classifies buyer sessions into browsing, consideration, and high-intent deep dives automatically. Daily rhythm heatmaps reveal peak commercial hours — morning, afternoon, evening, and overnight — so you know exactly when to send promotions. Micro-abandonment detection flags the precise moment a user leaves mid-session.',
+    title: 'E-Commerce Intelligence',
+    tagline: 'Map the complete shopping journey',
+    description: 'Automatically classify buyer sessions into browsing intent tiers. Discover exactly when to send promotions with daily rhythm heatmaps and understand competitive exposure.',
     highlights: [
-      'Buyer intent classification: casual → consideration → ready to buy',
-      'Daily heatmaps for peak promotion timing',
-      'Cross-app trigger: what users do before they purchase',
-      'Shopper segmentation by daily time spent',
+      'Buyer Journey Classification',
+      'Shopper Segmentation',
+      'Daily Rhythm Heatmaps',
+      'Category Reach Analysis',
     ],
-    stat: '40% reduction in cart abandonment',
+    stat: 'Convert high-intent browsers',
     href: '/solutions/ecommerce',
     icon: ShoppingCart,
-    accent: '#FFEAA7',
+    accent: '#10B981',
   },
   {
-    title: 'EdTech',
-    tagline: 'Keep learners engaged from first lesson to graduation',
-    description:
-      `See exactly where students lose focus — which lesson types hold attention, when cognitive fatigue sets in, and why learners drop out at specific milestones. Cognera's screen time intelligence and session depth analysis helps you redesign content pathways for measurably better completion rates.`,
+    title: 'Cross-Platform Intelligence',
+    tagline: 'Reveal hidden triggers behind shopping behavior',
+    description: 'Understand what users do across their entire digital day. Identify which app categories precede a purchase and detect micro-abandonments instantly.',
     highlights: [
-      'Screen time tracking per lesson and content type',
-      'Cognitive load index during study sessions',
-      'Drop-off detection at friction points in the journey',
-      'Flow state identification for high-engagement replication',
+      'Cross-App Trigger Analysis',
+      'Acquisition Path Tracking',
+      'Micro-Abandonment Detection',
+      'Strategic Action Panel',
     ],
-    stat: '2.8x course completion improvement',
-    href: '/solutions/edtech',
-    icon: GraduationCap,
-    accent: '#55EFC4',
+    stat: 'Optimize acquisition spend',
+    href: '/solutions/cross-platform',
+    icon: Activity,
+    accent: '#AAFF00',
   },
   {
-    title: 'FinTech',
-    tagline: 'See where users hesitate — before they leave for good',
-    description:
-      'Financial decisions are high-stakes. Cognera surfaces hesitation patterns and drop-off signals in KYC flows, loan applications, and payment screens — without capturing any financial or personal data. Detect the exact friction point before users switch to a competitor, and act within the critical recovery window.',
+    title: 'Engagement & Scorecard',
+    tagline: 'Comparative health check for leadership',
+    description: 'Continuously measure current KPIs against your historical benchmarks and organizational targets, producing a clear pass/fail status for each metric.',
     highlights: [
-      'Hesitation & drop-off mapping in onboarding flows',
-      'Cross-app triggers: what financial apps users check before acting',
-      'Micro-abandonment with recovery timing recommendations',
-      'KPI benchmarking against your retention targets',
+      'User Stickiness Ratios (DAU/WAU/MAU)',
+      'Performance Benchmarking',
+      'Historical Target Tracking',
+      'Executive Leadership Reviews',
     ],
-    stat: '50% churn reduction',
-    href: '/solutions/fintech',
+    stat: 'Target-driven accountability',
+    href: '/solutions/engagement',
     icon: TrendingUp,
-    accent: '#7B6CD9',
+    accent: '#10B981',
   },
   {
-    title: 'Enterprise',
-    tagline: 'Give leadership a live view of digital tool adoption',
-    description:
-      'Empower large organizations with behavioral governance at scale. Engagement scorecards, stickiness ratios, and KPI benchmarking give leadership clear pass/fail status on every metric. Behavioral profiling identifies power users, passive browsers, and churn risks — across the entire workforce or customer base.',
+    title: 'Attention & Cognitive Load',
+    tagline: 'Measure user mental fatigue and strain',
+    description: 'A specialized wellness and usability report that measures whether your platform design and notification frequency is helping — or overwhelming — your users.',
     highlights: [
-      'Engagement scorecards aligned to organizational KPIs',
-      'Daily Active vs. Weekly vs. Monthly stickiness ratios',
-      'Per-user behavioral profiling for account management',
-      'ISO 27001 · SOC2 Type II · DPDP compliant by default',
+      'Attention Fatigue Index (AFI)',
+      'Relative Load Index (RLI)',
+      'Fatigue Risk Scoring',
+      'UI Complexity Evaluation',
     ],
-    stat: '4x clarity on platform adoption',
-    href: '/solutions/enterprise',
-    icon: Building2,
-    accent: '#74B9FF',
+    stat: 'Optimize notification timing',
+    href: '/solutions/cognitive-load',
+    icon: BrainCircuit,
+    accent: '#AAFF00',
   },
   {
-    title: 'Gaming',
-    tagline: 'Find the exact levels that make players stay or quit',
-    description:
-      'Per-level screen time and session depth reveal where players drop out and which moments trigger re-engagement. Cognera identifies flow state sessions — the moments of peak focus and fun — so you can engineer more of them. Distraction mapping shows when players are pulled away and whether they return.',
+    title: 'App & Category Analysis',
+    tagline: 'Track exactly where attention is directed',
+    description: 'Break down the proportion of total platform time each category receives. See whether newly introduced sections are successfully drawing attention.',
     highlights: [
-      'Per-level screen time and session flow analysis',
-      'Flow state detection for peak engagement identification',
-      'Distraction mapping: when players leave and recovery rate',
-      'Behavioral segmentation: casual, power, and at-risk players',
+      'Screen Time Share',
+      'New Category Adoption Tracking',
+      'Screen Time & Session Buckets',
+      'Average Session Duration by Category',
     ],
-    stat: '3x session length improvement',
-    href: '/solutions/gaming',
-    icon: Gamepad2,
-    accent: '#FF6B6B',
+    stat: 'Evaluate feature adoption',
+    href: '/solutions/category-analysis',
+    icon: Grid,
+    accent: '#10B981',
   },
   {
-    title: 'Healthcare',
-    tagline: 'Improve patient engagement without touching personal data',
-    description:
-      'Understand how patients engage with health apps — track adherence patterns, identify drop-off points in care journeys, and measure the effectiveness of wellness content — all with absolute privacy. Zero PHI ever leaves the device. Cognera helps healthcare providers build more adherent digital experiences.',
+    title: 'Temporal & Rhythm Patterns',
+    tagline: 'Align communications with natural usage',
+    description: 'Visualize when your users are most active. Reveal which days see the highest traffic to enable strategic scheduling of push notifications and campaigns.',
     highlights: [
-      'Patient journey mapping with zero PHI exposure',
-      'Adherence pattern detection across care touchpoints',
-      'Cognitive load measurement during complex health flows',
-      'HIPAA-aligned, DPDP validated, GDPR ready',
+      'Time-of-Day Analysis',
+      'Day-of-Week Patterns',
+      'Engagement Intensity Mapping',
+      'Automated Insights & Decisions',
     ],
-    stat: '60% improvement in app adherence',
-    href: '/solutions/healthcare',
-    icon: HeartPulse,
-    accent: '#96CEB4',
-  },
-]
-
-// Four key platform capabilities shown as a grid
-const platformHighlights = [
-  {
-    icon: BarChart2,
-    title: 'Real-Time Reports',
-    desc: 'Live view of active users and which pages they are on right now — updated every few seconds.',
-  },
-  {
+    stat: 'Perfect communication timing',
+    href: '/solutions/temporal-patterns',
     icon: Clock,
-    title: 'Temporal Patterns',
-    desc: 'Identify peak usage hours and the best days to push campaigns, releases, or notifications.',
-  },
-  {
-    icon: Target,
-    title: 'Behavioral Profiling',
-    desc: 'Automatically classify users as goal-oriented, passive, distracted, or power users.',
-  },
-  {
-    icon: Shield,
-    title: 'Zero PII. Always.',
-    desc: 'DPDP, GDPR, and HIPAA aligned. Rich intelligence without collecting a single personal identifier.',
+    accent: '#AAFF00',
   },
 ]
 
 export default function SolutionsPage() {
   return (
-    <main className="min-h-screen" style={{ background: '#F4F7FF', color: '#0F172A' }}>
-      <PageHero
-        tag="SOLUTIONS"
-        title="Intelligence built for"
-        titleGradient="every digital product"
-        subtitle="Cognera adapts to your industry — delivering behavioral insights that answer the business questions that matter most to your team."
-      />
+    <main className="min-h-screen bg-[#030610] selection:bg-[#AAFF00]/30 selection:text-[#050810]">
+      <Navbar />
 
-      {/* Platform highlights strip */}
-      <section className="py-14 px-6" style={{ background: '#0A0F1E' }}>
-        <div className="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {platformHighlights.map((item, i) => {
-            const Icon = item.icon
-            return (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                className="flex items-start gap-4 p-5 rounded-2xl"
-                style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)' }}
-              >
-                <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5"
-                  style={{ background: 'rgba(170,255,0,0.1)', border: '1px solid rgba(170,255,0,0.2)' }}
-                >
-                  <Icon size={18} strokeWidth={1.5} style={{ color: '#AAFF00' }} />
-                </div>
-                <div>
-                  <p className="text-white font-semibold text-sm mb-1">{item.title}</p>
-                  <p className="text-white/40 text-[13px] leading-relaxed">{item.desc}</p>
-                </div>
-              </motion.div>
-            )
-          })}
+      {/* ══════════════════════════════════════════════
+          HERO — Dark with premium glow
+      ══════════════════════════════════════════════ */}
+      <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 px-6 overflow-hidden bg-[#050810]">
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <div className="absolute top-[-10%] left-[-5%] w-[600px] h-[600px] bg-[#10B981]/15 blur-[120px] rounded-full" />
+          <div className="absolute bottom-[-10%] right-[-5%] w-[500px] h-[500px] bg-[#AAFF00]/10 blur-[100px] rounded-full" />
+          <div className="absolute inset-0 opacity-[0.2]" style={{
+            backgroundImage: 'radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)',
+            backgroundSize: '32px 32px',
+          }} />
         </div>
+
+        <div className="max-w-[1360px] mx-auto relative z-10 lg:px-8 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="inline-flex items-center gap-2 mb-8 px-5 py-2.5 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-sm"
+          >
+            <Zap size={14} className="text-[#AAFF00]" />
+            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.3em] text-white/50">
+              Business Objectives Suite
+            </span>
+          </motion.div>
+          
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1] mb-8 text-white max-w-5xl mx-auto"
+          >
+            Intelligence designed for <br />
+            <span style={{
+              background: 'linear-gradient(135deg, #10B981 0%, #AAFF00 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+            }}>
+              Decision-Makers.
+            </span>
+          </motion.h1>
+          
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="text-lg md:text-xl font-medium leading-relaxed text-white/40 mb-12 max-w-3xl mx-auto"
+          >
+            Every screen in Cognera is built around a business question. Discover deep-dive reports linking user behavior directly to commercial and engagement KPIs.
+          </motion.p>
+        </div>
+
+        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#030610] to-transparent z-20" />
       </section>
 
-      {/* Solutions grid */}
-      <section className="py-20 md:py-24 px-6 relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #F4F7FF, #EEF2FF)' }}>
-        {/* Subtle graph background */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <svg className="absolute inset-0 w-full h-full opacity-[0.04]" viewBox="0 0 1440 800" preserveAspectRatio="none" fill="none">
-            {Array.from({ length: 20 }).map((_, i) => (
-              <line key={i} x1={i * 76} y1="0" x2={i * 76} y2="800" stroke="#0A0F1E" strokeWidth="0.5" />
-            ))}
-            <polyline
-              points="0,750 160,620 320,500 480,390 640,295 800,215 960,148 1120,96 1280,55 1440,25"
-              stroke="#10B981" strokeWidth="2" fill="none" strokeLinecap="round"
-            />
-          </svg>
-        </div>
-
-        <div className="max-w-7xl mx-auto relative z-10">
+      {/* ══════════════════════════════════════════════
+          SOLUTIONS GRID — Nightshade theme
+      ══════════════════════════════════════════════ */}
+      <section className="py-24 px-6 relative bg-[#030610]">
+        <div className="max-w-[1360px] mx-auto relative z-10 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-12"
+            className="mb-16 text-center"
           >
-            <span
-              className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.22em] px-4 py-2 rounded-full border mb-5"
-              style={{ background: 'rgba(16,185,129,0.08)', borderColor: 'rgba(16,185,129,0.2)', color: '#10B981' }}
-            >
-              All Solutions
-            </span>
-            <h2 className="font-bold mb-3" style={{ fontSize: 'clamp(28px, 4vw, 48px)', letterSpacing: '-0.03em', color: '#0A0F1E' }}>
-              Choose your vertical.{' '}
-              <span style={{ background: 'linear-gradient(135deg, #10B981, #00D97E)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
-                We'll handle the intelligence.
-              </span>
+            <h2 className="font-bold mb-6 text-3xl md:text-5xl text-white tracking-tight">
+              Actionable Intelligence,<br />
+              <span className="text-[#10B981]">Not Vanity Metrics.</span>
             </h2>
-            <p className="text-[#0A0F1E]/50 text-sm max-w-xl">
-              Every solution is pre-configured with behavioral frameworks that match your vertical's unique engagement patterns and compliance requirements.
+            <p className="text-white/50 text-base max-w-2xl mx-auto font-medium">
+              Explore our core analytical suites designed to answer specific strategic questions regarding e-commerce, retention, cognitive load, and platform adoption.
             </p>
           </motion.div>
 
@@ -235,40 +204,39 @@ export default function SolutionsPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: index * 0.08 }}
-                  className="rounded-2xl p-7 border flex flex-col hover:-translate-y-1 transition-all duration-300"
-                  style={{ background: 'rgba(255,255,255,0.92)', borderColor: 'rgba(10,15,30,0.1)' }}
+                  className="rounded-2xl p-8 flex flex-col hover:-translate-y-1 transition-all duration-300 bg-[#080A15] border border-white/5 hover:shadow-[0_20px_60px_-15px_rgba(16,185,129,0.15)] hover:border-[#10B981]/20 group"
                 >
-                  <div
-                    className="w-11 h-11 rounded-xl mb-5 flex items-center justify-center"
-                    style={{ background: `${card.accent}22`, border: `1px solid ${card.accent}44` }}
-                  >
-                    <Icon className="w-5 h-5" style={{ color: card.accent }} />
+                  <div className="flex justify-between items-start mb-6">
+                    <div
+                      className="w-12 h-12 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110 duration-500"
+                      style={{ background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.15)' }}
+                    >
+                      <Icon className="w-5 h-5 text-[#10B981]" />
+                    </div>
                   </div>
-                  <h2 className="text-lg font-bold mb-1" style={{ color: '#0A0F1E' }}>{card.title}</h2>
-                  <p className="text-sm font-semibold mb-3" style={{ color: card.accent }}>{card.tagline}</p>
-                  <p className="text-sm text-slate-500 leading-relaxed mb-4 flex-1">{card.description}</p>
+                  
+                  <h3 className="text-xl font-bold mb-2 text-white tracking-tight">{card.title}</h3>
+                  <p className="text-[#10B981] text-xs font-bold uppercase tracking-widest mb-4">{card.tagline}</p>
+                  <p className="text-white/50 text-sm leading-relaxed mb-6 flex-1 font-medium">{card.description}</p>
 
-                  {/* Highlights */}
-                  <ul className="space-y-2 mb-5">
+                  <ul className="space-y-3 mb-8">
                     {card.highlights.map((h, i) => (
-                      <li key={i} className="flex items-start gap-2 text-xs text-slate-500">
-                        <ChevronRight size={12} className="mt-0.5 flex-shrink-0 text-[#10B981]" />
+                      <li key={i} className="flex items-start gap-2 text-[13px] font-medium text-white/70">
+                        <ChevronRight size={14} className="mt-0.5 flex-shrink-0 text-[#10B981]" />
                         {h}
                       </li>
                     ))}
                   </ul>
 
-                  {/* Stat */}
-                  <div className="mb-5 px-3 py-2 rounded-xl text-xs font-mono font-bold" style={{ background: `${card.accent}15`, color: card.accent }}>
-                    ↑ {card.stat}
+                  <div className="mb-6 px-4 py-2.5 rounded-xl text-[11px] font-mono font-bold uppercase tracking-widest bg-[#10B981]/10 text-[#10B981] inline-block w-fit">
+                    ✦ {card.stat}
                   </div>
 
                   <Link
                     href="/contact-sales"
-                    className="inline-flex items-center gap-2 text-sm font-semibold hover:gap-3 transition-all"
-                    style={{ color: '#10B981' }}
+                    className="inline-flex items-center gap-2 text-sm font-bold hover:gap-3 transition-all text-white/80 group-hover:text-[#10B981]"
                   >
-                    Talk to us about {card.title}
+                    View Report Preview
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </motion.article>
@@ -278,7 +246,87 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      <CTABanner />
+      {/* ══════════════════════════════════════════════
+          INTELLIGENCE OVERVIEW — Dark section
+      ══════════════════════════════════════════════ */}
+      <section className="py-24 px-6 relative bg-[#050810] overflow-hidden">
+        <div className="max-w-[1360px] mx-auto relative z-10 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight leading-tight">
+                Per-User Behaviour <br />
+                <span className="text-[#10B981]">Intelligence</span>
+              </h2>
+              <p className="text-white/40 text-lg leading-relaxed mb-8">
+                Zoom in from the macro to the individual level. Profile how different types of users behave, track their unique footprints, and identify exactly who is about to churn or convert.
+              </p>
+              <ul className="space-y-4 mb-8">
+                <li className="flex items-center gap-3 text-white/70">
+                  <div className="w-6 h-6 rounded-full bg-[#10B981]/20 flex items-center justify-center">
+                    <Shield size={12} className="text-[#10B981]" />
+                  </div>
+                  <span className="font-medium">Automatic Behavioral Profiling</span>
+                </li>
+                <li className="flex items-center gap-3 text-white/70">
+                  <div className="w-6 h-6 rounded-full bg-[#10B981]/20 flex items-center justify-center">
+                    <Zap size={12} className="text-[#10B981]" />
+                  </div>
+                  <span className="font-medium">Anomaly & Surge Detection</span>
+                </li>
+                <li className="flex items-center gap-3 text-white/70">
+                  <div className="w-6 h-6 rounded-full bg-[#10B981]/20 flex items-center justify-center">
+                    <Target size={12} className="text-[#10B981]" />
+                  </div>
+                  <span className="font-medium">Engagement Rankings</span>
+                </li>
+              </ul>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="relative"
+            >
+               <div className="absolute inset-0 bg-gradient-to-r from-[#10B981] to-[#AAFF00] rounded-3xl blur-[80px] opacity-20" />
+               <div className="relative bg-[#080A14] border border-white/10 rounded-3xl p-8 md:p-12 shadow-2xl">
+                 <div className="flex items-center justify-between mb-8">
+                   <div className="flex items-center gap-3">
+                     <Users className="text-[#AAFF00]" size={24} />
+                     <span className="text-white font-bold text-lg">Goal-Oriented User</span>
+                   </div>
+                   <span className="px-3 py-1 bg-[#10B981]/20 text-[#10B981] text-[10px] font-mono font-bold uppercase tracking-widest rounded-full">Surging</span>
+                 </div>
+                 <div className="space-y-6">
+                   <div>
+                     <div className="flex justify-between text-xs font-medium text-white/50 mb-2">
+                       <span>Conversion Intent</span>
+                       <span className="text-white/90">94%</span>
+                     </div>
+                     <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                       <div className="h-full bg-gradient-to-r from-[#10B981] to-[#AAFF00] w-[94%]" />
+                     </div>
+                   </div>
+                   <div>
+                     <div className="flex justify-between text-xs font-medium text-white/50 mb-2">
+                       <span>Attention Fatigue</span>
+                       <span className="text-[#10B981]">Low</span>
+                     </div>
+                     <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                       <div className="h-full bg-[#10B981] w-[20%]" />
+                     </div>
+                   </div>
+                 </div>
+               </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       <Footer />
     </main>
   )

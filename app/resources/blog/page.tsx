@@ -14,6 +14,7 @@ export default function BlogPage() {
       headline="Intelligence"
       headlineAccent="in Writing."
       subhead="Deep dives on behavioral analytics, privacy-first product design, and what real engagement data reveals about how modern users think."
+      layoutVariant={2}
       accentColor="#10B981"
       gradientFrom="#10B981"
       gradientTo="#AAFF00"

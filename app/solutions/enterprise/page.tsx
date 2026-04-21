@@ -55,6 +55,7 @@ export default function EnterprisePage() {
           desc: 'Share dashboard views, export behavioral cohorts to your data warehouse, and push segments to your CRM. All within your existing compliance and security framework.',
         },
       ]}
+      layoutVariant={3}
       accent="#74B9FF"
     />
   )
