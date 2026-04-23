@@ -117,7 +117,7 @@ export default function SolutionPageLayout({
                   Initiate Trial 
                   <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                 </Link>
-                <Link href="/contact-sales"
+                <Link href="/company/contact"
                   className="h-15 px-10 rounded-2xl border border-white/10 text-white/40 font-bold hover:bg-white/5 hover:text-white transition-all flex items-center justify-center text-sm uppercase tracking-widest"
                 >
                   Architecture Review
@@ -304,7 +304,7 @@ export default function SolutionPageLayout({
               >
                 Initalize Protocol <ArrowRight size={24} className="group-hover:translate-x-1 transition-transform" />
               </Link>
-              <Link href="/contact-sales"
+              <Link href="/company/contact"
                 className="h-16 px-12 rounded-2xl border border-white/10 text-white/40 font-bold hover:bg-white/5 hover:text-white transition-all flex items-center justify-center text-sm uppercase tracking-[0.2em]"
               >
                 Schedule Architecture Review

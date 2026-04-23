@@ -357,7 +357,7 @@ export default function ProblemSection({ className = '' }: { className?: string 
                   <Link href="/get-started" className="px-6 py-3 rounded-xl bg-[#10B981] text-[#010614] font-bold text-xs uppercase tracking-widest hover:opacity-90 transition-all">
                     Start Free Trial
                   </Link>
-                  <Link href="/contact-sales" className="px-6 py-3 rounded-xl border border-white/10 text-white/60 text-xs font-semibold hover:bg-white/5 transition-all">
+                  <Link href="/company/contact" className="px-6 py-3 rounded-xl border border-white/10 text-white/60 text-xs font-semibold hover:bg-white/5 transition-all">
                     Talk to Sales
                   </Link>
                 </div>

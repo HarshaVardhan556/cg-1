@@ -95,7 +95,7 @@ export default function ProductPageTemplate({
                 Initalize Free Trial 
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </Link>
-              <Link href="/contact-sales"
+              <Link href="/company/contact"
                 className="h-15 px-10 rounded-2xl border border-white/10 text-white/40 font-bold hover:bg-white/5 hover:text-white transition-all flex items-center justify-center text-sm uppercase tracking-widest"
               >
                 Request Access
@@ -245,7 +245,7 @@ export default function ProductPageTemplate({
                     <Zap size={24} />
                   </Link>
                 </motion.div>
-                <Link href="/contact-sales"
+                <Link href="/company/contact"
                   className="h-20 px-14 rounded-[2rem] border border-white/10 text-white/40 font-bold hover:bg-white/5 hover:text-white transition-all flex items-center justify-center text-sm uppercase tracking-[0.3em] font-black"
                 >
                   Book Protocol Demo

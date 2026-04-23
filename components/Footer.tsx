@@ -3,34 +3,37 @@ import Link from 'next/link'
 
 const footerLinks = {
   Products: [
-    { label: 'Analytics',        href: '/products/analytics' },
-    { label: 'Session Replay',   href: '/products/session-replay' },
-    { label: 'Feature Flags',    href: '/products/features' },
-    { label: 'Customer Data',    href: '/products/cdp' },
+    { label: 'Product Hub', href: '/products' },
+    { label: 'Analytics', href: '/products/analytics' },
+    { label: 'Session Replay', href: '/products/session-replay' },
+    { label: 'Feature Flags', href: '/products/features' },
+    { label: 'Customer Data', href: '/products/cdp' },
     { label: 'Warehouse Native', href: '/products/warehouse' },
   ],
   Solutions: [
-    { label: 'EdTech',     href: '/solutions/edtech' },
+    { label: 'EdTech', href: '/solutions/edtech' },
     { label: 'E-commerce', href: '/solutions/ecommerce' },
-    { label: 'Gaming',     href: '/solutions/gaming' },
-    { label: 'FinTech',    href: '/solutions/fintech' },
+    { label: 'Gaming', href: '/solutions/gaming' },
+    { label: 'FinTech', href: '/solutions/fintech' },
     { label: 'Healthcare', href: '/solutions/healthcare' },
     { label: 'Enterprise', href: '/solutions/enterprise' },
   ],
   Resources: [
-    { label: 'Documentation',     href: '/resources/docs' },
-    { label: 'API Reference',     href: '/resources/api' },
-    { label: 'Integration Guide', href: '/resources/integration' },
-    { label: 'Changelog',         href: '/resources/changelog' },
-    { label: 'Blog',              href: '/resources/blog' },
-    { label: 'Community',         href: '/resources/community' },
+    { label: 'Documentation', href: '/resources/docs' },
+    { label: 'API Reference', href: '/resources/api' },
+    { label: 'Integrations', href: '/resources/integrations' },
+    { label: "What's New", href: '/resources/whats-new' },
+    { label: 'Blog', href: '/resources/blog' },
+    { label: 'Community', href: '/resources/community' },
+    { label: 'Events', href: '/resources/events' },
+    { label: 'Support', href: '/resources/support' },
   ],
   Company: [
-    { label: 'About',        href: '/about' },
-    { label: 'Trust Center', href: '/privacy-policy' },
-    { label: 'Contact Sales',href: '/contact-sales' },
-    { label: 'Privacy Policy',href: '/privacy-policy' },
-    { label: 'Terms',        href: '/terms' },
+    { label: 'About', href: '/company/about' },
+    { label: 'Manifesto', href: '/company/manifesto' },
+    { label: 'Contact Sales', href: '/company/contact' },
+    { label: 'Partners', href: '/company/partners' },
+    { label: 'Careers', href: '/company/careers' },
   ],
 }
 
@@ -40,8 +43,8 @@ const socials = [
     href: '#',
     svg: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-        <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+        <rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" />
       </svg>
     ),
   },
@@ -50,7 +53,7 @@ const socials = [
     href: '#',
     svg: (
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
       </svg>
     ),
   },
@@ -59,7 +62,7 @@ const socials = [
     href: '#',
     svg: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.47a2.78 2.78 0 0 0-1.95 1.95C1 8.12 1 12 1 12s0 3.88.46 5.58a2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95C23 15.88 23 12 23 12s0-3.88-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/>
+        <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.47a2.78 2.78 0 0 0-1.95 1.95C1 8.12 1 12 1 12s0 3.88.46 5.58a2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95C23 15.88 23 12 23 12s0-3.88-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z" />
       </svg>
     ),
   },
@@ -93,7 +96,7 @@ export default function Footer() {
         }}
       />
 
-      <div className="relative z-10 max-w-[1320px] mx-auto px-8 md:px-16">
+      <div className="relative z-10 max-w-7xl mx-auto px-8 md:px-16">
 
         {/* Main grid */}
         <div
@@ -190,9 +193,9 @@ export default function Footer() {
           </p>
           <div className="flex items-center gap-6">
             {[
-              { label: 'Privacy Policy',   href: '/privacy-policy' },
+              { label: 'Privacy Policy', href: '/privacy-policy' },
               { label: 'Terms of Service', href: '/terms' },
-              { label: 'Technical Index',  href: '/resources/docs' },
+              { label: 'Technical Index', href: '/resources/docs' },
             ].map((l) => (
               <Link
                 key={l.label}

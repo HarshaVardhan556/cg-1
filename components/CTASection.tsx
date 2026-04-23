@@ -126,7 +126,7 @@ export default function CTASection() {
               <ArrowRight size={16} strokeWidth={2.5} />
             </Link>
             <Link
-              href="/contact-sales"
+              href="/company/contact"
               className="inline-flex items-center gap-2 font-medium text-sm text-white/50 hover:text-white/80 px-9 py-4 rounded-xl border border-white/10 hover:border-white/18 transition-all duration-200 hover:bg-white/[0.04]"
             >
               Talk to Sales

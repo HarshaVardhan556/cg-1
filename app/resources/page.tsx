@@ -1,248 +1,255 @@
-'use client'
-
-import { motion } from 'framer-motion'
-import Link from 'next/link'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
+"use client";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import Link from "next/link";
 import { 
+  ArrowRight, 
   BookOpen, 
   Code2, 
-  Layers, 
+  Puzzle, 
   Sparkles, 
+  MessageSquare, 
+  Calendar, 
   Headphones, 
-  Search,
-  Cpu,
-  ShieldCheck,
-  Zap,
-  ChevronRight
-} from 'lucide-react'
+  Layout, 
+  ChevronRight 
+} from "lucide-react";
 
-const resourceCategories = [
+const RESOURCES_DATA = [
   {
-    category: "The Library - Saved Configurations",
-    items: [
-      {
-        title: 'Custom Dashboard Sets',
-        description: 'Pre-built report templates designed for common executive and operational use cases. Deploy them to your workspace instantly.',
-        href: '/resources/dashboards',
-        icon: Layers,
-        color: '#10B981',
-        tag: 'Templates'
-      },
-      {
-        title: 'Data Dictionaries',
-        description: 'Clear, easily understandable definitions for every behavioral metric and standard tracked within the Cognera platform.',
-        href: '/resources/dictionary',
-        icon: BookOpen,
-        color: '#050810',
-        tag: 'Reference'
-      },
-      {
-        title: 'Pinned Views Setup',
-        description: 'Learn how to configure and save complex, multi-filter report views for one-click access in your daily workflows.',
-        href: '/resources/views',
-        icon: Zap,
-        color: '#050810',
-        tag: 'Workflow'
-      }
-    ]
+    id: "docs",
+    title: "Documentation",
+    tagline: "The Engineering Manifesto",
+    description: "Deep-dives into SDK integration, signal processing, and behavioral logic orchestration.",
+    icon: BookOpen,
+    color: "#AAFF00",
+    href: "/resources/docs",
   },
   {
-    category: "Knowledge Base & Security",
-    items: [
-      {
-        title: 'Solution Implementation',
-        description: 'Industry-specific setup guides mapping user behavior directly to commercial KPIs for E-Commerce, EdTech, and more.',
-        href: '/solutions',
-        icon: Cpu,
-        color: '#050810',
-        tag: 'Strategic'
-      },
-      {
-        title: "Platform Updates",
-        description: 'Follow our release cycles for new cognitive load index metrics, cross-platform triggers, and UI enhancements.',
-        href: '/resources/whats-new',
-        icon: Sparkles,
-        color: '#10B981',
-        tag: 'Updates'
-      },
-      {
-        title: 'Privacy Framework',
-        description: 'Zero-PII compliance guides out-of-the-box. Dive into our DPDP Act 2023, GDPR, and ISO 27001 architecture.',
-        href: '/platform/privacy',
-        icon: ShieldCheck,
-        color: '#050810',
-        tag: 'Certified'
-      }
-    ]
-  }
-]
+    id: "api",
+    title: "API Reference",
+    tagline: "Signal Control Protocol",
+    description: "Programmatic access to the Cognera engine. REST endpoints for ingestion and cohort sync.",
+    icon: Code2,
+    color: "#06B6D4",
+    href: "/resources/api",
+  },
+  {
+    id: "integrations",
+    title: "Integrations",
+    tagline: "Ecosystem Adapters",
+    description: "Connect to Snowflake, Braze, Segment, and 200+ other enterprise platforms seamlessly.",
+    icon: Puzzle,
+    color: "#6366F1",
+    href: "/resources/integrations",
+  },
+  {
+    id: "whats-new",
+    title: "What's New",
+    tagline: "The Changelog",
+    description: "Follow our bi-weekly release cycles. Stay ahead of every SDK update and new feature.",
+    icon: Sparkles,
+    color: "#F59E0B",
+    href: "/resources/whats-new",
+  },
+  {
+    id: "blog",
+    title: "Intelligence Blog",
+    tagline: "Behavioral Deep Dives",
+    description: "Insights and research on privacy-first analytics and modern product design.",
+    icon: Layout,
+    color: "#10B981",
+    href: "/resources/blog",
+  },
+  {
+    id: "community",
+    title: "Community",
+    tagline: "Builder Network",
+    description: "Join 8,000+ builders defining the future of behavioral intelligence.",
+    icon: MessageSquare,
+    color: "#8B5CF6",
+    href: "/resources/community",
+  },
+  {
+    id: "events",
+    title: "Events",
+    tagline: "Live Learning",
+    description: "Webinars, workshops, and in-person meetups with our implementation engineers.",
+    icon: Calendar,
+    color: "#EF4444",
+    href: "/resources/events",
+  },
+  {
+    id: "support",
+    title: "Support Hub",
+    tagline: "Accelerator Services",
+    description: "Direct access to solutions architects and enterprise SLA support portals.",
+    icon: Headphones,
+    color: "#3B82F6",
+    href: "/resources/support",
+  },
+];
 
-export default function ResourcesPage() {
+const Visualizer = ({ activeId }: { activeId: string }) => {
   return (
-    <main className="min-h-screen bg-[#020807] selection:bg-[#AAFF00]/30 selection:text-[#050810]">
-      <Navbar />
-
-      {/* ══════════════════════════════════════════════
-          HERO — Dark with premium glow
-      ══════════════════════════════════════════════ */}
-      <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 px-6 overflow-hidden bg-[#050810]">
-        {/* Animated Background Elements */}
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-[#10B981]/10 blur-[120px] rounded-full" />
-          <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-[#AAFF00]/5 blur-[100px] rounded-full" />
-          {/* Subtle grid */}
-          <div className="absolute inset-0 opacity-[0.2]" style={{
-            backgroundImage: 'radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)',
-            backgroundSize: '32px 32px',
-          }} />
-        </div>
-
-        <div className="max-w-[1360px] mx-auto relative z-10 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 mb-8 px-5 py-2.5 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-sm"
-            >
-              <Zap size={14} className="text-[#AAFF00]" />
-              <span className="text-[10px] font-mono font-bold uppercase tracking-[0.3em] text-white/50">
-                Cognitive Infrastructure
-              </span>
-            </motion.div>
-            
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1] mb-8 text-white"
-            >
-              Master the <br />
-              <span style={{
-                background: 'linear-gradient(135deg, #10B981 0%, #AAFF00 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}>
-                Behavioral Edge.
-              </span>
-            </motion.h1>
-            
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-lg md:text-xl font-medium leading-relaxed text-white/40 mb-12 max-w-2xl mx-auto"
-            >
-              Everything you need to integrate, scale, and optimize your intelligence layer. From raw API specs to privacy framework deep-dives.
-            </motion.p>
-
-            {/* Futuristic Search */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="relative max-w-2xl mx-auto group"
-            >
-              <div className="absolute -inset-1 bg-gradient-to-r from-[#10B981]/20 to-[#AAFF00]/20 rounded-2xl blur opacity-0 group-focus-within:opacity-100 transition duration-500" />
-              <div className="relative flex items-center bg-[#080A14] border border-white/10 p-2 rounded-2xl">
-                <div className="flex-1 flex items-center px-4 gap-4">
-                  <Search size={20} className="text-white/40" />
-                  <input 
-                    type="text" 
-                    placeholder="Search documentation, guides, and reporting templates..." 
-                    className="w-full bg-transparent border-none text-white placeholder:text-white/30 font-medium text-sm md:text-base outline-none focus:ring-0 px-0"
-                  />
-                </div>
-                <button className="px-6 py-4 rounded-xl bg-[#10B981] text-[#050810] font-bold text-xs uppercase tracking-widest hover:bg-[#AAFF00] transition-all">
-                  Search
-                </button>
+    <div className="relative w-full h-full min-h-[400px] bg-[#050A10] rounded-[2.5rem] border border-white/10 overflow-hidden flex items-center justify-center">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(170,255,0,0.05),transparent_70%)]" />
+      
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeId}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.4 }}
+          className="relative z-10 w-full p-12"
+        >
+          {activeId === "api" ? (
+            <div className="space-y-4 font-mono text-xs">
+              <div className="flex items-center gap-2 text-[#06B6D4]">
+                <span className="px-2 py-1 bg-[#06B6D4]/10 rounded border border-[#06B6D4]/20">POST</span>
+                <span>/v2/signals/ingest</span>
               </div>
-            </motion.div>
-          </div>
-        </div>
-
-        {/* Bottom curve into dark grid section */}
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#020807] to-transparent z-20" />
-      </section>
-
-      {/* ══════════════════════════════════════════════
-          CONTENT GRID — Dark, profound, deep
-      ══════════════════════════════════════════════ */}
-      <section className="py-24 px-6 relative bg-[#020807]">
-        <div className="max-w-[1360px] mx-auto space-y-24 lg:px-8">
-          {resourceCategories.map((group, idx) => (
-            <div key={idx}>
-              <div className="flex items-center gap-6 mb-12">
-                <h3 className="text-[11px] font-mono font-bold uppercase tracking-[0.4em] text-[#10B981] whitespace-nowrap">
-                  {group.category}
-                </h3>
-                <div className="h-px w-full bg-white/5" />
+              <div className="p-4 bg-white/5 rounded-xl border border-white/10 text-white/40">
+                {`{
+  "events": ["focus_start"],
+  "depth": 0.87,
+  "node": "cluster_asia_01"
+}`}
               </div>
-              
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {group.items.map((item, i) => (
-                  <motion.div
-                    key={i}
-                    whileHover={{ y: -6 }}
-                    className="group"
-                  >
-                    <Link href={item.href} className="flex h-full flex-col bg-[#0A1012] border border-white/5 rounded-[2rem] p-8 md:p-10 transition-all duration-400 hover:shadow-[0_20px_60px_-15px_rgba(16,185,129,0.15)] hover:border-[#10B981]/20">
-                      
-                      <div className="flex justify-between items-start mb-10">
-                        <div 
-                          className="w-14 h-14 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-110 duration-500 bg-[#020807] border border-white/10"
-                        >
-                          <item.icon size={24} style={{ color: item.color === '#050810' ? '#10B981' : item.color }} strokeWidth={2} />
-                        </div>
-                        <span className="px-3 py-1.5 bg-white/5 border border-white/10 text-white/50 rounded-full text-[9px] font-mono font-bold uppercase tracking-widest">
-                          {item.tag}
-                        </span>
-                      </div>
-                      
-                      <h4 className="text-xl md:text-2xl font-bold text-white mb-4 tracking-tight leading-snug">
-                        {item.title}
-                      </h4>
-                      <p className="text-sm font-medium text-white/50 leading-relaxed mb-auto pb-8">
-                        {item.description}
-                      </p>
-                      
-                      <div className="flex items-center gap-2 mt-4 text-[11px] font-mono font-bold uppercase tracking-widest text-[#10B981]">
-                        Explore Series
-                        <ChevronRight size={14} className="group-hover:translate-x-1.5 transition-transform duration-300" />
-                      </div>
-                    </Link>
-                  </motion.div>
-                ))}
+              <div className="text-[#10B981]">200 OK — 1.4ms</div>
+            </div>
+          ) : activeId === "docs" ? (
+            <div className="space-y-4">
+              <div className="h-4 w-3/4 bg-white/10 rounded-full animate-pulse" />
+              <div className="h-4 w-1/2 bg-white/5 rounded-full" />
+              <div className="grid grid-cols-2 gap-4 mt-8">
+                <div className="h-20 bg-[#AAFF00]/10 border border-[#AAFF00]/20 rounded-2xl" />
+                <div className="h-20 bg-white/5 border border-white/10 rounded-2xl" />
               </div>
             </div>
-          ))}
-
-          {/* ══════════════════════════════════════════════
-              SUPPORT BANNER — Contrast split
-          ══════════════════════════════════════════════ */}
-          <div className="mt-32 rounded-[2.5rem] bg-[#050810] overflow-hidden relative shadow-2xl">
-            <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.03] mix-blend-overlay" />
-            <div className="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-[#10B981]/10 to-transparent pointer-events-none" />
-            
-            <div className="relative p-10 md:p-16 flex flex-col lg:flex-row items-center justify-between gap-12 z-10">
-              <div className="flex flex-col md:flex-row items-center md:items-start lg:items-center gap-8 text-center md:text-left">
-                <div className="w-20 h-20 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-[#10B981] shrink-0">
-                  <Headphones size={32} />
-                </div>
-                <div>
-                  <h5 className="text-2xl md:text-3xl font-bold text-white mb-3 tracking-tight">Technical Support Hub</h5>
-                  <p className="text-white/40 font-medium text-sm md:text-base max-w-md leading-relaxed">
-                    Can&apos;t find what you&apos;re looking for? Our solutions architecture team is available for deep-dives into your behavioral data strategy.
-                  </p>
-                </div>
+          ) : (
+            <div className="flex flex-col items-center">
+              <div className="w-24 h-24 rounded-full border border-dashed border-white/10 flex items-center justify-center animate-[spin_20s_linear_infinite]">
+                <div className="w-12 h-12 bg-white/5 rounded-full border border-white/10 backdrop-blur-3xl" />
               </div>
-              <div className="flex flex-col sm:flex-row items-center gap-4">
-                <Link href="/resources/support" className="px-8 py-5 rounded-xl bg-[#AAFF00] text-[#050810] font-bold text-[11px] uppercase tracking-widest hover:bg-[#88cc00] transition-colors text-center w-full sm:w-auto">
-                  Contact Support
-                </Link>
-                <Link href="/contact-sales" className="px-8 py-5 rounded-xl border border-white/10 text-white font-bold text-[11px] uppercase tracking-widest hover:bg-white/[0.05] transition-colors text-center w-full sm:w-auto">
-                  Architecture Review
+              <div className="mt-8 text-xs font-mono tracking-[0.4em] text-white/20 uppercase text-center">
+                Accessing Resource Layer...
+              </div>
+            </div>
+          )}
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+};
+
+export default function ResourcesHub() {
+  const [activeId, setActiveId] = useState(RESOURCES_DATA[0].id);
+
+  return (
+    <main className="min-h-screen bg-[#020807] text-white selection:bg-[#AAFF00]/30 selection:text-black">
+      <Navbar />
+
+      <section className="relative pt-32 pb-24 lg:pt-48 lg:pb-32 px-6 overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(170,255,0,0.1),transparent)]" />
+        <div className="max-w-7xl mx-auto relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-8"
+          >
+            <Zap size={14} className="text-[#AAFF00]" />
+            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.3em] text-white/60">Knowledge & Support</span>
+          </motion.div>
+
+          <div className="grid lg:grid-cols-2 gap-16 items-end">
+            <div>
+              <motion.h1
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                className="text-5xl lg:text-8xl font-bold tracking-tighter leading-[0.9] mb-8"
+              >
+                Master the <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#AAFF00] to-[#10B981]">Behavioral Edge.</span>
+              </motion.h1>
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="text-xl text-white/40 max-w-xl leading-relaxed"
+              >
+                Everything you need to integrate, scale, and optimize your intelligence layer. From raw API specs to privacy framework deep-dives.
+              </motion.p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24 px-6 border-t border-white/5">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-[1fr,450px] gap-12">
+            <div className="grid md:grid-cols-2 gap-4">
+              {RESOURCES_DATA.map((resource) => (
+                <motion.div
+                  key={resource.id}
+                  onMouseEnter={() => setActiveId(resource.id)}
+                  className={`group relative p-8 rounded-[2rem] border transition-all duration-500 cursor-pointer ${
+                    activeId === resource.id 
+                      ? "bg-white/5 border-white/20 shadow-2xl" 
+                      : "border-transparent hover:bg-white/[0.02]"
+                  }`}
+                >
+                  <Link href={resource.href}>
+                    <div className="flex flex-col h-full">
+                      <div className="flex justify-between items-start mb-10">
+                        <div 
+                          className="w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-500"
+                          style={{ 
+                            background: activeId === resource.id ? `${resource.color}20` : "rgba(255,255,255,0.05)",
+                            border: `1px solid ${activeId === resource.id ? `${resource.color}40` : "rgba(255,255,255,0.1)"}`
+                          }}
+                        >
+                          <resource.icon 
+                            size={24} 
+                            style={{ color: activeId === resource.id ? resource.color : "rgba(255,255,255,0.3)" }} 
+                          />
+                        </div>
+                        <ChevronRight className={`transition-all duration-500 ${activeId === resource.id ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"}`} style={{ color: resource.color }} />
+                      </div>
+                      
+                      <h3 className="text-xl font-bold tracking-tight mb-2">{resource.title}</h3>
+                      <p className="text-xs font-mono tracking-widest text-white/30 uppercase mb-4 group-hover:text-white/50 transition-colors">
+                        {resource.tagline}
+                      </p>
+                      <p className="text-sm text-white/50 leading-relaxed">
+                        {resource.description}
+                      </p>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+
+            <div className="sticky top-32 h-fit space-y-8">
+              <Visualizer activeId={activeId} />
+              
+              <div className="p-8 rounded-[2.5rem] bg-gradient-to-br from-white/5 to-transparent border border-white/10 backdrop-blur-xl">
+                <div className="flex items-center gap-4 mb-6 text-[#10B981]">
+                  <Headphones size={24} />
+                  <h4 className="text-lg font-bold">Accelerator Support</h4>
+                </div>
+                <p className="text-sm text-white/40 leading-relaxed mb-8">
+                  Get direct 1-on-1 guidance from our implementation engineers for complex enterprise deployments.
+                </p>
+                <Link 
+                  href="/resources/support" 
+                  className="w-full py-4 flex items-center justify-center gap-2 bg-[#AAFF00] text-black font-bold text-xs uppercase tracking-widest rounded-xl hover:scale-[1.02] transition-all"
+                >
+                  Contact Support Hub <ArrowRight size={14} />
                 </Link>
               </div>
             </div>
@@ -252,5 +259,11 @@ export default function ResourcesPage() {
 
       <Footer />
     </main>
-  )
+  );
 }
+
+const Zap = ({ size, className }: { size: number, className: string }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+  </svg>
+);

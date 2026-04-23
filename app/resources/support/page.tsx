@@ -1,169 +1,137 @@
-'use client'
+"use client";
+import { useState } from "react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
-import { motion } from 'framer-motion'
-import Link from 'next/link'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import { Headphones, MessageCircle, BookOpen, Clock, ShieldCheck, ArrowRight, Search, Mail, LifeBuoy } from 'lucide-react'
+const CYAN = "#06B6D4";
+const BG = "#030810";
+
+const CATEGORIES = [
+  { id: "chat", label: "Live Support", color: "#10B981" },
+  { id: "docs", label: "Knowledge Base", color: "#6366F1" },
+  { id: "enterprise", label: "Enterprise SLA", color: "#F59E0B" },
+];
+
+const FAQS = [
+  { q: "How long does SDK integration take?", a: "Most teams complete integration in under 30 minutes. Our onboarding guide walks through every step, and our live engineers are available if you hit any friction." },
+  { q: "Does Cognera store any user personal data?", a: "Never. All signals are anonymized on-device before transmission. We store zero PII — no names, emails, or device fingerprints. This is by design, not policy." },
+  { q: "What's the difference between the Free and Pro plan?", a: "Free gives you up to 10,000 monthly sessions and core behavioral analytics. Pro unlocks unlimited sessions, session replay, feature flags, and warehouse export." },
+  { q: "Do you support React Native and Flutter?", a: "Yes. SDK v2.4+ includes native React Native bridge and improved Flutter support. Check the docs for installation instructions." },
+  { q: "What's your uptime SLA?", a: "99.99% for Enterprise clusters. 99.9% for Pro plans. Both include real-time status monitoring at status.cognera.io." },
+  { q: "Can I export raw behavioral data to my warehouse?", a: "Yes. The Warehouse Native product supports Snowflake, BigQuery, Redshift, and Databricks with real-time streaming or batch export." },
+];
+
+const SUPPORT_CHANNELS = [
+  { icon: "💬", title: "Live Engineer Chat", desc: "Real humans, not bots. Connect with implementation engineers who've seen every edge case.", meta: "< 4 hr response", link: "#", color: "#10B981" },
+  { icon: "📚", title: "Knowledge Base", desc: "Step-by-step guides, architecture docs, API references, and troubleshooting trees.", meta: "Always up to date", link: "/resources/docs", color: "#6366F1" },
+  { icon: "🏢", title: "Enterprise Onboarding", desc: "Named support engineer, private Slack channel, 2-hour response SLA, and custom architecture reviews.", meta: "Enterprise only", link: "/company/contact", color: "#F59E0B" },
+  { icon: "✉️", title: "Email Support", desc: "For non-urgent requests, bug reports, and compliance documentation requests.", meta: "24-48 hr response", link: "mailto:support@cognera.io", color: "#06B6D4" },
+];
 
 export default function SupportPage() {
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [searchQ, setSearchQ] = useState("");
+
+  const filteredFaqs = FAQS.filter(f => f.q.toLowerCase().includes(searchQ.toLowerCase()) || f.a.toLowerCase().includes(searchQ.toLowerCase()));
+
   return (
-    <main className="min-h-screen bg-[#010614] selection:bg-[#06B6D4]/30">
+    <div style={{ background: BG, minHeight: "100vh", color: "#fff", fontFamily: "'Inter', system-ui, sans-serif" }}>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        @keyframes slideDown{from{height:0;opacity:0}to{height:auto;opacity:1}}
+      `}</style>
       <Navbar />
+      <div style={{ paddingTop: 96 }}>
 
-      {/* Support Hero - Deep Dark Premium */}
-      <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 px-6 overflow-hidden bg-[#010614] border-b border-white/5">
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <div className="absolute top-[-20%] right-[-5%] w-[600px] h-[600px] bg-[#06B6D4]/5 blur-[120px] rounded-full" />
-          <div className="absolute inset-0 opacity-[0.03]" style={{
-            backgroundImage: 'radial-gradient(#050810 1px, transparent 1px)',
-            backgroundSize: '24px 24px',
-          }} />
-        </div>
-
-        <div className="max-w-[1000px] mx-auto relative z-10 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 mb-8"
-          >
-            <LifeBuoy size={14} className="text-[#06B6D4]" />
-            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-white/50">
-              Cognera Support Hub
-            </span>
-          </motion.div>
-          
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 text-white"
-          >
-             How can we help <br />
-             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#06B6D4] to-[#3B82F6]">accelerate you?</span>
-          </motion.h1>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="relative max-w-2xl mx-auto mt-10 shadow-2xl shadow-[#06B6D4]/10 rounded-2xl"
-          >
-            <div className="absolute inset-y-0 left-5 flex items-center pointer-events-none">
-              <Search className="text-white/30" size={20} />
+        {/* Hero — centered search bar */}
+        <section style={{ position: "relative", textAlign: "center", padding: "80px 32px 60px", borderBottom: "1px solid rgba(6,182,212,0.1)" }}>
+          <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(6,182,212,0.1) 0%, transparent 65%)", pointerEvents: "none" }} />
+          <div style={{ position: "relative", maxWidth: 700, margin: "0 auto" }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(6,182,212,0.1)", border: "1px solid rgba(6,182,212,0.3)", borderRadius: 999, padding: "6px 16px", marginBottom: 28 }}>
+              <span style={{ width: 7, height: 7, borderRadius: "50%", background: CYAN, display: "inline-block" }} />
+              <span style={{ fontSize: 11, fontWeight: 700, color: CYAN, letterSpacing: "0.1em", textTransform: "uppercase" }}>Support Center</span>
             </div>
-            <input 
-              type="text" 
-              placeholder="Search documentation, API references, or guides..." 
-              className="w-full pl-14 pr-6 py-5 text-lg rounded-2xl bg-[#060B1A] border border-white/10 text-white placeholder-white/30 focus:border-[#06B6D4] focus:ring-4 focus:ring-[#06B6D4]/20 transition-all outline-none"
-            />
-            <div className="absolute inset-y-0 right-3 flex items-center">
-               <button className="bg-[#050810] text-white px-5 py-2.5 rounded-xl font-bold text-sm tracking-wide hover:bg-[#06B6D4] transition-colors">
-                 Search
-               </button>
+            <h1 style={{ fontSize: "clamp(40px,6vw,68px)", fontWeight: 900, lineHeight: 1.02, letterSpacing: "-0.045em", margin: "0 0 20px" }}>
+              How can we<br /><span style={{ color: CYAN }}>accelerate you?</span>
+            </h1>
+            <p style={{ fontSize: 16, color: "rgba(255,255,255,0.5)", margin: "0 0 32px" }}>Search our documentation, or reach out to our team directly.</p>
+            <div style={{ position: "relative", maxWidth: 560, margin: "0 auto" }}>
+              <span style={{ position: "absolute", left: 18, top: "50%", transform: "translateY(-50%)", fontSize: 18, color: "rgba(255,255,255,0.3)" }}>🔍</span>
+              <input type="text" value={searchQ} onChange={e => setSearchQ(e.target.value)} placeholder="Search FAQs, docs, and guides..."
+                style={{ width: "100%", padding: "16px 18px 16px 50px", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(6,182,212,0.2)", borderRadius: 14, color: "#fff", fontSize: 15, outline: "none", transition: "border-color 0.2s", boxSizing: "border-box" }}
+                onFocus={e => { e.target.style.borderColor = "rgba(6,182,212,0.5)"; }}
+                onBlur={e => { e.target.style.borderColor = "rgba(6,182,212,0.2)"; }}
+              />
             </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Support Channels Grid */}
-      <section className="py-24 px-6 max-w-[1360px] mx-auto">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[
-            {
-              icon: MessageCircle,
-              title: 'Live Engineer Chat',
-              desc: 'Connect directly with our implementation engineers. Real humans, real solutions.',
-              meta: '< 4 hr response time',
-              href: '#',
-              color: 'text-indigo-400',
-              bg: 'bg-indigo-500/10',
-            },
-            {
-              icon: BookOpen,
-              title: 'Knowledge Base',
-              desc: 'Step-by-step integration guides, architecture docs, and best practices.',
-              meta: 'Always up to date',
-              href: '/resources/docs',
-              color: 'text-emerald-400',
-              bg: 'bg-emerald-500/10',
-            },
-            {
-              icon: ShieldCheck,
-              title: 'Compliance Reviews',
-              desc: 'DPDP or GDPR audit coming up? Request architecture diagrams or BAA signatures.',
-              meta: 'Enterprise Service',
-              href: '/contact-sales',
-              color: 'text-[#06B6D4]',
-              bg: 'bg-[#06B6D4]/10',
-            },
-          ].map((channel, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="bg-[#050A1A] border border-white/10 rounded-[2rem] p-8 hover:shadow-2xl hover:border-white/20 hover:-translate-y-1 transition-all group relative overflow-hidden"
-            >
-              <div className="absolute top-0 right-0 p-8 opacity-0 group-hover:opacity-5 transition-opacity">
-                <channel.icon size={100} />
-              </div>
-              <div className={`w-14 h-14 rounded-2xl flex items-center justify-center ${channel.bg} ${channel.color} mb-6`}>
-                <channel.icon size={24} />
-              </div>
-              <div className="mb-6">
-                 <span className="text-[10px] uppercase font-bold tracking-widest text-white/30 mb-2 block">{channel.meta}</span>
-                 <h3 className="text-xl font-bold text-white mb-3">{channel.title}</h3>
-                 <p className="text-white/50 text-sm leading-relaxed">{channel.desc}</p>
-              </div>
-              <Link href={channel.href} className={`inline-flex items-center gap-2 text-sm font-bold ${channel.color} group-hover:gap-3 transition-all`}>
-                Access Portal <ArrowRight size={16} />
-              </Link>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* Enterprise Contact Block */}
-      <section className="pb-24 px-6 max-w-[1360px] mx-auto">
-        <motion.div
-           initial={{ opacity: 0, scale: 0.98 }}
-           whileInView={{ opacity: 1, scale: 1 }}
-           viewport={{ once: true }}
-           className="bg-[#050810] rounded-[3rem] p-12 md:p-16 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-12"
-        >
-          <div className="absolute right-0 top-0 w-[500px] h-[500px] bg-gradient-to-br from-[#06B6D4]/20 to-[#3B82F6]/20 blur-[100px] rounded-full pointer-events-none" />
-          
-          <div className="relative z-10 max-w-2xl text-white">
-            <h2 className="text-3xl md:text-5xl font-bold mb-6 tracking-tight">Enterprise Onboarding</h2>
-            <p className="text-white/60 text-lg mb-8 leading-relaxed">
-              Enterprise clusters receive a dedicated technical account manager, a private Slack channel, and an SLA guaranteeing responses in under 2 hours.
-            </p>
-            <ul className="grid sm:grid-cols-2 gap-4 mb-0">
-               <li className="flex items-center gap-3 text-white/80 font-medium">
-                 <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-[#06B6D4]"><Headphones size={12} /></div>
-                 Named Support Engineer
-               </li>
-               <li className="flex items-center gap-3 text-white/80 font-medium">
-                 <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-[#06B6D4]"><Clock size={12} /></div>
-                 2 Hr Response SLA
-               </li>
-            </ul>
           </div>
+        </section>
 
-          <div className="relative z-10 w-full md:w-auto flex-shrink-0">
-             <Link href="/contact-sales" className="block w-full md:w-auto text-center px-10 py-5 bg-[#06B6D4] text-[#050810] font-bold text-sm tracking-wide rounded-2xl hover:bg-[#3B82F6] transition-colors shadow-2xl">
-                Contact Sales
-             </Link>
-             <button className="block w-full md:w-auto text-center mt-4 px-10 py-5 bg-white/5 border border-white/10 text-white font-bold text-sm tracking-wide rounded-2xl hover:bg-white/10 transition-colors">
-                Email support@cognera.io
-             </button>
+        {/* Support channels */}
+        <section style={{ maxWidth: 1100, margin: "0 auto", padding: "64px 32px" }}>
+          <div style={{ marginBottom: 36 }}>
+            <div style={{ fontSize: 11, fontWeight: 700, color: CYAN, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 12 }}>Support Channels</div>
+            <h2 style={{ fontSize: 30, fontWeight: 800, letterSpacing: "-0.03em", margin: 0 }}>Choose how you want help</h2>
           </div>
-        </motion.div>
-      </section>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 20 }}>
+            {SUPPORT_CHANNELS.map((ch, i) => (
+              <a key={i} href={ch.link} style={{ textDecoration: "none" }}>
+                <div style={{ background: `${ch.color}06`, border: `1px solid ${ch.color}15`, borderRadius: 20, padding: "28px 28px", cursor: "pointer", transition: "all 0.2s", display: "flex", gap: 20, alignItems: "flex-start" }}
+                  onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.borderColor = `${ch.color}40`; el.style.transform = "translateY(-3px)"; }}
+                  onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.borderColor = `${ch.color}15`; el.style.transform = ""; }}>
+                  <div style={{ fontSize: 28, flexShrink: 0 }}>{ch.icon}</div>
+                  <div>
+                    <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
+                      <span style={{ fontSize: 16, fontWeight: 700, color: "#fff" }}>{ch.title}</span>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: ch.color, background: `${ch.color}20`, padding: "2px 8px", borderRadius: 6 }}>{ch.meta}</span>
+                    </div>
+                    <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", lineHeight: 1.65, margin: 0 }}>{ch.desc}</p>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
 
+        {/* FAQ */}
+        <section style={{ background: "rgba(6,182,212,0.03)", borderTop: "1px solid rgba(6,182,212,0.08)" }}>
+          <div style={{ maxWidth: 800, margin: "0 auto", padding: "64px 32px" }}>
+            <div style={{ textAlign: "center", marginBottom: 44 }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: CYAN, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 12 }}>FAQ</div>
+              <h2 style={{ fontSize: 32, fontWeight: 800, letterSpacing: "-0.03em", margin: 0 }}>Common questions</h2>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              {filteredFaqs.length === 0 && (
+                <div style={{ textAlign: "center", color: "rgba(255,255,255,0.4)", padding: "40px 0" }}>No results for "{searchQ}". Try a different search.</div>
+              )}
+              {filteredFaqs.map((faq, i) => (
+                <div key={i} style={{ background: "rgba(255,255,255,0.03)", border: `1px solid ${openFaq === i ? "rgba(6,182,212,0.3)" : "rgba(255,255,255,0.07)"}`, borderRadius: 16, overflow: "hidden", transition: "border-color 0.2s", cursor: "pointer" }}
+                  onClick={() => setOpenFaq(openFaq === i ? null : i)}>
+                  <div style={{ padding: "20px 24px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <span style={{ fontSize: 14, fontWeight: 600 }}>{faq.q}</span>
+                    <span style={{ fontSize: 18, color: CYAN, transition: "transform 0.2s", transform: openFaq === i ? "rotate(45deg)" : "rotate(0deg)" }}>+</span>
+                  </div>
+                  {openFaq === i && (
+                    <div style={{ padding: "0 24px 20px", fontSize: 14, color: "rgba(255,255,255,0.55)", lineHeight: 1.7, borderTop: "1px solid rgba(6,182,212,0.1)" }}>
+                      <div style={{ paddingTop: 16 }}>{faq.a}</div>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section style={{ maxWidth: 700, margin: "0 auto", padding: "72px 32px", textAlign: "center" }}>
+          <h2 style={{ fontSize: 34, fontWeight: 800, letterSpacing: "-0.04em", margin: "0 0 12px" }}>Still need help?</h2>
+          <p style={{ fontSize: 15, color: "rgba(255,255,255,0.5)", margin: "0 0 28px" }}>Our team responds within 4 hours. Enterprise clients get 2-hour guaranteed response.</p>
+          <div style={{ display: "flex", gap: 16, justifyContent: "center" }}>
+            <a href="#" style={{ padding: "13px 28px", background: CYAN, color: "#030810", borderRadius: 12, fontWeight: 700, fontSize: 14, textDecoration: "none" }}>Chat With Support</a>
+            <a href="/company/contact" style={{ padding: "13px 28px", background: "rgba(6,182,212,0.08)", color: CYAN, border: "1px solid rgba(6,182,212,0.25)", borderRadius: 12, fontWeight: 600, fontSize: 14, textDecoration: "none" }}>Contact Sales</a>
+          </div>
+        </section>
+      </div>
       <Footer />
-    </main>
-  )
+    </div>
+  );
 }

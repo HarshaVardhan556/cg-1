@@ -51,6 +51,7 @@ const dropdowns: DropdownConfig[] = [
       {
         header: 'Platform',
         items: [
+          { name: 'Product Hub', href: '/products', description: 'Explore our complete suite', icon: Layers },
           { name: 'Analytics', href: '/products/analytics', description: 'Understand user behavior', icon: BarChart3 },
           { name: 'Session Replay', href: '/products/session-replay', description: 'Watch real user sessions', icon: Layers },
           { name: 'Feature Flags', href: '/products/features', description: 'Control feature rollouts', icon: Flag },
@@ -107,6 +108,8 @@ const dropdowns: DropdownConfig[] = [
         header: 'Learn',
         items: [
           { name: 'Docs & Guides', href: '/resources/docs', description: 'Documentation & tutorials', icon: BookOpen },
+          { name: 'API Reference', href: '/resources/api', description: 'Signal control protocol', icon: Code2 },
+          { name: 'Integrations', href: '/resources/integrations', description: 'Ecosystem adapters', icon: Layers },
           { name: "What's New", href: '/resources/whats-new', description: 'Latest product updates', icon: Sparkles },
           { name: 'Blog', href: '/resources/blog', description: 'Insights & best practices', icon: BarChart3 },
         ],
@@ -129,7 +132,7 @@ const dropdowns: DropdownConfig[] = [
   },
 ]
 
-const mobileSimpleLinks = [{ name: 'About', href: '/about' }]
+const mobileSimpleLinks = [{ name: 'About', href: '/company/about' }]
 
 function Logo() {
   return (
@@ -163,14 +166,14 @@ function DropdownPanel({
   const normalizedSearch = searchTerm.trim().toLowerCase()
   const filteredSections = normalizedSearch
     ? config.sections
-        .map((section) => ({
-          ...section,
-          items: section.items.filter((item) => {
-            const haystack = `${item.name} ${item.description}`.toLowerCase()
-            return haystack.includes(normalizedSearch)
-          }),
-        }))
-        .filter((section) => section.items.length > 0)
+      .map((section) => ({
+        ...section,
+        items: section.items.filter((item) => {
+          const haystack = `${item.name} ${item.description}`.toLowerCase()
+          return haystack.includes(normalizedSearch)
+        }),
+      }))
+      .filter((section) => section.items.length > 0)
     : config.sections
 
   const allItems = filteredSections.flatMap((s) => s.items)
@@ -397,7 +400,7 @@ export default function Navbar({ dark = true }: { dark?: boolean }) {
             ))}
 
             <Link
-              href="/about"
+              href="/company/about"
               className="px-3 py-1.5 text-[13px] font-semibold text-white/58 hover:text-white transition-colors duration-200 relative group/aboutlink"
             >
               About
@@ -409,7 +412,7 @@ export default function Navbar({ dark = true }: { dark?: boolean }) {
           <div className="hidden lg:flex items-center gap-3">
             {/* Phone icon — Terminal Industries style */}
             <Link
-              href="/contact-sales"
+              href="/company/contact"
               className="w-9 h-9 rounded-lg border border-white/12 flex items-center justify-center text-white/50 hover:text-white/80 hover:bg-white/5 hover:border-white/20 transition-all duration-200"
               aria-label="Contact Sales"
             >

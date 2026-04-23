@@ -18,7 +18,7 @@ export default function CTABanner() {
               Get Started Free
             </Link>
             <Link
-              href="/contact-sales"
+              href="/company/contact"
               className="px-6 py-3 rounded-xl text-sm font-semibold text-white text-center border"
               style={{ borderColor: 'rgba(255,255,255,0.35)', background: 'rgba(1,13,38,0.35)' }}
             >

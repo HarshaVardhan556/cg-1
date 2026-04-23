@@ -384,7 +384,7 @@ export default function DocumentationPage() {
                   </p>
                 </div>
                 <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                  <Link href="/contact-sales"
+                  <Link href="/company/contact"
                     className="btn-terminal-green h-20 px-14 rounded-2xl flex items-center justify-center gap-5 text-xl shadow-[0_0_50px_rgba(170,255,0,0.2)] group shrink-0"
                   >
                     Talk to Engineers

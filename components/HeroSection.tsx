@@ -193,7 +193,7 @@ export default function HeroSection() {
               Start Free Trial
             </Link>
             <Link
-              href="/contact-sales"
+              href="/company/contact"
               aria-label="Request a personalized demo from our sales team"
               className="inline-flex items-center justify-center gap-2 font-medium text-sm text-white/55 hover:text-white/85 px-6 py-4 sm:py-3.5 rounded-xl border border-white/12 hover:border-white/22 transition-all duration-200 hover:bg-white/4 text-center"
             >
