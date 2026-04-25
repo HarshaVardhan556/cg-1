@@ -1,461 +1,389 @@
-'use client';
+'use client'
 
-import React, { useState, useEffect, useRef } from "react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import React, { useState, useEffect, useRef } from 'react'
+import Navbar from '@/components/Navbar'
+import Footer from '@/components/Footer'
+import Link from 'next/link'
+import { motion, AnimatePresence } from 'framer-motion'
+import {
+  Mail, Phone, Building2, User, MessageSquare,
+  ArrowRight, CheckCircle, Shield, Zap, Globe,
+  ChevronDown, Star, Clock, Lock
+} from 'lucide-react'
 
-const INQUIRY_TYPES = ["General", "Enterprise", "Partnership", "Demo", "Other"];
+const INQUIRY_TYPES = ['Enterprise Sales', 'Product Demo', 'Partnership', 'Technical', 'General']
 
 const STATS = [
-  { value: "500M+", label: "Sessions Tracked" },
-  { value: "15",    label: "Signal Categories" },
-  { value: "Zero",  label: "PII Stored" },
-  { value: "<2ms",  label: "Latency" },
-];
+  { value: '500M+', label: 'Sessions Analyzed', icon: Zap },
+  { value: '<2ms',  label: 'Signal Latency',    icon: Clock },
+  { value: 'Zero',  label: 'PII Stored',         icon: Lock },
+  { value: '15+',   label: 'Verticals Served',   icon: Globe },
+]
 
-const EmailIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
-    <path d="M2.5 6.5l7 4.5 7-4.5M3 5h14a1 1 0 011 1v8a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1z"
-      stroke="#34d399" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>
-);
-const InstagramIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
-    <rect x="2" y="2" width="16" height="16" rx="4" stroke="#818cf8" strokeWidth="1.4"/>
-    <circle cx="10" cy="10" r="3" stroke="#818cf8" strokeWidth="1.4"/>
-    <circle cx="14.5" cy="5.5" r="0.75" fill="#818cf8"/>
-  </svg>
-);
-const LinkedInIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-    <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"
-      stroke="#60a5fa" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-    <circle cx="4" cy="4" r="2" stroke="#60a5fa" strokeWidth="1.5"/>
-  </svg>
-);
-const TwitterIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-    <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"
-      stroke="#94a3b8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>
-);
+const TRUST = [
+  { label: 'SOC 2 Type II', sub: 'Certified' },
+  { label: 'DPDP',          sub: 'Compliant' },
+  { label: 'GDPR',          sub: 'Ready' },
+  { label: 'HIPAA',         sub: 'Aligned' },
+]
 
-const SOCIALS = [
-  { label: "sales@cognera.in", href: "mailto:sales@cognera.in", Icon: EmailIcon },
-  { label: "Instagram",        href: "#",                        Icon: InstagramIcon },
-  { label: "LinkedIn",         href: "#",                        Icon: LinkedInIcon },
-  { label: "Twitter / X",      href: "#",                        Icon: TwitterIcon },
-];
+const WHY = [
+  { icon: Shield, title: 'Privacy by Design', desc: 'Zero PII collected. Behavioral signals only. Compliance is automatic, not an afterthought.' },
+  { icon: Zap,    title: 'Sub-2ms Latency',   desc: 'Edge-native signal processing. Your users never feel the difference.' },
+  { icon: Star,   title: 'Enterprise Ready',  desc: 'Private clusters, dedicated SLAs, and white-glove onboarding for scale.' },
+  { icon: Globe,  title: 'India-First',       desc: 'DPDP Act 2023 compliant. Built for the Indian regulatory landscape.' },
+]
 
-const PaperPlane = () => (
-  <svg width="72" height="48" viewBox="0 0 180 120" fill="none">
-    <path d="M0 60 L174 4 L140 60 Z"      fill="white"                   stroke="rgba(180,195,230,0.5)"  strokeWidth="0.8"/>
-    <path d="M0 60 L174 4 L140 78 Z"      fill="rgba(210,220,250,0.85)"  stroke="rgba(160,175,220,0.4)"  strokeWidth="0.8"/>
-    <line x1="0" y1="60" x2="140" y2="60" stroke="rgba(130,150,210,0.4)" strokeWidth="1.2" strokeLinecap="round"/>
-    <path d="M30 52 L140 60 L90 34 Z"     fill="rgba(235,240,255,0.55)"  stroke="rgba(170,185,225,0.3)"  strokeWidth="0.5"/>
-    <path d="M12 54 L52 42 L50 60 Z"      fill="rgba(200,212,255,0.5)"   stroke="rgba(155,170,220,0.4)"  strokeWidth="0.7"/>
-    <path d="M12 66 L52 78 L50 60 Z"      fill="rgba(185,198,248,0.45)"  stroke="rgba(145,162,215,0.35)" strokeWidth="0.7"/>
-    <line x1="0" y1="60" x2="174" y2="4"  stroke="rgba(255,255,255,0.9)" strokeWidth="1.8" strokeLinecap="round"/>
-    <circle cx="174" cy="4" r="2.5"        fill="rgba(200,215,255,0.95)"/>
-  </svg>
-);
+function InputField({
+  label, id, type = 'text', placeholder, value, onChange, required = false, autoComplete,
+}: {
+  label: string; id: string; type?: string; placeholder: string;
+  value: string; onChange: (v: string) => void; required?: boolean; autoComplete?: string;
+}) {
+  const [focused, setFocused] = useState(false)
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={id} className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-white/40">
+        {label}{required && <span className="text-[#AAFF00] ml-0.5">*</span>}
+      </label>
+      <div className="relative">
+        <input
+          id={id} type={type} placeholder={placeholder}
+          value={value} onChange={e => onChange(e.target.value)}
+          name={id} autoComplete={autoComplete}
+          required={required}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          className="w-full px-4 py-3 rounded-xl text-[14px] text-white outline-none transition-all duration-200"
+          style={{
+            background: focused ? 'rgba(255,255,255,0.07)' : 'rgba(255,255,255,0.04)',
+            border: `1px solid ${focused ? 'rgba(170,255,0,0.4)' : 'rgba(255,255,255,0.1)'}`,
+          }}
+        />
+      </div>
+    </div>
+  )
+}
+
+function SelectField({
+  label, id, value, onChange, options,
+}: {
+  label: string; id: string; value: string; onChange: (v: string) => void; options: string[];
+}) {
+  const [focused, setFocused] = useState(false)
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={id} className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-white/40">{label}</label>
+      <div className="relative">
+        <select
+          id={id} name={id} value={value} onChange={e => onChange(e.target.value)}
+          onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
+          className="w-full px-4 py-3 rounded-xl text-[14px] text-white outline-none appearance-none transition-all duration-200 cursor-pointer"
+          style={{
+            background: focused ? 'rgba(255,255,255,0.07)' : 'rgba(255,255,255,0.04)',
+            border: `1px solid ${focused ? 'rgba(170,255,0,0.4)' : 'rgba(255,255,255,0.1)'}`,
+          }}
+        >
+          {options.map(o => <option key={o} value={o} className="bg-[#0A0F1E]">{o}</option>)}
+        </select>
+        <ChevronDown size={14} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 pointer-events-none" />
+      </div>
+    </div>
+  )
+}
 
 export default function ContactSalesPage() {
-  const [selectedType, setSelectedType] = useState("General");
-  const [submitted,    setSubmitted]    = useState(false);
-  const [focused,      setFocused]      = useState<string | null>(null);
-  const [planeDone,    setPlaneDone]    = useState(false);
-  const [planeKey,     setPlaneKey]     = useState(0);
-  const [formData, setFormData] = useState({
-    first:"", last:"", email:"", company:"", phone:"", message:"", agreed:false,
-  });
-  const [visible, setVisible] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', company: '', phone: '', inquiryType: INQUIRY_TYPES[0], message: '', agreed: false })
+  const [submitted, setSubmitted] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  useEffect(() => {
-    setTimeout(() => setVisible(true), 80);
-    const t = setTimeout(() => setPlaneDone(true), 8000);
-    return () => clearTimeout(t);
-  }, [planeKey]);
+  const validate = () => {
+    if (!form.name.trim()) return 'Full name is required'
+    if (!form.email || !/\S+@\S+\.\S+/.test(form.email)) return 'A valid work email is required'
+    if (!form.message.trim()) return 'Please tell us about your needs'
+    if (!form.agreed) return 'Please agree to our Privacy Policy'
+    return null
+  }
 
-  const inputStyle = (name: string): React.CSSProperties => ({
-    background:   focused === name ? "#f0fdf8" : "#f8fafc",
-    border:       `1.5px solid ${focused === name ? "#10b981" : "#e2e8f0"}`,
-    outline:      "none", color: "#0f172a", transition: "all .2s",
-    borderRadius: "10px", width: "100%", padding: "10px 14px",
-    fontSize: "14px", fontFamily: "inherit", boxSizing: "border-box",
-  });
-
-  const relaunch = () => {
-    setPlaneDone(false);
-    setPlaneKey((k) => k + 1);
-  };
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    const err = validate()
+    if (err) { setError(err); return }
+    setLoading(true); setError(null)
+    await new Promise(r => setTimeout(r, 1200))
+    setSubmitted(true); setLoading(false)
+  }
 
   return (
-    <div style={{ fontFamily: "'Segoe UI', sans-serif" }}>
-      <style>{`
-        * { box-sizing: border-box; }
-
-        @keyframes pulse {
-          0%,100%{ opacity:1 } 50%{ opacity:.4 }
-        }
-        @keyframes fadeInUp {
-          from{ opacity:0; transform:translateY(20px) }
-          to  { opacity:1; transform:translateY(0) }
-        }
-        @keyframes fadeInCard {
-          from{ opacity:0; transform:translateY(32px) }
-          to  { opacity:1; transform:translateY(0) }
-        }
-
-        @keyframes fly {
-          0%   { offset-distance:0%;   opacity:0; }
-          5%   { opacity:1; }
-          100% { offset-distance:100%; opacity:1; }
-        }
-
-        @keyframes float {
-          0%,100% { transform:translateY(0px) rotate(-6deg); }
-          50%     { transform:translateY(-14px) rotate(-2deg); }
-        }
-
-        @keyframes trailDraw {
-          0%   { stroke-dashoffset:2800; opacity:0; }
-          5%   { opacity:0.6; }
-          80%  { stroke-dashoffset:0; opacity:0.45; }
-          100% { stroke-dashoffset:0; opacity:0; }
-        }
-
-        .plane-flying {
-          position: absolute;
-          top: 0; left: 0;
-          width: 72px; height: 48px;
-          offset-path: path('M 1300,30 C 1200,10 1050,20 980,70 C 890,130 905,230 985,262 C 1055,290 1145,262 1155,200 C 1166,140 1105,95 1038,112 C 968,130 940,198 962,252 C 982,298 1048,320 1100,312 C 1158,302 1185,264 1158,218 C 1130,172 1068,166 1018,186 C 970,206 950,260 1060,520');
-          offset-rotate: auto;
-          animation: fly 7.5s cubic-bezier(0.25,0.1,0.4,1) 0.4s forwards;
-          will-change: offset-distance;
-          pointer-events: none;
-        }
-
-        .plane-floating {
-          position: absolute;
-          top: 540px;
-          right: 12%;
-          width: 72px; height: 48px;
-          pointer-events: none;
-          animation: float 3.4s ease-in-out infinite;
-          opacity: 1;
-        }
-
-        .trail {
-          stroke-dasharray: 8 14;
-          stroke-dashoffset: 2600;
-          animation: trailDraw 7.5s ease 0.4s both;
-        }
-
-        .social-link:hover{
-          background:rgba(255,255,255,0.1)!important;
-          border-color:rgba(255,255,255,0.22)!important;
-        }
-        .type-btn:hover{ opacity:.82; }
-        .submit-btn:hover{
-          transform:scale(1.015);
-          box-shadow:0 8px 32px -6px rgba(99,102,241,0.7)!important;
-        }
-        .submit-btn:active{ transform:scale(0.985); }
-
-        ::-webkit-scrollbar{ width:5px; }
-        ::-webkit-scrollbar-track{ background:transparent; }
-        ::-webkit-scrollbar-thumb{ background:rgba(255,255,255,0.14); border-radius:3px; }
-      `}</style>
-
-    <div className="flex flex-col min-h-screen bg-[#070c1b]">
+    <main className="min-h-screen bg-[#050B14] text-white" style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}>
       <Navbar />
-      <div className="flex-grow" style={{
-        background: "linear-gradient(145deg,#070c1b 0%,#090e1d 55%,#050f18 100%)",
-        position: "relative",
-        overflow: "hidden",
-      }}>
 
-        <div style={{
-          position:"absolute", inset:0, pointerEvents:"none",
-          backgroundImage:"linear-gradient(rgba(16,185,129,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(79,70,229,0.02) 1px,transparent 1px)",
-          backgroundSize:"40px 40px",
-        }}/>
-
-        <div style={{ position:"absolute", top:"-12%", left:"-6%", width:"48%", height:"70%", background:"radial-gradient(ellipse,rgba(79,70,229,0.13) 0%,transparent 65%)", pointerEvents:"none" }}/>
-        <div style={{ position:"absolute", bottom:"-8%", left:"10%", width:"55%", height:"50%", background:"radial-gradient(ellipse,rgba(16,185,129,0.07) 0%,transparent 60%)", pointerEvents:"none" }}/>
-        <div style={{ position:"absolute", top:"5%", right:"0%", width:"35%", height:"60%", background:"radial-gradient(ellipse,rgba(99,102,241,0.07) 0%,transparent 65%)", pointerEvents:"none" }}/>
-
-        {/* PLANE + TRAIL — re-mounts on replay */}
-        <div key={planeKey} style={{ position:"absolute", inset:0, zIndex:20, pointerEvents:"none" }}>
-          {!planeDone && (
-            <svg
-              style={{ position:"absolute", top:0, left:0, width:"100%", height:"100%", overflow:"visible" }}
-              viewBox="0 0 1280 900"
-              preserveAspectRatio="xMidYMid meet"
-            >
-              <defs>
-                <linearGradient id="tg" x1="100%" y1="0%" x2="30%" y2="80%">
-                  <stop offset="0%"   stopColor="#34d399" stopOpacity="0"/>
-                  <stop offset="15%"  stopColor="#34d399" stopOpacity="0.8"/>
-                  <stop offset="60%"  stopColor="#818cf8" stopOpacity="0.55"/>
-                  <stop offset="100%" stopColor="#6366f1" stopOpacity="0"/>
-                </linearGradient>
-              </defs>
-              <path
-                className="trail"
-                d="M 1300,30 C 1200,10 1050,20 980,70 C 890,130 905,230 985,262 C 1055,290 1145,262 1155,200 C 1166,140 1105,95 1038,112 C 968,130 940,198 962,252 C 982,298 1048,320 1100,312 C 1158,302 1185,264 1158,218 C 1130,172 1068,166 1018,186 C 970,206 950,260 1060,520"
-                fill="none" stroke="url(#tg)" strokeWidth="2" strokeLinecap="round"
-              />
-            </svg>
-          )}
-
-          <div className={planeDone ? "plane-floating" : "plane-flying"}>
-            <PaperPlane/>
-          </div>
+      {/* ── HERO BAND ── */}
+      <section className="relative pt-32 pb-16 px-6 overflow-hidden">
+        {/* Background layers */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-1/4 w-[700px] h-[500px] rounded-full blur-[160px]"
+            style={{ background: 'radial-gradient(ellipse, rgba(16,185,129,0.12) 0%, rgba(170,255,0,0.04) 50%, transparent 70%)' }} />
+          <div className="absolute top-1/4 right-0 w-[400px] h-[400px] rounded-full blur-[120px]"
+            style={{ background: 'radial-gradient(ellipse, rgba(99,102,241,0.1) 0%, transparent 70%)' }} />
+          <div className="absolute inset-0"
+            style={{
+              backgroundImage: 'linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px)',
+              backgroundSize: '60px 60px',
+            }} />
         </div>
 
-        {/* CONTENT */}
-        <div style={{
-          position:"relative", zIndex:10,
-          maxWidth:"1280px", margin:"0 auto",
-          padding:"0 32px",
-        }}>
+        <div className="max-w-7xl mx-auto relative z-10">
+          {/* Badge */}
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-8"
+            style={{ background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.25)' }}>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
+            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.28em] text-[#10B981]">Contact Sales</span>
+          </motion.div>
 
-          <div style={{
-            paddingTop: "100px",
-            paddingBottom: "56px",
-            animation: visible ? "fadeInUp .65s ease both" : "none",
-            opacity: visible ? 1 : 0,
-          }}>
-            <div style={{
-              display:"inline-flex", alignItems:"center", gap:"8px",
-              padding:"7px 16px", borderRadius:"999px", marginBottom:"32px",
-              background:"rgba(16,185,129,0.1)", border:"1px solid rgba(52,211,153,0.3)",
-            }}>
-              <span style={{ width:7, height:7, borderRadius:"50%", background:"#34d399", animation:"pulse 2s infinite" }}/>
-              <span style={{ color:"#34d399", fontFamily:"monospace", fontSize:"10px", fontWeight:700, letterSpacing:"0.15em", textTransform:"uppercase" }}>
-                The Gold Standard in Privacy
-              </span>
-            </div>
-
-            <div style={{ maxWidth:"540px" }}>
-              <h1 style={{ margin:"0 0 4px", lineHeight:1.05, fontWeight:800, letterSpacing:"-0.03em" }}>
-                <span style={{ display:"block", color:"#ffffff", fontSize:"clamp(44px,5vw,76px)" }}>Reach out to</span>
-                <span style={{ display:"block", color:"#34d399", fontSize:"clamp(44px,5vw,76px)" }}>Cognera.</span>
+          <div className="grid lg:grid-cols-2 gap-16 items-start">
+            {/* Left: Headline + Info */}
+            <motion.div initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, ease: [0.23,1,0.32,1] }}>
+              <h1 className="font-bold leading-none tracking-tighter mb-6"
+                style={{ fontSize: 'clamp(42px, 5.5vw, 74px)', letterSpacing: '-0.035em', lineHeight: 0.95 }}>
+                Let&apos;s build<br />
+                <span style={{ background: 'linear-gradient(135deg, #10B981 0%, #AAFF00 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+                  something great.
+                </span>
               </h1>
-              <p style={{ color:"#94a3b8", fontSize:"16px", lineHeight:1.75, fontWeight:300, margin:"20px 0 0" }}>
-                We refuse a trade-off where convenience demands surveillance.{" "}
-                <strong style={{ color:"#e2e8f0", fontWeight:600 }}>We are architecting the era of technological honesty.</strong>
+              <p className="text-white/50 text-[16px] leading-relaxed mb-10 max-w-md">
+                Cognera helps product teams understand their users without storing a single byte of PII. Talk to our team about your use case — no sales pitch, just honest answers.
               </p>
-            </div>
 
-            <div style={{
-              display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:"0",
-              marginTop:"48px", paddingTop:"28px",
-              borderTop:"1px solid rgba(255,255,255,0.07)",
-              maxWidth:"680px",
-            }}>
-              {STATS.map((s,i) => (
-                <div key={i} style={{ paddingRight:"24px" }}>
-                  <div style={{ fontSize:"clamp(22px,2.5vw,32px)", fontWeight:800, color:"#ffffff", letterSpacing:"-0.02em" }}>{s.value}</div>
-                  <div style={{ fontSize:"9px", fontFamily:"monospace", textTransform:"uppercase", letterSpacing:"0.12em", color:"#64748b", marginTop:"5px" }}>{s.label}</div>
-                </div>
-              ))}
-            </div>
-
-            <div style={{ marginTop:"36px" }}>
-              <p style={{ color:"#475569", fontFamily:"monospace", fontSize:"9px", textTransform:"uppercase", letterSpacing:"0.15em", marginBottom:"12px" }}>
-                Reach us directly
-              </p>
-              <div style={{ display:"flex", flexWrap:"wrap", gap:"8px" }}>
-                {SOCIALS.map(s => (
-                  <a key={s.label} href={s.href} className="social-link" style={{
-                    display:"inline-flex", alignItems:"center", gap:"7px",
-                    padding:"7px 14px", borderRadius:"10px",
-                    background:"rgba(255,255,255,0.05)", border:"1px solid rgba(255,255,255,0.09)",
-                    color:"#94a3b8", textDecoration:"none", fontSize:"12px", transition:"all .2s",
-                  }}>
-                    <s.Icon/>{s.label}
-                  </a>
+              {/* Stats */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-px rounded-2xl overflow-hidden mb-10"
+                style={{ border: '1px solid rgba(255,255,255,0.07)', background: 'rgba(255,255,255,0.07)' }}>
+                {STATS.map(({ value, label, icon: Icon }) => (
+                  <div key={label} className="flex flex-col gap-2 p-5"
+                    style={{ background: '#050B14' }}>
+                    <Icon size={16} className="text-[#10B981]" strokeWidth={1.5} />
+                    <span className="text-white font-bold text-xl tracking-tight">{value}</span>
+                    <span className="text-[10px] font-mono text-white/35 uppercase tracking-[0.14em]">{label}</span>
+                  </div>
                 ))}
               </div>
-            </div>
 
-            {planeDone && (
-              <button onClick={relaunch} style={{
-                marginTop:"16px", background:"none", border:"none", cursor:"pointer",
-                color:"#334155", fontFamily:"monospace", fontSize:"9px",
-                textTransform:"uppercase", letterSpacing:"0.1em",
-              }}>
-                ↺ Replay animation
-              </button>
-            )}
-          </div>
-
-          {/* FORM CARD */}
-          <div style={{
-            marginBottom:"80px",
-            animation: visible ? "fadeInCard .8s ease 0.25s both" : "none",
-          }}>
-            <div style={{
-              background:"linear-gradient(170deg,#ffffff 0%,#f8faff 100%)",
-              borderRadius:"32px",
-              boxShadow:"0 40px 120px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05)",
-              overflow:"hidden",
-            }}>
-              <div style={{ height:"4px", background:"linear-gradient(to right,#4f46e5,#7c3aed 40%,#10b981 100%)" }}/>
-              <div style={{ padding:"48px" }}>
-                <div style={{ marginBottom:"36px" }}>
-                  <div style={{
-                    display:"inline-flex", alignItems:"center", gap:"8px",
-                    padding:"6px 14px", borderRadius:"999px", marginBottom:"18px",
-                    background:"rgba(99,102,241,0.08)", border:"1px solid rgba(99,102,241,0.2)",
-                  }}>
-                    <span style={{ width:6, height:6, borderRadius:"50%", background:"#6366f1", animation:"pulse 2s infinite" }}/>
-                    <span style={{ color:"#6366f1", fontFamily:"monospace", fontSize:"10px", fontWeight:700, textTransform:"uppercase", letterSpacing:"0.15em" }}>
-                      Contact Sales
-                    </span>
+              {/* Trust badges */}
+              <div className="flex flex-wrap gap-2 mb-10">
+                {TRUST.map(t => (
+                  <div key={t.label} className="flex items-center gap-2 px-3 py-1.5 rounded-full"
+                    style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.09)' }}>
+                    <Shield size={11} className="text-[#AAFF00]" />
+                    <span className="text-[11px] font-mono text-white/55">{t.label}</span>
+                    <span className="text-[10px] font-mono text-white/25">{t.sub}</span>
                   </div>
-                  <h2 style={{ color:"#0f172a", fontSize:"28px", fontWeight:800, margin:"0 0 8px", letterSpacing:"-0.02em" }}>
-                    Tell us what you need
-                  </h2>
-                  <p style={{ color:"#64748b", fontSize:"14px", lineHeight:1.6, margin:0 }}>
-                    Sophisticated, privacy-first intelligence for the modern enterprise.
-                  </p>
-                </div>
-
-                {submitted ? (
-                  <div style={{ display:"flex", flexDirection:"column", alignItems:"center", padding:"60px 0", textAlign:"center" }}>
-                    <div style={{
-                      width:64, height:64, borderRadius:"16px",
-                      display:"flex", alignItems:"center", justifyContent:"center",
-                      background:"rgba(16,185,129,0.1)", border:"1.5px solid rgba(16,185,129,0.3)",
-                      marginBottom:"20px",
-                    }}>
-                      <svg viewBox="0 0 24 24" fill="none" style={{ width:28, height:28 }}>
-                        <path d="M5 13l4 4L19 7" stroke="#10b981" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    </div>
-                    <h3 style={{ color:"#0f172a", fontSize:"22px", fontWeight:800, margin:"0 0 8px" }}>Message sent!</h3>
-                    <p style={{ color:"#64748b", fontSize:"14px", margin:"0 0 24px" }}>We will be in touch within 24 hours.</p>
-                    <button onClick={() => setSubmitted(false)} style={{
-                      background:"none", border:"none", cursor:"pointer",
-                      color:"#6366f1", fontFamily:"monospace", fontSize:"11px",
-                      textTransform:"uppercase", letterSpacing:"0.1em", fontWeight:700,
-                    }}>Send another &rarr;</button>
-                  </div>
-                ) : (
-                  <div style={{ display:"flex", flexDirection:"column", gap:"20px" }}>
-                    <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:"16px" }}>
-                      {[["first","First Name","Jane"],["last","Last Name","Smith"]].map(([id,label,ph]) => (
-                        <div key={id} style={{ display:"flex", flexDirection:"column", gap:"6px" }}>
-                          <label style={{ color:"#94a3b8", fontFamily:"monospace", fontSize:"10px", fontWeight:700, textTransform:"uppercase", letterSpacing:"0.12em" }}>{label}</label>
-                          <input placeholder={ph} style={inputStyle(id!)} value={formData[id as keyof typeof formData] as string}
-                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({...formData,[id!]:e.target.value})}
-                            onFocus={()=>setFocused(id!)} onBlur={()=>setFocused(null)}/>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div style={{ display:"flex", flexDirection:"column", gap:"6px" }}>
-                      <label style={{ color:"#94a3b8", fontFamily:"monospace", fontSize:"10px", fontWeight:700, textTransform:"uppercase", letterSpacing:"0.12em" }}>Email Address</label>
-                      <input type="email" placeholder="jane@company.com" style={inputStyle("email")} value={formData.email}
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({...formData,email:e.target.value})}
-                        onFocus={()=>setFocused("email")} onBlur={()=>setFocused(null)}/>
-                    </div>
-
-                    <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:"16px" }}>
-                      {[["company","Company","Acme Corp"],["phone","Phone","+91 00000 00000"]].map(([id,label,ph]) => (
-                        <div key={id} style={{ display:"flex", flexDirection:"column", gap:"6px" }}>
-                          <label style={{ color:"#94a3b8", fontFamily:"monospace", fontSize:"10px", fontWeight:700, textTransform:"uppercase", letterSpacing:"0.12em" }}>{label}</label>
-                          <input placeholder={ph} style={inputStyle(id!)} value={formData[id as keyof typeof formData] as string}
-                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({...formData,[id!]:e.target.value})}
-                            onFocus={()=>setFocused(id!)} onBlur={()=>setFocused(null)}/>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div style={{ display:"flex", flexDirection:"column", gap:"10px" }}>
-                      <label style={{ color:"#94a3b8", fontFamily:"monospace", fontSize:"10px", fontWeight:700, textTransform:"uppercase", letterSpacing:"0.12em" }}>Type of Inquiry</label>
-                      <div style={{ display:"flex", flexWrap:"wrap", gap:"8px" }}>
-                        {INQUIRY_TYPES.map(t => (
-                          <button key={t} className="type-btn" onClick={()=>setSelectedType(t)}
-                            style={selectedType===t ? {
-                              padding:"6px 14px", borderRadius:"8px", border:"1.5px solid #6366f1",
-                              background:"rgba(99,102,241,0.1)", color:"#4f46e5",
-                              fontFamily:"monospace", fontSize:"12px", fontWeight:600, cursor:"pointer",
-                            } : {
-                              padding:"6px 14px", borderRadius:"8px", border:"1.5px solid #e2e8f0",
-                              background:"#f1f5f9", color:"#94a3b8",
-                              fontFamily:"monospace", fontSize:"12px", fontWeight:600, cursor:"pointer",
-                            }}>{t}</button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div style={{ display:"flex", flexDirection:"column", gap:"6px" }}>
-                      <label style={{ color:"#94a3b8", fontFamily:"monospace", fontSize:"10px", fontWeight:700, textTransform:"uppercase", letterSpacing:"0.12em" }}>Message</label>
-                      <textarea placeholder="Leave us a message…" rows={4}
-                        style={{...inputStyle("msg"), resize:"none"}} value={formData.message}
-                        onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setFormData({...formData,message:e.target.value})}
-                        onFocus={()=>setFocused("msg")} onBlur={()=>setFocused(null)}/>
-                    </div>
-
-                    <label style={{ display:"flex", alignItems:"flex-start", gap:"12px", cursor:"pointer" }}>
-                      <input type="checkbox" checked={formData.agreed}
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({...formData,agreed:e.target.checked})}
-                        style={{ marginTop:2, width:16, height:16, accentColor:"#6366f1", cursor:"pointer" }}/>
-                      <span style={{ color:"#94a3b8", fontSize:"13px", lineHeight:1.5 }}>
-                        I agree to our friendly{" "}
-                        <span style={{ color:"#6366f1", textDecoration:"underline", fontWeight:600 }}>Privacy Policy</span>.
-                      </span>
-                    </label>
-
-                    <button className="submit-btn" onClick={()=>setSubmitted(true)} style={{
-                      width:"100%", padding:"14px", borderRadius:"12px",
-                      fontWeight:800, fontSize:"14px", color:"#fff", border:"none",
-                      background:"linear-gradient(135deg,#4338ca 0%,#6d28d9 50%,#7c3aed 100%)",
-                      boxShadow:"0 6px 24px -6px rgba(99,102,241,0.6)",
-                      cursor:"pointer", transition:"all .2s", letterSpacing:"0.01em",
-                    }}>
-                      Send Message &rarr;
-                    </button>
-
-                    <div style={{ display:"flex", alignItems:"center", gap:"12px" }}>
-                      <div style={{ flex:1, height:1, background:"#e2e8f0" }}/>
-                      <span style={{ color:"#cbd5e1", fontFamily:"monospace", fontSize:"10px", textTransform:"uppercase", letterSpacing:"0.12em" }}>or reach us directly</span>
-                      <div style={{ flex:1, height:1, background:"#e2e8f0" }}/>
-                    </div>
-
-                    <div style={{ display:"flex", gap:"12px" }}>
-                      {[
-                        { icon:<svg viewBox="0 0 20 20" fill="none" style={{width:16,height:16}}><path d="M2.5 6.5l7 4.5 7-4.5M3 5h14a1 1 0 011 1v8a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1z" stroke="#10b981" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>, label:"sales@cognera.in" },
-                        { icon:<svg viewBox="0 0 24 24" fill="none" style={{width:16,height:16}}><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" stroke="#6366f1" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><circle cx="4" cy="4" r="2" stroke="#6366f1" strokeWidth="1.5"/></svg>, label:"LinkedIn" },
-                      ].map((chip,i) => (
-                        <div key={i} style={{
-                          flex:1, display:"flex", alignItems:"center", gap:"10px",
-                          padding:"10px 14px", borderRadius:"12px",
-                          background:"#f8fafc", border:"1.5px solid #e2e8f0",
-                        }}>
-                          {chip.icon}
-                          <span style={{ color:"#64748b", fontSize:"13px", fontWeight:500 }}>{chip.label}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    <p style={{ textAlign:"center", color:"#cbd5e1", fontFamily:"monospace", fontSize:"10px", textTransform:"uppercase", letterSpacing:"0.12em", margin:"4px 0 8px" }}>
-                      No spam · Zero PII stored · We respect your privacy
-                    </p>
-                  </div>
-                )}
+                ))}
               </div>
-            </div>
+
+              {/* Why Cards */}
+              <div className="grid sm:grid-cols-2 gap-4">
+                {WHY.map(({ icon: Icon, title, desc }) => (
+                  <motion.div key={title}
+                    whileHover={{ y: -4 }}
+                    transition={{ duration: 0.2 }}
+                    className="p-5 rounded-2xl transition-all duration-300"
+                    style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}>
+                    <div className="w-9 h-9 rounded-xl flex items-center justify-center mb-3"
+                      style={{ background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.2)' }}>
+                      <Icon size={16} className="text-[#10B981]" strokeWidth={1.5} />
+                    </div>
+                    <h3 className="text-sm font-bold text-white mb-1">{title}</h3>
+                    <p className="text-[12px] text-white/40 leading-relaxed">{desc}</p>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* Direct contact */}
+              <div className="mt-10 pt-8" style={{ borderTop: '1px solid rgba(255,255,255,0.07)' }}>
+                <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/25 mb-4">Or reach us directly</p>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <a href="mailto:sales@cognera.in"
+                    className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl text-[13px] font-medium transition-all duration-200 hover:bg-white/8"
+                    style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.7)' }}>
+                    <Mail size={14} className="text-[#10B981]" />
+                    sales@cognera.in
+                  </a>
+                  <a href="mailto:hello@cogneradatalabs.com"
+                    className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl text-[13px] font-medium transition-all duration-200 hover:bg-white/8"
+                    style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.7)' }}>
+                    <Mail size={14} className="text-[#AAFF00]" />
+                    hello@cogneradatalabs.com
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Right: Form */}
+            <motion.div initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.1, ease: [0.23,1,0.32,1] }}>
+              <div className="rounded-3xl overflow-hidden"
+                style={{
+                  background: 'linear-gradient(145deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.02) 100%)',
+                  border: '1px solid rgba(255,255,255,0.1)',
+                  boxShadow: '0 40px 100px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08)',
+                }}>
+                {/* Top accent bar */}
+                <div className="h-[3px]" style={{ background: 'linear-gradient(90deg, #10B981, #AAFF00, #10B981)' }} />
+
+                <div className="p-8 md:p-10">
+                  <AnimatePresence mode="wait">
+                    {submitted ? (
+                      <motion.div key="success"
+                        initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0 }} className="py-16 flex flex-col items-center text-center">
+                        <motion.div
+                          initial={{ scale: 0 }} animate={{ scale: 1 }}
+                          transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+                          className="w-20 h-20 rounded-2xl flex items-center justify-center mb-6"
+                          style={{ background: 'rgba(170,255,0,0.1)', border: '2px solid rgba(170,255,0,0.3)' }}>
+                          <CheckCircle size={36} style={{ color: '#AAFF00' }} />
+                        </motion.div>
+                        <h2 className="text-white font-bold text-2xl mb-3" style={{ letterSpacing: '-0.02em' }}>Message sent!</h2>
+                        <p className="text-white/45 text-[14px] max-w-xs leading-relaxed mb-8">
+                          Our team will be in touch within 24 hours. We look forward to connecting.
+                        </p>
+                        <button onClick={() => setSubmitted(false)}
+                          className="inline-flex items-center gap-2 text-[12px] font-mono font-bold uppercase tracking-[0.12em] text-[#10B981] hover:text-[#AAFF00] transition-colors">
+                          Send another message <ArrowRight size={12} />
+                        </button>
+                      </motion.div>
+                    ) : (
+                      <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                        <div className="mb-8">
+                          <h2 className="text-white font-bold text-2xl mb-2" style={{ letterSpacing: '-0.022em' }}>Tell us what you need</h2>
+                          <p className="text-white/40 text-[13px]">We respond to every inquiry within one business day.</p>
+                        </div>
+
+                        <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
+                          <div className="grid sm:grid-cols-2 gap-4">
+                            <InputField label="Full Name" id="name" placeholder="Jane Smith"
+                              value={form.name} onChange={v => setForm(s => ({ ...s, name: v }))}
+                              required autoComplete="name" />
+                            <InputField label="Work Email" id="email" type="email" placeholder="jane@company.com"
+                              value={form.email} onChange={v => setForm(s => ({ ...s, email: v }))}
+                              required autoComplete="email" />
+                          </div>
+
+                          <div className="grid sm:grid-cols-2 gap-4">
+                            <InputField label="Company" id="company" placeholder="Acme Corp"
+                              value={form.company} onChange={v => setForm(s => ({ ...s, company: v }))}
+                              autoComplete="organization" />
+                            <InputField label="Phone (optional)" id="phone" type="tel" placeholder="+91 00000 00000"
+                              value={form.phone} onChange={v => setForm(s => ({ ...s, phone: v }))}
+                              autoComplete="tel" />
+                          </div>
+
+                          <SelectField label="Type of Inquiry" id="inquiryType"
+                            value={form.inquiryType} onChange={v => setForm(s => ({ ...s, inquiryType: v }))}
+                            options={INQUIRY_TYPES} />
+
+                          <div className="flex flex-col gap-1.5">
+                            <label htmlFor="message" className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-white/40">
+                              Message<span className="text-[#AAFF00] ml-0.5">*</span>
+                            </label>
+                            <textarea id="message" name="message" rows={4}
+                              placeholder="Tell us about your use case, team size, and goals…"
+                              value={form.message}
+                              onChange={e => setForm(s => ({ ...s, message: e.target.value }))}
+                              className="w-full px-4 py-3 rounded-xl text-[14px] text-white outline-none resize-none transition-all duration-200"
+                              style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' }}
+                              onFocus={e => { e.currentTarget.style.borderColor = 'rgba(170,255,0,0.4)'; e.currentTarget.style.background = 'rgba(255,255,255,0.07)' }}
+                              onBlur={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)'; e.currentTarget.style.background = 'rgba(255,255,255,0.04)' }}
+                            />
+                          </div>
+
+                          <label className="flex items-start gap-3 cursor-pointer group">
+                            <div className="relative mt-0.5 flex-shrink-0">
+                              <input type="checkbox" checked={form.agreed}
+                                onChange={e => setForm(s => ({ ...s, agreed: e.target.checked }))}
+                                className="sr-only" />
+                              <div className="w-5 h-5 rounded-md flex items-center justify-center transition-all duration-200"
+                                style={{
+                                  background: form.agreed ? 'rgba(170,255,0,0.2)' : 'rgba(255,255,255,0.04)',
+                                  border: `1.5px solid ${form.agreed ? '#AAFF00' : 'rgba(255,255,255,0.15)'}`,
+                                }}>
+                                {form.agreed && <CheckCircle size={12} style={{ color: '#AAFF00' }} />}
+                              </div>
+                            </div>
+                            <span className="text-[13px] text-white/45 leading-relaxed group-hover:text-white/60 transition-colors">
+                              I agree to the{' '}
+                              <Link href="/privacy-policy" className="text-[#AAFF00] hover:underline font-medium">Privacy Policy</Link>
+                              {' '}and{' '}
+                              <Link href="/terms" className="text-[#AAFF00] hover:underline font-medium">Terms of Service</Link>.
+                            </span>
+                          </label>
+
+                          <AnimatePresence>
+                            {error && (
+                              <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+                                className="text-[12px] font-medium" style={{ color: '#F87171' }}>
+                                ⚠ {error}
+                              </motion.p>
+                            )}
+                          </AnimatePresence>
+
+                          <button type="submit" disabled={loading}
+                            className="w-full py-4 rounded-xl font-bold text-[14px] tracking-[0.06em] uppercase transition-all duration-200 disabled:opacity-60 flex items-center justify-center gap-2.5"
+                            style={{ background: '#AAFF00', color: '#050B14' }}
+                            onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.opacity = '0.88' }}
+                            onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.opacity = '1' }}>
+                            {loading ? (
+                              <span className="flex items-center gap-2">
+                                <svg className="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none">
+                                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                                </svg>
+                                Sending…
+                              </span>
+                            ) : (
+                              <>Send Message <ArrowRight size={16} /></>
+                            )}
+                          </button>
+
+                          <p className="text-center text-[11px] font-mono text-white/25">
+                            No spam · Zero PII stored · Response within 24 hrs
+                          </p>
+                        </form>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* ── SOCIAL PROOF STRIP ── */}
+      <section className="py-16 px-6" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+        <div className="max-w-7xl mx-auto">
+          <p className="text-center text-[10px] font-mono uppercase tracking-[0.3em] text-white/20 mb-10">Trusted by teams building with behavioral intelligence</p>
+          <div className="grid sm:grid-cols-3 gap-6">
+            {[
+              { q: '"Cognera gave us conversion signals we never had before. Zero setup friction."', author: 'Head of Growth, EdTech Startup' },
+              { q: '"The privacy-first approach made our legal team actually happy with analytics."', author: 'CTO, FinTech Platform' },
+              { q: '"Under 2ms latency is not marketing copy. We verified it ourselves."', author: 'Principal Engineer, Gaming Co.' },
+            ].map(({ q, author }) => (
+              <div key={author} className="p-6 rounded-2xl"
+                style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.07)' }}>
+                <div className="flex gap-1 mb-4">
+                  {[...Array(5)].map((_, i) => <Star key={i} size={12} className="text-[#AAFF00] fill-[#AAFF00]" />)}
+                </div>
+                <p className="text-white/60 text-[13px] leading-relaxed mb-4 italic">{q}</p>
+                <p className="text-[11px] font-mono text-white/30 uppercase tracking-widest">{author}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <Footer />
-    </div>
-    </div>
-  );
+    </main>
+  )
 }

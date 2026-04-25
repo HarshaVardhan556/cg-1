@@ -117,7 +117,7 @@ function HandshakeCircle({ phase }: { phase: string }) {
       <div style={{ position: "absolute", width: "360px", height: "360px", borderRadius: "50%", border: "2px dashed rgba(16,185,129,0.75)", boxShadow: "0 0 50px rgba(16,185,129,0.35)", animation: "spinRing 18s linear infinite" }} />
       <div style={{ position: "absolute", width: "320px", height: "320px", borderRadius: "50%", border: "1.5px solid rgba(99,102,241,0.65)", boxShadow: "inset 0 0 40px rgba(99,102,241,0.25), 0 0 30px rgba(99,102,241,0.25)" }} />
       <div style={{ width: "280px", height: "280px", borderRadius: "50%", overflow: "hidden", opacity: 0.45, position: "relative", flexShrink: 0 }}>
-        <img src="/pat1.png" alt="c" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        <img src="/pat1.png" alt="Cognera Global Partner Network" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         <div style={{
           position: "absolute", inset: 0, borderRadius: "50%",
           background: "linear-gradient(135deg, rgba(16,185,129,0.35) 0%, rgba(99,102,241,0.3) 100%)",

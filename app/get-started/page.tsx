@@ -128,23 +128,20 @@ export default function GetStartedPage() {
                 {ssoProviders.map(({ label, svg }) => (
                   <button
                     key={label}
-                    className="flex flex-row sm:flex-col items-center justify-center gap-3 sm:gap-1.5 py-3.5 sm:py-3 rounded-xl font-medium text-[12px] transition-all duration-200"
+                    aria-disabled="true"
+                    data-tooltip="Coming Soon"
+                    className="flex flex-row sm:flex-col items-center justify-center gap-3 sm:gap-1.5 py-3.5 sm:py-3 rounded-xl font-medium text-[12px] transition-all duration-200 cursor-not-allowed opacity-60"
                     style={{
                       background: 'rgba(255,255,255,0.05)',
                       border: '1px solid rgba(255,255,255,0.1)',
                       color: 'rgba(255,255,255,0.7)',
                     }}
-                    onMouseEnter={e => {
-                      (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.09)'
-                      ;(e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(255,255,255,0.2)'
-                    }}
-                    onMouseLeave={e => {
-                      (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.05)'
-                      ;(e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(255,255,255,0.1)'
-                    }}
                   >
                     {svg}
-                    <span>{label}</span>
+                    <div className="flex flex-col items-center sm:items-center">
+                      <span>{label}</span>
+                      <span className="text-[9px] font-mono opacity-40 uppercase tracking-tighter">Soon</span>
+                    </div>
                   </button>
                 ))}
               </div>
@@ -168,6 +165,8 @@ export default function GetStartedPage() {
                     <input type="text" value={form.name}
                       onChange={e => { setForm(s => ({ ...s, name: e.target.value })); setError(null) }}
                       placeholder="Jane Smith"
+                      name="name"
+                      autoComplete="name"
                       className="w-full pl-11 pr-4 py-3.5 rounded-xl text-[14px] outline-none transition-all"
                       style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' }}
                       onFocus={e => { e.currentTarget.style.borderColor = 'rgba(170,255,0,0.4)'; e.currentTarget.style.background = 'rgba(255,255,255,0.07)' }}
@@ -186,6 +185,8 @@ export default function GetStartedPage() {
                     <input type="email" value={form.email}
                       onChange={e => { setForm(s => ({ ...s, email: e.target.value })); setError(null) }}
                       placeholder="you@company.com"
+                      name="email"
+                      autoComplete="email"
                       className="w-full pl-11 pr-4 py-3.5 rounded-xl text-[14px] outline-none transition-all"
                       style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' }}
                       onFocus={e => { e.currentTarget.style.borderColor = 'rgba(170,255,0,0.4)'; e.currentTarget.style.background = 'rgba(255,255,255,0.07)' }}
@@ -206,6 +207,8 @@ export default function GetStartedPage() {
                     <input type="text" value={form.company}
                       onChange={e => setForm(s => ({ ...s, company: e.target.value }))}
                       placeholder="Acme Corp"
+                      name="organization"
+                      autoComplete="organization"
                       className="w-full pl-11 pr-4 py-3.5 rounded-xl text-[14px] outline-none transition-all"
                       style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' }}
                       onFocus={e => { e.currentTarget.style.borderColor = 'rgba(170,255,0,0.4)'; e.currentTarget.style.background = 'rgba(255,255,255,0.07)' }}
@@ -224,6 +227,8 @@ export default function GetStartedPage() {
                     <input type={showPassword ? 'text' : 'password'} value={form.password}
                       onChange={e => { setForm(s => ({ ...s, password: e.target.value })); setError(null) }}
                       placeholder="Min. 8 characters"
+                      name="password"
+                      autoComplete="new-password"
                       className="w-full pl-11 pr-12 py-3.5 rounded-xl text-[14px] outline-none transition-all"
                       style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' }}
                       onFocus={e => { e.currentTarget.style.borderColor = 'rgba(170,255,0,0.4)'; e.currentTarget.style.background = 'rgba(255,255,255,0.07)' }}

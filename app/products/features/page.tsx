@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import React, { useEffect, useRef, useState, useCallback } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -553,8 +553,8 @@ export default function FeatureFlags() {
               { n: "02", title: "Deploy behind it",   body: "Ship your code. The flag is off by default — QA it in prod, test with internal users, run a 1% canary.", icon: "🚀" },
               { n: "03", title: "Measure & release",  body: "Watch experiment metrics in real time. Graduate the winner or kill the loser. Zero new deployment required.", icon: "📊" },
             ].map((s, i) => (
-              <>
-                <div key={s.n} style={{ textAlign: "center", padding: "0 20px" }}>
+              <React.Fragment key={s.n}>
+                <div style={{ textAlign: "center", padding: "0 20px" }}>
                   <div style={{
                     width: 52, height: 52, borderRadius: "50%", margin: "0 auto 20px",
                     background: `rgba(217,119,6,0.12)`, border: `1.5px solid ${A[700]}`,
@@ -565,13 +565,13 @@ export default function FeatureFlags() {
                   <div style={{ fontSize: 13, color: TS, lineHeight: 1.7 }}>{s.body}</div>
                 </div>
                 {i < 2 && (
-                  <div key={`arr-${i}`} style={{ display: "flex", alignItems: "center", paddingTop: 26 }}>
+                  <div style={{ display: "flex", alignItems: "center", paddingTop: 26 }}>
                     <svg width="32" height="16" viewBox="0 0 32 16" fill="none">
                       <path d="M0 8h28M22 2l8 6-8 6" stroke={A[700]} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </div>
                 )}
-              </>
+              </React.Fragment>
             ))}
           </div>
         </div>

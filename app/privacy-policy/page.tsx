@@ -316,12 +316,48 @@ export default function PrivacyPolicyPage() {
               </div>
             </div>
 
+            <div id="cross-border" className="scroll-mt-28">
+              <h2 className="text-white font-bold text-xl mb-6 flex items-center gap-3">
+                <span className="text-[#AAFF00]/30 font-mono text-sm leading-none">15</span> Cross-Border Data Transfer
+              </h2>
+              <p>15.1. Personal data may be transferred to and processed in countries other than India, strictly in accordance with the provisions of the DPDP Act and any other applicable data protection laws.</p>
+              <p>15.2. Such transfers will only occur where the central government has not restricted such transfer to a specific country or territory.</p>
+            </div>
+
+            <div id="disabled" className="scroll-mt-28">
+              <h2 className="text-white font-bold text-xl mb-6 flex items-center gap-3">
+                <span className="text-[#AAFF00]/30 font-mono text-sm leading-none">16</span> Special Provisions
+              </h2>
+              <p>16.1. Special care is taken for the processing of data related to persons with disabilities or children, ensuring that processing is not detrimental to their well-being.</p>
+            </div>
+
             <div id="liability" className="scroll-mt-28">
               <h2 className="text-white font-bold text-xl mb-6 flex items-center gap-3">
                 <span className="text-[#AAFF00]/30 font-mono text-sm leading-none">17</span> Liability and Indemnification
               </h2>
               <p>17.1. The Company shall not be liable for any act, omission, or failure attributable to the Client App in its capacity as Data Fiduciary.</p>
               <p>17.2. Liability is limited to the fees actually paid by the Client App during the 12 months preceding the event, or actual proven direct loss.</p>
+            </div>
+
+            <div id="amendments" className="scroll-mt-28">
+              <h2 className="text-white font-bold text-xl mb-6 flex items-center gap-3">
+                <span className="text-[#AAFF00]/30 font-mono text-sm leading-none">18</span> Amendments
+              </h2>
+              <p>18.1. The Company reserves the right to amend this Policy at any time. Changes will be effective immediately upon posting to the website or within the application.</p>
+            </div>
+
+            <div id="governing-law" className="scroll-mt-28">
+              <h2 className="text-white font-bold text-xl mb-6 flex items-center gap-3">
+                <span className="text-[#AAFF00]/30 font-mono text-sm leading-none">19</span> Governing Law
+              </h2>
+              <p>19.1. This Policy shall be governed by and construed in accordance with the laws of India. Any disputes arising out of or in connection with this Policy shall be subject to the exclusive jurisdiction of the courts in Hyderabad, Telangana.</p>
+            </div>
+
+            <div id="acknowledgement" className="scroll-mt-28">
+              <h2 className="text-white font-bold text-xl mb-6 flex items-center gap-3">
+                <span className="text-[#AAFF00]/30 font-mono text-sm leading-none">20</span> Acknowledgement
+              </h2>
+              <p>20.1. By using the Services, the User or Client App acknowledges that they have read, understood, and agree to be bound by this Privacy Policy.</p>
             </div>
 
             <div id="contact" className="scroll-mt-28">

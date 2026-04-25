@@ -103,76 +103,133 @@ const Visualizer = ({ activeId }: { activeId: string }) => {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 1.1 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="relative z-10 text-center"
+          className="relative z-10 w-full p-10"
         >
           {activeId === "ecommerce" && (
             <div className="space-y-4">
               <div className="text-4xl font-bold text-[#10B981]">94%</div>
               <div className="text-xs font-mono tracking-widest text-white/40 uppercase">Conversion Intent Predicted</div>
-              <div className="flex gap-2 justify-center">
-                {[40, 70, 90, 60, 85].map((h, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ height: 0 }}
-                    animate={{ height: h }}
-                    className="w-4 bg-[#10B981]/40 rounded-t-sm"
-                  />
+              <div className="flex gap-2 items-end mt-4">
+                {[40, 70, 90, 60, 85, 55, 95].map((h, i) => (
+                  <motion.div key={i} initial={{ height: 0 }} animate={{ height: h }}
+                    transition={{ delay: i * 0.08 }}
+                    className="flex-1 bg-[#10B981]/40 rounded-t-sm" />
                 ))}
               </div>
+              <div className="text-xs font-mono text-white/25 uppercase tracking-widest">Daily Buyer Intent</div>
             </div>
           )}
           {activeId === "edtech" && (
-            <div className="space-y-6">
-              <div className="w-48 h-2 bg-white/5 rounded-full overflow-hidden">
-                <motion.div 
-                  initial={{ width: 0 }} 
-                  animate={{ width: "72%" }} 
-                  className="h-full bg-[#AAFF00]" 
-                />
-              </div>
+            <div className="space-y-5">
               <div className="text-xs font-mono tracking-widest text-[#AAFF00] uppercase">Cognitive Load: Balanced</div>
-              <div className="grid grid-cols-3 gap-4">
-                {[1, 2, 3].map(i => (
-                  <div key={i} className="w-12 h-12 rounded-full border border-[#AAFF00]/20 flex items-center justify-center">
-                    <div className="w-6 h-6 rounded-full bg-[#AAFF00]/10 animate-pulse" />
+              <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                <motion.div initial={{ width: 0 }} animate={{ width: "72%" }} className="h-full bg-[#AAFF00] rounded-full" />
+              </div>
+              <div className="grid grid-cols-3 gap-3 mt-4">
+                {[{ l: "AFI", v: "0.42" }, { l: "RLI", v: "0.67" }, { l: "Focus", v: "High" }].map(({ l, v }) => (
+                  <div key={l} className="p-3 rounded-xl border border-[#AAFF00]/20 bg-[#AAFF00]/5 text-center">
+                    <div className="text-[#AAFF00] font-bold text-sm">{v}</div>
+                    <div className="text-white/30 text-[9px] font-mono uppercase tracking-widest mt-1">{l}</div>
                   </div>
                 ))}
               </div>
             </div>
           )}
           {activeId === "fintech" && (
-            <div className="space-y-4 p-8">
+            <div className="space-y-4">
               <div className="flex items-center gap-3 bg-[#3B82F6]/10 border border-[#3B82F6]/20 p-3 rounded-xl">
                 <div className="w-2 h-2 rounded-full bg-[#3B82F6] animate-ping" />
                 <span className="text-sm font-mono text-[#3B82F6]">Live Risk Signal Captured</span>
               </div>
               <div className="text-3xl font-bold text-white">Trust Score: 0.98</div>
-              <div className="h-1 w-full bg-white/10 rounded-full">
-                <div className="h-full w-[98%] bg-[#3B82F6]" />
+              <div className="h-1.5 w-full bg-white/10 rounded-full">
+                <div className="h-full w-[98%] bg-[#3B82F6] rounded-full" />
+              </div>
+              <div className="flex justify-between text-xs font-mono text-white/25">
+                <span>Fraud Risk: None</span><span>Verified</span>
               </div>
             </div>
           )}
-          {/* Default view for others */}
-          {!["ecommerce", "edtech", "fintech"].includes(activeId) && (
-            <div className="flex flex-col items-center">
-              <motion.div
-                animate={{ 
-                  rotate: 360,
-                  borderRadius: ["20%", "50%", "20%"]
-                }}
-                transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-                className="w-32 h-32 border-2 border-dashed border-white/10 flex items-center justify-center"
-              >
-                <div className="w-16 h-16 bg-white/5 rounded-full backdrop-blur-xl border border-white/10" />
-              </motion.div>
-              <div className="mt-8 text-xs font-mono tracking-[0.3em] text-white/30 uppercase">Processing Behavioral Data...</div>
+          {activeId === "gaming" && (
+            <div className="space-y-4">
+              <div className="text-xs font-mono text-[#8B5CF6] uppercase tracking-widest mb-2">Player State Distribution</div>
+              {[{ l: "Whale", pct: 12, c: "#8B5CF6" }, { l: "Power", pct: 28, c: "#AAFF00" }, { l: "Casual", pct: 45, c: "#10B981" }, { l: "Churn Risk", pct: 15, c: "#F87171" }].map(({ l, pct, c }) => (
+                <div key={l} className="flex items-center gap-3">
+                  <span className="text-[10px] font-mono text-white/40 w-20">{l}</span>
+                  <div className="flex-1 h-2 bg-white/5 rounded-full overflow-hidden">
+                    <motion.div initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ delay: 0.2 }}
+                      className="h-full rounded-full" style={{ background: c }} />
+                  </div>
+                  <span className="text-[10px] font-mono" style={{ color: c }}>{pct}%</span>
+                </div>
+              ))}
+            </div>
+          )}
+          {activeId === "healthcare" && (
+            <div className="space-y-4">
+              <div className="flex items-center gap-2 mb-2">
+                <div className="w-2 h-2 rounded-full bg-[#F43F5E] animate-pulse" />
+                <span className="text-xs font-mono text-white/40 uppercase tracking-widest">HIPAA-Compliant Signals</span>
+              </div>
+              {[{ l: "Adherence Score", v: "91%", c: "#10B981" }, { l: "Session Consistency", v: "High", c: "#AAFF00" }, { l: "Drop-off Risk", v: "Low", c: "#F43F5E" }].map(({ l, v, c }) => (
+                <div key={l} className="flex justify-between items-center p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                  <span className="text-xs text-white/50">{l}</span>
+                  <span className="text-sm font-bold" style={{ color: c }}>{v}</span>
+                </div>
+              ))}
+            </div>
+          )}
+          {activeId === "enterprise" && (
+            <div className="space-y-4">
+              <div className="text-xs font-mono text-[#94A3B8] uppercase tracking-widest mb-2">Global Cluster Status</div>
+              {[{ region: "asia-east-01", ms: "1.2ms", status: "online" }, { region: "eu-west-02", ms: "1.8ms", status: "online" }, { region: "us-central-01", ms: "2.1ms", status: "online" }].map(({ region, ms, status }) => (
+                <div key={region} className="flex items-center justify-between p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                  <div className="flex items-center gap-2">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
+                    <span className="text-[11px] font-mono text-white/50">{region}</span>
+                  </div>
+                  <span className="text-[11px] font-mono text-[#10B981]">{ms}</span>
+                </div>
+              ))}
+              <div className="text-[10px] font-mono text-white/20 uppercase tracking-widest text-center">Zero-latency orchestration</div>
+            </div>
+          )}
+          {activeId === "social" && (
+            <div className="space-y-4">
+              <div className="text-xs font-mono text-[#06B6D4] uppercase tracking-widest">Feed Engagement Signals</div>
+              {[{ l: "Scroll Depth", v: 78 }, { l: "Re-share Rate", v: 42 }, { l: "Community Health", v: 91 }].map(({ l, v }) => (
+                <div key={l}>
+                  <div className="flex justify-between mb-1">
+                    <span className="text-[11px] text-white/40">{l}</span>
+                    <span className="text-[11px] font-bold text-[#06B6D4]">{v}%</span>
+                  </div>
+                  <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                    <motion.div initial={{ width: 0 }} animate={{ width: `${v}%` }} transition={{ delay: 0.2 }}
+                      className="h-full rounded-full bg-[#06B6D4]" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+          {activeId === "startups" && (
+            <div className="space-y-4">
+              <div className="text-3xl font-bold text-[#F59E0B]">PMF ↑</div>
+              <div className="text-xs font-mono text-white/40 uppercase tracking-widest">Product-Market Fit Signal</div>
+              <div className="grid grid-cols-2 gap-3 mt-2">
+                {[{ l: "Sticky Cohort", v: "D7: 68%" }, { l: "Power Users", v: "22%" }, { l: "Growth", v: "+31%/wk" }, { l: "SDK Overhead", v: "<4kb" }].map(({ l, v }) => (
+                  <div key={l} className="p-3 rounded-xl bg-[#F59E0B]/5 border border-[#F59E0B]/15">
+                    <div className="text-[#F59E0B] font-bold text-sm">{v}</div>
+                    <div className="text-white/30 text-[9px] font-mono uppercase mt-1">{l}</div>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
         </motion.div>
       </AnimatePresence>
     </div>
-  );
-};
+  )
+}
 
 export default function SolutionsHub() {
   const [activeId, setActiveId] = useState(SOLUTIONS_DATA[0].id);

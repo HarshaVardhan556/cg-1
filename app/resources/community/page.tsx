@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -54,8 +55,8 @@ export default function CommunityPage() {
                   8,000+ product engineers, behavioral researchers, and growth professionals. Ask questions, share builds, and learn from the community that's defining privacy-first analytics.
                 </p>
                 <div style={{ display: "flex", gap: 16 }}>
-                  <a href="#" style={{ padding: "13px 28px", background: VIOLET, color: "#fff", borderRadius: 12, fontWeight: 700, fontSize: 14, textDecoration: "none" }}>Join on Slack</a>
-                  <a href="#" style={{ padding: "13px 28px", background: "rgba(139,92,246,0.1)", color: VIOLET, border: "1px solid rgba(139,92,246,0.25)", borderRadius: 12, fontWeight: 600, fontSize: 14, textDecoration: "none" }}>View GitHub</a>
+                  <Link href="/company/contact" style={{ padding: "13px 28px", background: VIOLET, color: "#fff", borderRadius: 12, fontWeight: 700, fontSize: 14, textDecoration: "none" }}>Join on Slack</Link>
+                  <a href="https://github.com/cognera" target="_blank" rel="noopener noreferrer" style={{ padding: "13px 28px", background: "rgba(139,92,246,0.1)", color: VIOLET, border: "1px solid rgba(139,92,246,0.25)", borderRadius: 12, fontWeight: 600, fontSize: 14, textDecoration: "none" }}>View GitHub</a>
                 </div>
               </div>
               {/* Stats */}
@@ -126,7 +127,7 @@ export default function CommunityPage() {
               ))}
             </div>
             <div style={{ marginTop: 24, textAlign: "center" }}>
-              <a href="#" style={{ padding: "12px 28px", background: "rgba(139,92,246,0.1)", color: VIOLET, border: "1px solid rgba(139,92,246,0.25)", borderRadius: 12, fontWeight: 600, fontSize: 14, textDecoration: "none" }}>View All Discussions</a>
+              <Link href="/company/contact" style={{ padding: "12px 28px", background: "rgba(139,92,246,0.1)", color: VIOLET, border: "1px solid rgba(139,92,246,0.25)", borderRadius: 12, fontWeight: 600, fontSize: 14, textDecoration: "none" }}>View All Discussions</Link>
             </div>
           </div>
         </section>
@@ -135,9 +136,9 @@ export default function CommunityPage() {
         <section style={{ maxWidth: 700, margin: "0 auto", padding: "80px 32px", textAlign: "center" }}>
           <h2 style={{ fontSize: 38, fontWeight: 900, letterSpacing: "-0.04em", margin: "0 0 14px" }}>The community is already building.</h2>
           <p style={{ fontSize: 16, color: "rgba(255,255,255,0.5)", margin: "0 0 32px" }}>Join 8,000+ builders who chose behavioral truth over vanity metrics.</p>
-          <a href="#" style={{ display: "inline-flex", padding: "15px 36px", background: VIOLET, color: "#fff", borderRadius: 12, fontWeight: 700, fontSize: 14, textDecoration: "none" }}>
+          <Link href="/company/contact" style={{ display: "inline-flex", padding: "15px 36px", background: VIOLET, color: "#fff", borderRadius: 12, fontWeight: 700, fontSize: 14, textDecoration: "none" }}>
             Join the Community &rarr;
-          </a>
+          </Link>
         </section>
       </div>
       <Footer />

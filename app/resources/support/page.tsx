@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -22,7 +23,7 @@ const FAQS = [
 ];
 
 const SUPPORT_CHANNELS = [
-  { icon: "💬", title: "Live Engineer Chat", desc: "Real humans, not bots. Connect with implementation engineers who've seen every edge case.", meta: "< 4 hr response", link: "#", color: "#10B981" },
+  { icon: "💬", title: "Live Engineer Chat", desc: "Real humans, not bots. Connect with implementation engineers who've seen every edge case.", meta: "< 4 hr response", link: "/company/contact", color: "#10B981" },
   { icon: "📚", title: "Knowledge Base", desc: "Step-by-step guides, architecture docs, API references, and troubleshooting trees.", meta: "Always up to date", link: "/resources/docs", color: "#6366F1" },
   { icon: "🏢", title: "Enterprise Onboarding", desc: "Named support engineer, private Slack channel, 2-hour response SLA, and custom architecture reviews.", meta: "Enterprise only", link: "/company/contact", color: "#F59E0B" },
   { icon: "✉️", title: "Email Support", desc: "For non-urgent requests, bug reports, and compliance documentation requests.", meta: "24-48 hr response", link: "mailto:support@cognera.io", color: "#06B6D4" },
@@ -126,7 +127,7 @@ export default function SupportPage() {
           <h2 style={{ fontSize: 34, fontWeight: 800, letterSpacing: "-0.04em", margin: "0 0 12px" }}>Still need help?</h2>
           <p style={{ fontSize: 15, color: "rgba(255,255,255,0.5)", margin: "0 0 28px" }}>Our team responds within 4 hours. Enterprise clients get 2-hour guaranteed response.</p>
           <div style={{ display: "flex", gap: 16, justifyContent: "center" }}>
-            <a href="#" style={{ padding: "13px 28px", background: CYAN, color: "#030810", borderRadius: 12, fontWeight: 700, fontSize: 14, textDecoration: "none" }}>Chat With Support</a>
+            <Link href="/company/contact" style={{ padding: "13px 28px", background: CYAN, color: "#030810", borderRadius: 12, fontWeight: 700, fontSize: 14, textDecoration: "none" }}>Chat With Support</Link>
             <a href="/company/contact" style={{ padding: "13px 28px", background: "rgba(6,182,212,0.08)", color: CYAN, border: "1px solid rgba(6,182,212,0.25)", borderRadius: 12, fontWeight: 600, fontSize: 14, textDecoration: "none" }}>Contact Sales</a>
           </div>
         </section>

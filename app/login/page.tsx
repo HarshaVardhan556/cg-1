@@ -173,22 +173,20 @@ export default function LoginPage() {
               },
             ].map(({ label, svg }) => (
               <button key={label}
-                className="flex flex-col items-center justify-center gap-1.5 py-3 rounded-xl font-medium text-[11px] transition-all duration-200"
+                aria-disabled="true"
+                data-tooltip="Coming Soon"
+                className="flex flex-col items-center justify-center gap-1.5 py-3 rounded-xl font-medium text-[11px] transition-all duration-200 cursor-not-allowed opacity-60"
                 style={{
                   background: 'rgba(255,255,255,0.05)',
                   border: '1px solid rgba(255,255,255,0.1)',
                   color: 'rgba(255,255,255,0.7)',
                 }}
-                onMouseEnter={e => {
-                  (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.09)'
-                  ;(e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(255,255,255,0.18)'
-                }}
-                onMouseLeave={e => {
-                  (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.05)'
-                  ;(e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(255,255,255,0.1)'
-                }}
               >
-                {svg} {label}
+                {svg}
+                <div className="flex flex-col items-center">
+                  <span>{label}</span>
+                  <span className="text-[8px] font-mono opacity-50 uppercase tracking-tighter">Soon</span>
+                </div>
               </button>
             ))}
           </div>
@@ -214,6 +212,8 @@ export default function LoginPage() {
                 <input type="email" value={form.email}
                   onChange={e => { setForm(s => ({ ...s, email: e.target.value })); setError(null) }}
                   placeholder="you@company.com"
+                  name="email"
+                  autoComplete="email"
                   className="w-full pl-11 pr-4 py-3.5 rounded-xl text-[14px] outline-none transition-all"
                   style={{
                     background: 'rgba(255,255,255,0.05)',
@@ -233,10 +233,10 @@ export default function LoginPage() {
                   style={{ color: 'rgba(255,255,255,0.4)' }}>
                   Password
                 </label>
-                <button type="button" className="text-[11px] font-mono transition-colors hover:opacity-80"
+                <Link href="/company/contact" className="text-[11px] font-mono transition-colors hover:opacity-80"
                   style={{ color: '#10B981' }}>
                   Forgot password?
-                </button>
+                </Link>
               </div>
               <div className="relative">
                 <Lock size={15} className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -244,6 +244,8 @@ export default function LoginPage() {
                 <input type={showPassword ? 'text' : 'password'} value={form.password}
                   onChange={e => { setForm(s => ({ ...s, password: e.target.value })); setError(null) }}
                   placeholder="••••••••••"
+                  name="password"
+                  autoComplete="current-password"
                   className="w-full pl-11 pr-12 py-3.5 rounded-xl text-[14px] outline-none transition-all"
                   style={{
                     background: 'rgba(255,255,255,0.05)',

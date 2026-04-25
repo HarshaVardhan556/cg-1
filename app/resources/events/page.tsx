@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -59,7 +60,7 @@ export default function EventsPage() {
                   <div style={{ height: "100%", background: AMBER, borderRadius: 3, width: `${(UPCOMING_EVENTS[0].registered / UPCOMING_EVENTS[0].seats) * 100}%` }} />
                 </div>
               </div>
-              <a href="#" style={{ display: "block", textAlign: "center", padding: "13px", background: AMBER, color: "#0C0600", borderRadius: 12, fontWeight: 700, fontSize: 14, textDecoration: "none" }}>Register Free</a>
+              <Link href="/company/contact" style={{ display: "block", textAlign: "center", padding: "13px", background: AMBER, color: "#0C0600", borderRadius: 12, fontWeight: 700, fontSize: 14, textDecoration: "none" }}>Register Free</Link>
             </div>
           </div>
         </section>
@@ -89,9 +90,9 @@ export default function EventsPage() {
                   <div style={{ fontSize: 16, fontWeight: 700, color: ev.color }}>{ev.registered}</div>
                   <div style={{ fontSize: 11, color: "rgba(255,255,255,0.35)" }}>registered</div>
                 </div>
-                <a href="#" style={{ padding: "10px 20px", background: `${ev.color}15`, color: ev.color, border: `1px solid ${ev.color}40`, borderRadius: 10, fontWeight: 700, fontSize: 13, textDecoration: "none", whiteSpace: "nowrap" }}>
+                <Link href="/company/contact" style={{ padding: "10px 20px", background: `${ev.color}15`, color: ev.color, border: `1px solid ${ev.color}40`, borderRadius: 10, fontWeight: 700, fontSize: 13, textDecoration: "none", whiteSpace: "nowrap" }}>
                   Register
-                </a>
+                </Link>
               </div>
             ))}
           </div>

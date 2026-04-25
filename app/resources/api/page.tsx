@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -221,7 +222,7 @@ export default function ApiPage() {
                 <code style={{ fontSize: 13, color: TEAL, fontFamily: "monospace" }}>Authorization: Bearer cg_prod_...</code>
                 <div style={{ marginTop: 16, padding: "12px 16px", background: "rgba(20,184,166,0.06)", borderRadius: 10, display: "flex", gap: 10, alignItems: "center" }}>
                   <span style={{ fontSize: 16 }}>🔑</span>
-                  <a href="#" style={{ fontSize: 12, color: TEAL, textDecoration: "none", fontWeight: 600 }}>Manage API Keys in Dashboard &rarr;</a>
+                  <Link href="/login" style={{ fontSize: 12, color: TEAL, textDecoration: "none", fontWeight: 600 }}>Manage API Keys in Dashboard &rarr;</Link>
                 </div>
               </div>
             </div>

@@ -10,7 +10,7 @@ function NavbarBrand({ compact }: { compact?: boolean }) {
     <div className={`flex items-center shrink-0 ${compact ? "gap-1.5" : "gap-2"}`}>
       <img
         src="/logo.png"
-        alt=""
+        alt="Cognera logo"
         className={`object-contain ${compact ? "w-6 h-6" : "w-7 h-7"}`}
         width={28}
         height={28}
@@ -559,16 +559,6 @@ export default function AboutSection() {
           </div>
         </div>
       </section>
-      {/* --- SECTION FOOTER --- */}
-<section className="w-full py-12 mt-auto">
-  <div className="max-w-7xl mx-auto px-6">
-    <div className="pt-8 border-t border-white/5 flex justify-center">
-      <p className="text-[10px] font-mono tracking-[0.3em] text-white/20 uppercase">
-        Cognera @2026. Founders
-      </p>
-    </div>
-  </div>
-</section>
 
       </main>
       <Footer />
