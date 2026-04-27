@@ -287,20 +287,6 @@ export default function ProblemSection({ className = '' }: { className?: string 
                 Traditional tools track events. Cognera tracks behavior, intent, and cognitive state — revealing what your users are really experiencing.
               </p>
 
-              {/* Progress indicator */}
-              <div className="mt-12 space-y-2">
-                {problems.map((p, i) => (
-                  <div key={p.id} className="flex items-center gap-3">
-                    <div
-                      className="w-1.5 h-1.5 rounded-full transition-colors duration-300"
-                      style={{ background: 'rgba(255,255,255,0.15)' }}
-                    />
-                    <span className="text-[10px] font-mono text-white/30 tracking-wider">
-                      {p.num}
-                    </span>
-                  </div>
-                ))}
-              </div>
             </motion.div>
           </div>
 

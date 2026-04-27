@@ -1,4 +1,6 @@
 "use client";
+import { Rocket, Zap, Target, Banknote, BarChart3 } from 'lucide-react';
+
 import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -8,9 +10,9 @@ const LIME_DIM = "rgba(170,255,0,0.1)";
 const BG = "#060A03";
 
 const STARTUP_STAGES = [
-  { stage: "Pre-launch", desc: "Validate your core loop before burning runway. Understand behavioral intent from your first 100 users.", icon: "🚀", color: "#AAFF00" },
+  { stage: "Pre-launch", desc: "Validate your core loop before burning runway. Understand behavioral intent from your first 100 users.", icon: <Rocket size={24} />, color: "#AAFF00" },
   { stage: "0 → 1K users", desc: "Find your stickiest user cohort. Understand which behavioral patterns predict long-term retention.", icon: "📈", color: "#84CC16" },
-  { stage: "1K → 10K users", desc: "Identify your power users. Understand what separates retained users from churned ones behaviorally.", icon: "⚡", color: "#65A30D" },
+  { stage: "1K → 10K users", desc: "Identify your power users. Understand what separates retained users from churned ones behaviorally.", icon: <Zap size={24} />, color: "#65A30D" },
   { stage: "10K+ Scale", desc: "Move from intuition to evidence. Behavioral data guides every product and growth decision.", icon: "🏆", color: "#4D7C0F" },
 ];
 
@@ -22,11 +24,11 @@ const METRICS = [
 ];
 
 const FEATURES = [
-  { icon: "🎯", title: "North Star Metric Finder", desc: "Behavioral cohort analysis identifies which product actions correlate with retention — before you commit to the wrong KPI." },
+  { icon: <Target size={24} />, title: "North Star Metric Finder", desc: "Behavioral cohort analysis identifies which product actions correlate with retention — before you commit to the wrong KPI." },
   { icon: "🔬", title: "PMF Signal Detection", desc: "Product-market fit is a behavior, not a feeling. Cognera surfaces the retention and depth patterns that signal PMF early." },
-  { icon: "💸", title: "Churn Prediction", desc: "Detect at-risk users 2–3 sessions before they actually churn. Trigger re-engagement while there's still time." },
+  { icon: <Banknote size={24} />, title: "Churn Prediction", desc: "Detect at-risk users 2–3 sessions before they actually churn. Trigger re-engagement while there's still time." },
   { icon: "🧪", title: "Feature Experiment Analysis", desc: "A/B test behavioral outcomes, not just clicks. Understand if your new feature deepens engagement or just adds noise." },
-  { icon: "📊", title: "Investor-Ready Metrics", desc: "Pre-built engagement depth and retention reports that tell the behavioral story investors actually want to see." },
+  { icon: <BarChart3 size={24} />, title: "Investor-Ready Metrics", desc: "Pre-built engagement depth and retention reports that tell the behavioral story investors actually want to see." },
   { icon: "🔗", title: "Lightweight SDK", desc: "10KB SDK, 2-minute integration. No data warehouse, no analyst team — just actionable behavioral insights." },
 ];
 

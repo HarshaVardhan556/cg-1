@@ -196,7 +196,7 @@ export default function IntegrationSection({ className = "" }: { className?: str
             className="relative z-10 flex items-center gap-2 px-8 py-3 rounded-lg font-display font-semibold text-sm text-midnight-navy transition-all hover:scale-105 active:scale-95 shadow-lg"
             style={{ background: 'linear-gradient(135deg, #7B6CD9, #55EFC4)' }}
           >
-            Technical Documentation <ArrowRight className="w-4 h-4" />
+            Watch Demo <ArrowRight className="w-4 h-4" />
           </button>
         </motion.div>
 

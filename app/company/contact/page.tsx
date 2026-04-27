@@ -13,27 +13,6 @@ import {
 
 const INQUIRY_TYPES = ['Enterprise Sales', 'Product Demo', 'Partnership', 'Technical', 'General']
 
-const STATS = [
-  { value: '500M+', label: 'Sessions Analyzed', icon: Zap },
-  { value: '<2ms',  label: 'Signal Latency',    icon: Clock },
-  { value: 'Zero',  label: 'PII Stored',         icon: Lock },
-  { value: '15+',   label: 'Verticals Served',   icon: Globe },
-]
-
-const TRUST = [
-  { label: 'SOC 2 Type II', sub: 'Certified' },
-  { label: 'DPDP',          sub: 'Compliant' },
-  { label: 'GDPR',          sub: 'Ready' },
-  { label: 'HIPAA',         sub: 'Aligned' },
-]
-
-const WHY = [
-  { icon: Shield, title: 'Privacy by Design', desc: 'Zero PII collected. Behavioral signals only. Compliance is automatic, not an afterthought.' },
-  { icon: Zap,    title: 'Sub-2ms Latency',   desc: 'Edge-native signal processing. Your users never feel the difference.' },
-  { icon: Star,   title: 'Enterprise Ready',  desc: 'Private clusters, dedicated SLAs, and white-glove onboarding for scale.' },
-  { icon: Globe,  title: 'India-First',       desc: 'DPDP Act 2023 compliant. Built for the Indian regulatory landscape.' },
-]
-
 function InputField({
   label, id, type = 'text', placeholder, value, onChange, required = false, autoComplete,
 }: {
@@ -154,67 +133,18 @@ export default function ContactSalesPage() {
                 </span>
               </h1>
               <p className="text-white/50 text-[16px] leading-relaxed mb-10 max-w-md">
-                Cognera helps product teams understand their users without storing a single byte of PII. Talk to our team about your use case — no sales pitch, just honest answers.
+                Cognera™ helps product teams understand their users without storing a single byte of PII. Talk to our team about your use case — no sales pitch, just honest answers.
               </p>
-
-              {/* Stats */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-px rounded-2xl overflow-hidden mb-10"
-                style={{ border: '1px solid rgba(255,255,255,0.07)', background: 'rgba(255,255,255,0.07)' }}>
-                {STATS.map(({ value, label, icon: Icon }) => (
-                  <div key={label} className="flex flex-col gap-2 p-5"
-                    style={{ background: '#050B14' }}>
-                    <Icon size={16} className="text-[#10B981]" strokeWidth={1.5} />
-                    <span className="text-white font-bold text-xl tracking-tight">{value}</span>
-                    <span className="text-[10px] font-mono text-white/35 uppercase tracking-[0.14em]">{label}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Trust badges */}
-              <div className="flex flex-wrap gap-2 mb-10">
-                {TRUST.map(t => (
-                  <div key={t.label} className="flex items-center gap-2 px-3 py-1.5 rounded-full"
-                    style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.09)' }}>
-                    <Shield size={11} className="text-[#AAFF00]" />
-                    <span className="text-[11px] font-mono text-white/55">{t.label}</span>
-                    <span className="text-[10px] font-mono text-white/25">{t.sub}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Why Cards */}
-              <div className="grid sm:grid-cols-2 gap-4">
-                {WHY.map(({ icon: Icon, title, desc }) => (
-                  <motion.div key={title}
-                    whileHover={{ y: -4 }}
-                    transition={{ duration: 0.2 }}
-                    className="p-5 rounded-2xl transition-all duration-300"
-                    style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}>
-                    <div className="w-9 h-9 rounded-xl flex items-center justify-center mb-3"
-                      style={{ background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.2)' }}>
-                      <Icon size={16} className="text-[#10B981]" strokeWidth={1.5} />
-                    </div>
-                    <h3 className="text-sm font-bold text-white mb-1">{title}</h3>
-                    <p className="text-[12px] text-white/40 leading-relaxed">{desc}</p>
-                  </motion.div>
-                ))}
-              </div>
 
               {/* Direct contact */}
               <div className="mt-10 pt-8" style={{ borderTop: '1px solid rgba(255,255,255,0.07)' }}>
                 <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/25 mb-4">Or reach us directly</p>
                 <div className="flex flex-col sm:flex-row gap-3">
-                  <a href="mailto:sales@cognera.in"
+                  <a href="mailto:contact@cogneradatalabs.com"
                     className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl text-[13px] font-medium transition-all duration-200 hover:bg-white/8"
                     style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.7)' }}>
                     <Mail size={14} className="text-[#10B981]" />
-                    sales@cognera.in
-                  </a>
-                  <a href="mailto:hello@cogneradatalabs.com"
-                    className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl text-[13px] font-medium transition-all duration-200 hover:bg-white/8"
-                    style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.7)' }}>
-                    <Mail size={14} className="text-[#AAFF00]" />
-                    hello@cogneradatalabs.com
+                    contact@cogneradatalabs.com
                   </a>
                 </div>
               </div>
@@ -360,28 +290,6 @@ export default function ContactSalesPage() {
         </div>
       </section>
 
-      {/* ── SOCIAL PROOF STRIP ── */}
-      <section className="py-16 px-6" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-        <div className="max-w-7xl mx-auto">
-          <p className="text-center text-[10px] font-mono uppercase tracking-[0.3em] text-white/20 mb-10">Trusted by teams building with behavioral intelligence</p>
-          <div className="grid sm:grid-cols-3 gap-6">
-            {[
-              { q: '"Cognera gave us conversion signals we never had before. Zero setup friction."', author: 'Head of Growth, EdTech Startup' },
-              { q: '"The privacy-first approach made our legal team actually happy with analytics."', author: 'CTO, FinTech Platform' },
-              { q: '"Under 2ms latency is not marketing copy. We verified it ourselves."', author: 'Principal Engineer, Gaming Co.' },
-            ].map(({ q, author }) => (
-              <div key={author} className="p-6 rounded-2xl"
-                style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.07)' }}>
-                <div className="flex gap-1 mb-4">
-                  {[...Array(5)].map((_, i) => <Star key={i} size={12} className="text-[#AAFF00] fill-[#AAFF00]" />)}
-                </div>
-                <p className="text-white/60 text-[13px] leading-relaxed mb-4 italic">{q}</p>
-                <p className="text-[11px] font-mono text-white/30 uppercase tracking-widest">{author}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <Footer />
     </main>

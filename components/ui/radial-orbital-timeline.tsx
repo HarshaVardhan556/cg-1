@@ -32,7 +32,6 @@ export default function RadialOrbitalTimeline({
   const [pulseEffect, setPulseEffect] = useState<Record<number, boolean>>({});
   const [mounted, setMounted] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const nodeRefs = useRef<Record<number, HTMLDivElement | null>>({});
 
   useEffect(() => {
     setMounted(true);
@@ -41,8 +40,7 @@ export default function RadialOrbitalTimeline({
   const handleNodeEnter = (id: number) => {
     setActiveNode(id);
     setAutoRotate(false);
-    
-    // Pulse related nodes
+
     const relatedItems = getRelatedItems(id);
     const newPulseEffect: Record<number, boolean> = {};
     relatedItems.forEach((relId) => {
@@ -65,7 +63,7 @@ export default function RadialOrbitalTimeline({
       }
       return newState;
     });
-    
+
     if (onActiveNodeChange) {
       onActiveNodeChange(id);
     }
@@ -89,7 +87,7 @@ export default function RadialOrbitalTimeline({
 
   const calculateNodePosition = (index: number, total: number) => {
     const angle = ((index / total) * 360 + rotationAngle) % 360;
-    const radius = 180; 
+    const radius = 180;
     const radian = (angle * Math.PI) / 180;
 
     const x = radius * Math.cos(radian);
@@ -97,8 +95,8 @@ export default function RadialOrbitalTimeline({
 
     const zIndex = Math.round(100 + 50 * Math.cos(radian));
     const opacity = Math.max(
-      0.3,
-      Math.min(1, 0.4 + 0.6 * ((1 + Math.sin(radian)) / 2))
+      0.5,
+      Math.min(1, 0.5 + 0.5 * ((1 + Math.sin(radian)) / 2))
     );
 
     return { x, y, angle, zIndex, opacity };
@@ -109,16 +107,12 @@ export default function RadialOrbitalTimeline({
     return currentItem ? currentItem.relatedIds : [];
   };
 
-  const getStatusStyles = (status: TimelineItem["status"]): string => {
+  const getStatusColor = (status: TimelineItem["status"]): string => {
     switch (status) {
-      case "completed":
-        return "text-white bg-brand-purple border-transparent";
-      case "in-progress":
-        return "text-white bg-brand-violet border-transparent";
-      case "pending":
-        return "text-brand-slate/50 bg-white/5 border-brand-violet/20";
-      default:
-        return "text-brand-slate/50 bg-white/5";
+      case "completed": return "#AAFF00";
+      case "in-progress": return "rgba(170,255,0,0.6)";
+      case "pending": return "rgba(255,255,255,0.3)";
+      default: return "rgba(255,255,255,0.3)";
     }
   };
 
@@ -132,22 +126,36 @@ export default function RadialOrbitalTimeline({
       ref={containerRef}
     >
       <div className="relative w-full h-full flex items-center justify-center">
-        
-        {/* Core Center - Hexagonal Grid Logic */}
-        <div className="absolute w-24 h-24 rounded-full bg-brand-slate border-2 border-brand-violet/40 shadow-brand-glow flex items-center justify-center z-10 transition-all duration-500">
-          <div className="absolute inset-0 bg-brand-violet/20 animate-ping rounded-full scale-125 opacity-50" />
-          <div className="absolute inset-0 bg-brand-electric/10 blur-xl rounded-full" />
-           <Zap className="text-brand-pink fill-brand-pink filter drop-shadow-[0_0_15px_rgba(210,136,242,0.9)]" size={32} />
+
+        {/* Center Node */}
+        <div className="absolute w-20 h-20 rounded-full flex items-center justify-center z-10"
+          style={{
+            background: 'rgba(170,255,0,0.08)',
+            border: '1.5px solid rgba(170,255,0,0.3)',
+            boxShadow: '0 0 40px rgba(170,255,0,0.15), inset 0 0 20px rgba(170,255,0,0.05)',
+          }}
+        >
+          {/* Pulse rings */}
+          <div className="absolute inset-0 rounded-full animate-ping opacity-20"
+            style={{ background: 'rgba(170,255,0,0.1)', animationDuration: '3s' }} />
+          <Zap className="text-[#AAFF00]" size={28} style={{ filter: 'drop-shadow(0 0 12px rgba(170,255,0,0.8))' }} />
         </div>
 
-        {/* Multiple Orbit Paths for Depth */}
-        <div className="absolute w-[360px] h-[360px] rounded-full border border-brand-violet/20 border-dashed pointer-events-none animate-orbit-spin-slow"></div>
-        <div className="absolute w-[280px] h-[280px] rounded-full border border-brand-electric/20 border-dashed pointer-events-none animate-orbit-spin-slow-reverse"></div>
-        <div className="absolute w-[440px] h-[440px] rounded-full border border-brand-pink/10 animate-pulse pointer-events-none"></div>
-        
-        {/* Subtle Background Glows specifically for this component */}
-        <div className="absolute w-[300px] h-[300px] bg-brand-violet/10 blur-[80px] rounded-full animate-pulse pointer-events-none" />
-        <div className="absolute -inset-20 bg-[radial-gradient(circle_at_center,rgba(123,108,217,0.05),transparent_70%)] pointer-events-none" />
+        {/* Orbit Ring 1 — outermost */}
+        <div className="absolute w-[370px] h-[370px] rounded-full pointer-events-none"
+          style={{ border: '1px dashed rgba(255,255,255,0.06)' }} />
+
+        {/* Orbit Ring 2 — middle */}
+        <div className="absolute w-[290px] h-[290px] rounded-full pointer-events-none"
+          style={{ border: '1px solid rgba(170,255,0,0.08)' }} />
+
+        {/* Orbit Ring 3 — innermost */}
+        <div className="absolute w-[200px] h-[200px] rounded-full pointer-events-none"
+          style={{ border: '1px dashed rgba(255,255,255,0.04)' }} />
+
+        {/* Subtle center glow only — no purple background */}
+        <div className="absolute w-[240px] h-[240px] rounded-full pointer-events-none"
+          style={{ background: 'radial-gradient(circle, rgba(170,255,0,0.04) 0%, transparent 70%)' }} />
 
         {timelineData.map((item, index) => {
           const position = calculateNodePosition(index, timelineData.length);
@@ -167,67 +175,78 @@ export default function RadialOrbitalTimeline({
               onMouseEnter={() => handleNodeEnter(item.id)}
               onMouseLeave={handleNodeLeave}
             >
-              {/* Aura - Brand Reactive */}
-              <div
-                className={`absolute rounded-full -inset-4 transition-all duration-500 ${
-                  isPulsing ? "bg-brand-violet/5 scale-125" : "bg-transparent"
-                }`}
-              />
+              {/* Pulse aura on related nodes */}
+              {isPulsing && (
+                <div className="absolute rounded-full -inset-3 animate-ping opacity-30"
+                  style={{ background: 'rgba(170,255,0,0.15)', animationDuration: '1.5s' }} />
+              )}
 
               <motion.div
-                animate={{ 
-                  scale: isExpanded ? 1.3 : 1,
-                  backgroundColor: isExpanded ? "#270F59" : "rgba(1,13,38,0.8)",
-                  borderColor: isExpanded ? "#D288F2" : "rgba(123,108,217,0.2)",
-                  color: isExpanded ? "#FFFFFF" : "rgba(255,255,255,0.4)",
+                animate={{
+                  scale: isExpanded ? 1.25 : 1,
+                  backgroundColor: isExpanded ? 'rgba(170,255,0,0.15)' : 'rgba(3,10,20,0.9)',
+                  borderColor: isExpanded ? '#AAFF00' : 'rgba(255,255,255,0.1)',
+                  color: '#FFFFFF',
                 }}
-                className={`
-                  w-11 h-11 rounded-xl flex items-center justify-center
-                  border backdrop-blur-xl shadow-brand-glow cursor-pointer
-                  transition-all duration-300
-                `}
+                className="w-11 h-11 rounded-xl flex items-center justify-center border backdrop-blur-xl cursor-pointer transition-all duration-300 relative"
+                style={{
+                  boxShadow: isExpanded ? '0 0 20px rgba(170,255,0,0.3)' : '0 2px 8px rgba(0,0,0,0.4)',
+                }}
               >
-                <Icon size={18} />
+                <Icon size={18} className="text-white" />
+                {/* Node Label — always white, always visible */}
+                <div className="absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap">
+                  <span className="text-[9px] font-mono font-semibold uppercase tracking-wider text-white">
+                    {item.title.split(' ')[0]}
+                  </span>
+                </div>
               </motion.div>
 
-              {/* Tooltip Card - Brand Overhaul */}
+              {/* Tooltip Card */}
               <AnimatePresence>
                 {isExpanded && (
                   <motion.div
-                    initial={{ opacity: 0, y: 15, scale: 0.9 }}
+                    initial={{ opacity: 0, y: 12, scale: 0.92 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 10, scale: 0.9 }}
-                    transition={{ duration: 0.3, ease: "easeOut" }}
-                    className="absolute top-16 left-1/2 -translate-x-1/2 w-64 z-[300] pointer-events-none"
+                    exit={{ opacity: 0, y: 8, scale: 0.92 }}
+                    transition={{ duration: 0.25, ease: "easeOut" }}
+                    className="absolute top-16 left-1/2 -translate-x-1/2 w-60 z-[300] pointer-events-none"
                   >
-                    <div className="glass-dark border border-brand-violet/30 rounded-2xl shadow-brand-glow2 overflow-hidden">
-                      <div className="p-4 pb-2">
-                        <div className="flex justify-between items-center mb-3">
-                          <span className={`inline-flex items-center px-4 h-5 rounded-full text-[9px] font-mono font-black uppercase tracking-widest ${getStatusStyles(item.status)}`}>
+                    <div className="rounded-xl overflow-hidden"
+                      style={{
+                        background: '#0B121C',
+                        border: '1px solid rgba(170,255,0,0.2)',
+                        boxShadow: '0 20px 40px rgba(0,0,0,0.6), 0 0 0 1px rgba(170,255,0,0.05)',
+                      }}
+                    >
+                      <div className="p-4">
+                        <div className="flex justify-between items-center mb-2">
+                          <span className="text-[9px] font-mono font-bold uppercase tracking-widest px-2 py-1 rounded"
+                            style={{
+                              backgroundColor: `${getStatusColor(item.status)}20`,
+                              color: getStatusColor(item.status),
+                            }}
+                          >
                             {item.status.replace('-', ' ')}
                           </span>
-                          <span className="text-[10px] font-mono text-white/30 font-bold uppercase tracking-widest">
+                          <span className="text-[10px] font-mono text-white/40">
                             {item.date}
                           </span>
                         </div>
-                        <h3 className="text-sm font-display font-black text-white tracking-tight">
+                        <h3 className="text-sm font-semibold text-white mb-3">
                           {item.title}
                         </h3>
-                      </div>
-                      <div className="p-4 pt-0 mt-3 border-t border-white/5">
-                        <div className="flex justify-between items-center text-[10px] font-mono font-black uppercase tracking-widest mb-2 text-white/30">
-                          <span className="flex items-center gap-2">
-                            <Zap size={10} className="text-brand-pink" />
-                            Data Volume
-                          </span>
-                          <span className="text-white">{item.energy}%</span>
+                        <div className="text-[10px] font-mono text-white/40 uppercase tracking-widest mb-2 flex items-center gap-1.5">
+                          <Zap size={8} className="text-[#AAFF00]" />
+                          Signal Volume — {item.energy}%
                         </div>
-                        <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                        <div className="w-full h-1 bg-white/5 rounded-full overflow-hidden">
                           <motion.div
                             initial={{ width: 0 }}
                             animate={{ width: `${item.energy}%` }}
-                            className="h-full"
-                             style={{ background: 'linear-gradient(to right, #270F59, #7B6CD9, #D288F2)' }}
+                            transition={{ duration: 0.6 }}
+                            className="h-full rounded-full"
+                            style={{ background: 'linear-gradient(to right, rgba(170,255,0,0.5), #AAFF00)' }}
                           />
                         </div>
                       </div>

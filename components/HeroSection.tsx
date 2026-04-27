@@ -174,7 +174,7 @@ export default function HeroSection() {
           >
             Powering decisions through privacy-first user analytics.
             <br />
-            Cognera translates raw activity into actionable intelligence without ever storing PII.
+            Cognera™ translates raw activity into actionable intelligence without ever storing PII.
           </motion.p>
 
           {/* CTA Row */}

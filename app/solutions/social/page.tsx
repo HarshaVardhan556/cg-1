@@ -1,4 +1,6 @@
 "use client";
+import { Waves, Repeat, Siren } from 'lucide-react';
+
 import { useState, useEffect, useRef } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -24,12 +26,12 @@ const CONTENT_TYPES = [
 ];
 
 const FEATURES = [
-  { icon: "🌊", title: "Scroll Depth Mapping", desc: "Track exactly how far users scroll and where they stop — across every content type and format." },
+  { icon: <Waves size={24} />, title: "Scroll Depth Mapping", desc: "Track exactly how far users scroll and where they stop — across every content type and format." },
   { icon: "🔥", title: "Viral Content Intelligence", desc: "Identify behavioral patterns that predict viral spread before content blows up or flops." },
   { icon: "⏱️", title: "Peak Engagement Windows", desc: "Know exactly when your audience is most receptive and schedule content drops accordingly." },
-  { icon: "🔁", title: "Re-share Behavior Triggers", desc: "Understand the behavioral sequence that precedes a share, save, or repost action." },
+  { icon: <Repeat size={24} />, title: "Re-share Behavior Triggers", desc: "Understand the behavioral sequence that precedes a share, save, or repost action." },
   { icon: "👥", title: "Community Health Scoring", desc: "Track community engagement depth across groups and forums. Identify at-risk communities early." },
-  { icon: "🚨", title: "Rage Scroll Detection", desc: "Identify when users scroll rapidly without engaging — a signal that your feed algorithm needs tuning." },
+  { icon: <Siren size={24} />, title: "Rage Scroll Detection", desc: "Identify when users scroll rapidly without engaging — a signal that your feed algorithm needs tuning." },
 ];
 
 function LiveFeed() {

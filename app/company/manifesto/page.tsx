@@ -79,19 +79,19 @@ const PILLARS = [
 
 /* ─── WORLD STATS ────────────────────────────────────────────────────── */
 const WORLD_STATS = [
-  { value: "4.8B", label: "people tracked daily", sub: "across ad networks" },
-  { value: "79%", label: "of apps share data", sub: "with third parties silently" },
-  { value: "$500B", label: "surveillance economy", sub: "built on your attention" },
-  { value: "0", label: "meaningful consent", sub: "in most cookie banners" },
+  { value: "Sovereign", label: "User Data Ownership", sub: "identity stays at source" },
+  { value: "Transparent", label: "Auditable Workflows", sub: "zero hidden trackers" },
+  { value: "Secure", label: "Zero-PII Architecture", sub: "pure behavioral signals" },
+  { value: "Ethical", label: "Responsible Measurement", sub: "compliance as a standard" },
 ];
 
 /* ─── BELIEFS ────────────────────────────────────────────────────────── */
 const BELIEFS = [
-  { n: "I",   text: "Attention is not a commodity to be harvested. It is a trust to be honoured.", color: "#7c3aed", rgb: "124,58,237" },
-  { n: "II",  text: "Understanding users and surveilling users are not the same thing. We choose the former.", color: "#6d28d9", rgb: "109,40,217" },
-  { n: "III", text: "Privacy-first is not a feature. It is the only acceptable default architecture.", color: "#5b21b6", rgb: "91,33,182" },
-  { n: "IV",  text: "The internet should work for people — not extract value from them without their knowledge.", color: "#4c1d95", rgb: "76,29,149" },
-  { n: "V",   text: "Compliance is a floor, not a ceiling. We build far above what the law requires.", color: "#34d399", rgb: "52,211,153" },
+  { n: "I",   text: "Attention is not a commodity to be harvested. It is a trust to be honoured.", color: "#AAFF00", rgb: "170,255,0" },
+  { n: "II",  text: "Understanding users and surveilling users are not the same thing. We choose the former.", color: "#AAFF00", rgb: "170,255,0" },
+  { n: "III", text: "Privacy-first is not a feature. It is the only acceptable default architecture.", color: "#AAFF00", rgb: "170,255,0" },
+  { n: "IV",  text: "The internet should work for people — not extract value from them without their knowledge.", color: "#AAFF00", rgb: "170,255,0" },
+  { n: "V",   text: "Compliance is a floor, not a ceiling. We build far above what the law requires.", color: "#AAFF00", rgb: "170,255,0" },
 ];
 
 const TOTAL = PILLARS.length;
@@ -132,23 +132,23 @@ function PillarCarousel() {
               style={{
                 width: 300, left: "50%", marginLeft: -150, top: 0, bottom: 0,
                 transformStyle: "preserve-3d",
-                background: isActive ? "linear-gradient(150deg, #312e81 0%, #3730a3 40%, #2e1065 100%)" : "rgba(196,181,253,0.3)",
-                border: isActive ? "1px solid rgba(167,139,250,0.4)" : "1px solid rgba(167,139,250,0.25)",
-                boxShadow: isActive ? "0 24px 64px -16px rgba(55,48,163,0.5), 0 4px 20px -4px rgba(55,48,163,0.25)" : "0 4px 16px -6px rgba(109,40,217,0.1)",
+                background: isActive ? "rgba(170,255,0,0.12)" : "rgba(3,10,20,0.4)",
+                border: isActive ? "1px solid rgba(170,255,0,0.4)" : "1px solid rgba(255,255,255,0.08)",
+                boxShadow: isActive ? "0 24px 64px -16px rgba(170,255,0,0.2), 0 4px 20px -4px rgba(170,255,0,0.1)" : "0 4px 16px -6px rgba(0,0,0,0.5)",
               }}
             >
-              <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ background: isActive ? "linear-gradient(90deg, transparent, rgba(196,181,253,0.75), transparent)" : "linear-gradient(90deg, transparent, rgba(167,139,250,0.2), transparent)" }} />
+              <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ background: isActive ? "linear-gradient(90deg, transparent, rgba(170,255,0,0.75), transparent)" : "linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent)" }} />
               {isActive && (
-                <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "linear-gradient(rgba(167,139,250,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,0.08) 1px, transparent 1px)", backgroundSize: "26px 26px", maskImage: "linear-gradient(to bottom, black 0%, transparent 55%)", WebkitMaskImage: "linear-gradient(to bottom, black 0%, transparent 55%)" }} />
+                <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "linear-gradient(rgba(170,255,0,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(170,255,0,0.08) 1px, transparent 1px)", backgroundSize: "26px 26px", maskImage: "linear-gradient(to bottom, black 0%, transparent 55%)", WebkitMaskImage: "linear-gradient(to bottom, black 0%, transparent 55%)" }} />
               )}
               <div className="relative z-10 p-7 flex flex-col h-full">
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ background: isActive ? "rgba(167,139,250,0.18)" : "rgba(109,40,217,0.1)", border: isActive ? "1px solid rgba(196,181,253,0.3)" : "1px solid rgba(109,40,217,0.15)", color: isActive ? "#c4b5fd" : "#7c3aed" }}>
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ background: isActive ? "rgba(170,255,0,0.18)" : "rgba(255,255,255,0.05)", border: isActive ? "1px solid rgba(170,255,0,0.3)" : "1px solid rgba(255,255,255,0.1)", color: isActive ? "#AAFF00" : "rgba(255,255,255,0.4)" }}>
                   {pillar.icon}
                 </div>
-                <span className="font-mono text-[11px] tracking-widest mb-1.5 font-semibold" style={{ color: isActive ? "rgba(196,181,253,0.6)" : "rgba(109,40,217,0.45)" }}>{pillar.index}</span>
-                <h3 className="font-bold text-lg leading-snug tracking-tight mb-3" style={{ color: isActive ? "#f5f3ff" : "#312e81" }}>{pillar.title}</h3>
-                <p className="text-sm leading-relaxed flex-1" style={{ color: isActive ? "rgba(221,214,254,0.82)" : "rgba(55,48,163,0.65)" }}>{pillar.body}</p>
-                <span className="mt-5 self-start font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full" style={{ background: isActive ? "rgba(167,139,250,0.15)" : "rgba(109,40,217,0.07)", border: isActive ? "1px solid rgba(167,139,250,0.28)" : "1px solid rgba(109,40,217,0.14)", color: isActive ? "#c4b5fd" : "#6d28d9" }}>{pillar.tag}</span>
+                <span className="font-mono text-[11px] tracking-widest mb-1.5 font-semibold" style={{ color: isActive ? "rgba(170,255,0,0.8)" : "rgba(255,255,255,0.4)" }}>{pillar.index}</span>
+                <h3 className="font-bold text-lg leading-snug tracking-tight mb-3" style={{ color: isActive ? "#ffffff" : "rgba(255,255,255,0.6)" }}>{pillar.title}</h3>
+                <p className="text-sm leading-relaxed flex-1" style={{ color: isActive ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.5)" }}>{pillar.body}</p>
+                <span className="mt-5 self-start font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full" style={{ background: isActive ? "rgba(170,255,0,0.15)" : "rgba(255,255,255,0.05)", border: isActive ? "1px solid rgba(170,255,0,0.28)" : "1px solid rgba(255,255,255,0.1)", color: isActive ? "#AAFF00" : "rgba(255,255,255,0.4)" }}>{pillar.tag}</span>
               </div>
             </motion.div>
           );
@@ -156,7 +156,7 @@ function PillarCarousel() {
       </div>
       <div className="flex items-center gap-2 mt-6">
         {PILLARS.map((_, i) => (
-          <button key={i} onClick={() => setActive(i)} className="rounded-full transition-all duration-300" style={{ width: active === i ? 28 : 7, height: 7, background: active === i ? "#6d28d9" : "rgba(109,40,217,0.22)" }} />
+          <button key={i} onClick={() => setActive(i)} className="rounded-full transition-all duration-300" style={{ width: active === i ? 28 : 7, height: 7, background: active === i ? "#AAFF00" : "rgba(170,255,0,0.22)" }} />
         ))}
       </div>
     </div>
@@ -175,13 +175,13 @@ function StatCard({ value, label, sub, index }: { value: string; label: string; 
       initial="hidden"
       animate={inView ? "visible" : "hidden"}
       className="relative rounded-2xl p-6 overflow-hidden"
-      style={{ background: "linear-gradient(145deg, rgba(30,27,75,0.92) 0%, rgba(46,16,101,0.85) 100%)", border: "1px solid rgba(167,139,250,0.2)", boxShadow: "0 8px 32px -8px rgba(109,40,217,0.3)" }}
+      style={{ background: "linear-gradient(145deg, rgba(3,10,20,0.92) 0%, rgba(3,10,20,0.85) 100%)", border: "1px solid rgba(170,255,0,0.2)", boxShadow: "0 8px 32px -8px rgba(170,255,0,0.3)" }}
     >
-      <div className="absolute top-0 right-0 w-24 h-24 pointer-events-none" style={{ background: "radial-gradient(circle at 100% 0%, rgba(124,58,237,0.18) 0%, transparent 65%)" }} />
-      <div className="absolute bottom-0 left-0 w-full h-[1px]" style={{ background: "linear-gradient(90deg, rgba(124,58,237,0.4), transparent)" }} />
-      <p className="text-3xl md:text-4xl font-black tracking-tight mb-1" style={{ color: "#c4b5fd" }}>{value}</p>
+      <div className="absolute top-0 right-0 w-24 h-24 pointer-events-none" style={{ background: "radial-gradient(circle at 100% 0%, rgba(170,255,0,0.18) 0%, transparent 65%)" }} />
+      <div className="absolute bottom-0 left-0 w-full h-[1px]" style={{ background: "linear-gradient(90deg, rgba(170,255,0,0.4), transparent)" }} />
+      <p className="text-3xl md:text-4xl font-black tracking-tight mb-1" style={{ color: "#AAFF00" }}>{value}</p>
       <p className="text-white font-semibold text-sm mb-0.5">{label}</p>
-      <p className="font-mono text-[10px] uppercase tracking-widest" style={{ color: "rgba(196,181,253,0.45)" }}>{sub}</p>
+      <p className="font-mono text-[10px] uppercase tracking-widest" style={{ color: "rgba(255,255,255,0.5)" }}>{sub}</p>
     </motion.div>
   );
 }
@@ -207,7 +207,7 @@ function BeliefRow({ n, text, color, rgb, index }: { n: string; text: string; co
       className="relative flex items-start gap-5 py-5 px-6 rounded-xl cursor-default"
       style={{
         background: hovered ? `rgba(${rgb},0.06)` : "transparent",
-        border: `1px solid ${hovered ? `rgba(${rgb},0.2)` : "rgba(167,139,250,0.1)"}`,
+        border: `1px solid ${hovered ? `rgba(${rgb},0.2)` : "rgba(170,255,0,0.1)"}`,
         transition: "background 0.25s, border-color 0.25s",
       }}
     >
@@ -215,7 +215,7 @@ function BeliefRow({ n, text, color, rgb, index }: { n: string; text: string; co
         {n}
       </div>
       <div className="flex-1 pt-1.5">
-        <p className="text-base md:text-lg font-medium leading-snug" style={{ color: "#1e1b4b" }}>
+        <p className="text-base md:text-lg font-medium leading-snug" style={{ color: "#ffffff" }}>
           <span className="font-bold" style={{ color }}>"</span>
           {text}
           <span className="font-bold" style={{ color }}>"</span>
@@ -239,9 +239,9 @@ function SectionLabel({ label }: { label: string }) {
       animate={inView ? "visible" : "hidden"}
       className="flex items-center gap-4 mb-10"
     >
-      <div className="h-px flex-1" style={{ background: "linear-gradient(to right, transparent, rgba(109,40,217,0.3))" }} />
-      <span className="font-mono text-[11px] uppercase tracking-[0.2em] font-bold px-4 py-1.5 rounded-full whitespace-nowrap" style={{ background: "rgba(109,40,217,0.08)", border: "1px solid rgba(109,40,217,0.18)", color: "#6d28d9" }}>{label}</span>
-      <div className="h-px flex-1" style={{ background: "linear-gradient(to left, transparent, rgba(109,40,217,0.3))" }} />
+      <div className="h-px flex-1" style={{ background: "linear-gradient(to right, transparent, rgba(170,255,0,0.3))" }} />
+      <span className="font-mono text-[11px] uppercase tracking-[0.2em] font-bold px-4 py-1.5 rounded-full whitespace-nowrap" style={{ background: "rgba(170,255,0,0.08)", border: "1px solid rgba(170,255,0,0.18)", color: "#AAFF00" }}>{label}</span>
+      <div className="h-px flex-1" style={{ background: "linear-gradient(to left, transparent, rgba(170,255,0,0.3))" }} />
     </motion.div>
   );
 }
@@ -252,14 +252,14 @@ export default function Manifesto() {
   const commitInView = useInView(commitRef, { once: true, margin: "-80px" });
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#ede9fe]">
+    <div className="flex flex-col min-h-screen bg-[#030A14]">
       <Navbar />
       <main className="flex-grow pt-24 overflow-x-hidden">
-        <div className="absolute top-0 left-0 right-0 h-28 pointer-events-none z-0" style={{ background: "linear-gradient(to bottom, rgba(30,27,75,0.52) 0%, transparent 100%)" }} />
+        <div className="absolute top-0 left-0 right-0 h-28 pointer-events-none z-0" style={{ background: "linear-gradient(to bottom, rgba(3,10,20,0.52) 0%, transparent 100%)" }} />
 
         <div className="absolute top-0 left-0 right-0 h-[600px] pointer-events-none overflow-hidden">
-          <div style={{ background: "radial-gradient(ellipse 70% 55% at 50% -10%, rgba(109,40,217,0.12) 0%, transparent 70%)", position: "absolute", inset: 0 }} />
-          <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(109,40,217,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(109,40,217,0.05) 1px, transparent 1px)", backgroundSize: "40px 40px", maskImage: "linear-gradient(to bottom, black 0%, transparent 60%)", WebkitMaskImage: "linear-gradient(to bottom, black 0%, transparent 60%)" }} />
+          <div style={{ background: "radial-gradient(ellipse 70% 55% at 50% -10%, rgba(170,255,0,0.12) 0%, transparent 70%)", position: "absolute", inset: 0 }} />
+          <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(170,255,0,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(170,255,0,0.05) 1px, transparent 1px)", backgroundSize: "40px 40px", maskImage: "linear-gradient(to bottom, black 0%, transparent 60%)", WebkitMaskImage: "linear-gradient(to bottom, black 0%, transparent 60%)" }} />
         </div>
 
         <div className="relative z-10 mx-auto max-w-5xl px-6 pb-36 pt-12">
@@ -271,7 +271,7 @@ export default function Manifesto() {
             initial="hidden"
             animate="visible"
             className="text-center font-mono text-xs uppercase tracking-[0.22em] font-bold mb-4"
-            style={{ color: "#7c3aed" }}
+            style={{ color: "#AAFF00" }}
           >
             Cognera Data Labs
           </motion.p>
@@ -282,13 +282,13 @@ export default function Manifesto() {
             initial="hidden"
             animate="visible"
             className="text-center text-5xl md:text-6xl font-bold leading-[1.08] tracking-tight mb-5"
-            style={{ color: "#1e1b4b" }}
+            style={{ color: "#ffffff" }}
           >
             The Privacy Manifesto.
           </motion.h1>
 
           <div className="flex justify-center mb-8">
-            <motion.div variants={lineVariants} initial="hidden" animate="visible" className="h-[3px] w-44 rounded-full" style={{ background: "linear-gradient(90deg, #7c3aed, #a78bfa, #34d399)" }} />
+            <motion.div variants={lineVariants} initial="hidden" animate="visible" className="h-[3px] w-44 rounded-full" style={{ background: "linear-gradient(90deg, #AAFF00, #AAFF00, #AAFF00)" }} />
           </div>
 
           <motion.p
@@ -297,10 +297,10 @@ export default function Manifesto() {
             initial="hidden"
             animate="visible"
             className="mx-auto max-w-2xl text-center text-lg md:text-xl leading-relaxed"
-            style={{ color: "#4338ca" }}
+            style={{ color: "rgba(255,255,255,0.7)" }}
           >
             We refuse a trade-off where convenience demands surveillance.{" "}
-            <span className="font-semibold" style={{ color: "#1e1b4b" }}>We are architecting the era of technological honesty.</span>
+            <span className="font-semibold" style={{ color: "#ffffff" }}>We are architecting the era of technological honesty.</span>
           </motion.p>
 
           <motion.div
@@ -325,17 +325,17 @@ export default function Manifesto() {
               whileInView="visible"
               viewport={{ once: true, margin: "-60px" }}
               className="relative rounded-2xl overflow-hidden mb-10 p-8 md:p-12"
-              style={{ background: "linear-gradient(135deg, #1e1b4b 0%, #2e1065 50%, #1e1b4b 100%)", border: "1px solid rgba(167,139,250,0.18)" }}
+              style={{ background: "linear-gradient(135deg, rgba(3,10,20,0.8) 0%, rgba(3,10,20,0.95) 50%, rgba(3,10,20,0.8) 100%)", border: "1px solid rgba(170,255,0,0.18)" }}
             >
-              <div className="absolute top-0 right-0 w-72 h-72 pointer-events-none" style={{ background: "radial-gradient(circle at 100% 0%, rgba(124,58,237,0.18) 0%, transparent 60%)" }} />
-              <div className="absolute bottom-0 left-0 w-48 h-48 pointer-events-none" style={{ background: "radial-gradient(circle at 0% 100%, rgba(52,211,153,0.1) 0%, transparent 60%)" }} />
-              <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "linear-gradient(rgba(167,139,250,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,0.04) 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
+              <div className="absolute top-0 right-0 w-72 h-72 pointer-events-none" style={{ background: "radial-gradient(circle at 100% 0%, rgba(170,255,0,0.18) 0%, transparent 60%)" }} />
+              <div className="absolute bottom-0 left-0 w-48 h-48 pointer-events-none" style={{ background: "radial-gradient(circle at 0% 100%, rgba(170,255,0,0.1) 0%, transparent 60%)" }} />
+              <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "linear-gradient(rgba(170,255,0,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(170,255,0,0.04) 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
               <div className="relative z-10 max-w-2xl mx-auto text-center">
-                <p className="text-2xl md:text-3xl font-bold leading-snug mb-5" style={{ color: "#f5f3ff" }}>
+                <p className="text-2xl md:text-3xl font-bold leading-snug mb-5" style={{ color: "#ffffff" }}>
                   The internet became the largest surveillance apparatus in human history —
-                  <span style={{ color: "#a78bfa" }}> and we called it personalisation.</span>
+                  <span style={{ color: "#AAFF00" }}> and we called it personalisation.</span>
                 </p>
-                <p className="text-base leading-relaxed" style={{ color: "rgba(196,181,253,0.7)" }}>
+                <p className="text-base leading-relaxed" style={{ color: "rgba(255,255,255,0.7)" }}>
                   Every click, scroll, pause, and hover is bought and sold thousands of times per second. The business model of the modern web is built on the systematic extraction of human attention and identity — with no meaningful consent and no architectural accountability.
                 </p>
               </div>
@@ -356,7 +356,7 @@ export default function Manifesto() {
               whileInView="visible"
               viewport={{ once: true, margin: "-40px" }}
               className="mt-8 text-center text-sm font-mono uppercase tracking-widest"
-              style={{ color: "rgba(109,40,217,0.5)" }}
+              style={{ color: "rgba(170,255,0,0.5)" }}
             >
               This is the world we are building against.
             </motion.p>
@@ -399,8 +399,8 @@ export default function Manifesto() {
                   title: "Builders who are tired of compromising.",
                   body: "Engineers and product teams who know that 'good enough compliance' isn't good enough. You've been looking for a stack that takes privacy as seriously as you do.",
                   icon: "⚙️",
-                  color: "#7c3aed",
-                  rgb: "124,58,237",
+                  color: "#AAFF00",
+                  rgb: "170,255,0",
                   variant: fromLeft,
                   delay: 0,
                 },
@@ -408,8 +408,8 @@ export default function Manifesto() {
                   title: "Companies with something to protect.",
                   body: "Regulated industries, healthcare platforms, fintech products — organisations where a data breach isn't just a PR problem, it's a liability. We built for you.",
                   icon: "🏛️",
-                  color: "#6d28d9",
-                  rgb: "109,40,217",
+                  color: "#AAFF00",
+                  rgb: "170,255,0",
                   variant: fadeUp,
                   delay: 0.12,
                 },
@@ -417,8 +417,8 @@ export default function Manifesto() {
                   title: "People who believe the web can be better.",
                   body: "Founders, researchers, and advocates who think surveillance capitalism was a design choice — and that another design is possible. So do we.",
                   icon: "🌱",
-                  color: "#34d399",
-                  rgb: "52,211,153",
+                  color: "#AAFF00",
+                  rgb: "170,255,0",
                   variant: fromRight,
                   delay: 0,
                 },
@@ -432,15 +432,15 @@ export default function Manifesto() {
                   viewport={{ once: true, margin: "-60px" }}
                   className="relative rounded-2xl p-6 overflow-hidden"
                   style={{
-                    background: "linear-gradient(145deg, rgba(255,255,255,0.7) 0%, rgba(245,243,255,0.9) 100%)",
+                    background: "linear-gradient(145deg, rgba(3,10,20,0.8) 0%, rgba(3,10,20,0.95) 100%)",
                     border: `1px solid rgba(${card.rgb},0.18)`,
-                    boxShadow: "0 4px 24px -8px rgba(109,40,217,0.1)",
+                    boxShadow: "0 4px 24px -8px rgba(170,255,0,0.1)",
                   }}
                 >
                   <div className="absolute top-0 right-0 w-20 h-20" style={{ background: `radial-gradient(circle at 100% 0%, rgba(${card.rgb},0.1) 0%, transparent 65%)` }} />
                   <div className="text-3xl mb-4">{card.icon}</div>
-                  <h3 className="font-bold text-base mb-2 leading-snug" style={{ color: "#1e1b4b" }}>{card.title}</h3>
-                  <p className="text-sm leading-relaxed" style={{ color: "#4338ca", opacity: 0.8 }}>{card.body}</p>
+                  <h3 className="font-bold text-base mb-2 leading-snug" style={{ color: "#ffffff" }}>{card.title}</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.7)", opacity: 0.8 }}>{card.body}</p>
                   <div className="mt-4 h-[2px] w-12 rounded-full" style={{ background: `linear-gradient(90deg, ${card.color}, transparent)` }} />
                 </motion.div>
               ))}
@@ -457,12 +457,12 @@ export default function Manifesto() {
             animate={commitInView ? "visible" : "hidden"}
             className="mt-28 relative rounded-2xl overflow-hidden"
             style={{
-              background: "linear-gradient(150deg, #fff 0%, #f5f3ff 60%, #ede9fe 100%)",
-              border: "1px solid rgba(167,139,250,0.3)",
-              boxShadow: "0 8px 40px -12px rgba(109,40,217,0.15), inset 0 1px 0 rgba(255,255,255,0.9)",
+              background: "linear-gradient(150deg, rgba(3,10,20,0.95) 0%, rgba(3,10,20,0.8) 60%, rgba(170,255,0,0.05) 100%)",
+              border: "1px solid rgba(170,255,0,0.3)",
+              boxShadow: "0 8px 40px -12px rgba(170,255,0,0.15), inset 0 1px 0 rgba(170,255,0,0.1)",
             }}
           >
-            <div className="h-[3px] w-full" style={{ background: "linear-gradient(90deg, #7c3aed, #a78bfa, #34d399)" }} />
+            <div className="h-[3px] w-full" style={{ background: "linear-gradient(90deg, #AAFF00, #AAFF00, #AAFF00)" }} />
             <div className="relative z-10 p-10 md:p-14">
               <motion.div
                 custom={0.15}
@@ -471,7 +471,7 @@ export default function Manifesto() {
                 animate={commitInView ? "visible" : "hidden"}
                 className="flex justify-center mb-5"
               >
-                <span className="font-mono text-[11px] uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full font-semibold" style={{ background: "rgba(109,40,217,0.06)", border: "1px solid rgba(109,40,217,0.18)", color: "#6d28d9" }}>
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full font-semibold" style={{ background: "rgba(170,255,0,0.06)", border: "1px solid rgba(170,255,0,0.18)", color: "#AAFF00" }}>
                   The Cognera Commitment
                 </span>
               </motion.div>
@@ -482,7 +482,7 @@ export default function Manifesto() {
                 initial="hidden"
                 animate={commitInView ? "visible" : "hidden"}
                 className="text-center text-2xl md:text-3xl font-bold tracking-tight mb-7 leading-snug"
-                style={{ color: "#1e1b4b" }}
+                style={{ color: "#ffffff" }}
               >
                 A promise to the next generation<br className="hidden md:block" /> of digital builders.
               </motion.h2>
@@ -493,7 +493,7 @@ export default function Manifesto() {
                 initial="hidden"
                 animate={commitInView ? "visible" : "hidden"}
                 className="mx-auto max-w-2xl text-center text-base md:text-lg leading-relaxed"
-                style={{ color: "#4338ca" }}
+                style={{ color: "rgba(255,255,255,0.7)" }}
               >
                 Cognera Data Labs will never collect, store, or transmit personally identifiable information. This is not a policy subject to revision — it is a structural constraint baked into every SDK, every pipeline, and every architecture decision we make.
               </motion.p>
@@ -506,9 +506,9 @@ export default function Manifesto() {
                 animate={commitInView ? "visible" : "hidden"}
                 className="mt-12 flex flex-col items-center gap-1.5"
               >
-                <div className="h-px w-14 mb-3 rounded-full" style={{ background: "linear-gradient(90deg, transparent, rgba(109,40,217,0.35), transparent)" }} />
-                <p className="text-xl font-bold italic tracking-wide" style={{ color: "#1e1b4b" }}>Cognera Data Labs</p>
-                <p className="font-mono text-xs uppercase tracking-[0.18em] font-semibold" style={{ color: "#7c3aed" }}>Founding Team · Privacy-First, Always</p>
+                <div className="h-px w-14 mb-3 rounded-full" style={{ background: "linear-gradient(90deg, transparent, rgba(170,255,0,0.35), transparent)" }} />
+                <p className="text-xl font-bold italic tracking-wide" style={{ color: "#ffffff" }}>Cognera Data Labs</p>
+                <p className="font-mono text-xs uppercase tracking-[0.18em] font-semibold" style={{ color: "#AAFF00" }}>Founding Team · Privacy-First, Always</p>
               </motion.div>
             </div>
           </motion.div>
@@ -523,14 +523,14 @@ export default function Manifesto() {
               whileInView="visible"
               viewport={{ once: true }}
               className="mx-auto max-w-xl text-xl md:text-2xl font-medium leading-snug"
-              style={{ color: "#4338ca" }}
+              style={{ color: "rgba(255,255,255,0.7)" }}
             >
               DeepTech is responsible only when privacy is{" "}
-              <span className="font-bold text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(100deg, #7c3aed, #34d399)" }}>
+              <span className="font-bold text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(100deg, #AAFF00, #AAFF00)" }}>
                 non-negotiable.
               </span>
               <br />
-              <span className="text-base font-normal" style={{ color: "#6d28d9", opacity: 0.65 }}>This is our line in the sand.</span>
+              <span className="text-base font-normal" style={{ color: "#AAFF00", opacity: 0.65 }}>This is our line in the sand.</span>
             </motion.p>
 
             {/* CTA buttons — slide from opposite sides */}
@@ -548,8 +548,8 @@ export default function Manifesto() {
                   hidden: { opacity: 0, x: -20 },
                   visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease } },
                 }}
-                className="px-7 py-3 rounded-xl font-semibold text-sm text-white transition-all hover:scale-[1.03] hover:brightness-110"
-                style={{ background: "linear-gradient(135deg, #6d28d9, #4c1d95)", boxShadow: "0 6px 24px -6px rgba(109,40,217,0.4)" }}
+                className="px-7 py-3 rounded-xl font-semibold text-sm text-[#030A14] transition-all hover:scale-[1.03] hover:brightness-110"
+                style={{ background: "#AAFF00", boxShadow: "0 6px 24px -6px rgba(170,255,0,0.4)" }}
               >
                 Read our architecture &rarr;
               </motion.button>
@@ -558,8 +558,8 @@ export default function Manifesto() {
                   hidden: { opacity: 0, x: 20 },
                   visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease } },
                 }}
-                className="px-7 py-3 rounded-xl font-semibold text-sm transition-all hover:bg-white/80"
-                style={{ background: "rgba(255,255,255,0.55)", border: "1px solid rgba(109,40,217,0.2)", color: "#4c1d95" }}
+                className="px-7 py-3 rounded-xl font-semibold text-sm transition-all hover:bg-white/10"
+                style={{ background: "rgba(170,255,0,0.05)", border: "1px solid rgba(170,255,0,0.3)", color: "#AAFF00" }}
               >
                 Join the mission
               </motion.button>

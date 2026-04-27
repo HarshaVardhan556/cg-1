@@ -94,15 +94,26 @@ const capabilities = [
 // Individual capability row
 function CapabilityRow({
   cap,
+  index,
   isActive,
   onHover,
+  onInView,
 }: {
   cap: (typeof capabilities)[0]
+  index: number
   isActive: boolean
   onHover: () => void
+  onInView: (index: number) => void
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const isInView = useInView(ref, { margin: '-38% 0px -38% 0px' })
+  const isInView = useInView(ref, { margin: '-45% 0px -45% 0px' })
+
+  React.useEffect(() => {
+    if (isInView) {
+      onInView(index)
+    }
+  }, [isInView, index, onInView])
+
   const active = isActive || isInView
 
   return (
@@ -113,8 +124,8 @@ function CapabilityRow({
     >
       {/* Step number */}
       <motion.p
-        animate={{ color: active ? 'rgba(16,185,129,1)' : 'rgba(255,255,255,0.2)' }}
-        transition={{ duration: 0.4 }}
+        animate={{ color: active ? '#10B981' : 'rgba(255,255,255,0.2)' }}
+        transition={{ duration: 0.3 }}
         className="text-[11px] font-mono font-bold tracking-[0.25em] mb-4"
       >
         {cap.step}
@@ -125,7 +136,7 @@ function CapabilityRow({
         animate={{
           color: active ? '#FFFFFF' : 'rgba(255,255,255,0.25)',
         }}
-        transition={{ duration: 0.4 }}
+        transition={{ duration: 0.3 }}
         className="font-bold leading-tight mb-4"
         style={{
           fontSize: 'clamp(26px, 3vw, 40px)',
@@ -138,7 +149,7 @@ function CapabilityRow({
       {/* Description */}
       <motion.p
         animate={{ opacity: active ? 0.7 : 0.2 }}
-        transition={{ duration: 0.4 }}
+        transition={{ duration: 0.3 }}
         className="text-white text-[15px] leading-[1.7] max-w-sm mb-7"
       >
         {cap.description}
@@ -147,7 +158,7 @@ function CapabilityRow({
       {/* Bullets */}
       <motion.ul
         animate={{ opacity: active ? 1 : 0.18 }}
-        transition={{ duration: 0.4 }}
+        transition={{ duration: 0.3 }}
         className="space-y-2.5 mb-7"
       >
         {cap.bullets.map((bullet, i) => (
@@ -167,7 +178,7 @@ function CapabilityRow({
       {/* Metric badge */}
       <motion.div
         animate={{ opacity: active ? 1 : 0.18 }}
-        transition={{ duration: 0.4 }}
+        transition={{ duration: 0.3 }}
       >
         <span
           className="inline-flex px-4 py-2 rounded-full text-[10px] font-mono font-bold uppercase tracking-[0.18em]"
@@ -175,7 +186,7 @@ function CapabilityRow({
             background: active ? 'rgba(16,185,129,0.1)' : 'rgba(255,255,255,0.05)',
             border: `1px solid ${active ? 'rgba(16,185,129,0.3)' : 'rgba(255,255,255,0.1)'}`,
             color: active ? '#10B981' : 'rgba(255,255,255,0.3)',
-            transition: 'all 0.4s',
+            transition: 'all 0.3s',
           }}
         >
           {cap.metric}
@@ -277,8 +288,10 @@ export default function CapabilitiesSection({ className = '' }: { className?: st
               <CapabilityRow
                 key={cap.id}
                 cap={cap}
+                index={i}
                 isActive={activeIdx === i}
                 onHover={() => setActiveIdx(i)}
+                onInView={(idx) => setActiveIdx(idx)}
               />
             ))}
 
@@ -305,11 +318,8 @@ export default function CapabilitiesSection({ className = '' }: { className?: st
             <div className="w-full relative" style={{ maxWidth: 520 }}>
               {/* Outer device frame */}
               <div
-                className="w-full rounded-[2rem] overflow-hidden shadow-2xl relative"
+                className="w-full relative overflow-hidden"
                 style={{
-                  background: 'linear-gradient(145deg, #0A1628 0%, #06111F 50%, #0A1220 100%)',
-                  border: '1px solid rgba(255,255,255,0.07)',
-                  boxShadow: '0 60px 120px rgba(0,0,0,0.3), 0 0 0 1px rgba(16,185,129,0.08), inset 0 1px 0 rgba(255,255,255,0.05)',
                   minHeight: 480,
                 }}
               >

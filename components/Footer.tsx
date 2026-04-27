@@ -2,13 +2,15 @@
 import Link from 'next/link'
 
 const footerLinks = {
-  Products: [
-    { label: 'Product Hub', href: '/products' },
-    { label: 'Analytics', href: '/products/analytics' },
-    { label: 'Session Replay', href: '/products/session-replay' },
-    { label: 'Feature Flags', href: '/products/features' },
-    { label: 'Customer Data', href: '/products/cdp' },
-    { label: 'Warehouse Native', href: '/products/warehouse' },
+  Platform: [
+    { label: 'Web Analytics', href: '/platform/web-analytics' },
+    { label: 'Mobile Analytics', href: '/platform/mobile-analytics' },
+    { label: 'Warehouse Connectors', href: '/platform/warehouse' },
+    { label: 'Session Replay', href: '/platform/session-replay' },
+    { label: 'Security & Privacy', href: '/platform/security' },
+    { label: 'Acquire New Users', href: '/platform/acquire' },
+    { label: 'Engage Your Users', href: '/platform/engage' },
+    { label: 'Grow User Base', href: '/platform/grow' },
   ],
   Solutions: [
     { label: 'EdTech', href: '/solutions/edtech' },
@@ -19,9 +21,6 @@ const footerLinks = {
     { label: 'Enterprise', href: '/solutions/enterprise' },
   ],
   Resources: [
-    { label: 'Documentation', href: '/resources/docs' },
-    { label: 'API Reference', href: '/resources/api' },
-    { label: 'Integrations', href: '/resources/integrations' },
     { label: "What's New", href: '/resources/whats-new' },
     { label: 'Blog', href: '/resources/blog' },
     { label: 'Community', href: '/resources/community' },
@@ -32,7 +31,6 @@ const footerLinks = {
     { label: 'About', href: '/company/about' },
     { label: 'Manifesto', href: '/company/manifesto' },
     { label: 'Contact Sales', href: '/company/contact' },
-    { label: 'Partners', href: '/company/partners' },
     { label: 'Careers', href: '/company/careers' },
   ],
 }
@@ -40,7 +38,7 @@ const footerLinks = {
 const socials = [
   {
     label: 'LinkedIn',
-    href: '#',
+    href: 'https://www.linkedin.com/company/cognera-data-labs/',
     svg: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
         <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
@@ -111,7 +109,7 @@ export default function Footer() {
                 <img src="/logo.png" alt="Cognera" className="w-9 h-9 object-contain relative z-10 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110" />
               </div>
               <span className="font-bold text-[18px] text-white group-hover:text-white/90 transition-colors tracking-tight">
-                Cognera
+                Cognera™
               </span>
             </Link>
 
@@ -145,13 +143,13 @@ export default function Footer() {
                 Contact
               </p>
               <a
-                href="mailto:hello@cogneradatalabs.com"
+                href="mailto:contact@cogneradatalabs.com"
                 className="text-[13px] font-medium transition-colors duration-200"
                 style={{ color: '#AAFF00' }}
                 onMouseEnter={e => (e.currentTarget.style.opacity = '0.8')}
                 onMouseLeave={e => (e.currentTarget.style.opacity = '1')}
               >
-                hello@cogneradatalabs.com
+                contact@cogneradatalabs.com
               </a>
             </div>
           </div>
@@ -189,13 +187,12 @@ export default function Footer() {
             className="text-[12px] font-mono tracking-wide"
             style={{ color: 'rgba(255,255,255,0.35)' }}
           >
-            Copyright Cognera Data Labs © {new Date().getFullYear()} · All Rights Reserved
+            Copyright Cognera™ Data Labs © {new Date().getFullYear()} · All Rights Reserved
           </p>
           <div className="flex items-center gap-6">
             {[
               { label: 'Privacy Policy', href: '/privacy-policy' },
               { label: 'Terms of Service', href: '/terms' },
-              { label: 'Technical Index', href: '/resources/docs' },
             ].map((l) => (
               <Link
                 key={l.label}

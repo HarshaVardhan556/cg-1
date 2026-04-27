@@ -47,22 +47,24 @@ type DropdownConfig = {
 
 const dropdowns: DropdownConfig[] = [
   {
-    label: 'Products',
+    label: 'Platform',
     sections: [
       {
-        header: 'Platform',
+        header: 'Product',
         items: [
-          { name: 'Product Hub', href: '/products', description: 'Explore our complete suite', icon: Layers },
-          { name: 'Analytics', href: '/products/analytics', description: 'Understand user behavior', icon: BarChart3 },
-          { name: 'Session Replay', href: '/products/session-replay', description: 'Watch real user sessions', icon: Layers },
-          { name: 'Feature Flags', href: '/products/features', description: 'Control feature rollouts', icon: Flag },
+          { name: 'Web Analytics', href: '/platform/web-analytics', description: 'Zero-PII web tracking', icon: BarChart3 },
+          { name: 'Mobile Analytics', href: '/platform/mobile-analytics', description: 'Native app intelligence', icon: Layers },
+          { name: 'Warehouse Connectors', href: '/platform/warehouse', description: 'Sync to your data stack', icon: Database },
+          { name: 'Session Replay', href: '/platform/session-replay', description: 'Privacy-safe reconstructions', icon: Users },
+          { name: 'Security & Privacy', href: '/platform/security', description: 'Compliance by design', icon: Flag },
         ],
       },
       {
-        header: 'Data',
+        header: 'Use Cases',
         items: [
-          { name: 'Customer Data Platform', href: '/products/cdp', description: 'Unify customer data', icon: Users },
-          { name: 'Warehouse Native', href: '/products/warehouse', description: 'Connect to your data warehouse', icon: Database },
+          { name: 'Acquire New Users', href: '/platform/acquire', description: 'Optimize conversion funnels', icon: Sparkles },
+          { name: 'Engage Your Users', href: '/platform/engage', description: 'Deepen behavioral retention', icon: Users },
+          { name: 'Grow User Base', href: '/platform/grow', description: 'Scale with actionable data', icon: BarChart3 },
         ],
       },
     ],
@@ -77,20 +79,18 @@ const dropdowns: DropdownConfig[] = [
     label: 'Solutions',
     sections: [
       {
-        header: 'By Use Case',
+        header: 'Consumer & Retail',
         items: [
           { name: 'EdTech', href: '/solutions/edtech', description: 'Improve learner engagement', icon: BookOpen },
           { name: 'E-commerce', href: '/solutions/ecommerce', description: 'Reduce cart abandonment', icon: BarChart3 },
           { name: 'Gaming', href: '/solutions/gaming', description: 'Retain players longer', icon: Sparkles },
-          { name: 'Social', href: '/solutions/social', description: 'Optimise feed engagement', icon: Users },
-          { name: 'FinTech', href: '/solutions/fintech', description: 'Understand financial behaviour', icon: Database },
-          { name: 'Healthcare', href: '/solutions/healthcare', description: 'Improve patient engagement', icon: Headphones },
         ],
       },
       {
-        header: 'By Scale',
+        header: 'Scale & Services',
         items: [
-          { name: 'Startups', href: '/solutions/startups', description: 'Launch with confidence', icon: Sparkles },
+          { name: 'FinTech', href: '/solutions/fintech', description: 'Understand financial behaviour', icon: Database },
+          { name: 'Healthcare', href: '/solutions/healthcare', description: 'Improve patient engagement', icon: Headphones },
           { name: 'Enterprise', href: '/solutions/enterprise', description: 'Scale globally', icon: Layers },
         ],
       },
@@ -108,9 +108,6 @@ const dropdowns: DropdownConfig[] = [
       {
         header: 'Learn',
         items: [
-          { name: 'Docs & Guides', href: '/resources/docs', description: 'Documentation & tutorials', icon: BookOpen },
-          { name: 'API Reference', href: '/resources/api', description: 'Signal control protocol', icon: Code2 },
-          { name: 'Integrations', href: '/resources/integrations', description: 'Ecosystem adapters', icon: Layers },
           { name: "What's New", href: '/resources/whats-new', description: 'Latest product updates', icon: Sparkles },
           { name: 'Blog', href: '/resources/blog', description: 'Insights & best practices', icon: BarChart3 },
         ],
@@ -178,7 +175,6 @@ function DropdownPanel({
     : config.sections
 
   const allItems = filteredSections.flatMap((s) => s.items)
-  const isSolutions = config.label === 'Solutions'
 
   return (
     <motion.div
@@ -213,74 +209,29 @@ function DropdownPanel({
             <div className="rounded-lg border border-white/8 bg-white/3 p-5 text-center text-sm text-white/40">
               No results found.
             </div>
-          ) : isSolutions ? (
-            <div className="grid grid-cols-4 gap-3">
-              {allItems.map((item) => {
-                const Icon = item.icon
-                return (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    className="group flex flex-col items-start p-3 rounded-xl hover:bg-white/5 border border-transparent hover:border-white/8 transition-all duration-200"
-                    onClick={onNavigate}
-                  >
-                    <span className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center shrink-0 group-hover:bg-[#AAFF00]/10 transition-colors duration-200 mb-2">
-                      <Icon className="w-4 h-4 text-white/40 group-hover:text-[#AAFF00] transition-colors duration-200" />
-                    </span>
-                    <span className="block text-sm font-semibold text-white/80 group-hover:text-white transition-colors duration-200">{item.name}</span>
-                    <span className="block text-xs text-white/30 mt-0.5 leading-snug">{item.description}</span>
-                  </Link>
-                )
-              })}
-            </div>
-          ) : filteredSections.length > 1 ? (
-            <div className="grid grid-cols-3 gap-5">
+          ) : (
+            <div className="grid grid-cols-2 gap-8">
               {filteredSections.map((section) => (
                 <div key={section.header}>
-                  <p className="text-[10px] font-mono text-white/30 uppercase tracking-[0.15em] font-semibold mb-3">{section.header}</p>
+                  <p className="text-[11px] font-mono text-white/40 uppercase tracking-[0.15em] font-semibold mb-3 pl-2">{section.header}</p>
                   <div className="space-y-1">
                     {section.items.map((item) => {
-                      const Icon = item.icon
                       return (
                         <Link
                           key={item.name}
                           href={item.href}
-                          className="group flex items-start gap-2.5 p-2 rounded-lg hover:bg-white/5 transition-all duration-200"
+                          className="group flex flex-col px-3 py-2 rounded-lg hover:bg-white/5 transition-all duration-200 relative overflow-hidden"
                           onClick={onNavigate}
                         >
-                          <span className="w-7 h-7 rounded-md bg-white/5 flex items-center justify-center shrink-0 group-hover:bg-[#AAFF00]/10 transition-colors duration-200 mt-0.5">
-                            <Icon className="w-3.5 h-3.5 text-white/35 group-hover:text-[#AAFF00] transition-colors duration-200" />
-                          </span>
-                          <span className="flex-1">
-                            <span className="block text-sm font-medium text-white/75 group-hover:text-white transition-colors duration-200">{item.name}</span>
-                            <span className="block text-xs text-white/25 mt-0.5 leading-snug">{item.description}</span>
-                          </span>
+                          <div className="absolute left-0 top-1.5 bottom-1.5 w-[3px] bg-[#AAFF00] opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-r-full" />
+                          <span className="block text-[14px] font-semibold text-white group-hover:text-[#AAFF00] transition-colors duration-200 pl-2">{item.name}</span>
+                          <span className="block text-[13px] text-white/50 mt-0.5 leading-snug pl-2 group-hover:text-white/70 transition-colors duration-200">{item.description}</span>
                         </Link>
                       )
                     })}
                   </div>
                 </div>
               ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-3 gap-3">
-              {filteredSections[0].items.map((item) => {
-                const Icon = item.icon
-                return (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    className="group flex flex-col items-start p-3 rounded-xl hover:bg-white/5 border border-transparent hover:border-white/8 transition-all duration-200"
-                    onClick={onNavigate}
-                  >
-                    <span className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center shrink-0 group-hover:bg-[#AAFF00]/10 transition-colors duration-200 mb-2">
-                      <Icon className="w-4 h-4 text-white/40 group-hover:text-[#AAFF00] transition-colors duration-200" />
-                    </span>
-                    <span className="block text-sm font-semibold text-white/80 group-hover:text-white transition-colors duration-200">{item.name}</span>
-                    <span className="block text-xs text-white/30 mt-0.5 leading-snug">{item.description}</span>
-                  </Link>
-                )
-              })}
             </div>
           )}
         </div>
@@ -308,7 +259,7 @@ function DropdownPanel({
   )
 }
 
-export default function Navbar({ dark = true }: { dark?: boolean }) {
+export default function Navbar({ dark = true, theme = 'dark' }: { dark?: boolean; theme?: 'dark' | 'light' }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [desktopOpen, setDesktopOpen] = useState<string | null>(null)
@@ -331,11 +282,11 @@ export default function Navbar({ dark = true }: { dark?: boolean }) {
           height: '56px',
           borderRadius: '14px',
           border: scrolled
-            ? '1px solid rgba(255,255,255,0.12)'
-            : '1px solid rgba(255, 255, 255, 0.1)',
+            ? (theme === 'dark' ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(0,0,0,0.08)')
+            : (theme === 'dark' ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(0,0,0,0.05)'),
           background: scrolled
-            ? 'rgba(10, 15, 30, 0.97)'
-            : 'rgba(20, 25, 40, 0.75)',
+            ? (theme === 'dark' ? 'rgba(10, 15, 30, 0.97)' : 'rgba(255, 255, 255, 0.97)')
+            : (theme === 'dark' ? 'rgba(20, 25, 40, 0.75)' : 'rgba(255, 255, 255, 0.75)'),
           backdropFilter: 'blur(20px)',
           WebkitBackdropFilter: 'blur(20px)',
           boxShadow: scrolled
@@ -347,8 +298,8 @@ export default function Navbar({ dark = true }: { dark?: boolean }) {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
             <Logo />
-            <span className="font-bold text-[15px] tracking-tight text-white/90 group-hover:text-white transition-colors">
-              Cognera
+            <span className={`font-bold text-[15px] tracking-tight group-hover:opacity-80 transition-opacity ${theme === 'dark' ? 'text-white/90' : 'text-slate-900'}`}>
+              Cognera™
             </span>
           </Link>
 
@@ -370,7 +321,9 @@ export default function Navbar({ dark = true }: { dark?: boolean }) {
                 <button
                   className="flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-semibold transition-all duration-200 relative group/navbtn"
                   style={{
-                    color: desktopOpen === menu.label ? '#ffffff' : 'rgba(255,255,255,0.6)',
+                    color: desktopOpen === menu.label 
+                      ? (theme === 'dark' ? '#ffffff' : '#000000') 
+                      : (theme === 'dark' ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)'),
                   }}
                 >
                   {menu.label}
@@ -402,7 +355,7 @@ export default function Navbar({ dark = true }: { dark?: boolean }) {
 
             <Link
               href="/company/about"
-              className="px-3 py-1.5 text-[13px] font-semibold text-white/58 hover:text-white transition-colors duration-200 relative group/aboutlink"
+              className={`px-3 py-1.5 text-[13px] font-semibold transition-colors duration-200 relative group/aboutlink ${theme === 'dark' ? 'text-white/58 hover:text-white' : 'text-slate-500 hover:text-slate-900'}`}
             >
               About
               <span className="absolute bottom-0 left-3 right-3 h-[1.5px] rounded-full bg-[#AAFF00] scale-x-0 group-hover/aboutlink:scale-x-100 transition-transform duration-200 origin-left" />
@@ -414,7 +367,7 @@ export default function Navbar({ dark = true }: { dark?: boolean }) {
             {/* Phone icon — Terminal Industries style */}
             <Link
               href="/company/contact"
-              className="w-9 h-9 rounded-lg border border-white/12 flex items-center justify-center text-white/50 hover:text-white/80 hover:bg-white/5 hover:border-white/20 transition-all duration-200"
+              className={`w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-200 ${theme === 'dark' ? 'border-white/12 text-white/50 hover:text-white/80 hover:bg-white/5 hover:border-white/20' : 'border-slate-200 text-slate-400 hover:text-slate-900 hover:bg-slate-50 hover:border-slate-300'}`}
               aria-label="Contact Sales"
             >
               <Phone className="w-4 h-4" />
@@ -472,7 +425,7 @@ export default function Navbar({ dark = true }: { dark?: boolean }) {
               <div className="flex justify-between items-center mb-7">
                 <div className="flex items-center gap-2.5">
                   <Logo />
-                  <span className="font-bold text-base text-white tracking-tight">Cognera</span>
+                  <span className="font-bold text-base text-white tracking-tight">Cognera™</span>
                 </div>
                 <button
                   onClick={() => setIsMobileMenuOpen(false)}
