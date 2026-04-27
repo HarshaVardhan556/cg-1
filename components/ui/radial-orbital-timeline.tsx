@@ -35,6 +35,7 @@ export default function RadialOrbitalTimeline({
 
   useEffect(() => {
     setMounted(true);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
   }, []);
 
   const handleNodeEnter = (id: number) => {

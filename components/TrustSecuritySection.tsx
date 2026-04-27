@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { ArrowRight, Mail } from 'lucide-react'
+import Image from 'next/image'
 
 export default function TrustSecuritySection() {
   return (
@@ -10,10 +11,12 @@ export default function TrustSecuritySection() {
         <div className="relative overflow-hidden rounded-[2.5rem] min-h-[380px] flex items-center p-8 md:p-16 lg:p-20 border border-white/5">
           {/* Background Image with Professional Overlay */}
           <div className="absolute inset-0 z-0">
-            <img 
+            <Image 
               src="/cognera_security_banner_bg_1777313072508.png" 
               alt="Security Infrastructure" 
-              className="w-full h-full object-cover opacity-60 scale-105"
+              fill
+              className="object-cover opacity-60 scale-105"
+              priority
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#030A14] via-[#030A14]/85 to-transparent" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#030A14] via-transparent to-[#030A14] opacity-40" />
