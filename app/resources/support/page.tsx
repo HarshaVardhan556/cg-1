@@ -1,5 +1,5 @@
 "use client";
-import { MessageCircle, Building2, Search } from 'lucide-react';
+import { MessageCircle, Building2, Search, BookOpen, Mail } from 'lucide-react';
 
 import { useState } from "react";
 import Link from "next/link";
@@ -10,13 +10,13 @@ const LIME = "#AAFF00";
 const BG = "#030A14";
 
 const CATEGORIES = [
-  { id: "chat", label: "Live Support", color: "#10B981" },
+  { id: "chat", label: "Real-time Support", color: "#10B981" },
   { id: "docs", label: "Knowledge Base", color: "#6366F1" },
   { id: "enterprise", label: "Enterprise SLA", color: "#F59E0B" },
 ];
 
 const FAQS = [
-  { q: "How long does SDK integration take?", a: "Most teams complete integration in under 30 minutes. Our onboarding guide walks through every step, and our live engineers are available if you hit any friction." },
+  { q: "How long does SDK integration take?", a: "Most teams complete integration in under 30 minutes. Our onboarding guide walks through every step, and our real-time engineers are available if you hit any friction." },
   { q: "Does Cognera store any user personal data?", a: "Never. All signals are anonymized on-device before transmission. We store zero PII — no names, emails, or device fingerprints. This is by design, not policy." },
   { q: "What's the difference between the Free and Pro plan?", a: "Free gives you up to 10,000 monthly sessions and core behavioral analytics. Pro unlocks unlimited sessions, session replay, feature flags, and warehouse export." },
   { q: "Do you support React Native and Flutter?", a: "Yes. SDK v2.4+ includes native React Native bridge and improved Flutter support. Check the docs for installation instructions." },
@@ -25,10 +25,10 @@ const FAQS = [
 ];
 
 const SUPPORT_CHANNELS = [
-  { icon: <MessageCircle size={24} />, title: "Live Engineer Chat", desc: "Real humans, not bots. Connect with implementation engineers who've seen every edge case.", meta: "< 4 hr response", link: "/company/contact", color: "#10B981" },
-  { icon: "📚", title: "Knowledge Base", desc: "Step-by-step guides, architecture docs, API references, and troubleshooting trees.", meta: "Always up to date", link: "/resources/docs", color: "#6366F1" },
+  { icon: <MessageCircle size={24} />, title: "Real-time Engineer Chat", desc: "Real humans, not bots. Connect with implementation engineers who've seen every edge case.", meta: "< 4 hr response", link: "/company/contact", color: "#10B981" },
+  { icon: <BookOpen size={24} />, title: "Knowledge Base", desc: "Step-by-step guides, architecture docs, API references, and troubleshooting trees.", meta: "Always up to date", link: "/resources/docs", color: "#6366F1" },
   { icon: <Building2 size={24} />, title: "Enterprise Onboarding", desc: "Named support engineer, private Slack channel, 2-hour response SLA, and custom architecture reviews.", meta: "Enterprise only", link: "/company/contact", color: "#F59E0B" },
-  { icon: "✉️", title: "Email Support", desc: "For non-urgent requests, bug reports, and compliance documentation requests.", meta: "24-48 hr response", link: "mailto:contact@cogneradatalabs.com", color: "#06B6D4" },
+  { icon: <Mail size={24} />, title: "Email Support", desc: "For non-urgent requests, bug reports, and compliance documentation requests.", meta: "24-48 hr response", link: "mailto:contact@cogneradatalabs.com", color: "#06B6D4" },
 ];
 
 export default function SupportPage() {

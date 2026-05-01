@@ -1,7 +1,7 @@
 'use client'
 
 import type React from 'react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import {
   BarChart3,
@@ -52,19 +52,19 @@ const dropdowns: DropdownConfig[] = [
       {
         header: 'Product',
         items: [
-          { name: 'Web Analytics', href: '/platform/web-analytics', description: 'Zero-PII web tracking', icon: BarChart3 },
+          { name: 'Web Analytics', href: '/platform/web-analytics', description: 'Zero-PII web observability', icon: BarChart3 },
           { name: 'Mobile Analytics', href: '/platform/mobile-analytics', description: 'Native app intelligence', icon: Layers },
           { name: 'Warehouse Connectors', href: '/platform/warehouse', description: 'Sync to your data stack', icon: Database },
           { name: 'Session Replay', href: '/platform/session-replay', description: 'Privacy-safe reconstructions', icon: Users },
-          { name: 'Security & Privacy', href: '/platform/security', description: 'Compliance by design', icon: Flag },
+          { name: 'Security & Privacy', href: '/platform/security', description: 'Compliance by architecture', icon: Flag },
         ],
       },
       {
         header: 'Use Cases',
         items: [
           { name: 'Acquire New Users', href: '/platform/acquire', description: 'Optimize conversion funnels', icon: Sparkles },
-          { name: 'Engage Your Users', href: '/platform/engage', description: 'Deepen behavioral retention', icon: Users },
-          { name: 'Grow User Base', href: '/platform/grow', description: 'Scale with actionable data', icon: BarChart3 },
+          { name: 'Engage Your Users', href: '/platform/engage', description: 'Advanced Behavioral Retention', icon: Users },
+          { name: 'Grow User Base', href: '/platform/grow', description: 'Scale with Intelligence', icon: BarChart3 },
         ],
       },
     ],
@@ -108,7 +108,7 @@ const dropdowns: DropdownConfig[] = [
       {
         header: 'Learn',
         items: [
-          { name: "What's New", href: '/resources/whats-new', description: 'Latest product updates', icon: Sparkles },
+          { name: "Product Changelog", href: '/resources/whats-new', description: 'Latest product updates', icon: Sparkles },
           { name: 'Blog', href: '/resources/blog', description: 'Insights & best practices', icon: BarChart3 },
         ],
       },
@@ -116,7 +116,6 @@ const dropdowns: DropdownConfig[] = [
         header: 'Community',
         items: [
           { name: 'Community Forum', href: '/resources/community', description: 'Join the discussion', icon: Users },
-          { name: 'Events & Webinars', href: '/resources/events', description: 'Connect with experts', icon: Calendar },
           { name: 'Support', href: '/resources/support', description: 'Get help from our team', icon: Headphones },
         ],
       },
@@ -178,17 +177,19 @@ function DropdownPanel({
 
   return (
     <motion.div
+      layout
       initial={{ opacity: 0, y: -8, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -8, scale: 0.97 }}
       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      className={mobile ? 'p-2 rounded-xl' : 'absolute top-full left-1/2 -translate-x-1/2 mt-3 rounded-2xl z-[120]'}
+      className={mobile ? 'p-2 rounded-xl' : 'rounded-2xl'}
       style={{
-        background: 'rgba(8, 18, 40, 0.98)',
-        backdropFilter: 'blur(24px)',
-        border: '1px solid rgba(255,255,255,0.08)',
-        boxShadow: '0 24px 64px rgba(0,0,0,0.5)',
-        width: mobile ? 'auto' : config.featured ? '860px' : '680px',
+        background: mobile ? undefined : 'rgba(8, 18, 40, 0.98)',
+        backdropFilter: mobile ? undefined : 'blur(24px)',
+        border: mobile ? undefined : '1px solid rgba(255,255,255,0.08)',
+        boxShadow: mobile ? undefined : '0 24px 64px rgba(0,0,0,0.5)',
+        width: mobile ? 'auto' : '100%',
+        overflow: 'hidden',
       }}
     >
       <div className={`${!mobile && 'p-6'} ${config.featured && !mobile ? 'grid grid-cols-[1fr_260px] gap-6' : ''}`}>
@@ -210,7 +211,7 @@ function DropdownPanel({
               No results found.
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-8">
+            <div className={`grid ${mobile ? 'grid-cols-1 gap-4' : 'grid-cols-2 gap-8'}`}>
               {filteredSections.map((section) => (
                 <div key={section.header}>
                   <p className="text-[11px] font-mono text-white/40 uppercase tracking-[0.15em] font-semibold mb-3 pl-2">{section.header}</p>
@@ -265,6 +266,18 @@ export default function Navbar({ dark = true, theme = 'dark' }: { dark?: boolean
   const [desktopOpen, setDesktopOpen] = useState<string | null>(null)
   const [mobileOpen, setMobileOpen] = useState<string | null>(null)
   const [desktopSearch, setDesktopSearch] = useState('')
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  const openMenu = (label: string) => {
+    if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null }
+    setDesktopOpen(label)
+  }
+  const scheduleClose = () => {
+    closeTimer.current = setTimeout(() => { setDesktopOpen(null); setDesktopSearch('') }, 150)
+  }
+  const cancelClose = () => {
+    if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null }
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -276,6 +289,7 @@ export default function Navbar({ dark = true, theme = 'dark' }: { dark?: boolean
     <>
       <nav
         role="navigation"
+        suppressHydrationWarning
         className="fixed top-4 left-1/2 -translate-x-1/2 z-[100] transition-all duration-500"
         style={{
           width: 'min(95vw, 960px)',
@@ -304,25 +318,51 @@ export default function Navbar({ dark = true, theme = 'dark' }: { dark?: boolean
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-1 h-full">
+          {/* Single shared dropdown anchored to center of nav group — Mixpanel style */}
+          <div
+            className="hidden lg:flex items-center gap-1 h-full relative"
+            onMouseLeave={scheduleClose}
+          >
+            {/* Shared dropdown panel — one instance, fixed width, centered under nav group */}
+            <AnimatePresence>
+              {desktopOpen !== null && (() => {
+                const activeMenu = dropdowns.find(m => m.label === desktopOpen)
+                return activeMenu ? (
+                  <motion.div
+                    key="shared-dropdown"
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute top-full left-1/2 -translate-x-1/2 mt-3 rounded-2xl z-[120]"
+                    style={{
+                      width: '860px',
+                      background: 'rgba(8, 18, 40, 0.98)',
+                      backdropFilter: 'blur(24px)',
+                      border: '1px solid rgba(255,255,255,0.08)',
+                      boxShadow: '0 24px 64px rgba(0,0,0,0.5)',
+                    }}
+                    onMouseEnter={cancelClose}
+                    onMouseLeave={scheduleClose}
+                  >
+                    <DropdownPanel config={activeMenu} searchTerm={desktopSearch} onSearchChange={setDesktopSearch} />
+                  </motion.div>
+                ) : null
+              })()}
+            </AnimatePresence>
+
             {dropdowns.map((menu) => (
               <div
                 key={menu.label}
                 className="relative h-full flex items-center"
-                onMouseEnter={() => {
-                  setDesktopOpen(menu.label)
-                  setDesktopSearch('')
-                }}
-                onMouseLeave={() => {
-                  setDesktopOpen((prev) => (prev === menu.label ? null : prev))
-                  setDesktopSearch('')
-                }}
+                onMouseEnter={() => openMenu(menu.label)}
               >
                 <button
+                  suppressHydrationWarning
                   className="flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-semibold transition-all duration-200 relative group/navbtn"
                   style={{
-                    color: desktopOpen === menu.label 
-                      ? (theme === 'dark' ? '#ffffff' : '#000000') 
+                    color: desktopOpen === menu.label
+                      ? (theme === 'dark' ? '#ffffff' : '#000000')
                       : (theme === 'dark' ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)'),
                   }}
                 >
@@ -334,7 +374,6 @@ export default function Navbar({ dark = true, theme = 'dark' }: { dark?: boolean
                       transform: desktopOpen === menu.label ? 'rotate(180deg)' : 'rotate(0deg)',
                     }}
                   />
-                  {/* Hover underline */}
                   <span
                     className="absolute bottom-0 left-3 right-3 h-[1.5px] rounded-full transition-all duration-200"
                     style={{
@@ -345,11 +384,6 @@ export default function Navbar({ dark = true, theme = 'dark' }: { dark?: boolean
                     }}
                   />
                 </button>
-                <AnimatePresence>
-                  {desktopOpen === menu.label && (
-                    <DropdownPanel config={menu} searchTerm={desktopSearch} onSearchChange={setDesktopSearch} />
-                  )}
-                </AnimatePresence>
               </div>
             ))}
 
@@ -390,6 +424,7 @@ export default function Navbar({ dark = true, theme = 'dark' }: { dark?: boolean
           {/* Mobile menu button */}
           <button
             onClick={() => setIsMobileMenuOpen(true)}
+            suppressHydrationWarning
             className="lg:hidden p-2 rounded-lg text-white/60 hover:text-white hover:bg-white/5 border border-white/10 transition-colors"
             aria-label="Open mobile navigation menu"
             aria-expanded={isMobileMenuOpen}
@@ -429,6 +464,7 @@ export default function Navbar({ dark = true, theme = 'dark' }: { dark?: boolean
                 </div>
                 <button
                   onClick={() => setIsMobileMenuOpen(false)}
+                  suppressHydrationWarning
                   className="p-1.5 text-white/35 hover:text-white hover:bg-white/5 rounded-lg transition-colors border border-white/8"
                   aria-label="Close mobile navigation menu"
                 >
@@ -441,6 +477,7 @@ export default function Navbar({ dark = true, theme = 'dark' }: { dark?: boolean
                   <div key={menu.label} className="rounded-xl border border-white/6 bg-white/[0.02]">
                     <button
                       onClick={() => setMobileOpen((prev) => (prev === menu.label ? null : menu.label))}
+                      suppressHydrationWarning
                       className="w-full px-4 py-3 flex items-center justify-between text-sm font-medium text-white/80"
                     >
                       {menu.label}

@@ -184,7 +184,7 @@ export default function SolutionPageLayout({
               <ShieldCheck size={14} /> Intelligence Gap
             </div>
             <h2 className="text-white font-bold text-4xl md:text-6xl tracking-tighter mb-10 leading-[1.05]">
-              Standard event <br />tracking <span className="text-white/20 italic">fails</span>
+              Standard event <br />analytics <span className="text-white/20 italic">fails</span>
             </h2>
             <p className="text-white/40 text-xl leading-relaxed max-w-xl font-medium">
               {challenge}

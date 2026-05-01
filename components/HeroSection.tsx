@@ -16,7 +16,7 @@ export default function HeroSection() {
     <section
       ref={containerRef}
       className="relative w-full overflow-hidden"
-      style={{ height: '100svh', minHeight: 640 }}
+      style={{ minHeight: '100svh' }}
     >
       {/* ─── CINEMATIC BACKGROUND ─── */}
       <div
@@ -122,18 +122,18 @@ export default function HeroSection() {
             transition={{ delay: 0.3, duration: 0.6 }}
             className="flex items-center gap-6 mb-7"
           >
-            <div
+            {/* <div
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full"
               style={{
                 background: 'rgba(170,255,0,0.08)',
                 border: '1px solid rgba(170,255,0,0.22)',
               }}
-            >
-              <div className="w-1.5 h-1.5 rounded-full bg-[#AAFF00] animate-pulse" />
+            > */}
+            {/* <div className="w-1.5 h-1.5 rounded-full bg-[#AAFF00] animate-pulse" />
               <span className="text-[10px] font-mono font-bold text-[#AAFF00] uppercase tracking-[0.28em]">
                 Behavioral Discovery Engine
-              </span>
-            </div>
+              </span> */}
+            {/* </div> */}
             <span className="hidden md:block text-white/20 text-xs font-mono tracking-widest">
               DPDP · GDPR · Zero PII
             </span>
@@ -146,12 +146,12 @@ export default function HeroSection() {
             transition={{ delay: 0.5, duration: 0.85, ease: [0.23, 1, 0.32, 1] }}
             className="text-white font-bold leading-none mb-5"
             style={{
-              fontSize: 'clamp(40px, 6.5vw, 82px)',
+              fontSize: 'clamp(34px, 7.5vw, 82px)',
               letterSpacing: '-0.035em',
-              lineHeight: 0.95,
+              lineHeight: 1.05,
             }}
           >
-            Engineered for <br />
+            Engineered for <br className="hidden sm:block" />
             <span
               style={{
                 background: 'linear-gradient(135deg, #00E87A 0%, #AAFF00 100%)',
@@ -182,12 +182,12 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.1, duration: 0.6 }}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mt-4"
+            className="flex flex-col sm:flex-row items-center gap-4 mt-4"
           >
             <Link
               href="/get-started"
               aria-label="Start your free trial of Cognera"
-              className="inline-flex items-center justify-center gap-2 font-bold text-[12px] tracking-[0.14em] uppercase px-7 py-4 sm:py-3.5 rounded-xl transition-all duration-200 hover:opacity-90 active:scale-95 text-center"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold text-[12px] tracking-[0.14em] uppercase px-7 py-4 sm:py-3.5 rounded-xl transition-all duration-200 hover:opacity-90 active:scale-95 text-center"
               style={{ background: '#AAFF00', color: '#080C10' }}
             >
               Start Free Trial
@@ -195,7 +195,7 @@ export default function HeroSection() {
             <Link
               href="/company/contact"
               aria-label="Request a personalized demo from our sales team"
-              className="inline-flex items-center justify-center gap-2 font-medium text-sm text-white/55 hover:text-white/85 px-6 py-4 sm:py-3.5 rounded-xl border border-white/12 hover:border-white/22 transition-all duration-200 hover:bg-white/4 text-center"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-medium text-sm text-white/55 hover:text-white/85 px-6 py-4 sm:py-3.5 rounded-xl border border-white/12 hover:border-white/22 transition-all duration-200 hover:bg-white/4 text-center"
             >
               Request Demo
             </Link>

@@ -31,7 +31,7 @@ const industries = [
     icon: GraduationCap,
     title: 'Keep Learners Engaged from First Lesson to Last',
     description:
-      'Track exactly how students interact with your content — where focus drops, which lesson sections hold attention, and when cognitive fatigue sets in. Cognera helps EdTech platforms identify friction in the learning journey and boost course completion rates.',
+      'Observe exactly how students interact with your content — where focus drops, which lesson sections hold attention, and when cognitive fatigue sets in. Cognera helps EdTech platforms identify friction in the learning journey and boost course completion rates.',
     metrics: [
       { label: 'Course Completion', value: '+28%' },
       { label: 'Dropout Detection', value: 'Early' },
@@ -104,7 +104,7 @@ export default function IndustriesSection({ className = '' }: { className?: stri
         </svg>
       </div>
 
-      <div className="max-w-[1320px] mx-auto px-8 md:px-16 py-24 md:py-32 relative z-10">
+      <div className="max-w-[1320px] mx-auto px-8 md:px-16 py-20 md:py-24 relative z-10">
 
         {/* Header */}
         <motion.div
@@ -128,7 +128,7 @@ export default function IndustriesSection({ className = '' }: { className?: stri
           <h2
             className="font-bold leading-tight mb-4"
             style={{
-              fontSize: 'clamp(32px, 5vw, 58px)',
+              fontSize: 'clamp(28px, 4.5vw, 48px)',
               letterSpacing: '-0.03em',
               color: '#FFFFFF',
             }}
@@ -160,6 +160,7 @@ export default function IndustriesSection({ className = '' }: { className?: stri
               <button
                 key={ind.id}
                 onClick={() => setActiveTab(ind.id)}
+                suppressHydrationWarning
                 className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-250"
                 style={
                   isActive

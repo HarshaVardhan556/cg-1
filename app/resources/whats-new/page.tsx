@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
+import { Check } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -52,7 +53,7 @@ export default function WhatsNewPage() {
               <span style={{ fontSize: 11, fontWeight: 700, color: LIME, letterSpacing: "0.1em", textTransform: "uppercase" }}>What's New</span>
             </div>
             <h1 style={{ fontSize: "clamp(44px,7vw,80px)", fontWeight: 900, lineHeight: 1.0, letterSpacing: "-0.05em", margin: "0 0 20px" }}>
-              Constantly getting<br /><span style={{ color: LIME }}>sharper.</span>
+              Continuous platform<br /><span style={{ color: LIME }}>evolution.</span>
             </h1>
             <p style={{ fontSize: 18, color: "rgba(255,255,255,0.5)", maxWidth: 500, margin: "0 auto" }}>
               The Cognera platform evolves constantly. Every update makes behavioral intelligence more precise, actionable, and privacy-safe.
@@ -87,7 +88,7 @@ export default function WhatsNewPage() {
               <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 12 }}>
                 {UPDATES[activeIdx].highlights.map((h, hi) => (
                   <li key={hi} style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 15, color: "rgba(255,255,255,0.7)" }}>
-                    <div style={{ width: 24, height: 24, borderRadius: "50%", background: "rgba(170,255,0,0.15)", border: "1px solid rgba(170,255,0,0.3)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: 11, color: LIME, fontWeight: 700 }}>✓</div>
+                    <div style={{ width: 24, height: 24, borderRadius: "50%", background: "rgba(170,255,0,0.15)", border: "1px solid rgba(170,255,0,0.3)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: 11, color: LIME, fontWeight: 700 }}><Check size={12} /></div>
                     {h}
                   </li>
                 ))}

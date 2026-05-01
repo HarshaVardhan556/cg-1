@@ -1,5 +1,5 @@
 "use client";
-import { Waves, Repeat, Siren } from 'lucide-react';
+import { Waves, Repeat, Siren, Flame, Clock, Users } from 'lucide-react';
 
 import { useState, useEffect, useRef } from "react";
 import Navbar from "@/components/Navbar";
@@ -11,7 +11,7 @@ const BG = "#030A0C";
 
 const FEED_ITEMS = [
   { user: "@ananya_k", type: "Short Video", duration: "2m 14s", depth: 91, platform: "Reels" },
-  { user: "@rajeev_s", type: "Live Stream", duration: "18m 02s", depth: 76, platform: "Live" },
+  { user: "@rajeev_s", type: "Real-time Stream", duration: "18m 02s", depth: 76, platform: "Real-time" },
   { user: "@priya.m", type: "Community Post", duration: "0m 48s", depth: 34, platform: "Feed" },
   { user: "@vishal99", type: "Story Sequence", duration: "1m 05s", depth: 82, platform: "Stories" },
   { user: "@deepthi_r", type: "Group Chat", duration: "6m 33s", depth: 58, platform: "Messages" },
@@ -19,7 +19,7 @@ const FEED_ITEMS = [
 
 const CONTENT_TYPES = [
   { type: "Short Video", avgDepth: 88, retentionBump: "+34%", trend: "↑", color: "#06B6D4" },
-  { type: "Live Events", avgDepth: 79, retentionBump: "+28%", trend: "↑", color: "#3B82F6" },
+  { type: "Real-time Events", avgDepth: 79, retentionBump: "+28%", trend: "↑", color: "#3B82F6" },
   { type: "Stories", avgDepth: 64, retentionBump: "+15%", trend: "↑", color: "#8B5CF6" },
   { type: "Feed Posts", avgDepth: 41, retentionBump: "+5%", trend: "→", color: "#6B7280" },
   { type: "Group Chat", avgDepth: 55, retentionBump: "+11%", trend: "↑", color: "#10B981" },
@@ -27,14 +27,14 @@ const CONTENT_TYPES = [
 
 const FEATURES = [
   { icon: <Waves size={24} />, title: "Scroll Depth Mapping", desc: "Track exactly how far users scroll and where they stop — across every content type and format." },
-  { icon: "🔥", title: "Viral Content Intelligence", desc: "Identify behavioral patterns that predict viral spread before content blows up or flops." },
-  { icon: "⏱️", title: "Peak Engagement Windows", desc: "Know exactly when your audience is most receptive and schedule content drops accordingly." },
+  { icon: <Flame size={24} />, title: "Viral Content Intelligence", desc: "Identify behavioral patterns that predict viral spread before content blows up or flops." },
+  { icon: <Clock size={24} />, title: "Peak Engagement Windows", desc: "Know exactly when your audience is most receptive and schedule content drops accordingly." },
   { icon: <Repeat size={24} />, title: "Re-share Behavior Triggers", desc: "Understand the behavioral sequence that precedes a share, save, or repost action." },
-  { icon: "👥", title: "Community Health Scoring", desc: "Track community engagement depth across groups and forums. Identify at-risk communities early." },
+  { icon: <Users size={24} />, title: "Community Health Scoring", desc: "Track community engagement depth across groups and forums. Identify at-risk communities early." },
   { icon: <Siren size={24} />, title: "Rage Scroll Detection", desc: "Identify when users scroll rapidly without engaging — a signal that your feed algorithm needs tuning." },
 ];
 
-function LiveFeed() {
+function RealtimeFeed() {
   const [items, setItems] = useState(FEED_ITEMS);
   const k = useRef(100);
   useEffect(() => {
@@ -42,7 +42,7 @@ function LiveFeed() {
       k.current++;
       const templates = [
         { user: "@user_" + k.current, type: "Short Video", duration: `${Math.floor(Math.random() * 3) + 1}m ${Math.floor(Math.random() * 59)}s`, depth: Math.floor(Math.random() * 40) + 60, platform: "Reels" },
-        { user: "@creator_" + k.current, type: "Live Stream", duration: `${Math.floor(Math.random() * 20) + 5}m 00s`, depth: Math.floor(Math.random() * 30) + 65, platform: "Live" },
+        { user: "@creator_" + k.current, type: "Real-time Stream", duration: `${Math.floor(Math.random() * 20) + 5}m 00s`, depth: Math.floor(Math.random() * 30) + 65, platform: "Real-time" },
       ];
       const newItem = templates[Math.floor(Math.random() * templates.length)];
       setItems(prev => [newItem, ...prev.slice(0, 4)]);
@@ -54,7 +54,7 @@ function LiveFeed() {
     <div style={{ background: "rgba(6,182,212,0.04)", border: "1px solid rgba(6,182,212,0.15)", borderRadius: 20, overflow: "hidden" }}>
       <div style={{ padding: "14px 20px", borderBottom: "1px solid rgba(6,182,212,0.1)", display: "flex", alignItems: "center", gap: 8 }}>
         <div style={{ width: 7, height: 7, borderRadius: "50%", background: CYAN, animation: "pulse 1.5s ease infinite" }} />
-        <span style={{ fontSize: 11, fontWeight: 700, color: CYAN, letterSpacing: "0.1em", textTransform: "uppercase" }}>Live Session Stream</span>
+        <span style={{ fontSize: 11, fontWeight: 700, color: CYAN, letterSpacing: "0.1em", textTransform: "uppercase" }}>Real-time Session Stream</span>
       </div>
       <div style={{ padding: "6px 0" }}>
         {items.map((item, i) => (
@@ -98,7 +98,7 @@ export default function SocialPage() {
                 Optimise feed engagement.<br /><span style={{ color: CYAN }}>Without invading privacy.</span>
               </h1>
               <p style={{ fontSize: 16, color: "rgba(255,255,255,0.5)", lineHeight: 1.75, margin: "0 0 36px" }}>
-                Cognera tracks scroll depth, content interaction patterns, and engagement quality across every content type — short video, live, stories, feed — to help you build algorithms that actually serve users.
+                Cognera tracks scroll depth, content interaction patterns, and engagement quality across every content type — short video, real-time, stories, feed — to help you build algorithms that actually serve users.
               </p>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }}>
                 {[{ v: "3.1×", l: "Engagement Lift" }, { v: "62%", l: "Rage Scroll Reduction" }, { v: "Zero", l: "PII Required" }].map((s, i) => (
@@ -109,7 +109,7 @@ export default function SocialPage() {
                 ))}
               </div>
             </div>
-            <LiveFeed />
+            <RealtimeFeed />
           </div>
         </section>
 

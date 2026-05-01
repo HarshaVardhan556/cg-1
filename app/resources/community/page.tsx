@@ -1,10 +1,9 @@
 "use client";
-import { MessageSquare } from 'lucide-react';
-
 import { useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { MessageSquare, Users, MessageCircle, Heart, Calendar } from "lucide-react";
 
 const LIME = "#AAFF00";
 const BG = "#030A14";
@@ -94,7 +93,7 @@ export default function CommunityPage() {
                 </div>
                 <div style={{ fontSize: 24, fontWeight: 800, color: LIME, marginBottom: 4 }}>{c.members.toLocaleString()}</div>
                 <div style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", marginBottom: 12 }}>members</div>
-                <div style={{ fontSize: 12, color: "rgba(255,255,255,0.55)", borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 12 }}>📅 {c.nextEvent}</div>
+                <div style={{ fontSize: 12, color: "rgba(255,255,255,0.55)", borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 12, display: "flex", alignItems: "center", gap: "6px" }}><Calendar size={12} /> {c.nextEvent}</div>
               </div>
             ))}
           </div>
@@ -118,7 +117,7 @@ export default function CommunityPage() {
                   </div>
                   <span style={{ fontSize: 12, color: "rgba(255,255,255,0.4)" }}>by @{d.user}</span>
                   <span style={{ fontSize: 12, color: "rgba(255,255,255,0.4)" }}><MessageSquare size={12} className="inline mr-1" /> {d.replies}</span>
-                  <span style={{ fontSize: 12, color: LIME, fontWeight: 600 }}>♥ {d.likes}</span>
+                  <span style={{ fontSize: 12, color: LIME, fontWeight: 600, display: "flex", alignItems: "center", gap: "4px" }}><Heart size={12} fill={LIME} /> {d.likes}</span>
                 </div>
               ))}
             </div>

@@ -66,7 +66,7 @@ function StatementSection() {
   return (
     <div
       ref={ref}
-      className="py-36 px-8 md:px-16 relative overflow-hidden"
+      className="py-24 px-8 md:px-16 relative overflow-hidden"
       style={{ background: '#010D26' }}
     >
       {/* Subtle ascending graph lines — like the reference image */}
@@ -115,7 +115,7 @@ function StatementSection() {
           transition={{ duration: 1, ease: [0.23, 1, 0.32, 1] }}
           className="font-bold leading-[1.02] mx-auto"
           style={{
-            fontSize: 'clamp(38px, 6.5vw, 86px)',
+            fontSize: 'clamp(32px, 7.5vw, 86px)',
             letterSpacing: '-0.035em',
             color: '#FFFFFF',
           }}
@@ -327,7 +327,7 @@ export default function ProblemSection({ className = '' }: { className?: string 
             ))}
 
             {/* Final "Solve This" CTA */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -339,11 +339,11 @@ export default function ProblemSection({ className = '' }: { className?: string 
                 <p className="text-white/40 text-sm leading-relaxed max-w-md mb-8">
                   Bridge the invisible gap between what your users do and why they do it. Start capturing behavioral signals in minutes.
                 </p>
-                <div className="flex flex-wrap gap-3">
-                  <Link href="/get-started" className="px-6 py-3 rounded-xl bg-[#10B981] text-[#010614] font-bold text-xs uppercase tracking-widest hover:opacity-90 transition-all">
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <Link href="/get-started" className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#10B981] text-[#010614] font-bold text-xs uppercase tracking-widest hover:opacity-90 transition-all text-center">
                     Start Free Trial
                   </Link>
-                  <Link href="/company/contact" className="px-6 py-3 rounded-xl border border-white/10 text-white/60 text-xs font-semibold hover:bg-white/5 transition-all">
+                  <Link href="/company/contact" className="w-full sm:w-auto px-6 py-3 rounded-xl border border-white/10 text-white/60 text-xs font-semibold hover:bg-white/5 transition-all text-center">
                     Talk to Sales
                   </Link>
                 </div>

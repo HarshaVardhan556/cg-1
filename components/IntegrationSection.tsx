@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { Package, Code2, BarChart3, LayoutDashboard, ShieldCheck, ArrowRight } from 'lucide-react'
 
@@ -16,7 +17,7 @@ const steps = [
     id: '02',
     icon: Code2,
     title: 'Map Interactions',
-    description: 'Auto-track 15 app categories including FinTech, Gaming, and Social out of the box.',
+    description: 'Auto-classify 15 app categories including FinTech, Gaming, and Social out of the box.',
     badge: '15 Verticals'
   },
   {
@@ -38,7 +39,7 @@ const steps = [
 export default function IntegrationSection({ className = "" }: { className?: string }) {
   return (
     <section
-      className={`py-20 md:py-24 px-6 relative overflow-hidden ${className}`}
+      className={`py-16 md:py-20 px-6 relative overflow-hidden ${className}`}
       style={{
         background: 'linear-gradient(135deg, #010D26 0%, #07042C 40%, #010D26 100%)',
         backgroundImage: `
@@ -192,12 +193,13 @@ export default function IntegrationSection({ className = "" }: { className?: str
             </div>
           </div>
 
-          <button
-            className="relative z-10 flex items-center gap-2 px-8 py-3 rounded-lg font-display font-semibold text-sm text-midnight-navy transition-all hover:scale-105 active:scale-95 shadow-lg"
+          <Link
+            href="/get-started"
+            className="w-full sm:w-auto relative z-10 flex items-center justify-center gap-2 px-8 py-3 rounded-lg font-display font-semibold text-sm text-midnight-navy transition-all hover:scale-105 active:scale-95 shadow-lg text-center"
             style={{ background: 'linear-gradient(135deg, #7B6CD9, #55EFC4)' }}
           >
             Watch Demo <ArrowRight className="w-4 h-4" />
-          </button>
+          </Link>
         </motion.div>
 
       </div>

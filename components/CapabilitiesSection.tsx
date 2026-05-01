@@ -26,7 +26,7 @@ const capabilities = [
   {
     id: 1,
     step: '01',
-    title: 'Home Screen & Metric Trends',
+    title: ' Metric Trends',
     description:
       'Your executive command center. The moment you log in, see a live pulse check across Growth, Engagement, Behaviour, and Cognitive Load — with smart alerts flagging what needs your attention right now.',
     icon: BarChart2,
@@ -120,7 +120,7 @@ function CapabilityRow({
     <div
       ref={ref}
       onMouseEnter={onHover}
-      className="group border-b border-white/10 last:border-0 py-14 cursor-default"
+      className="group border-b border-white/10 last:border-0 py-10 cursor-default"
     >
       {/* Step number */}
       <motion.p
@@ -139,7 +139,7 @@ function CapabilityRow({
         transition={{ duration: 0.3 }}
         className="font-bold leading-tight mb-4"
         style={{
-          fontSize: 'clamp(26px, 3vw, 40px)',
+          fontSize: 'clamp(22px, 2.5vw, 32px)',
           letterSpacing: '-0.022em',
         }}
       >
@@ -232,7 +232,7 @@ export default function CapabilitiesSection({ className = '' }: { className?: st
       </div>
 
       {/* ─── SECTION HEADER ─── */}
-      <div className="max-w-[1320px] mx-auto px-8 md:px-16 pt-28 pb-0 relative z-10">
+      <div className="max-w-[1320px] mx-auto px-8 md:px-16 pt-20 pb-0 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -296,17 +296,17 @@ export default function CapabilitiesSection({ className = '' }: { className?: st
             ))}
 
             {/* Bottom CTA */}
-            <div className="flex flex-wrap gap-3 pt-6">
+            <div className="flex flex-col sm:flex-row gap-4 pt-6">
               <Link
                 href="/get-started"
-                className="inline-flex items-center gap-2 font-bold text-[11px] tracking-[0.14em] uppercase px-7 py-3.5 rounded-xl transition-all duration-200 hover:opacity-90 active:scale-95"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold text-[11px] tracking-[0.14em] uppercase px-7 py-3.5 rounded-xl transition-all duration-200 hover:opacity-90 active:scale-95 text-center"
                 style={{ background: '#10B981', color: '#010614' }}
               >
                 Start Free Trial
               </Link>
               <Link
                 href="/resources"
-                className="inline-flex items-center gap-2 font-medium text-sm px-7 py-3.5 rounded-xl border border-white/15 text-white/60 hover:text-white/90 hover:bg-white/5 transition-all duration-200"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-medium text-sm px-7 py-3.5 rounded-xl border border-white/15 text-white/60 hover:text-white/90 hover:bg-white/5 transition-all duration-200 text-center"
               >
                 View Documentation →
               </Link>

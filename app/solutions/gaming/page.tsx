@@ -1,5 +1,5 @@
 "use client";
-import { Gamepad2, Trophy, Bell } from 'lucide-react';
+import { Gamepad2, Trophy, Bell, TrendingDown, Zap, BarChart3 } from 'lucide-react';
 
 import { useState, useEffect, useRef } from "react";
 import Navbar from "@/components/Navbar";
@@ -25,11 +25,11 @@ const PLAYER_STATES = [
 
 const FEATURES = [
   { icon: <Gamepad2 size={24} />, title: "Session State Classification", desc: "Every game session automatically classified: Flow, Explore, Frustrated, or Passive. Real-time, no manual tagging." },
-  { icon: "📉", title: "Rage Quit Detection", desc: "Identify the exact game state, level, or UI moment that triggers rage quits across your player base." },
+  { icon: <TrendingDown size={24} />, title: "Rage Quit Detection", desc: "Identify the exact game state, level, or UI moment that triggers rage quits across your player base." },
   { icon: <Trophy size={24} />, title: "Leaderboard Engagement Mapping", desc: "See how competitive elements affect session depth and return frequency across skill segments." },
-  { icon: "⚡", title: "Onboarding Friction Scoring", desc: "Map where new players lose momentum in their first 3 sessions and fix it before they churn forever." },
+  { icon: <Zap size={24} />, title: "Onboarding Friction Scoring", desc: "Map where new players lose momentum in their first 3 sessions and fix it before they churn forever." },
   { icon: <Bell size={24} />, title: "Re-engagement Trigger Timing", desc: "Identify the behavioral threshold that predicts a player won't return — and trigger retention before they don't." },
-  { icon: "📊", title: "Cross-Game Behavior Profiles", desc: "Understand how players behave across your entire game portfolio and personalize recommendations accordingly." },
+  { icon: <BarChart3 size={24} />, title: "Cross-Game Behavior Profiles", desc: "Understand how players behave across your entire game portfolio and personalize recommendations accordingly." },
 ];
 
 function PlayerStateWheel() {

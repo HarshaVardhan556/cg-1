@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import {
   Mail, Phone, Building2, User, MessageSquare,
   ArrowRight, CheckCircle, Shield, Zap, Globe,
-  ChevronDown, Star, Clock, Lock
+  ChevronDown, Star, Clock, Lock, AlertCircle
 } from 'lucide-react'
 
 const INQUIRY_TYPES = ['Enterprise Sales', 'Product Demo', 'Partnership', 'Technical', 'General']
@@ -253,7 +253,7 @@ export default function ContactSalesPage() {
                             {error && (
                               <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                                 className="text-[12px] font-medium" style={{ color: '#F87171' }}>
-                                ⚠ {error}
+                                <AlertCircle size={14} className="inline mr-1" /> {error}
                               </motion.p>
                             )}
                           </AnimatePresence>

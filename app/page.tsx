@@ -49,7 +49,7 @@ const behavioralTimeline = [
     id: 3,
     title: "Session Stitching",
     date: "Distributed",
-    content: "Behavioral patterns are connected across sessions to identify intent vs distraction cycles without tracking the individual across the web.",
+    content: "Behavioral patterns are connected across sessions to identify intent vs distraction cycles without monitoring the individual across the web.",
     category: "Processing",
     icon: Activity,
     relatedIds: [2, 4],
@@ -180,13 +180,7 @@ export default function Home() {
 
             {/* Right Column */}
             <div
-              className="flex justify-center lg:justify-end relative h-[460px] md:h-[540px] w-full rounded-3xl"
-              style={{
-                background: 'rgba(170,255,0,0.03)',
-                border: '1px solid rgba(170,255,0,0.1)',
-                backdropFilter: 'blur(20px)',
-                padding: 24,
-              }}
+              className="flex justify-center lg:justify-end relative w-full"
             >
               <RadialOrbitalTimeline timelineData={behavioralTimeline} onActiveNodeChange={setActiveNodeId} />
             </div>

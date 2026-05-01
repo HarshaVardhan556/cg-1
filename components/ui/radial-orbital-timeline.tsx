@@ -29,6 +29,7 @@ export default function RadialOrbitalTimeline({
   );
   const [rotationAngle, setRotationAngle] = useState<number>(0);
   const [autoRotate, setAutoRotate] = useState<boolean>(true);
+  const [autoFocusId, setAutoFocusId] = useState<number | null>(null);
   const [pulseEffect, setPulseEffect] = useState<Record<number, boolean>>({});
   const [mounted, setMounted] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -75,7 +76,7 @@ export default function RadialOrbitalTimeline({
 
     if (autoRotate) {
       rotationTimer = setInterval(() => {
-        setRotationAngle((prev) => (prev + 0.2) % 360);
+        setRotationAngle((prev) => (prev + 0.5) % 360);
       }, 50);
     }
 
@@ -85,6 +86,35 @@ export default function RadialOrbitalTimeline({
       }
     };
   }, [autoRotate]);
+
+  // Automatic focus based on rotation position
+  useEffect(() => {
+    if (!autoRotate || !mounted || !onActiveNodeChange) return;
+
+    // Focus angle 180 is the Left side (closest to the text content box)
+    const focusAngle = 180;
+    let closestNodeId: number | null = null;
+    let minDiff = 360;
+
+    timelineData.forEach((item, index) => {
+      const nodeAngle = ((index / timelineData.length) * 360 + rotationAngle) % 360;
+      const diff = Math.abs(nodeAngle - focusAngle);
+      const normalizedDiff = Math.min(diff, 360 - diff);
+      
+      if (normalizedDiff < minDiff) {
+        minDiff = normalizedDiff;
+        closestNodeId = item.id;
+      }
+    });
+
+    // Threshold to ensure stable selection at the focus point
+    if (minDiff < 45) {
+      onActiveNodeChange(closestNodeId);
+      setAutoFocusId(closestNodeId);
+    } else {
+      setAutoFocusId(null);
+    }
+  }, [rotationAngle, autoRotate, timelineData, mounted, onActiveNodeChange]);
 
   const calculateNodePosition = (index: number, total: number) => {
     const angle = ((index / total) * 360 + rotationAngle) % 360;
@@ -144,15 +174,15 @@ export default function RadialOrbitalTimeline({
 
         {/* Orbit Ring 1 — outermost */}
         <div className="absolute w-[370px] h-[370px] rounded-full pointer-events-none"
-          style={{ border: '1px dashed rgba(255,255,255,0.06)' }} />
+          style={{ border: '1px dashed rgba(255,255,255,0.15)' }} />
 
         {/* Orbit Ring 2 — middle */}
         <div className="absolute w-[290px] h-[290px] rounded-full pointer-events-none"
-          style={{ border: '1px solid rgba(170,255,0,0.08)' }} />
+          style={{ border: '1px solid rgba(170,255,0,0.25)' }} />
 
         {/* Orbit Ring 3 — innermost */}
         <div className="absolute w-[200px] h-[200px] rounded-full pointer-events-none"
-          style={{ border: '1px dashed rgba(255,255,255,0.04)' }} />
+          style={{ border: '1px dashed rgba(255,255,255,0.1)' }} />
 
         {/* Subtle center glow only — no purple background */}
         <div className="absolute w-[240px] h-[240px] rounded-full pointer-events-none"
@@ -161,6 +191,7 @@ export default function RadialOrbitalTimeline({
         {timelineData.map((item, index) => {
           const position = calculateNodePosition(index, timelineData.length);
           const isExpanded = expandedItems[item.id];
+          const isAutoFocused = autoFocusId === item.id;
           const isPulsing = pulseEffect[item.id];
           const Icon = item.icon;
 
@@ -171,7 +202,7 @@ export default function RadialOrbitalTimeline({
               style={{
                 transform: `translate(${position.x}px, ${position.y}px)`,
                 zIndex: isExpanded ? 200 : position.zIndex,
-                opacity: isExpanded ? 1 : position.opacity,
+                opacity: isExpanded || isAutoFocused ? 1 : position.opacity,
               }}
               onMouseEnter={() => handleNodeEnter(item.id)}
               onMouseLeave={handleNodeLeave}
@@ -184,9 +215,9 @@ export default function RadialOrbitalTimeline({
 
               <motion.div
                 animate={{
-                  scale: isExpanded ? 1.25 : 1,
-                  backgroundColor: isExpanded ? 'rgba(170,255,0,0.15)' : 'rgba(3,10,20,0.9)',
-                  borderColor: isExpanded ? '#AAFF00' : 'rgba(255,255,255,0.1)',
+                  scale: isExpanded ? 1.25 : isAutoFocused ? 1.15 : 1,
+                  backgroundColor: isExpanded || isAutoFocused ? 'rgba(170,255,0,0.15)' : 'rgba(3,10,20,0.9)',
+                  borderColor: isExpanded || isAutoFocused ? '#AAFF00' : 'rgba(255,255,255,0.1)',
                   color: '#FFFFFF',
                 }}
                 className="w-11 h-11 rounded-xl flex items-center justify-center border backdrop-blur-xl cursor-pointer transition-all duration-300 relative"

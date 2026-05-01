@@ -4,14 +4,12 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 /**
- * ElegantShape — adapted for LIGHT MODE
+ * ElegantShape — optimized for DARK MODE (Oceanic Midnight)
  *
- * Original component was dark-first (white/transparent borders on dark bg).
- * Cognera adaptation:
  *  - Background: transparent (uses global gradient aura)
- *  - Shapes: indigo/cyan/violet/rose tinted, visible on light
- *  - Borders: soft colored borders instead of white/[0.15]
- *  - Shadows: indigo-tinted instead of white-glow
+ *  - Shapes: lime/emerald/cyan tinted, glowing on dark
+ *  - Borders: soft lime borders instead of indigo
+ *  - Shadows: lime-tinted glow
  */
 function ElegantShape({
   className,
@@ -19,8 +17,8 @@ function ElegantShape({
   width = 400,
   height = 100,
   rotate = 0,
-  gradient = "from-indigo-400/20",
-  borderColor = "border-indigo-200/40",
+  gradient = "from-[#AAFF00]/10",
+  borderColor = "border-[#AAFF00]/20",
 }: {
   className?: string;
   delay?: number;
@@ -69,10 +67,10 @@ function ElegantShape({
             // Glassmorphism effect: thicker blur, noticeable colored border
             `backdrop-blur-[8px] border-[1.5px] ${borderColor}`,
             // Glow shadow
-            "shadow-[0_8px_40px_rgba(79,110,247,0.2)]",
+            "shadow-[0_8px_40px_rgba(170,255,0,0.1)]",
             // Inner glossy highlight
             "after:absolute after:inset-0 after:rounded-full",
-            "after:bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.8),transparent_60%)]"
+            "after:bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.15),transparent_60%)]"
           )}
         />
       </motion.div>

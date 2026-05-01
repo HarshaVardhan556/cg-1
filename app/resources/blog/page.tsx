@@ -12,7 +12,7 @@ const POSTS = [
   { tag: "Product", tagColor: "#AAFF00", date: "Recent", readTime: "4 min read", title: "Why Focus Score Predicts Intent", excerpt: "Moving beyond click-through rates: how measuring actual behavioral focus provides better insight into user intent.", author: "Cognera Product", role: "Product" },
 ];
 
-const TOPICS = ["All", "Deep Dive", "Technical", "Product", "Case Study", "Compliance", "Architecture"];
+const TOPICS = ["All", "Deep Dive", "Technical", "Product"];
 
 export default function BlogPage() {
   const [activeTopic, setActiveTopic] = useState("All");

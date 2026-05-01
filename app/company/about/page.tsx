@@ -4,6 +4,7 @@ import { useId, useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { Lock, Zap, Shield, Radio } from "lucide-react";
 
 function NavbarBrand({ compact }: { compact?: boolean }) {
   return (
@@ -337,10 +338,7 @@ function LeaderCard({ initials, name, role, company, preview, full, delay }: {
       <div className="absolute -top-10 -right-10 w-44 h-44 bg-violet-500/5 rounded-full blur-3xl group-hover:bg-emerald-500/5 transition-colors duration-500 pointer-events-none" />
 
       <div className="relative z-10">
-        <div className="flex items-center gap-4 mb-6">
-          <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-violet-600 to-violet-800 flex items-center justify-center shadow-lg shadow-violet-900/40 ring-1 ring-white/10 shrink-0">
-            <span className="text-white font-display font-bold text-lg">{initials}</span>
-          </div>
+        <div className="mb-6">
           <h3 className="font-display text-slate-50 text-xl font-semibold">{name}</h3>
         </div>
 
@@ -388,10 +386,10 @@ function LeaderCard({ initials, name, role, company, preview, full, delay }: {
   );
 }
 
-function Pill({ icon, label }: { icon?: string; label: string }) {
+function Pill({ icon, label }: { icon?: React.ReactNode; label: string }) {
   return (
     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono border border-emerald-500/25 text-emerald-300/95 bg-emerald-500/5">
-      {icon && <span aria-hidden>{icon}</span>}
+      {icon && <span aria-hidden className="flex items-center">{icon}</span>}
       {label}
     </span>
   );
@@ -460,17 +458,16 @@ export default function AboutSection() {
           >
             Enabling organisations to understand engagement without compromising user privacy. Analytics built on trust — powered by our SDK-based, zero-PII architecture.
           </motion.p>
-
           <motion.div
             initial={{ opacity: 0 }}
             animate={heroInView ? { opacity: 1 } : {}}
             transition={{ duration: 0.55, delay: 0.32 }}
             className="flex flex-wrap justify-center gap-2"
           >
-            <Pill icon="🔒" label="Privacy by design" />
-            <Pill icon="⚡" label="SDK-based architecture" />
-            <Pill icon="🛡" label="Zero PII collection" />
-            <Pill icon="📡" label="Real-time analytics" />
+            <Pill icon={<Lock size={12} />} label="Privacy by design" />
+            <Pill icon={<Zap size={12} />} label="SDK-based architecture" />
+            <Pill icon={<Shield size={12} />} label="Zero PII collection" />
+            <Pill icon={<Radio size={12} />} label="Real-time analytics" />
           </motion.div>
         </div>
       </section>
@@ -497,7 +494,7 @@ export default function AboutSection() {
                 <p>Our mission is to build a trusted behavioural intelligence layer that enables responsible measurement while maintaining strict regulatory and ethical boundaries. We believe that deep insights and user privacy should not be mutually exclusive.</p>
               </div>
               <div className="grid grid-cols-3 gap-3 sm:gap-4 mt-9">
-                {[{ value: "SDK", label: "Based architecture" }, { value: "Zero", label: "PII collection" }, { value: "Live", label: "Analytics" }].map((s, i) => (
+                {[{ value: "SDK", label: "Based architecture" }, { value: "Zero", label: "PII collection" }, { value: "Real-time", label: "Analytics" }].map((s, i) => (
                   <div key={i} className="text-center p-3 sm:p-4 rounded-xl bg-slate-800/60 border border-white/10 shadow-sm">
                     <p className="font-display text-emerald-400 font-bold text-base sm:text-lg">{s.value}</p>
                     <p className="text-slate-400 text-[11px] sm:text-xs mt-1 leading-snug">{s.label}</p>
@@ -538,7 +535,7 @@ export default function AboutSection() {
       </section>
 
       {/* ── LEADERSHIP ── */}
-      <section className="py-24 px-6 relative overflow-hidden border-t border-slate-500/[0.12] bg-gradient-to-b from-[#0b1220] via-[#111c2e] to-[#0a0f18]">
+      <section className="py-24 px-6 relative overflow-hidden border-t border-white/[0.05] bg-[#030A14]">
         <div className="absolute inset-0 dark-grid opacity-[0.18] pointer-events-none" />
         <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 55% 40% at 80% 0%, rgba(245,158,11,0.05), transparent 60%), radial-gradient(ellipse 50% 45% at 10% 100%, rgba(16,185,129,0.06), transparent 55%)" }} />
         <motion.div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[640px] h-[320px] rounded-full pointer-events-none" style={{ background: "radial-gradient(ellipse, rgba(16,185,129,0.1) 0%, transparent 72%)" }} />

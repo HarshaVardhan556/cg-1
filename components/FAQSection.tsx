@@ -7,7 +7,7 @@ import { HelpCircle, ChevronDown } from 'lucide-react'
 const faqs = [
   {
     question: "What is the Cognera Home Screen and what can I see there?",
-    answer: "The Home Screen is your executive command center. The moment you log in, it shows you a live health check of your platform — total sessions, active reports, trend summaries across Growth, Engagement, Behaviour, and Cognitive Load dimensions. It also surfaces smart Focus Highlights that flag specific reports requiring your immediate attention, so you can make decisions in seconds rather than navigating across pages."
+    answer: "The Home Screen is your executive command center. The moment you log in, it shows you a real-time health check of your platform — total sessions, active reports, trend summaries across Growth, Engagement, Behaviour, and Cognitive Load dimensions. It also surfaces smart Focus Highlights that flag specific reports requiring your immediate attention, so you can make decisions in seconds rather than navigating across pages."
   },
   {
     question: "What is the Business Objectives Suite and how does it help my team?",
@@ -35,7 +35,7 @@ export default function FAQSection({ className = "" }: { className?: string }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section className={`py-20 md:py-24 px-6 bg-[#02061A] relative overflow-hidden ${className}`}>
+    <section className={`py-16 md:py-20 px-6 bg-[#02061A] relative overflow-hidden ${className}`}>
       {/* Ascending graph lines background — like the reference image */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <svg
@@ -66,7 +66,7 @@ export default function FAQSection({ className = "" }: { className?: string }) {
           />
           {/* Data nodes on the trend line */}
           {[
-            [0,560],[160,470],[320,390],[480,315],[640,250],[800,192],[960,142],[1120,100],[1280,65],[1440,35]
+            [0, 560], [160, 470], [320, 390], [480, 315], [640, 250], [800, 192], [960, 142], [1120, 100], [1280, 65], [1440, 35]
           ].map(([x, y], i) => (
             <circle key={i} cx={x} cy={y} r="3" fill="#10B981" opacity="0.5" />
           ))}
@@ -118,6 +118,7 @@ export default function FAQSection({ className = "" }: { className?: string }) {
             >
               <button
                 onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
+                suppressHydrationWarning
                 className="w-full flex items-center justify-between p-5 md:p-6 text-left group"
               >
                 <span className={`text-base font-display font-semibold tracking-tight leading-tight transition-colors duration-500 ${openIndex === idx ? 'text-white' : 'text-white/60 group-hover:text-white'}`}>

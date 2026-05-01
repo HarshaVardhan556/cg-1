@@ -4,6 +4,7 @@ import { useRef, useState, useEffect } from "react";
 import { motion, useInView, type Variants } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { Settings, Building2, Sprout } from "lucide-react";
 
 /* ─── VARIANTS ───────────────────────────────────────────────────────── */
 const lineVariants: Variants = {
@@ -398,7 +399,7 @@ export default function Manifesto() {
                 {
                   title: "Builders who are tired of compromising.",
                   body: "Engineers and product teams who know that 'good enough compliance' isn't good enough. You've been looking for a stack that takes privacy as seriously as you do.",
-                  icon: "⚙️",
+                  icon: <Settings className="text-[#AAFF00]" />,
                   color: "#AAFF00",
                   rgb: "170,255,0",
                   variant: fromLeft,
@@ -407,7 +408,7 @@ export default function Manifesto() {
                 {
                   title: "Companies with something to protect.",
                   body: "Regulated industries, healthcare platforms, fintech products — organisations where a data breach isn't just a PR problem, it's a liability. We built for you.",
-                  icon: "🏛️",
+                  icon: <Building2 className="text-[#AAFF00]" />,
                   color: "#AAFF00",
                   rgb: "170,255,0",
                   variant: fadeUp,
@@ -416,7 +417,7 @@ export default function Manifesto() {
                 {
                   title: "People who believe the web can be better.",
                   body: "Founders, researchers, and advocates who think surveillance capitalism was a design choice — and that another design is possible. So do we.",
-                  icon: "🌱",
+                  icon: <Sprout className="text-[#AAFF00]" />,
                   color: "#AAFF00",
                   rgb: "170,255,0",
                   variant: fromRight,
@@ -438,7 +439,7 @@ export default function Manifesto() {
                   }}
                 >
                   <div className="absolute top-0 right-0 w-20 h-20" style={{ background: `radial-gradient(circle at 100% 0%, rgba(${card.rgb},0.1) 0%, transparent 65%)` }} />
-                  <div className="text-3xl mb-4">{card.icon}</div>
+                  <div className="mb-4">{card.icon}</div>
                   <h3 className="font-bold text-base mb-2 leading-snug" style={{ color: "#ffffff" }}>{card.title}</h3>
                   <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.7)", opacity: 0.8 }}>{card.body}</p>
                   <div className="mt-4 h-[2px] w-12 rounded-full" style={{ background: `linear-gradient(90deg, ${card.color}, transparent)` }} />

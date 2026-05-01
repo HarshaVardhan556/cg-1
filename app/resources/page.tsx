@@ -74,15 +74,6 @@ const RESOURCES_DATA = [
     href: "/resources/community",
   },
   {
-    id: "events",
-    title: "Events",
-    tagline: "Live Learning",
-    description: "Webinars, workshops, and in-person meetups with our implementation engineers.",
-    icon: Calendar,
-    color: "#EF4444",
-    href: "/resources/events",
-  },
-  {
     id: "support",
     title: "Support Hub",
     tagline: "Accelerator Services",

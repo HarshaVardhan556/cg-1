@@ -35,7 +35,7 @@ export default function DashboardPreview({ className = '', dark = true }: { clas
         style={{ background: 'radial-gradient(ellipse, rgba(170,255,0,0.06) 0%, transparent 60%)' }}
       />
 
-      <div className="max-w-[1360px] mx-auto px-6 md:px-12 pt-24 pb-32 relative z-10">
+      <div className="max-w-[1360px] mx-auto px-6 md:px-12 pt-16 pb-20 relative z-10">
         {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -46,12 +46,12 @@ export default function DashboardPreview({ className = '', dark = true }: { clas
         >
           <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#AAFF00]/30 bg-[#AAFF00]/10 text-[#AAFF00] text-xs font-mono font-bold tracking-widest uppercase mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-[#AAFF00] animate-pulse inline-block" />
-            Live Environment
+            Production Environment
           </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 tracking-tight">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 tracking-tight">
             Institutional-Grade Analytics.
           </h2>
-          <p className="text-slate-400 text-base max-w-2xl mx-auto leading-relaxed">
+          <p className="text-slate-400 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
             No vanity metrics. Just high-fidelity behavioral signals, algorithmic intent scoring, and zero-PII user state tracking in a unified command center.
           </p>
         </motion.div>
@@ -79,11 +79,11 @@ export default function DashboardPreview({ className = '', dark = true }: { clas
             <div className="text-[10px] font-mono text-slate-500">analytics.cognera.io / overview</div>
             <div className="flex items-center gap-1.5">
               <div className="w-1.5 h-1.5 rounded-full bg-[#AAFF00] animate-pulse" />
-              <span className="text-[10px] font-mono text-slate-500">Live</span>
+              <span className="text-[10px] font-mono text-slate-500">Active</span>
             </div>
           </div>
 
-          <div className="flex min-h-[700px]">
+          <div className="flex min-h-[540px]">
             {/* ─── SIDEBAR ─── */}
             <aside className="hidden md:flex flex-col w-[220px] shrink-0 bg-[#060D14] border-r border-white/[0.04]">
               {/* Logo */}
@@ -102,7 +102,7 @@ export default function DashboardPreview({ className = '', dark = true }: { clas
                     { label: 'Overview', icon: LayoutDashboard, active: true },
                     { label: 'Intent Models', icon: Target },
                     { label: 'Cohorts', icon: Layers },
-                    { label: 'Live Streams', icon: Activity },
+                    { label: 'Activity Streams', icon: Activity },
                   ].map((item, idx) => (
                     <div
                       key={idx}
@@ -151,11 +151,14 @@ export default function DashboardPreview({ className = '', dark = true }: { clas
                   <div className="relative hidden sm:block">
                     <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                     <input
+                      suppressHydrationWarning
                       className="bg-black/20 border border-white/10 rounded-md h-8 w-32 md:w-48 pl-9 pr-3 text-[12px] text-slate-300 outline-none focus:border-[#AAFF00]/50 transition-colors"
                       placeholder="Search signals or IDs..."
                     />
                   </div>
-                  <button className="relative w-8 h-8 flex items-center justify-center text-slate-400 hover:text-white transition-colors">
+                  <button
+                    suppressHydrationWarning
+                    className="relative w-8 h-8 flex items-center justify-center text-slate-400 hover:text-white transition-colors">
                     <Bell size={16} />
                     <span className="absolute top-1.5 right-2 w-1.5 h-1.5 rounded-full bg-[#AAFF00]" />
                   </button>
@@ -200,8 +203,12 @@ export default function DashboardPreview({ className = '', dark = true }: { clas
                         <p className="text-xs text-slate-400">Real-time session velocity vs. behavioral intent index</p>
                       </div>
                       <div className="flex gap-2">
-                        <button className="px-3 py-1.5 rounded border border-white/10 text-xs text-slate-300 hover:bg-white/5 transition-colors">7D</button>
-                        <button className="px-3 py-1.5 rounded bg-white/10 text-xs text-white border border-white/5">24H</button>
+                        <button
+                          suppressHydrationWarning
+                          className="px-3 py-1.5 rounded border border-white/10 text-xs text-slate-300 hover:bg-white/5 transition-colors">7D</button>
+                        <button
+                          suppressHydrationWarning
+                          className="px-3 py-1.5 rounded bg-white/10 text-xs text-white border border-white/5">24H</button>
                       </div>
                     </div>
                     
@@ -317,12 +324,12 @@ export default function DashboardPreview({ className = '', dark = true }: { clas
                   </div>
                 </div>
 
-                {/* Data Table */}
+                {/* Data Table
                 <div className="glass-dark border border-white/[0.04] rounded-xl overflow-hidden shadow-2xl">
                   <div className="px-4 md:px-6 py-4 border-b border-white/[0.04] flex justify-between items-center bg-white/[0.01]">
                     <div className="flex items-center gap-2">
                       <div className="w-2 h-2 rounded-full bg-[#AAFF00] animate-pulse" />
-                      <h3 className="text-xs font-bold text-white uppercase tracking-wider">Live Behavioral Streams</h3>
+                      <h3 className="text-xs font-bold text-white uppercase tracking-wider">Real-time Behavioral Streams</h3>
                     </div>
                     <button className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-slate-500 hover:text-white transition-colors">
                       <Filter size={10} />
@@ -366,7 +373,7 @@ export default function DashboardPreview({ className = '', dark = true }: { clas
                       ))}
                     </div>
                   </div>
-                </div>
+                </div> */}
 
               </div>
             </main>

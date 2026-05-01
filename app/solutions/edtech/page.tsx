@@ -1,5 +1,5 @@
 "use client";
-import { AlertTriangle, TrendingUp, Lock } from 'lucide-react';
+import { AlertTriangle, TrendingUp, Lock, Zap, Brain } from 'lucide-react';
 
 import { useEffect, useRef, useState } from "react";
 import Navbar from "@/components/Navbar";
@@ -20,9 +20,9 @@ const ATTENTION_DATA = [
 
 const INSIGHTS = [
   { icon: <TrendingUp size={24} />, title: "2.8× Completion Rate", desc: "Teams using Cognera see nearly 3× higher course completion by identifying and fixing fatigue drop-off windows." },
-  { icon: "⚡", title: "Early Dropout Detection", desc: "Behavioral signals predict at-risk users 3 sessions before they actually churn — giving instructors time to intervene." },
+  { icon: <Zap size={24} />, title: "Early Dropout Detection", desc: "Behavioral signals predict at-risk users 3 sessions before they actually churn — giving instructors time to intervene." },
   { icon: <Lock size={24} />, title: "Zero PII Required", desc: "99% signal capture with complete privacy. No names, no emails, no device IDs — just anonymous behavioral patterns." },
-  { icon: "🧠", title: "Flow State Recognition", desc: "Automatically detect when users enter deep-focus mode, then engineer more of those conditions across your content." },
+  { icon: <Brain size={24} />, title: "Flow State Recognition", desc: "Automatically detect when users enter deep-focus mode, then engineer more of those conditions across your content." },
 ];
 
 const STEPS = [

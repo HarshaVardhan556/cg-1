@@ -1,5 +1,5 @@
 "use client";
-import { Sunrise, Flame, Target, Link as LinkIcon, BarChart3 } from 'lucide-react';
+import { Sunrise, Flame, Target, Link as LinkIcon, BarChart3, Zap, Moon, Search, Clock, Box } from 'lucide-react';
 
 import { useEffect, useRef, useState } from "react";
 import Navbar from "@/components/Navbar";
@@ -19,17 +19,17 @@ const FUNNEL_STAGES = [
 
 const BEHAVIORS = [
   { time: "06–09", label: "Morning Browse", pct: 18, icon: <Sunrise size={16} /> },
-  { time: "12–14", label: "Lunch Intent", pct: 34, icon: "⚡" },
+  { time: "12–14", label: "Lunch Intent", pct: 34, icon: <Zap size={16} /> },
   { time: "19–22", label: "Prime Time", pct: 67, icon: <Flame size={16} /> },
-  { time: "22–24", label: "Late Night", pct: 29, icon: "🌙" },
+  { time: "22–24", label: "Late Night", pct: 29, icon: <Moon size={16} /> },
 ];
 
 const FEATURES = [
   { icon: <Target size={24} />, title: "Purchase Intent Scoring", desc: "Every session scored in real time. See which users are in high-intent mode without any personal data." },
-  { icon: "🔍", title: "Abandonment Root Cause", desc: "Was it price, distraction, or confusion? Behavioral patterns during checkout reveal the real reason." },
-  { icon: "⏰", title: "Peak Hours Campaign Timing", desc: "Temporal pattern analysis identifies exactly when your shoppers are most receptive to convert." },
+  { icon: <Search size={24} />, title: "Abandonment Root Cause", desc: "Was it price, distraction, or confusion? Behavioral patterns during checkout reveal the real reason." },
+  { icon: <Clock size={24} />, title: "Peak Hours Campaign Timing", desc: "Temporal pattern analysis identifies exactly when your shoppers are most receptive to convert." },
   { icon: <LinkIcon size={24} />, title: "Cross-Platform Triggers", desc: "Understand what digital activities precede a purchase. Map the context that brings users to buy." },
-  { icon: "📦", title: "Micro-Abandonment Detection", desc: "Flags the exact moment a user pauses or exits — before they actually leave the funnel." },
+  { icon: <Box size={24} />, title: "Micro-Abandonment Detection", desc: "Flags the exact moment a user pauses or exits — before they actually leave the funnel." },
   { icon: <BarChart3 size={24} />, title: "Cohort Comparison", desc: "Compare first-time vs. returning buyer behavior patterns to optimize for each segment distinctly." },
 ];
 
