@@ -4,10 +4,14 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowLeft, Mail, Lock, Eye, EyeOff, Check, ShieldCheck, Zap, Globe } from 'lucide-react'
+import { auth } from '@/lib/firebase'
+import { signInWithEmailAndPassword } from 'firebase/auth'
+import { useRouter } from 'next/navigation'
 
 type FormState = { email: string; password: string }
 
 export default function LoginPage() {
+  const router = useRouter()
   const [form, setForm] = useState<FormState>({ email: '', password: '' })
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -28,13 +32,26 @@ export default function LoginPage() {
     if (err) { setError(err); return }
     setLoading(true)
     setError(null)
-    await new Promise(res => setTimeout(res, 1100))
-    setSuccess(true)
-    setLoading(false)
+    
+    try {
+      await signInWithEmailAndPassword(auth, form.email, form.password)
+      router.push('/')
+    } catch (err: unknown) {
+      console.error('Login error:', err)
+      const error = err as { code?: string; message?: string }
+      if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+        setError('Invalid email or password.')
+      } else {
+        setError(error.message || 'An error occurred during sign in.')
+      }
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
     <main
+      suppressHydrationWarning
       className="min-h-screen flex overflow-hidden"
       style={{ background: '#060E1A', fontFamily: "'Inter', sans-serif" }}
     >
@@ -294,7 +311,7 @@ export default function LoginPage() {
           </form>
 
           <p className="text-center text-[13px] mt-7" style={{ color: 'rgba(255,255,255,0.32)' }}>
-            Don't have an account?{' '}
+            Don&apos;t have an account?{' '}
             <Link href="/get-started" className="font-semibold transition-opacity hover:opacity-80"
               style={{ color: '#AAFF00' }}>
               Create one free

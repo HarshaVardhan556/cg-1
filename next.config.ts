@@ -15,7 +15,7 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com",
       "img-src 'self' blob: data: https:",
-      "connect-src 'self' https://vitals.vercel-insights.com https://www.google-analytics.com",
+      "connect-src 'self' https://vitals.vercel-insights.com https://www.google-analytics.com https://*.googleapis.com https://*.firebaseio.com",
       "frame-ancestors 'self'",
     ].join("; "),
   },

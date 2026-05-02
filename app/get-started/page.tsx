@@ -4,6 +4,9 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowLeft, Mail, Lock, User, Eye, EyeOff, Check, Building2, ChevronRight, Shield, Zap } from 'lucide-react'
+import { auth, db } from '@/lib/firebase'
+import { createUserWithEmailAndPassword } from 'firebase/auth'
+import { doc, setDoc, serverTimestamp } from 'firebase/firestore'
 
 type FormState = {
   name: string
@@ -33,9 +36,33 @@ export default function GetStartedPage() {
     if (err) { setError(err); return }
     setLoading(true)
     setError(null)
-    await new Promise(res => setTimeout(res, 1200))
-    setSuccess(true)
-    setLoading(false)
+    
+    try {
+      // 1. Create user in Firebase Auth
+      const userCredential = await createUserWithEmailAndPassword(auth, form.email, form.password)
+      const user = userCredential.user
+
+      // 2. Store additional details in Firestore
+      await setDoc(doc(db, 'users', user.uid), {
+        uid: user.uid,
+        name: form.name,
+        email: form.email,
+        company: form.company,
+        createdAt: serverTimestamp(),
+      })
+
+      setSuccess(true)
+    } catch (err: unknown) {
+      console.error('Signup error:', err)
+      const error = err as { code?: string; message?: string }
+      if (error.code === 'auth/email-already-in-use') {
+        setError('This email is already in use.')
+      } else {
+        setError(error.message || 'An error occurred during signup.')
+      }
+    } finally {
+      setLoading(false)
+    }
   }
 
   const ssoProviders = [
@@ -73,6 +100,7 @@ export default function GetStartedPage() {
 
   return (
     <main
+      suppressHydrationWarning
       className="min-h-screen flex items-center justify-center relative overflow-hidden"
       style={{ background: '#060E1A', fontFamily: "'Inter', sans-serif" }}
     >

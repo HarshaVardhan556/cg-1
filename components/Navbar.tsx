@@ -6,7 +6,6 @@ import Link from 'next/link'
 import {
   BarChart3,
   BookOpen,
-  Calendar,
   ChevronDown,
   Database,
   Flag,
@@ -18,7 +17,6 @@ import {
   Users,
   X,
   Phone,
-  Code2,
 } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 
@@ -260,13 +258,32 @@ function DropdownPanel({
   )
 }
 
-export default function Navbar({ dark = true, theme = 'dark' }: { dark?: boolean; theme?: 'dark' | 'light' }) {
+import { auth } from '@/lib/firebase'
+import { onAuthStateChanged, signOut, User as FirebaseUser } from 'firebase/auth'
+
+export default function Navbar({ theme = 'dark' }: { dark?: boolean; theme?: 'dark' | 'light' }) {
+  const [user, setUser] = useState<FirebaseUser | null>(null)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [desktopOpen, setDesktopOpen] = useState<string | null>(null)
   const [mobileOpen, setMobileOpen] = useState<string | null>(null)
   const [desktopSearch, setDesktopSearch] = useState('')
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser)
+    })
+    return () => unsubscribe()
+  }, [])
+
+  const handleLogout = async () => {
+    try {
+      await signOut(auth)
+    } catch (error) {
+      console.error('Logout error:', error)
+    }
+  }
 
   const openMenu = (label: string) => {
     if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null }
@@ -407,18 +424,32 @@ export default function Navbar({ dark = true, theme = 'dark' }: { dark?: boolean
               <Phone className="w-4 h-4" />
             </Link>
 
-            {/* Electric green CTA — exact Terminal Industries style */}
-            <Link
-              href="/get-started"
-              className="px-5 h-9 rounded-lg font-bold text-[12px] tracking-[0.1em] uppercase flex items-center transition-all duration-200 hover:opacity-90 active:scale-95"
-              style={{
-                background: '#AAFF00',
-                color: '#0A0F1E',
-                letterSpacing: '0.08em',
-              }}
-            >
-              Get Started
-            </Link>
+            {user ? (
+              <button
+                onClick={handleLogout}
+                className="px-5 h-9 rounded-lg font-bold text-[12px] tracking-[0.1em] uppercase flex items-center transition-all duration-200 hover:opacity-90 active:scale-95 cursor-pointer"
+                style={{
+                  background: 'rgba(255, 255, 255, 0.05)',
+                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  color: theme === 'dark' ? 'white' : 'black',
+                  letterSpacing: '0.08em',
+                }}
+              >
+                Logout
+              </button>
+            ) : (
+              <Link
+                href="/get-started"
+                className="px-5 h-9 rounded-lg font-bold text-[12px] tracking-[0.1em] uppercase flex items-center transition-all duration-200 hover:opacity-90 active:scale-95"
+                style={{
+                  background: '#AAFF00',
+                  color: '#0A0F1E',
+                  letterSpacing: '0.08em',
+                }}
+              >
+                Get Started
+              </Link>
+            )}
           </div>
 
           {/* Mobile menu button */}
@@ -512,21 +543,32 @@ export default function Navbar({ dark = true, theme = 'dark' }: { dark?: boolean
               </div>
 
               <div className="mt-6 flex flex-col gap-2.5">
-                <Link
-                  href="/login"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-center text-white/70 border border-white/10 rounded-xl py-3 text-sm font-medium"
-                >
-                  Log In
-                </Link>
-                <Link
-                  href="/get-started"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-center font-bold text-[12px] py-3 rounded-xl tracking-[0.08em] uppercase"
-                  style={{ background: '#AAFF00', color: '#0A0F1E' }}
-                >
-                  Get Started
-                </Link>
+                {user ? (
+                  <button
+                    onClick={() => { handleLogout(); setIsMobileMenuOpen(false); }}
+                    className="text-center text-white/70 border border-white/10 rounded-xl py-3 text-sm font-medium w-full"
+                  >
+                    Log Out
+                  </button>
+                ) : (
+                  <>
+                    <Link
+                      href="/login"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="text-center text-white/70 border border-white/10 rounded-xl py-3 text-sm font-medium"
+                    >
+                      Log In
+                    </Link>
+                    <Link
+                      href="/get-started"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="text-center font-bold text-[12px] py-3 rounded-xl tracking-[0.08em] uppercase"
+                      style={{ background: '#AAFF00', color: '#0A0F1E' }}
+                    >
+                      Get Started
+                    </Link>
+                  </>
+                )}
               </div>
             </motion.div>
           </div>
