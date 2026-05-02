@@ -1,141 +1,64 @@
 "use client";
-import { useState } from "react";
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { MessageSquare, Users, MessageCircle, Heart, Calendar } from "lucide-react";
+import { Users, Rocket, Bell } from "lucide-react";
+import { motion } from "framer-motion";
 
 const LIME = "#AAFF00";
 const BG = "#030A14";
 
-const CHAPTERS = [
-  { city: "Global Online", members: 8200, nextEvent: "Continuous", status: "active" },
-  { city: "Upcoming Regional", members: 0, nextEvent: "Coming Soon", status: "coming" },
-];
-
-const DISCUSSIONS = [
-  { title: "Best practices for session classification in multi-app environments", replies: 28, likes: 84, tag: "SDK", user: "dev_user" },
-  { title: "k-Anonymity implementation — migrating to zero-PII", replies: 16, likes: 55, tag: "Privacy", user: "privacy_eng" },
-  { title: "Feature flag behavioral targeting — patterns that work", replies: 33, likes: 96, tag: "Feature Flags", user: "pm_lead" },
-];
-
-const STATS = [
-  { val: "8,200+", label: "Community members" },
-  { val: "5", label: "City chapters" },
-  { val: "340+", label: "Discussion threads" },
-  { val: "Weekly", label: "Newsletter cadence" },
-];
-
 export default function CommunityPage() {
-  const [hoveredChapter, setHoveredChapter] = useState<number | null>(null);
   return (
     <div style={{ background: BG, minHeight: "100vh", color: "#fff", fontFamily: "'Inter', system-ui, sans-serif" }}>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');`}</style>
       <Navbar />
-      <div style={{ paddingTop: 96 }}>
+      <main style={{ paddingTop: 140, paddingBottom: 100, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", paddingInline: 24 }}>
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          style={{ maxWidth: 800 }}
+        >
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "rgba(170,255,0,0.1)", border: "1px solid rgba(170,255,0,0.2)", borderRadius: 99, padding: "8px 20px", marginBottom: 32 }}>
+            <Users size={16} color={LIME} />
+            <span style={{ fontSize: 12, fontWeight: 800, color: LIME, letterSpacing: "0.1em", textTransform: "uppercase" }}>Coming Soon</span>
+          </div>
+          
+          <h1 style={{ fontSize: "clamp(48px, 8vw, 84px)", fontWeight: 900, lineHeight: 0.95, letterSpacing: "-0.05em", marginBottom: 24 }}>
+            The hub for<br />
+            <span style={{ color: LIME }}>behavioral pioneers.</span>
+          </h1>
+          
+          <p style={{ fontSize: 20, color: "rgba(255,255,255,0.5)", lineHeight: 1.6, maxWidth: 600, margin: "0 auto 48px" }}>
+            We're building a dedicated space for engineers and product leads to share frameworks, discuss edge cases, and define the future of privacy-first analytics.
+          </p>
 
-        {/* Hero */}
-        <section style={{ position: "relative", borderBottom: "1px solid rgba(170,255,0,0.12)", overflow: "hidden" }}>
-          <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 80% 70% at 50% 0%, rgba(170,255,0,0.12) 0%, transparent 60%)", pointerEvents: "none" }} />
-          <div style={{ maxWidth: 1200, margin: "0 auto", padding: "80px 32px" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "center" }}>
-              <div>
-                <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(170,255,0,0.12)", border: "1px solid rgba(170,255,0,0.3)", borderRadius: 999, padding: "6px 16px", marginBottom: 28 }}>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: LIME, letterSpacing: "0.1em", textTransform: "uppercase" }}>Community</span>
-                </div>
-                <h1 style={{ fontSize: "clamp(40px,6vw,68px)", fontWeight: 900, lineHeight: 1.05, letterSpacing: "-0.045em", margin: "0 0 20px" }}>
-                  Build together.<br /><span style={{ color: LIME }}>Grow together.</span>
-                </h1>
-                <p style={{ fontSize: 16, color: "rgba(255,255,255,0.5)", lineHeight: 1.75, margin: "0 0 36px" }}>
-                  8,000+ product engineers, behavioral researchers, and growth professionals. Ask questions, share builds, and learn from the community that's defining privacy-first analytics.
-                </p>
-                <div style={{ display: "flex", gap: 16 }}>
-                  <Link href="/company/contact" style={{ padding: "13px 28px", background: LIME, color: "#fff", borderRadius: 12, fontWeight: 700, fontSize: 14, textDecoration: "none" }}>Join on Slack</Link>
-                  <a href="https://github.com/cognera" target="_blank" rel="noopener noreferrer" style={{ padding: "13px 28px", background: "rgba(170,255,0,0.1)", color: LIME, border: "1px solid rgba(170,255,0,0.25)", borderRadius: 12, fontWeight: 600, fontSize: 14, textDecoration: "none" }}>View GitHub</a>
-                </div>
+          <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
+            <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 20, padding: "32px", width: "100%", maxWidth: 340, textAlign: "left" }}>
+              <div style={{ width: 48, height: 48, background: "rgba(170,255,0,0.1)", borderRadius: 12, display: "flex", alignItems: "center", justifyCenter: "center", marginBottom: 20, padding: 12 }}>
+                <Rocket size={24} color={LIME} />
               </div>
-              {/* Stats */}
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-                {STATS.map((s, i) => (
-                  <div key={i} style={{ background: "rgba(170,255,0,0.06)", border: "1px solid rgba(170,255,0,0.15)", borderRadius: 18, padding: "28px 24px", textAlign: "center" }}>
-                    <div style={{ fontSize: 32, fontWeight: 900, color: LIME, letterSpacing: "-0.04em" }}>{s.val}</div>
-                    <div style={{ fontSize: 12, color: "rgba(255,255,255,0.45)", marginTop: 6 }}>{s.label}</div>
-                  </div>
-                ))}
+              <h3 style={{ fontSize: 18, fontWeight: 700, marginBottom: 8 }}>Founding Members</h3>
+              <p style={{ fontSize: 14, color: "rgba(255,255,255,0.4)", lineHeight: 1.5 }}>Early access will be granted to our active SDK contributors and enterprise partners.</p>
+            </div>
+
+            <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 20, padding: "32px", width: "100%", maxWidth: 340, textAlign: "left" }}>
+              <div style={{ width: 48, height: 48, background: "rgba(170,255,0,0.1)", borderRadius: 12, display: "flex", alignItems: "center", justifyCenter: "center", marginBottom: 20, padding: 12 }}>
+                <Bell size={24} color={LIME} />
               </div>
+              <h3 style={{ fontSize: 18, fontWeight: 700, marginBottom: 8 }}>Stay Informed</h3>
+              <p style={{ fontSize: 14, color: "rgba(255,255,255,0.4)", lineHeight: 1.5 }}>Join our waitlist to get notified the second we open the community doors.</p>
             </div>
           </div>
-        </section>
 
-        {/* City chapters */}
-        <section style={{ maxWidth: 1200, margin: "0 auto", padding: "64px 32px" }}>
-          <div style={{ marginBottom: 36 }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: LIME, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 12 }}>Local Chapters</div>
-            <h2 style={{ fontSize: 32, fontWeight: 800, letterSpacing: "-0.03em", margin: 0 }}>Meet your city's community</h2>
+          <div style={{ marginTop: 64 }}>
+             <a href="/company/contact" style={{ display: "inline-flex", alignItems: "center", gap: 12, background: LIME, color: "#030A14", padding: "16px 36px", borderRadius: 14, fontWeight: 800, fontSize: 15, textDecoration: "none", transition: "transform 0.2s" }}
+                onMouseEnter={e => e.currentTarget.style.transform = "scale(1.02)"}
+                onMouseLeave={e => e.currentTarget.style.transform = "scale(1)"}
+             >
+                Request Early Access
+             </a>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }}>
-            {CHAPTERS.map((c, i) => (
-              <div key={i}
-                onMouseEnter={() => setHoveredChapter(i)}
-                onMouseLeave={() => setHoveredChapter(null)}
-                style={{
-                  background: c.status === "coming" ? "rgba(255,255,255,0.02)" : "rgba(170,255,0,0.05)",
-                  border: `1px solid ${hoveredChapter === i && c.status === "active" ? "rgba(170,255,0,0.4)" : c.status === "coming" ? "rgba(255,255,255,0.05)" : "rgba(170,255,0,0.12)"}`,
-                  borderRadius: 18, padding: "24px 22px", cursor: "pointer", transition: "all 0.2s",
-                  transform: hoveredChapter === i ? "translateY(-3px)" : "",
-                  opacity: c.status === "coming" ? 0.6 : 1,
-                }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12 }}>
-                  <div style={{ fontSize: 18, fontWeight: 700 }}>{c.city}</div>
-                  <span style={{ fontSize: 10, fontWeight: 700, color: c.status === "active" ? LIME : "rgba(255,255,255,0.3)", background: c.status === "active" ? "rgba(170,255,0,0.15)" : "rgba(255,255,255,0.05)", padding: "3px 10px", borderRadius: 6 }}>
-                    {c.status === "active" ? "ACTIVE" : "COMING SOON"}
-                  </span>
-                </div>
-                <div style={{ fontSize: 24, fontWeight: 800, color: LIME, marginBottom: 4 }}>{c.members.toLocaleString()}</div>
-                <div style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", marginBottom: 12 }}>members</div>
-                <div style={{ fontSize: 12, color: "rgba(255,255,255,0.55)", borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 12, display: "flex", alignItems: "center", gap: "6px" }}><Calendar size={12} /> {c.nextEvent}</div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Forum discussions */}
-        <section style={{ background: "rgba(170,255,0,0.03)", borderTop: "1px solid rgba(170,255,0,0.08)" }}>
-          <div style={{ maxWidth: 1200, margin: "0 auto", padding: "64px 32px" }}>
-            <div style={{ marginBottom: 36 }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: LIME, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 12 }}>Forum Highlights</div>
-              <h2 style={{ fontSize: 32, fontWeight: 800, letterSpacing: "-0.03em", margin: 0 }}>What the community is talking about</h2>
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              {DISCUSSIONS.map((d, i) => (
-                <div key={i} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 14, padding: "20px 24px", display: "grid", gridTemplateColumns: "1fr auto auto 80px", gap: 16, alignItems: "center", cursor: "pointer", transition: "all 0.2s" }}
-                  onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.borderColor = "rgba(170,255,0,0.3)"; el.style.background = "rgba(170,255,0,0.06)"; }}
-                  onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.borderColor = "rgba(255,255,255,0.07)"; el.style.background = "rgba(255,255,255,0.03)"; }}>
-                  <div>
-                    <span style={{ fontSize: 9, fontWeight: 700, color: LIME, background: "rgba(170,255,0,0.15)", padding: "2px 8px", borderRadius: 6, marginRight: 10 }}>{d.tag}</span>
-                    <span style={{ fontSize: 14, fontWeight: 500 }}>{d.title}</span>
-                  </div>
-                  <span style={{ fontSize: 12, color: "rgba(255,255,255,0.4)" }}>by @{d.user}</span>
-                  <span style={{ fontSize: 12, color: "rgba(255,255,255,0.4)" }}><MessageSquare size={12} className="inline mr-1" /> {d.replies}</span>
-                  <span style={{ fontSize: 12, color: LIME, fontWeight: 600, display: "flex", alignItems: "center", gap: "4px" }}><Heart size={12} fill={LIME} /> {d.likes}</span>
-                </div>
-              ))}
-            </div>
-            <div style={{ marginTop: 24, textAlign: "center" }}>
-              <Link href="/company/contact" style={{ padding: "12px 28px", background: "rgba(170,255,0,0.1)", color: LIME, border: "1px solid rgba(170,255,0,0.25)", borderRadius: 12, fontWeight: 600, fontSize: 14, textDecoration: "none" }}>View All Discussions</Link>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section style={{ maxWidth: 700, margin: "0 auto", padding: "80px 32px", textAlign: "center" }}>
-          <h2 style={{ fontSize: 38, fontWeight: 900, letterSpacing: "-0.04em", margin: "0 0 14px" }}>The community is already building.</h2>
-          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.5)", margin: "0 0 32px" }}>Join 8,000+ builders who chose behavioral truth over vanity metrics.</p>
-          <Link href="/company/contact" style={{ display: "inline-flex", padding: "15px 36px", background: LIME, color: "#fff", borderRadius: 12, fontWeight: 700, fontSize: 14, textDecoration: "none" }}>
-            Join the Community &rarr;
-          </Link>
-        </section>
-      </div>
+        </motion.div>
+      </main>
       <Footer />
     </div>
   );

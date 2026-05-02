@@ -61,7 +61,7 @@ export default function TermsPage() {
 
         <div className="pt-8 border-t border-white/[0.06]">
           <p className="text-sm text-slate-500 text-center">
-            If you have questions regarding these terms or compliance integration, please contact our legal team at compliance@cognera.com.
+            If you have questions regarding these terms or compliance integration, please contact our legal team at contact@cogneradatalabs.com.
           </p>
         </div>
       </section>

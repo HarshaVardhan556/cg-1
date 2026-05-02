@@ -120,7 +120,7 @@ function ShieldWithSpark({ gradId }: { gradId: string }) {
 
 function DeviceMockupBox() {
   return (
-    <div className="relative w-full max-w-[24rem] sm:max-w-lg mx-auto lg:mx-0 lg:ml-auto">
+    <div className="relative w-full max-w-full sm:max-w-lg mx-auto lg:mx-0 lg:ml-auto">
       <div className="absolute -inset-8 rounded-[2.85rem] bg-gradient-to-br from-emerald-400/22 via-violet-500/16 to-emerald-500/10 blur-3xl pointer-events-none" />
 
       <div

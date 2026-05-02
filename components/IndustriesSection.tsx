@@ -152,7 +152,7 @@ export default function IndustriesSection({ className = '' }: { className?: stri
         </motion.div>
 
         {/* Tab navigation */}
-        <div className="flex flex-wrap gap-2 mb-10">
+        <div className="flex flex-wrap md:flex-nowrap md:overflow-x-visible overflow-x-auto gap-2 mb-10 pb-4 scrollbar-hide">
           {industries.map((ind) => {
             const isActive = ind.id === activeTab
             const TabIcon = ind.icon
@@ -256,8 +256,7 @@ export default function IndustriesSection({ className = '' }: { className?: stri
 
               {/* Right: metrics */}
               <div
-                className="p-8 md:p-12 flex flex-col justify-between"
-                style={{ borderLeft: '1px solid rgba(255,255,255,0.05)' }}
+                className="p-8 md:p-12 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-white/5"
               >
                 <div className="space-y-9">
                   {current.metrics.map((m, i) => (

@@ -146,9 +146,9 @@ export default function HeroSection() {
             transition={{ delay: 0.5, duration: 0.85, ease: [0.23, 1, 0.32, 1] }}
             className="text-white font-bold leading-none mb-5"
             style={{
-              fontSize: 'clamp(34px, 7.5vw, 82px)',
+              fontSize: 'clamp(30px, 8vw, 82px)',
               letterSpacing: '-0.035em',
-              lineHeight: 1.05,
+              lineHeight: 1.1,
             }}
           >
             Engineered for <br className="hidden sm:block" />

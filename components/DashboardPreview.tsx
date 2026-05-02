@@ -13,8 +13,7 @@ import {
   Terminal,
   Bell,
   ArrowUpRight,
-  ArrowDownRight,
-  Filter
+  ArrowDownRight
 } from 'lucide-react'
 
 export default function DashboardPreview({ className = '', dark = true }: { className?: string; dark?: boolean }) {
@@ -52,11 +51,11 @@ export default function DashboardPreview({ className = '', dark = true }: { clas
             Institutional-Grade Analytics.
           </h2>
           <p className="text-slate-400 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
-            No vanity metrics. Just high-fidelity behavioral signals, algorithmic intent scoring, and zero-PII user state tracking in a unified command center.
+            No vanity metrics. Just high-fidelity behavioral signals, algorithmic intent scoring, and zero-PII user state monitoring in a unified command center.
           </p>
         </motion.div>
 
-        {/* ─── ENTERPRISE DASHBOARD UI ─── */}
+        {/* ENTERPRISE DASHBOARD UI */}
         <motion.div
           initial="hidden"
           whileInView="show"
@@ -84,7 +83,7 @@ export default function DashboardPreview({ className = '', dark = true }: { clas
           </div>
 
           <div className="flex min-h-[540px]">
-            {/* ─── SIDEBAR ─── */}
+            {/* SIDEBAR */}
             <aside className="hidden md:flex flex-col w-[220px] shrink-0 bg-[#060D14] border-r border-white/[0.04]">
               {/* Logo */}
               <div className="flex items-center gap-3 px-5 py-6">
@@ -135,7 +134,7 @@ export default function DashboardPreview({ className = '', dark = true }: { clas
               </div>
             </aside>
 
-            {/* ─── MAIN CONTENT ─── */}
+            {/* MAIN CONTENT */}
             <main className="flex-1 flex flex-col min-w-0 bg-[#0B121C]">
               {/* Top bar */}
               <header className="h-16 flex items-center justify-between px-4 md:px-8 border-b border-white/[0.04] bg-[#0B121C]">
@@ -143,7 +142,7 @@ export default function DashboardPreview({ className = '', dark = true }: { clas
                   <h1 className="text-sm md:text-base font-semibold text-white">Platform Overview</h1>
                   <div className="hidden md:block h-4 w-px bg-white/10" />
                   <span className="hidden md:flex text-[11px] font-mono text-slate-400 items-center gap-1.5">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#AAFF00]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#AAFF00]" />
                     Real-time connection active
                   </span>
                 </div>
@@ -176,19 +175,19 @@ export default function DashboardPreview({ className = '', dark = true }: { clas
                     { label: 'Fatigue Drop-offs', val: '1.2%', delta: '-0.4%', up: false },
                     { label: 'Compliance Score', val: '100%', delta: '0.0%', up: true, static: true },
                   ].map((s, i) => (
-                        <div key={i} className="glass-dark border border-white/[0.04] rounded-xl p-4 transition-all duration-300 hover:border-[#AAFF00]/20 group">
-                          <div className="flex justify-between items-start mb-2">
-                            <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider">{s.label}</span>
-                            {s.delta && (
-                              <span className={`flex items-center text-[10px] font-bold ${s.up ? 'text-[#AAFF00]' : 'text-rose-400'}`}>
-                                {s.up ? <ArrowUpRight size={10} className="mr-0.5" /> : <ArrowDownRight size={10} className="mr-0.5" />}
-                                {s.delta}
-                              </span>
-                            )}
-                            {s.static && <ShieldCheck size={12} className="text-[#AAFF00]/60" />}
-                          </div>
-                          <p className="text-xl font-bold text-white tracking-tight group-hover:text-[#AAFF00] transition-colors">{s.val}</p>
-                        </div>
+                    <div key={i} className="glass-dark border border-white/[0.04] rounded-xl p-4 transition-all duration-300 hover:border-[#AAFF00]/20 group">
+                      <div className="flex justify-between items-start mb-2">
+                        <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider">{s.label}</span>
+                        {s.delta && (
+                          <span className={`flex items-center text-[10px] font-bold ${s.up ? 'text-[#AAFF00]' : 'text-rose-400'}`}>
+                            {s.up ? <ArrowUpRight size={10} className="mr-0.5" /> : <ArrowDownRight size={10} className="mr-0.5" />}
+                            {s.delta}
+                          </span>
+                        )}
+                        {s.static && <ShieldCheck size={12} className="text-[#AAFF00]/60" />}
+                      </div>
+                      <p className="text-xl font-bold text-white tracking-tight group-hover:text-[#AAFF00] transition-colors">{s.val}</p>
+                    </div>
                   ))}
                 </div>
 
@@ -212,76 +211,71 @@ export default function DashboardPreview({ className = '', dark = true }: { clas
                       </div>
                     </div>
                     
-                    {/* Simulated Professional Chart */}
-                    <div className="h-48 w-full relative flex items-end px-2">
-                      {/* Y-Axis Labels */}
-                      <div className="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-[8px] font-mono text-slate-600 py-1">
-                        <span>100%</span>
-                        <span>75%</span>
-                        <span>50%</span>
-                        <span>25%</span>
-                        <span>0%</span>
-                      </div>
+                    <div className="h-48 w-full relative flex items-end px-2 overflow-x-auto scrollbar-hide">
+                      <div className="flex-shrink-0 flex items-end h-full min-w-[400px] w-full relative">
+                        <div className="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-[8px] font-mono text-slate-600 py-1">
+                          <span>100%</span>
+                          <span>75%</span>
+                          <span>50%</span>
+                          <span>25%</span>
+                          <span>0%</span>
+                        </div>
 
-                      {/* Grid lines */}
-                      <div className="absolute inset-0 left-8 flex flex-col justify-between pointer-events-none py-1">
-                        {[1, 2, 3, 4, 5].map((i) => (
-                          <div key={i} className="w-full h-px bg-white/[0.02]" />
-                        ))}
-                      </div>
-
-                      {/* Bars & Line Container */}
-                      <div className="flex-1 ml-8 h-full relative flex items-end justify-between gap-1">
-                        {/* Background Bars (Session Volume) */}
-                        {[35, 45, 30, 55, 65, 40, 50, 75, 60, 45, 55, 85, 70, 40, 50, 65, 80, 55, 45, 60].map((h, i) => (
-                          <motion.div
-                            key={i}
-                            initial={{ height: 0 }}
-                            whileInView={{ height: `${h}%` }}
-                            transition={{ duration: 0.8, delay: i * 0.02 }}
-                            className="flex-1 min-w-[2px] bg-white/[0.03] rounded-t-sm"
-                          />
-                        ))}
-
-                        {/* Foreground Line (Intent Index) */}
-                        <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 100" preserveAspectRatio="none">
-                          <defs>
-                            <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="0%" stopColor="#AAFF00" stopOpacity="0.4" />
-                              <stop offset="100%" stopColor="#AAFF00" stopOpacity="0" />
-                            </linearGradient>
-                          </defs>
-                          <motion.path
-                            initial={{ pathLength: 0, opacity: 0 }}
-                            whileInView={{ pathLength: 1, opacity: 1 }}
-                            transition={{ duration: 2, ease: "linear" }}
-                            d="M0,70 L20,65 L40,75 L60,50 L80,45 L100,55 L120,40 L140,30 L160,50 L180,55 L200,35 L220,25 L240,45 L260,50 L280,30 L300,15 L320,35 L340,40 L360,20 L380,25 L400,10"
-                            fill="none"
-                            stroke="#AAFF00"
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                          {/* Pulsing Dots for Milestones */}
-                          {[140, 300, 400].map((x, i) => (
-                            <motion.circle
-                              key={i}
-                              cx={x}
-                              cy={x === 140 ? 30 : x === 300 ? 15 : 10}
-                              r="2"
-                              fill="#AAFF00"
-                              initial={{ opacity: 0 }}
-                              whileInView={{ opacity: 1 }}
-                              transition={{ delay: 2 }}
-                            >
-                              <animate attributeName="r" values="2;4;2" dur="2s" repeatCount="indefinite" />
-                              <animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite" />
-                            </motion.circle>
+                        <div className="absolute inset-0 left-8 flex flex-col justify-between pointer-events-none py-1">
+                          {[1, 2, 3, 4, 5].map((i) => (
+                            <div key={i} className="w-full h-px bg-white/[0.02]" />
                           ))}
-                        </svg>
+                        </div>
+
+                        <div className="flex-1 ml-8 h-full relative flex items-end justify-between gap-1">
+                          {[35, 45, 30, 55, 65, 40, 50, 75, 60, 45, 55, 85, 70, 40, 50, 65, 80, 55, 45, 60].map((h, i) => (
+                            <motion.div
+                              key={i}
+                              initial={{ height: 0 }}
+                              whileInView={{ height: `${h}%` }}
+                              transition={{ duration: 0.8, delay: i * 0.02 }}
+                              className="flex-1 min-w-[2px] bg-white/[0.03] rounded-t-sm"
+                            />
+                          ))}
+
+                          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 100" preserveAspectRatio="none">
+                            <defs>
+                              <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stopColor="#AAFF00" stopOpacity="0.4" />
+                                <stop offset="100%" stopColor="#AAFF00" stopOpacity="0" />
+                              </linearGradient>
+                            </defs>
+                            <motion.path
+                              initial={{ pathLength: 0, opacity: 0 }}
+                              whileInView={{ pathLength: 1, opacity: 1 }}
+                              transition={{ duration: 2, ease: "linear" }}
+                              d="M0,70 L20,65 L40,75 L60,50 L80,45 L100,55 L120,40 L140,30 L160,50 L180,55 L200,35 L220,25 L240,45 L260,50 L280,30 L300,15 L320,35 L340,40 L360,20 L380,25 L400,10"
+                              fill="none"
+                              stroke="#AAFF00"
+                              strokeWidth="1.5"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                            {[140, 300, 400].map((x, i) => (
+                              <motion.circle
+                                key={i}
+                                cx={x}
+                                cy={x === 140 ? 30 : x === 300 ? 15 : 10}
+                                r="2"
+                                fill="#AAFF00"
+                                initial={{ opacity: 0 }}
+                                whileInView={{ opacity: 1 }}
+                                transition={{ delay: 2 }}
+                              >
+                                <animate attributeName="r" values="2;4;2" dur="2s" repeatCount="indefinite" />
+                                <animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite" />
+                              </motion.circle>
+                            ))}
+                          </svg>
+                        </div>
                       </div>
                     </div>
-                    {/* Legend */}
+
                     <div className="mt-4 flex items-center gap-4 text-[9px] font-mono uppercase tracking-widest text-slate-500 ml-8">
                       <div className="flex items-center gap-1.5">
                         <div className="w-2 h-2 rounded-sm bg-white/10" />
@@ -321,64 +315,12 @@ export default function DashboardPreview({ className = '', dark = true }: { clas
                         </div>
                       ))}
                     </div>
-                  </div>
                 </div>
-
-                {/* Data Table
-                <div className="glass-dark border border-white/[0.04] rounded-xl overflow-hidden shadow-2xl">
-                  <div className="px-4 md:px-6 py-4 border-b border-white/[0.04] flex justify-between items-center bg-white/[0.01]">
-                    <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 rounded-full bg-[#AAFF00] animate-pulse" />
-                      <h3 className="text-xs font-bold text-white uppercase tracking-wider">Real-time Behavioral Streams</h3>
-                    </div>
-                    <button className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-slate-500 hover:text-white transition-colors">
-                      <Filter size={10} />
-                      Filter Stream
-                    </button>
-                  </div>
-                  <div className="w-full overflow-x-auto pb-2">
-                    <div className="min-w-[500px]">
-                      <div className="grid grid-cols-12 px-4 md:px-6 py-3 border-b border-white/[0.02] text-[9px] font-mono text-slate-600 uppercase tracking-[0.2em]">
-                        <div className="col-span-3">Session Hash</div>
-                        <div className="col-span-3">Platform</div>
-                        <div className="col-span-3">Intent Index</div>
-                        <div className="col-span-3 text-right">State</div>
-                      </div>
-                      {[
-                        { id: 'usr_8f92a...4b1', plat: 'Web · Chromium', score: '92', stat: 'Flow State', color: '#AAFF00' },
-                        { id: 'usr_3a21c...9d2', plat: 'iOS · Native', score: '88', stat: 'Active', color: '#AAFF00' },
-                        { id: 'usr_7b66e...1f8', plat: 'Web · Safari', score: '41', stat: 'Passive', color: '#94A3B8' },
-                        { id: 'usr_9c44d...2a5', plat: 'Android · Native', score: '12', stat: 'Friction', color: '#F43F5E' },
-                      ].map((row, i) => (
-                        <div key={i} className="grid grid-cols-12 px-4 md:px-6 py-3.5 border-b border-white/[0.01] text-[11px] hover:bg-white/[0.02] transition-all duration-200 items-center group">
-                          <div className="col-span-3 font-mono text-slate-500 group-hover:text-slate-300 transition-colors">{row.id}</div>
-                          <div className="col-span-3 text-slate-400 font-medium group-hover:text-slate-200 transition-colors">{row.plat}</div>
-                          <div className="col-span-3 flex items-center gap-3">
-                            <div className="w-16 h-1 bg-white/[0.05] rounded-full overflow-hidden">
-                              <motion.div 
-                                initial={{ width: 0 }}
-                                whileInView={{ width: `${row.score}%` }}
-                                className="h-full rounded-full" 
-                                style={{ backgroundColor: row.color }} 
-                              />
-                            </div>
-                            <span className="font-mono text-slate-500 text-[10px]">{row.score}</span>
-                          </div>
-                          <div className="col-span-3 text-right flex justify-end">
-                            <span className="px-2 py-0.5 rounded-sm text-[9px] font-bold uppercase tracking-wider" style={{ backgroundColor: `${row.color}15`, color: row.color, border: `1px solid ${row.color}20` }}>
-                              {row.stat}
-                            </span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div> */}
-
               </div>
-            </main>
-          </div>
-        </motion.div>
+            </div>
+          </main>
+        </div>
+      </motion.div>
 
         {/* Trust strip */}
         <div className="flex flex-wrap justify-center items-center gap-6 mt-12 opacity-60">

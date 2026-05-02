@@ -84,7 +84,7 @@ const SOLUTIONS_DATA = [
     id: "startups",
     title: "Startups",
     tagline: "PMF Signal Detection",
-    description: "Find your stickiest user cohort on Day 1. Lightweight SDK for high-speed iteration and growth trajectory tracking.",
+    description: "Find your stickiest user cohort on Day 1. Lightweight SDK for high-speed iteration and growth trajectory monitoring.",
     icon: Rocket,
     color: "#F59E0B",
     href: "/solutions/startups",

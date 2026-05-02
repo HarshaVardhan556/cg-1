@@ -23,7 +23,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Cognera — Privacy-First Behavioral Intelligence Platform",
   description: "Understand digital behavior across apps without tracking personal identity. DPDP 2023 compliant. Zero PII. Built for India's regulated digital ecosystem.",
-  keywords: ["behavioral analytics India", "privacy-first analytics", "DPDP compliant analytics", "behavioral intelligence platform India", "zero PII analytics", "SDK behavioral tracking", "screen time analytics"],
+  keywords: ["behavioral analytics India", "privacy-first analytics", "DPDP compliant analytics", "behavioral intelligence platform India", "zero PII analytics", "SDK behavioral monitoring", "screen time analytics"],
   alternates: {
     canonical: "https://cogneradatalabs.com",
   },
@@ -45,10 +45,9 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://cogneradatalabs.com"),
   icons: {
     icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml' },
       { url: '/logo.png', type: 'image/png' },
     ],
-    shortcut: '/favicon.svg',
+    shortcut: '/logo.png',
     apple: '/logo.png',
   }
 };
@@ -63,7 +62,7 @@ const jsonLd = {
       url: 'https://cogneradatalabs.com',
       logo: 'https://cogneradatalabs.com/logo.png',
       sameAs: [],
-      contactPoint: { '@type': 'ContactPoint', email: 'hello@cogneradatalabs.com', contactType: 'customer service' },
+      contactPoint: { '@type': 'ContactPoint', email: 'contact@cogneradatalabs.com', contactType: 'customer service' },
       address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressRegion: 'Telangana', addressCountry: 'IN' },
     },
     {

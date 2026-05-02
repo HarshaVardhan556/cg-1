@@ -7,7 +7,6 @@ import {
   Activity, BarChart2, Clock, Users, Repeat, TrendingUp, Zap
 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
 
 const stats = [
   { value: "+34%", label: "Engaged Time" },
@@ -82,85 +81,181 @@ const userTypes = [
   },
 ];
 
-// Real-time feed simulation component
-function RealtimeFeed() {
-  const [items, setItems] = useState([
-    { user: "@user_4821", action: "Deep scroll — Product screen", depth: 89, platform: "iOS" },
-    { user: "@user_3197", action: "Session start — Onboarding", depth: 45, platform: "Android" },
-    { user: "@user_9034", action: "Feature interaction — Dashboard", depth: 72, platform: "iOS" },
-    { user: "@user_6612", action: "Screen exit — Settings", depth: 28, platform: "Android" },
-    { user: "@user_1188", action: "Re-engagement — Push tap", depth: 95, platform: "iOS" },
-  ]);
-  const k = useRef(1000);
-
-  useEffect(() => {
-    const id = setInterval(() => {
-      k.current++;
-      const platforms = ["iOS", "Android"];
-      const actions = [
-        "Deep scroll — Home screen",
-        "Feature interaction — Analytics",
-        "Session start — Return visit",
-        "Quick exit — Checkout",
-        "Long-press — Share action",
-      ];
-      setItems(prev => [
-        {
-          user: `@user_${k.current}`,
-          action: actions[Math.floor(Math.random() * actions.length)],
-          depth: Math.floor(Math.random() * 60) + 40,
-          platform: platforms[Math.floor(Math.random() * 2)],
-        },
-        ...prev.slice(0, 4),
-      ]);
-    }, 2000);
-    return () => clearInterval(id);
-  }, []);
-
+function PhoneMockup() {
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-[#08101C] overflow-hidden shadow-2xl">
-      <div className="h-10 bg-[#060D14] border-b border-white/[0.04] flex items-center justify-between px-4">
-        <div className="flex gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
-          <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
-          <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
-        </div>
-        <span className="text-[10px] font-mono text-slate-600">analytics.cognera.io / mobile / realtime</span>
-        <div className="flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#AAFF00] animate-pulse" />
-          <span className="text-[10px] font-mono text-slate-500">Streaming</span>
-        </div>
-      </div>
+    <div className="relative flex items-center justify-center" style={{ height: 520 }}>
+      
+      {/* Purple radial glow */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: 'radial-gradient(ellipse 75% 65% at 55% 55%, rgba(123,108,217,0.5) 0%, rgba(39,15,89,0.35) 45%, transparent 75%)',
+          filter: 'blur(24px)',
+        }}
+      />
 
-      <div className="px-4 py-3 border-b border-white/[0.04] flex items-center justify-between">
-        <span className="text-[11px] font-mono text-[#AAFF00] uppercase tracking-widest flex items-center gap-2">
-          <span className="w-1 h-1 rounded-full bg-[#AAFF00] animate-pulse" />
-          Real-time Session Stream
-        </span>
-        <span className="text-[10px] font-mono text-slate-500">183 events / min</span>
-      </div>
+      {/* ── Back phone (Checkout screen) ── */}
+      <div
+        className="absolute"
+        style={{
+          width: 200,
+          height: 400,
+          left: '50%',
+          top: '50%',
+          transform: 'translate(-130%, -47%) rotate(-8deg)',
+          zIndex: 1,
+        }}
+      >
+        <div
+          className="w-full h-full rounded-[36px] overflow-hidden relative"
+          style={{
+            background: '#1A1A1A',
+            border: '2px solid rgba(255,255,255,0.12)',
+            boxShadow: '0 32px 80px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.06)',
+          }}
+        >
+          {/* Notch */}
+          <div
+            className="absolute top-3 left-1/2 -translate-x-1/2 z-10"
+            style={{ width: 80, height: 22, background: '#111', borderRadius: 12 }}
+          />
+          
+          {/* Screen content */}
+          <div className="absolute inset-0" style={{ background: '#111', paddingTop: 52 }}>
+            <div className="px-5 mb-6 mt-4">
+              <p style={{ fontSize: 20, fontWeight: 700, color: '#fff', marginBottom: 16 }}>Checkout</p>
+              {['Subtotal', 'Shipping', 'Total'].map((label, i) => (
+                <div key={label} className="flex justify-between items-center mb-3">
+                  <span style={{ fontSize: 12, color: i === 2 ? '#fff' : 'rgba(255,255,255,0.45)', fontWeight: i === 2 ? 700 : 400 }}>
+                    {label}
+                  </span>
+                  <div style={{ width: i === 2 ? 48 : 40, height: 8, borderRadius: 4, background: 'rgba(255,255,255,0.12)' }} />
+                </div>
+              ))}
+            </div>
 
-      {items.map((item, i) => (
-        <div key={i} className="px-4 py-3 border-b border-white/[0.03] flex flex-col sm:grid sm:gap-3 transition-all sm:items-center sm:grid-cols-[120px_1fr_60px_60px]" style={{ opacity: 1 - i * 0.16, animation: i === 0 ? 'slideDown 0.3s ease' : 'none' }}>
-          <div className="flex items-center justify-between sm:contents">
-            <span className="text-[12px] font-mono text-[#AAFF00]">{item.user}</span>
-            <span className="text-[10px] font-mono text-slate-600 sm:text-right sm:order-last">{item.platform}</span>
-          </div>
-          <div className="flex items-center justify-between sm:contents mt-1 sm:mt-0">
-            <span className="text-[12px] text-slate-400 truncate flex-1">{item.action}</span>
-            <div className="flex items-center gap-1 sm:w-auto w-24">
-              <div className="h-1 flex-1 bg-white/[0.06] rounded-full overflow-hidden">
-                <div className="h-full rounded-full bg-[#AAFF00]" style={{ width: `${item.depth}%` }} />
+            <div style={{ height: 1, background: 'rgba(255,255,255,0.06)', margin: '0 20px 16px' }} />
+
+            <div className="px-5 mb-3">
+              <p style={{ fontSize: 9, color: 'rgba(255,255,255,0.3)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 10 }}>CARD</p>
+              <div className="flex items-center gap-2">
+                <div style={{ width: 32, height: 20, borderRadius: 4, background: 'rgba(255,255,255,0.1)' }} />
+                <div style={{ flex: 1, height: 8, borderRadius: 4, background: 'rgba(255,255,255,0.08)' }} />
               </div>
-              <span className="text-[10px] font-mono text-[#AAFF00] w-7 text-right">{item.depth}%</span>
+              <div className="flex gap-2 mt-2">
+                <div style={{ width: 40, height: 8, borderRadius: 4, background: 'rgba(255,255,255,0.06)' }} />
+                <div style={{ width: 32, height: 8, borderRadius: 4, background: 'rgba(255,255,255,0.06)' }} />
+              </div>
+            </div>
+
+            <div className="px-5 absolute bottom-8 left-0 right-0">
+              <div style={{ height: 44, borderRadius: 22, background: 'linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7))', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <span style={{ fontSize: 13, fontWeight: 700, color: '#111' }}>Pay</span>
+              </div>
             </div>
           </div>
         </div>
-      ))}
+      </div>
 
-      <style>{`@keyframes slideDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }`}</style>
+      {/* ── Front phone (Lock screen + Cognera notification) ── */}
+      <div
+        className="absolute"
+        style={{
+          width: 220,
+          height: 440,
+          left: '50%',
+          top: '50%',
+          transform: 'translate(-42%, -50%) rotate(5deg)',
+          zIndex: 2,
+        }}
+      >
+        <div
+          className="w-full h-full rounded-[40px] overflow-hidden relative"
+          style={{
+            background: '#0D0D0D',
+            border: '2px solid rgba(255,255,255,0.14)',
+            boxShadow: '0 40px 100px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.06), inset 0 1px 0 rgba(255,255,255,0.08)',
+          }}
+        >
+          {/* Dynamic island */}
+          <div
+            className="absolute top-3 left-1/2 -translate-x-1/2 z-10"
+            style={{ width: 90, height: 26, background: '#000', borderRadius: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 10px' }}
+          >
+            <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#1a1a1a' }} />
+            <div style={{ width: 14, height: 14, borderRadius: '50%', background: '#1a1a1a' }} />
+          </div>
+
+          {/* Screen */}
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, #0A0A12 0%, #0D0D1A 100%)', paddingTop: 50 }}>
+            
+            {/* Status bar */}
+            <div className="flex justify-between items-center px-6 mb-3">
+              <span style={{ fontSize: 11, fontWeight: 600, color: '#fff' }}>9:41</span>
+              <div style={{ width: 14, height: 8, border: '1.5px solid rgba(255,255,255,0.6)', borderRadius: 2, position: 'relative' }}>
+                <div style={{ position: 'absolute', inset: 1.5, background: 'rgba(255,255,255,0.8)', borderRadius: 1 }} />
+              </div>
+            </div>
+
+            <div className="flex justify-end px-6 mb-4">
+              <span style={{ fontSize: 14, color: 'rgba(255,255,255,0.4)', letterSpacing: 2 }}>···</span>
+            </div>
+
+            {/* Cognera Notification */}
+            <div className="px-4 mb-6">
+              <div style={{ background: 'rgba(30,20,50,0.92)', border: '1px solid rgba(123,108,217,0.35)', borderRadius: 20, padding: '12px 14px', backdropFilter: 'blur(20px)', boxShadow: '0 8px 32px rgba(123,108,217,0.2)' }}>
+                <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center gap-2">
+                    <div style={{ width: 26, height: 26, borderRadius: 8, background: 'linear-gradient(135deg, #270F59, #7B6CD9)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </div>
+                    <span style={{ fontSize: 11, fontWeight: 700, color: '#fff' }}>Cognera</span>
+                  </div>
+                  <span style={{ fontSize: 10, color: 'rgba(255,255,255,0.35)' }}>now</span>
+                </div>
+                <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.8)', lineHeight: 1.4 }}>
+                  Your saved item just dropped 20%. Tap to revisit.
+                </p>
+              </div>
+            </div>
+
+            {/* Time */}
+            <div className="text-center mb-1">
+              <p style={{ fontSize: 64, fontWeight: 300, color: '#fff', lineHeight: 1, letterSpacing: -2 }}>9:41</p>
+            </div>
+            <div className="text-center">
+              <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.5)', fontWeight: 400 }}>Friday, March 14</p>
+            </div>
+
+            {/* Home indicator */}
+            <div className="absolute bottom-8 left-1/2 -translate-x-1/2" style={{ width: 100, height: 4, background: 'rgba(255,255,255,0.25)', borderRadius: 2 }} />
+          </div>
+        </div>
+
+        {/* Side buttons */}
+        <div style={{ position: 'absolute', right: -3, top: 100, width: 3, height: 60, background: 'rgba(255,255,255,0.12)', borderRadius: '0 2px 2px 0' }} />
+        <div style={{ position: 'absolute', left: -3, top: 90, width: 3, height: 36, background: 'rgba(255,255,255,0.1)', borderRadius: '2px 0 0 2px' }} />
+        <div style={{ position: 'absolute', left: -3, top: 136, width: 3, height: 36, background: 'rgba(255,255,255,0.1)', borderRadius: '2px 0 0 2px' }} />
+      </div>
+
+      {/* ── Third phone peek (right edge) ── */}
+      <div
+        className="absolute"
+        style={{ width: 180, height: 360, left: '50%', top: '50%', transform: 'translate(42%, -45%) rotate(10deg)', zIndex: 0, opacity: 0.45 }}
+      >
+        <div className="w-full h-full rounded-[32px]" style={{ background: '#161616', border: '2px solid rgba(255,255,255,0.08)' }}>
+          <div style={{ height: '100%', background: 'linear-gradient(180deg, #111 0%, #0D0D18 100%)', borderRadius: 30, padding: '48px 16px 16px' }}>
+            <div style={{ width: '60%', height: 10, background: 'rgba(255,255,255,0.06)', borderRadius: 5, marginBottom: 12 }} />
+            <div style={{ width: '80%', height: 8, background: 'rgba(255,255,255,0.04)', borderRadius: 4, marginBottom: 8 }} />
+            <div style={{ width: '45%', height: 8, background: 'rgba(255,255,255,0.04)', borderRadius: 4 }} />
+          </div>
+        </div>
+      </div>
+
     </div>
-  );
+  )
 }
 
 export default function MobileAnalyticsPage() {
@@ -275,8 +370,14 @@ export default function MobileAnalyticsPage() {
               ))}
             </div>
           </motion.div>
-          <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-            <RealtimeFeed />
+          <motion.div
+            initial={{ opacity: 0, x: 20, scale: 0.97 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="flex items-center justify-center"
+          >
+            <PhoneMockup />
           </motion.div>
         </div>
       </section>

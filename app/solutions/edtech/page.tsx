@@ -84,21 +84,21 @@ export default function EdTechPage() {
         {/* Hero */}
         <section style={{ position: "relative", overflow: "hidden", borderBottom: "1px solid rgba(170,255,0,0.1)" }}>
           <div style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse 60% 50% at 50% 0%, rgba(170,255,0,0.08) 0%, transparent 70%)`, pointerEvents: "none" }} />
-          <div style={{ maxWidth: 1200, margin: "0 auto", padding: "80px 32px 100px", position: "relative" }}>
+          <div style={{ maxWidth: 1200, margin: "0 auto", padding: "60px 24px 80px", position: "relative" }}>
             <div className="slide-up" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: LIME_DIM, border: "1px solid rgba(170,255,0,0.3)", borderRadius: 999, padding: "6px 16px", marginBottom: 28 }}>
               <div style={{ width: 7, height: 7, borderRadius: "50%", background: LIME, animation: "glow 2s ease-in-out infinite" }} />
               <span style={{ fontSize: 11, fontWeight: 700, color: LIME, letterSpacing: "0.1em", textTransform: "uppercase" }}>EdTech Solution</span>
             </div>
-            <h1 className="slide-up su2" style={{ fontSize: "clamp(40px,6vw,72px)", fontWeight: 900, lineHeight: 1.05, letterSpacing: "-0.04em", margin: "0 0 24px" }}>
+            <h1 className="slide-up su2" style={{ fontSize: "clamp(32px, 8vw, 72px)", fontWeight: 900, lineHeight: 1.05, letterSpacing: "-0.04em", margin: "0 0 24px" }}>
               Keep users engaged<br />
               <span style={{ color: LIME }}>from first lesson to last.</span>
             </h1>
             <p className="slide-up su3" style={{ fontSize: 18, color: "rgba(255,255,255,0.55)", lineHeight: 1.75, maxWidth: 560, margin: "0 0 48px" }}>
               Cognera maps every learning session — where attention holds, where cognitive load spikes, and when users are truly in a deep-focus state. Build courses that adapt to real behavior, not assumed behavior.
             </p>
-            <div className="slide-up su4" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 2, maxWidth: 480, border: "1px solid rgba(170,255,0,0.15)", borderRadius: 14, overflow: "hidden" }}>
+            <div className="slide-up su4" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 2, maxWidth: 480, border: "1px solid rgba(170,255,0,0.15)", borderRadius: 14, overflow: "hidden" }}>
               {[{ v: "2.8×", l: "Completion Rate" }, { v: "Early", l: "Dropout Detection" }, { v: "99%", l: "Signal Capture" }].map((s, i) => (
-                <div key={i} style={{ padding: "20px 16px", textAlign: "center", background: "rgba(170,255,0,0.04)", borderRight: i < 2 ? "1px solid rgba(170,255,0,0.1)" : "none" }}>
+                <div key={i} style={{ padding: "20px 16px", textAlign: "center", background: "rgba(170,255,0,0.04)", borderRight: "1px solid rgba(170,255,0,0.1)" }}>
                   <div style={{ fontSize: 22, fontWeight: 800, color: LIME }}>{s.v}</div>
                   <div style={{ fontSize: 11, color: "rgba(255,255,255,0.45)", marginTop: 4, fontWeight: 500 }}>{s.l}</div>
                 </div>
@@ -108,10 +108,10 @@ export default function EdTechPage() {
         </section>
 
         {/* Challenge + Chart side by side */}
-        <section style={{ maxWidth: 1200, margin: "0 auto", padding: "80px 32px", display: "grid", gridTemplateColumns: "1fr 1.2fr", gap: 64, alignItems: "center" }}>
+        <section style={{ maxWidth: 1200, margin: "0 auto", padding: "80px 24px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 64, alignItems: "center" }}>
           <div>
             <div style={{ fontSize: 11, fontWeight: 700, color: LIME, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 16 }}>The Problem</div>
-            <h2 style={{ fontSize: 36, fontWeight: 800, letterSpacing: "-0.03em", margin: "0 0 20px", lineHeight: 1.2 }}>
+            <h2 style={{ fontSize: "clamp(26px, 5vw, 36px)", fontWeight: 800, letterSpacing: "-0.03em", margin: "0 0 20px", lineHeight: 1.2 }}>
               LMS dashboards show completion.<br />Not comprehension.
             </h2>
             <p style={{ fontSize: 15, color: "rgba(255,255,255,0.5)", lineHeight: 1.8 }}>
@@ -135,12 +135,12 @@ export default function EdTechPage() {
 
         {/* Insight cards */}
         <section style={{ background: "rgba(170,255,0,0.03)", borderTop: "1px solid rgba(170,255,0,0.08)", borderBottom: "1px solid rgba(170,255,0,0.08)" }}>
-          <div style={{ maxWidth: 1200, margin: "0 auto", padding: "72px 32px" }}>
+          <div style={{ maxWidth: 1200, margin: "0 auto", padding: "72px 24px" }}>
             <div style={{ textAlign: "center", marginBottom: 48 }}>
               <div style={{ fontSize: 11, fontWeight: 700, color: LIME, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 12 }}>Key Outcomes</div>
-              <h2 style={{ fontSize: 36, fontWeight: 800, letterSpacing: "-0.03em", margin: 0 }}>What you gain with Cognera</h2>
+              <h2 style={{ fontSize: "clamp(26px, 6vw, 36px)", fontWeight: 800, letterSpacing: "-0.03em", margin: 0 }}>What you gain with Cognera</h2>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 24 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 24 }}>
               {INSIGHTS.map((ins, i) => (
                 <div key={i} style={{ background: "rgba(170,255,0,0.05)", border: "1px solid rgba(170,255,0,0.12)", borderRadius: 18, padding: "28px 24px", transition: "transform 0.2s, border-color 0.2s" }}
                   onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = "translateY(-4px)"; (e.currentTarget as HTMLElement).style.borderColor = "rgba(170,255,0,0.35)"; }}
@@ -155,10 +155,10 @@ export default function EdTechPage() {
         </section>
 
         {/* How it works — vertical timeline */}
-        <section style={{ maxWidth: 800, margin: "0 auto", padding: "80px 32px" }}>
+        <section style={{ maxWidth: 800, margin: "0 auto", padding: "80px 24px" }}>
           <div style={{ textAlign: "center", marginBottom: 56 }}>
             <div style={{ fontSize: 11, fontWeight: 700, color: LIME, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 12 }}>Integration</div>
-            <h2 style={{ fontSize: 36, fontWeight: 800, letterSpacing: "-0.03em", margin: 0 }}>Up and running in days, not months</h2>
+            <h2 style={{ fontSize: "clamp(26px, 6vw, 36px)", fontWeight: 800, letterSpacing: "-0.03em", margin: 0 }}>Up and running in days, not months</h2>
           </div>
           <div style={{ position: "relative", marginLeft: "28px" }}>
             <div style={{ position: "absolute", left: "-1px", top: 0, bottom: 0, width: 2, background: "linear-gradient(180deg, rgba(170,255,0,0.6) 0%, rgba(170,255,0,0.1) 100%)" }} />
@@ -178,14 +178,14 @@ export default function EdTechPage() {
 
         {/* CTA */}
         <section style={{ background: `linear-gradient(135deg, rgba(170,255,0,0.08) 0%, rgba(0,0,0,0) 60%)`, borderTop: "1px solid rgba(170,255,0,0.12)" }}>
-          <div style={{ maxWidth: 700, margin: "0 auto", padding: "80px 32px", textAlign: "center" }}>
-            <h2 style={{ fontSize: 40, fontWeight: 900, letterSpacing: "-0.04em", margin: "0 0 16px" }}>Ready to understand your users?</h2>
+          <div style={{ maxWidth: 700, margin: "0 auto", padding: "80px 24px", textAlign: "center" }}>
+            <h2 style={{ fontSize: "clamp(30px, 7vw, 40px)", fontWeight: 900, letterSpacing: "-0.04em", margin: "0 0 16px" }}>Ready to understand your users?</h2>
             <p style={{ fontSize: 16, color: "rgba(255,255,255,0.5)", margin: "0 0 36px" }}>
               Start mapping real behavior — not just clicks and completions.
             </p>
             <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
-              <a href="/get-started" style={{ padding: "14px 32px", background: LIME, color: "#030A14", borderRadius: 12, fontWeight: 700, fontSize: 14, textDecoration: "none" }}>Get Started Free</a>
-              <a href="/company/contact" style={{ padding: "14px 32px", background: "rgba(170,255,0,0.1)", color: LIME, border: "1px solid rgba(170,255,0,0.3)", borderRadius: 12, fontWeight: 600, fontSize: 14, textDecoration: "none" }}>Talk to Sales</a>
+              <a href="/get-started" style={{ padding: "14px 32px", background: LIME, color: "#030A14", borderRadius: 12, fontWeight: 700, fontSize: 14, textDecoration: "none", flex: "1 1 auto", minWidth: 160 }}>Get Started Free</a>
+              <a href="/company/contact" style={{ padding: "14px 32px", background: "rgba(170,255,0,0.1)", color: LIME, border: "1px solid rgba(170,255,0,0.3)", borderRadius: 12, fontWeight: 600, fontSize: 14, textDecoration: "none", flex: "1 1 auto", minWidth: 160 }}>Talk to Sales</a>
             </div>
           </div>
         </section>

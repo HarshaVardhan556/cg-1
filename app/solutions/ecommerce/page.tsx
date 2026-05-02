@@ -76,22 +76,22 @@ export default function EcommercePage() {
       <div style={{ paddingTop: 96 }}>
 
         {/* Hero — split with diagonal */}
-        <section style={{ position: "relative", overflow: "hidden", minHeight: 500 }}>
+        <section style={{ position: "relative", overflow: "hidden", minHeight: "auto" }}>
           <div style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse 70% 60% at 30% 50%, rgba(170,255,0,0.1) 0%, transparent 65%)`, pointerEvents: "none" }} />
-          <div style={{ maxWidth: 1200, margin: "0 auto", padding: "80px 32px 80px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "center" }}>
+          <div style={{ maxWidth: 1200, margin: "0 auto", padding: "60px 24px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 60, alignItems: "center" }}>
             <div>
               <div className="fade-right" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: LIME_DIM, border: "1px solid rgba(170,255,0,0.3)", borderRadius: 999, padding: "6px 16px", marginBottom: 28 }}>
                 <span style={{ fontSize: 11, fontWeight: 700, color: LIME, letterSpacing: "0.1em", textTransform: "uppercase" }}>E-Commerce Intelligence</span>
               </div>
-              <h1 className="fade-right fr2" style={{ fontSize: "clamp(36px,5vw,60px)", fontWeight: 900, lineHeight: 1.08, letterSpacing: "-0.04em", margin: "0 0 20px" }}>
+              <h1 className="fade-right fr2" style={{ fontSize: "clamp(32px, 8vw, 60px)", fontWeight: 900, lineHeight: 1.08, letterSpacing: "-0.04em", margin: "0 0 20px" }}>
                 Understand every step<br /><span style={{ color: LIME }}>of the buyer journey.</span>
               </h1>
-              <p className="fade-right fr3" style={{ fontSize: 16, color: "rgba(255,255,255,0.5)", lineHeight: 1.75, margin: "0 0 36px" }}>
+              <p className="fade-right fr3" style={{ fontSize: 16, color: "rgba(255,255,255,0.5)", lineHeight: 1.75, margin: "0 0 36px", maxWidth: 500 }}>
                 Cognera automatically classifies sessions into browsing, consideration, and high-intent purchasing modes — without ever needing personal data.
               </p>
-              <div className="fade-right fr4" style={{ display: "flex", gap: 12 }}>
-                <a href="/get-started" style={{ padding: "13px 28px", background: LIME, color: "#030A14", borderRadius: 12, fontWeight: 700, fontSize: 14, textDecoration: "none" }}>Start Free Trial</a>
-                <a href="/company/contact" style={{ padding: "13px 28px", background: "rgba(170,255,0,0.1)", color: LIME, border: "1px solid rgba(170,255,0,0.25)", borderRadius: 12, fontWeight: 600, fontSize: 14, textDecoration: "none" }}>Request Demo</a>
+              <div className="fade-right fr4" style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+                <a href="/get-started" style={{ padding: "13px 28px", background: LIME, color: "#030A14", borderRadius: 12, fontWeight: 700, fontSize: 14, textDecoration: "none", textAlign: "center", flex: "1 1 auto", minWidth: 160 }}>Start Free Trial</a>
+                <a href="/company/contact" style={{ padding: "13px 28px", background: "rgba(170,255,0,0.1)", color: LIME, border: "1px solid rgba(170,255,0,0.25)", borderRadius: 12, fontWeight: 600, fontSize: 14, textDecoration: "none", textAlign: "center", flex: "1 1 auto", minWidth: 160 }}>Request Demo</a>
               </div>
             </div>
             <FunnelChart />
@@ -100,12 +100,12 @@ export default function EcommercePage() {
 
         {/* Shopping hours heatmap */}
         <section style={{ background: "rgba(170,255,0,0.03)", borderTop: "1px solid rgba(170,255,0,0.08)", borderBottom: "1px solid rgba(170,255,0,0.08)" }}>
-          <div style={{ maxWidth: 1200, margin: "0 auto", padding: "64px 32px" }}>
+          <div style={{ maxWidth: 1200, margin: "0 auto", padding: "64px 24px" }}>
             <div style={{ marginBottom: 36 }}>
               <div style={{ fontSize: 11, fontWeight: 700, color: LIME, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 10 }}>Temporal Intelligence</div>
-              <h2 style={{ fontSize: 30, fontWeight: 800, letterSpacing: "-0.03em", margin: 0 }}>Peak commercial hours, mapped by behavior</h2>
+              <h2 style={{ fontSize: "clamp(24px, 5vw, 30px)", fontWeight: 800, letterSpacing: "-0.03em", margin: 0 }}>Peak commercial hours, mapped by behavior</h2>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
               {BEHAVIORS.map((b, i) => (
                 <div key={i} style={{ background: `rgba(170,255,0,${0.03 + i * 0.03})`, border: "1px solid rgba(170,255,0,0.15)", borderRadius: 16, padding: "24px 20px", position: "relative", overflow: "hidden" }}>
                   <div style={{ fontSize: 24, marginBottom: 12 }}>{b.icon}</div>
@@ -122,12 +122,12 @@ export default function EcommercePage() {
         </section>
 
         {/* Feature grid */}
-        <section style={{ maxWidth: 1200, margin: "0 auto", padding: "72px 32px" }}>
+        <section style={{ maxWidth: 1200, margin: "0 auto", padding: "72px 24px" }}>
           <div style={{ textAlign: "center", marginBottom: 48 }}>
             <div style={{ fontSize: 11, fontWeight: 700, color: LIME, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 12 }}>Capabilities</div>
-            <h2 style={{ fontSize: 36, fontWeight: 800, letterSpacing: "-0.03em", margin: 0 }}>Everything you need to convert more</h2>
+            <h2 style={{ fontSize: "clamp(28px, 6vw, 36px)", fontWeight: 800, letterSpacing: "-0.03em", margin: 0 }}>Everything you need to convert more</h2>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
             {FEATURES.map((f, i) => (
               <div key={i} style={{ background: "rgba(170,255,0,0.04)", border: "1px solid rgba(170,255,0,0.1)", borderRadius: 18, padding: "28px 24px", cursor: "default", transition: "all 0.2s" }}
                 onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "rgba(170,255,0,0.08)"; (e.currentTarget as HTMLElement).style.borderColor = "rgba(170,255,0,0.3)"; (e.currentTarget as HTMLElement).style.transform = "translateY(-4px)"; }}
@@ -142,8 +142,8 @@ export default function EcommercePage() {
 
         {/* CTA */}
         <section style={{ background: `linear-gradient(135deg, rgba(170,255,0,0.06) 0%, transparent 60%)`, borderTop: "1px solid rgba(170,255,0,0.1)" }}>
-          <div style={{ maxWidth: 700, margin: "0 auto", padding: "80px 32px", textAlign: "center" }}>
-            <h2 style={{ fontSize: 40, fontWeight: 900, letterSpacing: "-0.04em", margin: "0 0 14px" }}>Stop guessing why carts abandon.</h2>
+          <div style={{ maxWidth: 700, margin: "0 auto", padding: "80px 24px", textAlign: "center" }}>
+            <h2 style={{ fontSize: "clamp(30px, 7vw, 40px)", fontWeight: 900, letterSpacing: "-0.04em", margin: "0 0 14px" }}>Stop guessing why carts abandon.</h2>
             <p style={{ fontSize: 16, color: "rgba(255,255,255,0.5)", margin: "0 0 36px" }}>See exactly where, when, and why buyers drop off — and fix the right problem.</p>
             <a href="/get-started" style={{ display: "inline-flex", padding: "15px 36px", background: LIME, color: "#030A14", borderRadius: 14, fontWeight: 800, fontSize: 15, textDecoration: "none" }}>
               Start for Free &rarr;

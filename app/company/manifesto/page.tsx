@@ -101,8 +101,8 @@ const INTERVAL_MS = 2400;
 /* ─── POSITION CONFIG ────────────────────────────────────────────────── */
 function getCardStyle(pos: number) {
   if (pos === 0) return { x: 0, z: 0, rotateY: 0, rotateZ: 0, scale: 1, opacity: 1, zIndex: 30, translateY: -20 };
-  if (pos === 1) return { x: 320, z: -120, rotateY: -28, rotateZ: 2, scale: 0.88, opacity: 0.72, zIndex: 20, translateY: 0 };
-  return { x: -320, z: -120, rotateY: 28, rotateZ: -2, scale: 0.88, opacity: 0.72, zIndex: 20, translateY: 0 };
+  if (pos === 1) return { x: "clamp(160px, 40vw, 320px)", z: -120, rotateY: -28, rotateZ: 2, scale: 0.88, opacity: 0.72, zIndex: 20, translateY: 0 };
+  return { x: "clamp(-320px, -40vw, -160px)", z: -120, rotateY: 28, rotateZ: -2, scale: 0.88, opacity: 0.72, zIndex: 20, translateY: 0 };
 }
 
 /* ─── CAROUSEL ───────────────────────────────────────────────────────── */
@@ -131,7 +131,7 @@ function PillarCarousel() {
               onClick={() => setActive(i)}
               className="absolute cursor-pointer rounded-2xl overflow-hidden"
               style={{
-                width: 300, left: "50%", marginLeft: -150, top: 0, bottom: 0,
+                width: "min(280px, 85vw)", left: "50%", marginLeft: "max(-140px, -42.5vw)", top: 0, bottom: 0,
                 transformStyle: "preserve-3d",
                 background: isActive ? "rgba(170,255,0,0.12)" : "rgba(3,10,20,0.4)",
                 border: isActive ? "1px solid rgba(170,255,0,0.4)" : "1px solid rgba(255,255,255,0.08)",

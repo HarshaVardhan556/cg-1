@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useRef, useState } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { motion, useInView, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import {
   Activity,
@@ -17,9 +17,9 @@ import {
   ScreenTimeMockup,
   AppSwitchingMockup,
   FlowStateMockup,
-  BehaviorCohortsMockup,
-  DistractionMockup,
   PrivacySafeMockup,
+  TemporalPieMockup,
+  EngagementTrendMockup,
 } from './CapabilityMockups'
 
 const capabilities = [
@@ -65,7 +65,7 @@ const capabilities = [
     icon: Clock,
     bullets: ['Peak hour identification', 'Day-of-week engagement maps', 'AI-generated timing recommendations'],
     metric: 'Scheduling Intelligence',
-    mockup: <BehaviorCohortsMockup />,
+    mockup: <TemporalPieMockup />,
   },
   {
     id: 5,
@@ -76,7 +76,7 @@ const capabilities = [
     icon: Users,
     bullets: ['Behavioral type profiling', 'Surge & churn risk detection', 'Engagement rankings by time & depth'],
     metric: 'Individual-Level Signals',
-    mockup: <DistractionMockup />,
+    mockup: <EngagementTrendMockup />,
   },
   {
     id: 6,
@@ -106,7 +106,7 @@ function CapabilityRow({
   onInView: (index: number) => void
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const isInView = useInView(ref, { margin: '-45% 0px -45% 0px' })
+  const isInView = useInView(ref, { margin: '-35% 0px -35% 0px' })
 
   React.useEffect(() => {
     if (isInView) {
@@ -232,7 +232,7 @@ export default function CapabilitiesSection({ className = '' }: { className?: st
       </div>
 
       {/* ─── SECTION HEADER ─── */}
-      <div className="max-w-[1320px] mx-auto px-8 md:px-16 pt-20 pb-0 relative z-10">
+      <div className="max-w-[1320px] mx-auto px-6 md:px-16 pt-20 pb-0 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -348,16 +348,18 @@ export default function CapabilitiesSection({ className = '' }: { className?: st
 
                 {/* Mockup area */}
                 <div className="relative z-10 p-8 flex items-center justify-center" style={{ minHeight: 400 }}>
-                  <motion.div
-                    key={activeIdx}
-                    initial={{ opacity: 0, y: 12, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -12, scale: 0.96 }}
-                    transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
-                    className="w-full flex items-center justify-center"
-                  >
-                    {capabilities[activeIdx].mockup}
-                  </motion.div>
+                  <AnimatePresence mode="popLayout">
+                    <motion.div
+                      key={activeIdx}
+                      initial={{ opacity: 0, y: 15, scale: 0.95 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -15, scale: 0.95 }}
+                      transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
+                      className="w-full flex items-center justify-center"
+                    >
+                      {capabilities[activeIdx].mockup}
+                    </motion.div>
+                  </AnimatePresence>
                 </div>
 
                 {/* Bottom status bar */}

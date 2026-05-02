@@ -72,7 +72,7 @@ const dropdowns: DropdownConfig[] = [
       title: 'Simple SDK, Powerful Results',
       description: 'Get started in minutes with our lightweight, native SDKs.',
       ctaLabel: 'Start building ->',
-      ctaHref: '/products',
+      ctaHref: '/platform',
     },
   },
   {
@@ -296,15 +296,15 @@ export default function Navbar({ dark = true, theme = 'dark' }: { dark?: boolean
           height: '56px',
           borderRadius: '14px',
           border: scrolled
-            ? (theme === 'dark' ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(0,0,0,0.08)')
+            ? (theme === 'dark' ? '1px solid rgba(255,255,255,0.18)' : '1px solid rgba(0,0,0,0.12)')
             : (theme === 'dark' ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(0,0,0,0.05)'),
           background: scrolled
-            ? (theme === 'dark' ? 'rgba(10, 15, 30, 0.97)' : 'rgba(255, 255, 255, 0.97)')
+            ? (theme === 'dark' ? 'rgba(8, 12, 24, 0.99)' : 'rgba(255, 255, 255, 0.99)')
             : (theme === 'dark' ? 'rgba(20, 25, 40, 0.75)' : 'rgba(255, 255, 255, 0.75)'),
-          backdropFilter: 'blur(20px)',
-          WebkitBackdropFilter: 'blur(20px)',
+          backdropFilter: 'blur(24px)',
+          WebkitBackdropFilter: 'blur(24px)',
           boxShadow: scrolled
-            ? '0 8px 40px rgba(0,0,0,0.5)'
+            ? '0 12px 48px rgba(0,0,0,0.6)'
             : '0 4px 20px rgba(0,0,0,0.25)',
         }}
       >

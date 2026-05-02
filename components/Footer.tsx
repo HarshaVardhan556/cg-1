@@ -24,7 +24,6 @@ const footerLinks = {
     { label: "What's New", href: '/resources/whats-new' },
     { label: 'Blog', href: '/resources/blog' },
     { label: 'Community', href: '/resources/community' },
-    { label: 'Events', href: '/resources/events' },
     { label: 'Support', href: '/resources/support' },
   ],
   Company: [

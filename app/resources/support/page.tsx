@@ -16,9 +16,9 @@ const CATEGORIES = [
 ];
 
 const FAQS = [
-  { q: "How long does SDK integration take?", a: "Most teams complete integration in under 30 minutes. Our onboarding guide walks through every step, and our real-time engineers are available if you hit any friction." },
+  { q: "How seamless is the Cognera SDK integration?", a: "Cognera is designed for rapid, drop-in implementation. Our lightweight SDKs integrate directly into your existing app architecture with minimal code, allowing your team to start observing behavioral signals immediately without complex overhead." },
+  { q: "Does Cognera require a dedicated data engineering team to maintain?", a: "No. Cognera is a self-contained observability layer. While we provide warehouse-native connectors for advanced data teams, our core dashboard and behavioral insights are designed for direct use by product managers and engineers." },
   { q: "Does Cognera store any user personal data?", a: "Never. All signals are anonymized on-device before transmission. We store zero PII — no names, emails, or device fingerprints. This is by design, not policy." },
-  { q: "What's the difference between the Free and Pro plan?", a: "Free gives you up to 10,000 monthly sessions and core behavioral analytics. Pro unlocks unlimited sessions, session replay, feature flags, and warehouse export." },
   { q: "Do you support React Native and Flutter?", a: "Yes. SDK v2.4+ includes native React Native bridge and improved Flutter support. Check the docs for installation instructions." },
   { q: "What's your uptime SLA?", a: "99.99% for Enterprise clusters. 99.9% for Pro plans. Both include real-time status monitoring at status.cognera.io." },
   { q: "Can I export raw behavioral data to my warehouse?", a: "Yes. The Warehouse Native product supports Snowflake, BigQuery, Redshift, and Databricks with real-time streaming or batch export." },
@@ -75,7 +75,7 @@ export default function SupportPage() {
             <div style={{ fontSize: 11, fontWeight: 700, color: LIME, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 12 }}>Support Channels</div>
             <h2 style={{ fontSize: 30, fontWeight: 800, letterSpacing: "-0.03em", margin: 0 }}>Choose how you want help</h2>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 20 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
             {SUPPORT_CHANNELS.map((ch, i) => (
               <a key={i} href={ch.link} style={{ textDecoration: "none" }}>
                 <div style={{ background: `${ch.color}06`, border: `1px solid ${ch.color}15`, borderRadius: 20, padding: "28px 28px", cursor: "pointer", transition: "all 0.2s", display: "flex", gap: 20, alignItems: "flex-start" }}
