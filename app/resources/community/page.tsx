@@ -33,7 +33,7 @@ export default function CommunityPage() {
 
           <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
             <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 20, padding: "32px", width: "100%", maxWidth: 340, textAlign: "left" }}>
-              <div style={{ width: 48, height: 48, background: "rgba(170,255,0,0.1)", borderRadius: 12, display: "flex", alignItems: "center", justifyCenter: "center", marginBottom: 20, padding: 12 }}>
+              <div style={{ width: 48, height: 48, background: "rgba(170,255,0,0.1)", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 20, padding: 12 }}>
                 <Rocket size={24} color={LIME} />
               </div>
               <h3 style={{ fontSize: 18, fontWeight: 700, marginBottom: 8 }}>Founding Members</h3>
@@ -41,7 +41,7 @@ export default function CommunityPage() {
             </div>
 
             <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 20, padding: "32px", width: "100%", maxWidth: 340, textAlign: "left" }}>
-              <div style={{ width: 48, height: 48, background: "rgba(170,255,0,0.1)", borderRadius: 12, display: "flex", alignItems: "center", justifyCenter: "center", marginBottom: 20, padding: 12 }}>
+              <div style={{ width: 48, height: 48, background: "rgba(170,255,0,0.1)", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 20, padding: 12 }}>
                 <Bell size={24} color={LIME} />
               </div>
               <h3 style={{ fontSize: 18, fontWeight: 700, marginBottom: 8 }}>Stay Informed</h3>
