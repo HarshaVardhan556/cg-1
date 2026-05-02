@@ -315,7 +315,7 @@ export default function PrivacyPolicyPage() {
                 <p style={{ margin: 0, fontSize: "18px", fontWeight: 800, color: "#000" }}>Cognera Data Labs Private Limited</p>
                 <p style={{ margin: 0, color: "#4b5563" }}>Registered office at Kutbullapur, Hyderabad<br />Hyderabad, Telangana.</p>
                 <div style={{ marginTop: "12px" }}>
-                  <a href="mailto:privacy@cogneradatalabs.com" style={{ 
+                  <a href="mailto:contact@cogneradatalabs.com" style={{ 
                     display: "inline-flex", 
                     alignItems: "center", 
                     gap: "8px", 
@@ -327,7 +327,7 @@ export default function PrivacyPolicyPage() {
                     textDecoration: "none",
                     fontSize: "14px"
                   }}>
-                    Email: privacy@cogneradatalabs.com
+                    Email: contact@cogneradatalabs.com
                   </a>
                 </div>
               </div>

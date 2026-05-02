@@ -82,6 +82,8 @@ const userTypes = [
 ];
 
 function PhoneMockup() {
+  const systemFont = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  
   return (
     <div className="relative flex items-center justify-center" style={{ height: 520 }}>
       
@@ -121,7 +123,7 @@ function PhoneMockup() {
           />
           
           {/* Screen content */}
-          <div className="absolute inset-0" style={{ background: '#111', paddingTop: 52 }}>
+          <div className="absolute inset-0" style={{ background: '#111', paddingTop: 52, fontFamily: systemFont }}>
             <div className="px-5 mb-6 mt-4">
               <p style={{ fontSize: 20, fontWeight: 700, color: '#fff', marginBottom: 16 }}>Checkout</p>
               {['Subtotal', 'Shipping', 'Total'].map((label, i) => (
@@ -149,7 +151,7 @@ function PhoneMockup() {
             </div>
 
             <div className="px-5 absolute bottom-8 left-0 right-0">
-              <div style={{ height: 44, borderRadius: 22, background: 'linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7))', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ height: 44, borderRadius: 22, background: 'linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7))', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(0,0,0,0.3)' }}>
                 <span style={{ fontSize: 13, fontWeight: 700, color: '#111' }}>Pay</span>
               </div>
             </div>
@@ -187,7 +189,7 @@ function PhoneMockup() {
           </div>
 
           {/* Screen */}
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, #0A0A12 0%, #0D0D1A 100%)', paddingTop: 50 }}>
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, #0A0A12 0%, #0D0D1A 100%)', paddingTop: 50, fontFamily: systemFont }}>
             
             {/* Status bar */}
             <div className="flex justify-between items-center px-6 mb-3">
@@ -203,7 +205,7 @@ function PhoneMockup() {
 
             {/* Cognera Notification */}
             <div className="px-4 mb-6">
-              <div style={{ background: 'rgba(30,20,50,0.92)', border: '1px solid rgba(123,108,217,0.35)', borderRadius: 20, padding: '12px 14px', backdropFilter: 'blur(20px)', boxShadow: '0 8px 32px rgba(123,108,217,0.2)' }}>
+              <div style={{ background: 'rgba(30,20,50,0.92)', border: '1px solid rgba(123,108,217,0.35)', borderRadius: 20, padding: '12px 14px', backdropFilter: 'blur(20px)', boxShadow: '0 8px 32px rgba(0,0,0,0.4)' }}>
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
                     <div style={{ width: 26, height: 26, borderRadius: 8, background: 'linear-gradient(135deg, #270F59, #7B6CD9)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
@@ -221,13 +223,8 @@ function PhoneMockup() {
               </div>
             </div>
 
-            {/* Time */}
-            <div className="text-center mb-1">
-              <p style={{ fontSize: 64, fontWeight: 300, color: '#fff', lineHeight: 1, letterSpacing: -2 }}>9:41</p>
-            </div>
-            <div className="text-center">
-              <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.5)', fontWeight: 400 }}>Friday, March 14</p>
-            </div>
+            {/* Empty space where time was */}
+            <div style={{ height: 100 }} />
 
             {/* Home indicator */}
             <div className="absolute bottom-8 left-1/2 -translate-x-1/2" style={{ width: 100, height: 4, background: 'rgba(255,255,255,0.25)', borderRadius: 2 }} />
