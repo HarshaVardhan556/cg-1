@@ -11,11 +11,12 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com https://va.vercel-scripts.com",
+      "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com https://va.vercel-scripts.com https://apis.google.com https://accounts.google.com https://www.gstatic.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com",
       "img-src 'self' blob: data: https:",
-      "connect-src 'self' https://vitals.vercel-insights.com https://www.google-analytics.com https://*.googleapis.com https://*.firebaseio.com",
+      "connect-src 'self' https://vitals.vercel-insights.com https://www.google-analytics.com https://*.googleapis.com https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://accounts.google.com",
+      "frame-src 'self' https://accounts.google.com https://*.firebaseapp.com",
       "frame-ancestors 'self'",
     ].join("; "),
   },
@@ -23,6 +24,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  turbopack: {
+    root: __dirname,
+  },
 
   async headers() {
     return [

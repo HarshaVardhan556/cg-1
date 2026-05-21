@@ -270,7 +270,7 @@ export default function ProblemSection({ className = '' }: { className?: string 
                   color: '#FFFFFF',
                 }}
               >
-                Why Standard Analytics{' '}
+                Where Standard Analytics{' '}
                 <span
                   style={{
                     background: 'linear-gradient(135deg, #10B981 0%, #00D97E 100%)',
@@ -310,7 +310,7 @@ export default function ProblemSection({ className = '' }: { className?: string 
                 className="font-bold leading-tight mb-4"
                 style={{ fontSize: 'clamp(26px, 5vw, 38px)', letterSpacing: '-0.025em', color: '#FFFFFF' }}
               >
-                Why Standard Analytics{' '}
+                Where Standard Analytics{' '}
                 <span style={{
                   background: 'linear-gradient(135deg, #10B981 0%, #00D97E 100%)',
                   WebkitBackgroundClip: 'text',

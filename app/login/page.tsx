@@ -4,8 +4,9 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowLeft, Mail, Lock, Eye, EyeOff, Check, ShieldCheck, Zap, Globe } from 'lucide-react'
-import { auth } from '@/lib/firebase'
-import { signInWithEmailAndPassword } from 'firebase/auth'
+import { auth, db } from '@/lib/firebase'
+import { GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup } from 'firebase/auth'
+import { doc, serverTimestamp, setDoc } from 'firebase/firestore'
 import { useRouter } from 'next/navigation'
 
 type FormState = { email: string; password: string }
@@ -17,6 +18,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState(false)
+  const [googleLoading, setGoogleLoading] = useState(false)
 
   const validate = () => {
     if (!form.email) return 'Email is required'
@@ -46,6 +48,45 @@ export default function LoginPage() {
       }
     } finally {
       setLoading(false)
+    }
+  }
+
+  const handleGoogleSignIn = async () => {
+    setGoogleLoading(true)
+    setError(null)
+
+    try {
+      const provider = new GoogleAuthProvider()
+      const userCredential = await signInWithPopup(auth, provider)
+      const user = userCredential.user
+
+      await setDoc(
+        doc(db, 'users', user.uid),
+        {
+          uid: user.uid,
+          name: user.displayName ?? '',
+          email: user.email ?? '',
+          company: '',
+          provider: 'google',
+          lastLoginAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true }
+      )
+
+      router.push('/')
+    } catch (err: unknown) {
+      const error = err as { code?: string; message?: string }
+      if (error.code === 'auth/popup-closed-by-user') {
+        setError(null)
+      } else if (error.code === 'auth/popup-blocked') {
+        setError('Popup was blocked by your browser. Please allow popups and try again.')
+      } else {
+        console.error('Google login error:', err)
+        setError(error.message || 'An error occurred during Google sign in.')
+      }
+    } finally {
+      setGoogleLoading(false)
     }
   }
 
@@ -189,10 +230,12 @@ export default function LoginPage() {
                 )
               },
             ].map(({ label, svg }) => (
-              <button key={label}
-                aria-disabled="true"
-                data-tooltip="Coming Soon"
-                className="flex flex-col items-center justify-center gap-1.5 py-3 rounded-xl font-medium text-[11px] transition-all duration-200 cursor-not-allowed opacity-60"
+              <button
+                key={label}
+                type="button"
+                onClick={label === 'Google' ? handleGoogleSignIn : undefined}
+                disabled={label !== 'Google' || googleLoading || loading}
+                className="flex flex-col items-center justify-center gap-1.5 py-3 rounded-xl font-medium text-[11px] transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60"
                 style={{
                   background: 'rgba(255,255,255,0.05)',
                   border: '1px solid rgba(255,255,255,0.1)',
@@ -202,7 +245,9 @@ export default function LoginPage() {
                 {svg}
                 <div className="flex flex-col items-center">
                   <span>{label}</span>
-                  <span className="text-[8px] font-mono opacity-50 uppercase tracking-tighter">Soon</span>
+                  <span className="text-[8px] font-mono opacity-50 uppercase tracking-tighter">
+                    {label === 'Google' ? (googleLoading ? 'Loading' : 'Enabled') : 'Soon'}
+                  </span>
                 </div>
               </button>
             ))}
