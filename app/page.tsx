@@ -101,7 +101,7 @@ export default function Home() {
 
       {/* ─── BEHAVIOR INTELLIGENCE PIPELINE / ORBIT ─── */}
       <section
-        className="py-20 md:py-32 px-6 overflow-hidden relative"
+        className="py-20 md:py-32 px-6 md:px-12 overflow-hidden relative"
         style={{ background: '#030A14' }}
       >
         {/* Radial gradient background */}
