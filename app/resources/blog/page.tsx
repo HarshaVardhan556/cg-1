@@ -33,6 +33,23 @@ export default function BlogPage() {
           to { opacity: 1; transform: translateY(0); }
         }
         .post-card { animation: fadeUp 0.4s ease both; position: relative; overflow: hidden; }
+
+        /* ── Responsive overrides ── */
+        @media (max-width: 900px) {
+          .hero-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+          .posts-grid { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+
+        @media (max-width: 600px) {
+          .hero-section { padding: 48px 20px !important; }
+          .topics-section { padding: 28px 20px 0 !important; }
+          .posts-section { padding: 28px 20px 60px !important; }
+          .posts-grid { grid-template-columns: 1fr !important; }
+          .subscribe-card { padding: 20px !important; }
+          .subscribe-row { flex-direction: column !important; }
+          .subscribe-row input { width: 100% !important; }
+          .subscribe-row button { width: 100% !important; }
+        }
       `}</style>
 
       <Navbar />
@@ -47,8 +64,11 @@ export default function BlogPage() {
               pointerEvents: "none",
             }}
           />
-          <div style={{ maxWidth: 1200, margin: "0 auto", padding: "80px 32px" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "center" }}>
+          <div style={{ maxWidth: 1200, margin: "0 auto", padding: "80px 32px" }} className="hero-section">
+            <div
+              className="hero-grid"
+              style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "center" }}
+            >
               <div>
                 <div
                   style={{
@@ -81,6 +101,7 @@ export default function BlogPage() {
               </div>
 
               <div
+                className="subscribe-card"
                 style={{
                   background: "rgba(170,255,0,0.05)",
                   border: "1px solid rgba(170,255,0,0.15)",
@@ -119,7 +140,7 @@ export default function BlogPage() {
                 <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", lineHeight: 1.65, margin: "0 0 20px" }}>
                   One email a week. The most important stories in privacy-first analytics, behavioral design, and product intelligence. No fluff.
                 </p>
-                <div style={{ display: "flex", gap: 10 }}>
+                <div className="subscribe-row" style={{ display: "flex", gap: 10 }}>
                   <input
                     type="email"
                     placeholder="your@email.com"
@@ -154,7 +175,10 @@ export default function BlogPage() {
           </div>
         </section>
 
-        <section style={{ maxWidth: 1200, margin: "0 auto", padding: "40px 32px 0" }}>
+        <section
+          className="topics-section"
+          style={{ maxWidth: 1200, margin: "0 auto", padding: "40px 32px 0" }}
+        >
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {TOPICS.map((topic) => (
               <button
@@ -178,8 +202,14 @@ export default function BlogPage() {
           </div>
         </section>
 
-        <section style={{ maxWidth: 1200, margin: "0 auto", padding: "36px 32px 80px" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 24 }}>
+        <section
+          className="posts-section"
+          style={{ maxWidth: 1200, margin: "0 auto", padding: "36px 32px 80px" }}
+        >
+          <div
+            className="posts-grid"
+            style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 24 }}
+          >
             {filtered.map((post) => (
               <div
                 key={post.slug}
