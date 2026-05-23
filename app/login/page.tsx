@@ -6,8 +6,9 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowLeft, Mail, Lock, Eye, EyeOff, Check, ShieldCheck, Zap, Globe } from 'lucide-react'
 import { auth, db } from '@/lib/firebase'
 import { GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup } from 'firebase/auth'
-import { doc, serverTimestamp, setDoc } from 'firebase/firestore'
+import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore'
 import { useRouter } from 'next/navigation'
+import { getGoogleSignInErrorMessage } from '@/lib/firebaseAuthErrors'
 
 type FormState = { email: string; password: string }
 
@@ -74,17 +75,16 @@ export default function LoginPage() {
         { merge: true }
       )
 
-      router.push('/')
+      const userDocRef = doc(db, 'users', user.uid)
+      const userDocSnap = await getDoc(userDocRef)
+      const company = userDocSnap.exists() ? userDocSnap.data().company : ''
+      const hasCompany = typeof company === 'string' && company.trim().length > 0
+
+      router.push(hasCompany ? '/' : '/complete-profile')
     } catch (err: unknown) {
       const error = err as { code?: string; message?: string }
-      if (error.code === 'auth/popup-closed-by-user') {
-        setError(null)
-      } else if (error.code === 'auth/popup-blocked') {
-        setError('Popup was blocked by your browser. Please allow popups and try again.')
-      } else {
-        console.error('Google login error:', err)
-        setError(error.message || 'An error occurred during Google sign in.')
-      }
+      console.error('Google login error:', err)
+      setError(getGoogleSignInErrorMessage(error))
     } finally {
       setGoogleLoading(false)
     }
