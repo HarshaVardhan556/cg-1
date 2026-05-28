@@ -34,7 +34,6 @@ export default function BlogPage() {
         }
         .post-card { animation: fadeUp 0.4s ease both; position: relative; overflow: hidden; }
 
-        /* ── Responsive overrides ── */
         @media (max-width: 900px) {
           .hero-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
           .posts-grid { grid-template-columns: repeat(2, 1fr) !important; }
@@ -211,8 +210,9 @@ export default function BlogPage() {
             style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 24 }}
           >
             {filtered.map((post) => (
-              <div
+              <Link
                 key={post.slug}
+                href={`/resources/blog/${post.slug}`}
                 className="post-card"
                 style={{
                   background: "rgba(255,255,255,0.03)",
@@ -224,6 +224,8 @@ export default function BlogPage() {
                   display: "flex",
                   flexDirection: "column",
                   minHeight: 360,
+                  textDecoration: "none",
+                  color: "inherit",
                 }}
                 onMouseEnter={(e) => {
                   const el = e.currentTarget as HTMLElement;
@@ -261,15 +263,6 @@ export default function BlogPage() {
                   {post.excerpt}
                 </p>
 
-                <div style={{ marginBottom: 18 }}>
-                  <Link
-                    href={`/resources/blog/${post.slug}`}
-                    style={{ color: LIME, fontSize: 13, fontWeight: 700, textDecoration: "none" }}
-                  >
-                    READ →
-                  </Link>
-                </div>
-
                 <div style={{ marginTop: "auto", borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 16 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                     <div
@@ -294,7 +287,7 @@ export default function BlogPage() {
                     <span style={{ fontSize: 11, color: "rgba(255,255,255,0.3)" }}>{post.date}</span>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </section>

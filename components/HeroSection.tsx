@@ -16,7 +16,7 @@ export default function HeroSection() {
     <section
       ref={containerRef}
       className="relative w-full overflow-hidden"
-      style={{ minHeight: '110svh' }}
+      style={{ minHeight: '100svh' }}
     >
       {/* ─── CINEMATIC BACKGROUND ─── */}
       <div
@@ -108,7 +108,7 @@ export default function HeroSection() {
       {/* ─── HERO CONTENT ─── */}
       <motion.div
         style={{ y: textY, opacity: overallOpacity }}
-        className="absolute inset-0 z-10 flex flex-col justify-start pt-62 pb-14 px-8 md:px-16 lg:px-20"
+        className="absolute inset-0 z-10 flex flex-col justify-start pt-32 pb-14 px-8 md:px-16 lg:px-20"
       >
         <div className="max-w-[1320px] mx-auto w-full">
           {/* Headline */}
@@ -116,7 +116,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.85, ease: [0.23, 1, 0.32, 1] }}
-            className="text-white font-bold leading-none mb-5"
+            className="text-white font-bold leading-none mb-16"
             style={{
               fontSize: 'clamp(30px, 8vw, 82px)',
               letterSpacing: '-0.035em',
@@ -179,7 +179,7 @@ export default function HeroSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.5 }}
-            className="grid grid-cols-2 md:flex md:flex-wrap items-start md:items-center gap-x-8 gap-y-8 md:gap-10 mt-10 pt-8 border-t border-white/[0.07]"
+            className="grid grid-cols-2 md:flex md:flex-wrap items-start md:items-center gap-x-8 gap-y-8 md:gap-10 mt-4 pt-4 border-t border-white/[0.07]"
           >
             {[
               { num: '500M+', label: 'Sessions Analyzed' },
