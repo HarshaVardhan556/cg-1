@@ -267,7 +267,7 @@ function CertCard({ title, number, issued, issuer, description, delay }: {
       <div className="relative z-10">
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
-            <h3 className="font-display text-slate-50 text-lg font-semibold tracking-tight">{title}</h3>
+            <h3 className="text-slate-50 text-lg font-semibold tracking-tight" style={{ fontFamily: "var(--font-jakarta)" }}>{title}</h3>
             <p className="font-mono text-violet-300/90 text-xs mt-1">{number}</p>
           </div>
           <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
@@ -287,12 +287,6 @@ function CertCard({ title, number, issued, issuer, description, delay }: {
           </div>
         </div>
         <p className="text-slate-400 text-sm leading-relaxed border-t border-white/10 pt-4">{description}</p>
-        <div className="mt-5 flex items-center gap-2">
-          <div className="w-4 h-4 rounded-full bg-emerald-500/15 flex items-center justify-center ring-1 ring-emerald-500/30">
-            <div className="w-2 h-2 rounded-full bg-emerald-400" />
-          </div>
-          <span className="font-mono text-emerald-400/90 text-[11px] uppercase tracking-wider">Certificate on record</span>
-        </div>
       </div>
     </motion.div>
   );
@@ -339,7 +333,7 @@ function LeaderCard({ initials, name, role, company, preview, full, delay }: {
 
       <div className="relative z-10">
         <div className="mb-6">
-          <h3 className="font-display text-slate-50 text-xl font-semibold">{name}</h3>
+          <h3 className="text-slate-50 text-xl font-semibold" style={{ fontFamily: "var(--font-jakarta)" }}>{name}</h3>
         </div>
 
         <div className="space-y-2 mb-6">
@@ -403,7 +397,7 @@ export default function AboutSection() {
   return (
     <div className="flex flex-col min-h-screen bg-[#0b1424]">
       <Navbar />
-      <main className="flex-grow font-body text-slate-100 bg-gradient-to-b from-[#0b1424] via-[#0F172A] to-[#0F172A]">
+      <main className="flex-grow text-slate-100 bg-gradient-to-b from-[#0b1424] via-[#0F172A] to-[#0F172A]">
 
       {/* ── HERO ── */}
       <section
@@ -442,9 +436,25 @@ export default function AboutSection() {
             style={{ isolation: "isolate" }}
           >
             <ShieldWithSpark gradId={shieldGradId} />
-            <h1 className="relative z-10 font-display text-4xl md:text-6xl lg:text-7xl font-bold text-slate-50 leading-[1.1] tracking-tight py-4">
+            <h1
+              className="relative z-10 font-bold text-slate-50 py-4"
+              style={{
+                fontFamily: "var(--font-jakarta)", fontSize: "clamp(28px, 5.8vw, 64px)",
+                letterSpacing: "-0.03em",
+                lineHeight: 1.12,
+              }}
+            >
               Building the future of{" "}
-              <span className="text-gradient-brand">privacy-first</span>
+              <span
+                style={{
+                  background: "linear-gradient(135deg, #00E87A 0%, #AAFF00 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                }}
+              >
+                privacy-first
+              </span>
               <br />
               <span className="text-slate-100">behavioural intelligence</span>
             </h1>
@@ -454,7 +464,8 @@ export default function AboutSection() {
             initial={{ opacity: 0, y: 18 }}
             animate={heroInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.65, delay: 0.2 }}
-            className="text-center text-slate-400 text-lg max-w-2xl mx-auto mb-10 leading-relaxed"
+            className="text-center font-mono text-slate-400/80 text-base max-w-2xl mx-auto mb-10 leading-relaxed"
+            style={{ letterSpacing: "0.01em" }}
           >
             Enabling organisations to understand engagement without compromising user privacy. Analytics built on trust — powered by our SDK-based, zero-PII architecture.
           </motion.p>
@@ -487,7 +498,12 @@ export default function AboutSection() {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 mb-4">
                 <span className="font-mono text-emerald-300/95 text-xs uppercase tracking-widest">The Cognera initiative</span>
               </div>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-slate-50 mb-6 tracking-tight">Solving the structural gap in modern analytics</h2>
+              <h2
+                className="font-bold text-slate-50 mb-6 tracking-tight"
+                style={{ fontFamily: "var(--font-jakarta)", fontSize: "clamp(22px, 3.5vw, 36px)", letterSpacing: "-0.025em", lineHeight: 1.15 }}
+              >
+                Solving the structural gap in modern analytics
+              </h2>
               <div className="space-y-4 text-slate-400 text-base leading-relaxed">
                 <p>Cognera Data Labs is a DeepTech initiative dedicated to solving a structural gap in modern analytics: enabling organisations to understand user engagement and behavioural flow without relying on invasive tracking or personally identifiable data.</p>
                 <p>Our <span className="text-violet-400 font-semibold">SDK-based architecture</span> integrates directly into your existing stack — web, mobile, or server-side — collecting behavioural signals at the edge without ever touching PII. Every data point is anonymised at source, making compliance effortless and trust a first-class feature.</p>
@@ -496,7 +512,7 @@ export default function AboutSection() {
               <div className="grid grid-cols-3 gap-3 sm:gap-4 mt-9">
                 {[{ value: "SDK", label: "Based architecture" }, { value: "Zero", label: "PII collection" }, { value: "Real-time", label: "Analytics" }].map((s, i) => (
                   <div key={i} className="text-center p-3 sm:p-4 rounded-xl bg-slate-800/60 border border-white/10 shadow-sm">
-                    <p className="font-display text-emerald-400 font-bold text-base sm:text-lg">{s.value}</p>
+                    <p className="text-emerald-400 font-bold text-base sm:text-lg">{s.value}</p>
                     <p className="text-slate-400 text-[11px] sm:text-xs mt-1 leading-snug">{s.label}</p>
                   </div>
                 ))}
@@ -523,8 +539,15 @@ export default function AboutSection() {
               <svg viewBox="0 0 16 16" className="w-3 h-3 fill-emerald-400" aria-hidden><path d="M8 0L10 5.5H16L11 9L13 14.5L8 11L3 14.5L5 9L0 5.5H6Z" /></svg>
               <span className="font-mono text-emerald-300/95 text-xs uppercase tracking-widest">Recognised certifications</span>
             </div>
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-slate-50 mb-4 tracking-tight">Accreditation &amp; recognition</h2>
-            <p className="text-slate-400 max-w-xl mx-auto leading-relaxed">Recognised by leading government bodies for compliance, innovation, and enterprise readiness.</p>
+            <h2
+              className="font-bold text-slate-50 mb-4 tracking-tight"
+              style={{ fontFamily: "var(--font-jakarta)", fontSize: "clamp(24px, 4vw, 48px)", letterSpacing: "-0.03em", lineHeight: 1.1 }}
+            >
+              Accreditation &amp; recognition
+            </h2>
+            <p className="font-mono text-slate-400/80 text-sm max-w-xl mx-auto leading-relaxed" style={{ letterSpacing: "0.01em" }}>
+              Recognised by leading government bodies for compliance, innovation, and enterprise readiness.
+            </p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-6 md:gap-7">
@@ -545,8 +568,15 @@ export default function AboutSection() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-violet-500/25 bg-violet-500/5 mb-4">
               <span className="font-mono text-violet-300 text-xs uppercase tracking-widest">Leadership</span>
             </div>
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-slate-50 mb-4 tracking-tight">Founders &amp; leadership</h2>
-            <p className="text-slate-400 max-w-xl mx-auto leading-relaxed">The visionaries building Cognera Data Labs from the ground up.</p>
+            <h2
+              className="font-bold text-slate-50 mb-4 tracking-tight"
+              style={{ fontFamily: "var(--font-jakarta)", fontSize: "clamp(24px, 4vw, 48px)", letterSpacing: "-0.03em", lineHeight: 1.1 }}
+            >
+              Founders &amp; leadership
+            </h2>
+            <p className="font-mono text-slate-400/80 text-sm max-w-xl mx-auto leading-relaxed" style={{ letterSpacing: "0.01em" }}>
+              The visionaries building Cognera Data Labs from the ground up.
+            </p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-6 md:gap-7">
