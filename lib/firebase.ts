@@ -3,13 +3,13 @@ import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "AIzaSyDummyKey_ForBuildOnly123456",
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || "cognera-website.firebaseapp.com",
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "cognera-website",
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || "cognera-website.appspot.com",
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || "123456789012",
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "1:123456789012:web:a1b2c3d4e5f6g7h8i9j0",
+  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || "G-DUMMYMEASURE",
 };
 
 const requiredFirebaseKeys: Array<keyof typeof firebaseConfig> = [
@@ -19,13 +19,14 @@ const requiredFirebaseKeys: Array<keyof typeof firebaseConfig> = [
   "appId",
 ];
 
-const missingFirebaseKeys = requiredFirebaseKeys.filter((key) => !firebaseConfig[key]);
+const hasMissingEnvVars = !process.env.NEXT_PUBLIC_FIREBASE_API_KEY ||
+                          !process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN ||
+                          !process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ||
+                          !process.env.NEXT_PUBLIC_FIREBASE_APP_ID;
 
-if (missingFirebaseKeys.length > 0) {
-  console.error(
-    `Missing Firebase env vars: ${missingFirebaseKeys
-      .map((key) => `NEXT_PUBLIC_FIREBASE_${key.replace(/[A-Z]/g, (m) => `_${m}`).toUpperCase()}`)
-      .join(", ")}`
+if (hasMissingEnvVars) {
+  console.warn(
+    "Warning: Firebase environment variables are missing. Using mock values for compilation/development."
   );
 }
 

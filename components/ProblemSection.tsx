@@ -67,7 +67,7 @@ function StatementSection() {
     <div
       ref={ref}
       className="py-24 px-8 md:px-16 relative overflow-hidden"
-      style={{ background: '#010D26' }}
+      style={{ background: '#F8FAFC' }}
     >
       {/* Subtle ascending graph lines — like the reference image */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -83,7 +83,7 @@ function StatementSection() {
               key={i}
               x1={i * 62 + 10} y1="400"
               x2={i * 62 + 10} y2="0"
-              stroke="#FFFFFF"
+              stroke="#0F172A"
               strokeOpacity="0.05"
               strokeWidth="0.5"
             />
@@ -91,7 +91,7 @@ function StatementSection() {
           {/* Ascending trend line */}
           <polyline
             points="0,360 120,310 240,270 360,220 480,180 600,150 720,120 840,95 960,72 1080,55 1200,38 1320,22 1440,10"
-            stroke="#10B981"
+            stroke="#2563EB"
             strokeWidth="2"
             fill="none"
             strokeLinecap="round"
@@ -100,7 +100,7 @@ function StatementSection() {
           {/* Secondary line */}
           <polyline
             points="0,390 120,360 240,330 360,295 480,265 600,240 720,215 840,195 960,178 1080,162 1200,148 1320,135 1440,120"
-            stroke="#FFFFFF"
+            stroke="#0F172A"
             strokeWidth="1"
             fill="none"
             opacity="0.1"
@@ -113,23 +113,14 @@ function StatementSection() {
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1, ease: [0.23, 1, 0.32, 1] }}
-          className="font-bold leading-[1.02] mx-auto"
+          className="font-bold leading-[1.02] mx-auto text-[#0F172A]"
           style={{
             fontSize: 'clamp(32px, 7.5vw, 86px)',
             letterSpacing: '-0.035em',
-            color: '#FFFFFF',
           }}
         >
           Imagine having a crystal-clear view of{' '}
-          <em
-            className="not-italic"
-            style={{
-              background: 'linear-gradient(135deg, #10B981 0%, #00D97E 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}
-          >
+          <em className="not-italic bg-gradient-to-r from-[#2563EB] to-[#60A5FA] bg-clip-text text-transparent">
             every decision
           </em>{' '}
           your users are about to make.
@@ -142,7 +133,7 @@ function StatementSection() {
           style={{
             width: 80,
             height: 2,
-            background: 'linear-gradient(90deg, #10B981, transparent)',
+            background: 'linear-gradient(90deg, #2563EB, transparent)',
             borderRadius: 4,
           }}
         />
@@ -159,20 +150,20 @@ function ProblemRow({ problem }: { problem: (typeof problems)[0] }) {
   return (
     <div
       ref={ref}
-      className="py-12 border-b border-white/10 last:border-0"
+      className="py-12 border-b border-[#E2E8F0] last:border-0"
     >
       {/* Step + icon row */}
       <div className="flex items-start gap-6 mb-5">
         <div className="flex flex-col gap-3 pt-1 flex-shrink-0 w-8">
           <motion.p
-            animate={{ color: isActive ? '#10B981' : 'rgba(255,255,255,0.2)' }}
+            animate={{ color: isActive ? '#2563EB' : 'rgba(71,85,105,0.3)' }}
             transition={{ duration: 0.4 }}
             className="text-[11px] font-mono font-bold tracking-[0.22em]"
           >
             {problem.num}
           </motion.p>
           <motion.div
-            animate={{ opacity: isActive ? 1 : 0.15, color: isActive ? '#10B981' : '#FFFFFF' }}
+            animate={{ opacity: isActive ? 1 : 0.3, color: isActive ? '#2563EB' : '#475569' }}
             transition={{ duration: 0.4 }}
           >
             <problem.icon size={20} strokeWidth={1.5} />
@@ -181,7 +172,7 @@ function ProblemRow({ problem }: { problem: (typeof problems)[0] }) {
 
         <div className="flex-1">
           <motion.h3
-            animate={{ color: isActive ? '#FFFFFF' : 'rgba(255,255,255,0.22)' }}
+            animate={{ color: isActive ? '#0F172A' : 'rgba(15,23,42,0.4)' }}
             transition={{ duration: 0.4 }}
             className="font-bold leading-tight mb-4"
             style={{
@@ -193,9 +184,9 @@ function ProblemRow({ problem }: { problem: (typeof problems)[0] }) {
           </motion.h3>
 
           <motion.p
-            animate={{ opacity: isActive ? 0.65 : 0.2 }}
+            animate={{ opacity: isActive ? 1 : 0.4 }}
             transition={{ duration: 0.4 }}
-            className="text-white text-[15px] leading-[1.7] max-w-lg"
+            className="text-[#475569] text-[15px] leading-[1.7] max-w-lg"
           >
             {problem.desc}
           </motion.p>
@@ -210,7 +201,7 @@ export default function ProblemSection({ className = '' }: { className?: string 
     <div className={className}>
       <StatementSection />
 
-      <section style={{ background: '#010D26' }} className="relative">
+      <section style={{ background: '#F8FAFC' }} className="relative">
         {/* Subtle graph lines in the background of the problems section too */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <svg
@@ -224,14 +215,14 @@ export default function ProblemSection({ className = '' }: { className?: string 
                 key={i}
                 x1={i * 76} y1="0"
                 x2={i * 76} y2="900"
-                stroke="#FFFFFF"
+                stroke="#0F172A"
                 strokeOpacity="0.05"
                 strokeWidth="0.6"
               />
             ))}
             <polyline
               points="0,800 200,650 400,520 600,400 800,300 1000,210 1200,140 1440,70"
-              stroke="#10B981"
+              stroke="#2563EB"
               strokeWidth="1.5"
               fill="none"
               strokeLinecap="round"
@@ -251,39 +242,26 @@ export default function ProblemSection({ className = '' }: { className?: string 
             >
               {/* Red alert badge */}
               <div
-                className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.18em] mb-6 px-4 py-2 rounded-full border"
-                style={{
-                  background: 'rgba(239,68,68,0.07)',
-                  borderColor: 'rgba(239,68,68,0.2)',
-                  color: 'rgba(220,50,50,0.9)',
-                }}
+                className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.18em] mb-6 px-4 py-2 rounded-full border bg-red-50 border-red-200 text-red-600"
               >
                 <AlertTriangle size={11} strokeWidth={2.5} />
                 The Invisible Gap
               </div>
 
               <h2
-                className="font-bold leading-tight mb-5"
+                className="font-bold leading-tight mb-5 text-[#0F172A]"
                 style={{
                   fontSize: 'clamp(28px, 3vw, 42px)',
                   letterSpacing: '-0.028em',
-                  color: '#FFFFFF',
                 }}
               >
                 Where Standard Analytics{' '}
-                <span
-                  style={{
-                    background: 'linear-gradient(135deg, #10B981 0%, #00D97E 100%)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    backgroundClip: 'text',
-                  }}
-                >
+                <span className="bg-gradient-to-r from-[#2563EB] to-[#60A5FA] bg-clip-text text-transparent">
                   Fall Short
                 </span>
               </h2>
 
-              <p className="text-white/50 text-[14px] leading-relaxed max-w-[280px]">
+              <p className="text-[#475569] text-[14px] leading-relaxed max-w-[280px]">
                 Traditional tools track events. Cognera tracks behavior, intent, and cognitive state — revealing what your users are really experiencing.
               </p>
 
@@ -296,27 +274,17 @@ export default function ProblemSection({ className = '' }: { className?: string 
             {/* Mobile header */}
             <div className="lg:hidden mb-10">
               <div
-                className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.18em] mb-5 px-4 py-2 rounded-full border"
-                style={{
-                  background: 'rgba(239,68,68,0.07)',
-                  borderColor: 'rgba(239,68,68,0.2)',
-                  color: 'rgba(220,50,50,0.9)',
-                }}
+                className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.18em] mb-5 px-4 py-2 rounded-full border bg-red-50 border-red-200 text-red-600"
               >
                 <AlertTriangle size={11} strokeWidth={2.5} />
                 The Invisible Gap
               </div>
               <h2
-                className="font-bold leading-tight mb-4"
-                style={{ fontSize: 'clamp(26px, 5vw, 38px)', letterSpacing: '-0.025em', color: '#FFFFFF' }}
+                className="font-bold leading-tight mb-4 text-[#0F172A]"
+                style={{ fontSize: 'clamp(26px, 5vw, 38px)', letterSpacing: '-0.025em' }}
               >
                 Where Standard Analytics{' '}
-                <span style={{
-                  background: 'linear-gradient(135deg, #10B981 0%, #00D97E 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                }}>
+                <span className="bg-gradient-to-r from-[#2563EB] to-[#60A5FA] bg-clip-text text-transparent">
                   Fall Short
                 </span>
               </h2>
@@ -331,19 +299,19 @@ export default function ProblemSection({ className = '' }: { className?: string 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="mt-16 p-8 rounded-2xl bg-[#0A0F1E] border border-white/5 relative overflow-hidden group"
+              className="mt-16 p-8 rounded-2xl bg-white border border-[#E2E8F0] shadow-xl relative overflow-hidden group"
             >
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[#10B981]/10 blur-[80px] rounded-full pointer-events-none" />
+              <div className="absolute top-0 right-0 w-64 h-64 bg-[#2563EB]/5 blur-[80px] rounded-full pointer-events-none" />
               <div className="relative z-10">
-                <h3 className="text-white font-bold text-xl mb-3 tracking-tight">Stop Flying Blind.</h3>
-                <p className="text-white/40 text-sm leading-relaxed max-w-md mb-8">
+                <h3 className="text-[#0F172A] font-bold text-xl mb-3 tracking-tight">Stop Flying Blind.</h3>
+                <p className="text-[#475569] text-sm leading-relaxed max-w-md mb-8">
                   Bridge the invisible gap between what your users do and why they do it. Start capturing behavioral signals in minutes.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3">
-                  <Link href="/get-started" className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#10B981] text-[#010614] font-bold text-xs uppercase tracking-widest hover:opacity-90 transition-all text-center">
+                  <Link href="/get-started" className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#2563EB] text-white font-bold text-xs uppercase tracking-widest hover:bg-[#1D4ED8] transition-all text-center">
                     Start Free Trial
                   </Link>
-                  <Link href="/company/contact" className="w-full sm:w-auto px-6 py-3 rounded-xl border border-white/10 text-white/60 text-xs font-semibold hover:bg-white/5 transition-all text-center">
+                  <Link href="/company/contact" className="w-full sm:w-auto px-6 py-3 rounded-xl border border-[#E2E8F0] text-[#475569] text-xs font-semibold hover:bg-slate-50 transition-all text-center">
                     Talk to Sales
                   </Link>
                 </div>

@@ -100,7 +100,7 @@ export default function RadialOrbitalTimeline({
       const nodeAngle = ((index / timelineData.length) * 360 + rotationAngle) % 360;
       const diff = Math.abs(nodeAngle - focusAngle);
       const normalizedDiff = Math.min(diff, 360 - diff);
-      
+
       if (normalizedDiff < minDiff) {
         minDiff = normalizedDiff;
         closestNodeId = item.id;
@@ -140,10 +140,10 @@ export default function RadialOrbitalTimeline({
 
   const getStatusColor = (status: TimelineItem["status"]): string => {
     switch (status) {
-      case "completed": return "#AAFF00";
-      case "in-progress": return "rgba(170,255,0,0.6)";
-      case "pending": return "rgba(255,255,255,0.3)";
-      default: return "rgba(255,255,255,0.3)";
+      case "completed": return "#2563EB";
+      case "in-progress": return "#60A5FA";
+      case "pending": return "#94A3B8";
+      default: return "#94A3B8";
     }
   };
 
@@ -161,32 +161,32 @@ export default function RadialOrbitalTimeline({
         {/* Center Node */}
         <div className="absolute w-20 h-20 rounded-full flex items-center justify-center z-10"
           style={{
-            background: 'rgba(170,255,0,0.08)',
-            border: '1.5px solid rgba(170,255,0,0.3)',
-            boxShadow: '0 0 40px rgba(170,255,0,0.15), inset 0 0 20px rgba(170,255,0,0.05)',
+            background: 'rgba(37,99,235,0.08)',
+            border: '1.5px solid rgba(37,99,235,0.3)',
+            boxShadow: '0 0 40px rgba(37,99,235,0.15), inset 0 0 20px rgba(37,99,235,0.05)',
           }}
         >
           {/* Pulse rings */}
           <div className="absolute inset-0 rounded-full animate-ping opacity-20"
-            style={{ background: 'rgba(170,255,0,0.1)', animationDuration: '3s' }} />
-          <Zap className="text-[#AAFF00]" size={28} style={{ filter: 'drop-shadow(0 0 12px rgba(170,255,0,0.8))' }} />
+            style={{ background: 'rgba(37,99,235,0.1)', animationDuration: '3s' }} />
+          <Zap className="text-[#2563EB]" size={28} style={{ filter: 'drop-shadow(0 0 12px rgba(37,99,235,0.8))' }} />
         </div>
 
         {/* Orbit Ring 1 — outermost */}
         <div className="absolute w-[370px] h-[370px] rounded-full pointer-events-none"
-          style={{ border: '1px dashed rgba(255,255,255,0.15)' }} />
+          style={{ border: '1px dashed rgba(15,23,42,0.15)' }} />
 
         {/* Orbit Ring 2 — middle */}
         <div className="absolute w-[290px] h-[290px] rounded-full pointer-events-none"
-          style={{ border: '1px solid rgba(170,255,0,0.25)' }} />
+          style={{ border: '1px solid rgba(37,99,235,0.25)' }} />
 
         {/* Orbit Ring 3 — innermost */}
         <div className="absolute w-[200px] h-[200px] rounded-full pointer-events-none"
-          style={{ border: '1px dashed rgba(255,255,255,0.1)' }} />
+          style={{ border: '1px dashed rgba(15,23,42,0.1)' }} />
 
         {/* Subtle center glow only — no purple background */}
         <div className="absolute w-[240px] h-[240px] rounded-full pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(170,255,0,0.04) 0%, transparent 70%)' }} />
+          style={{ background: 'radial-gradient(circle, rgba(37,99,235,0.04) 0%, transparent 70%)' }} />
 
         {timelineData.map((item, index) => {
           const position = calculateNodePosition(index, timelineData.length);
@@ -210,25 +210,25 @@ export default function RadialOrbitalTimeline({
               {/* Pulse aura on related nodes */}
               {isPulsing && (
                 <div className="absolute rounded-full -inset-3 animate-ping opacity-30"
-                  style={{ background: 'rgba(170,255,0,0.15)', animationDuration: '1.5s' }} />
+                  style={{ background: 'rgba(37,99,235,0.15)', animationDuration: '1.5s' }} />
               )}
 
               <motion.div
                 animate={{
                   scale: isExpanded ? 1.25 : isAutoFocused ? 1.15 : 1,
-                  backgroundColor: isExpanded || isAutoFocused ? 'rgba(170,255,0,0.15)' : 'rgba(3,10,20,0.9)',
-                  borderColor: isExpanded || isAutoFocused ? '#AAFF00' : 'rgba(255,255,255,0.1)',
-                  color: '#FFFFFF',
+                  backgroundColor: isExpanded || isAutoFocused ? 'rgba(37,99,235,0.15)' : 'rgba(255,255,255,0.95)',
+                  borderColor: isExpanded || isAutoFocused ? '#2563EB' : 'rgba(15,23,42,0.08)',
+                  color: isExpanded || isAutoFocused ? '#2563EB' : '#475569',
                 }}
-                className="w-11 h-11 rounded-xl flex items-center justify-center border backdrop-blur-xl cursor-pointer transition-all duration-300 relative"
+                className="w-11 h-11 rounded-xl flex items-center justify-center border backdrop-blur-xl cursor-pointer transition-all duration-300 relative shadow-sm"
                 style={{
-                  boxShadow: isExpanded ? '0 0 20px rgba(170,255,0,0.3)' : '0 2px 8px rgba(0,0,0,0.4)',
+                  boxShadow: isExpanded ? '0 0 20px rgba(37,99,235,0.3)' : '0 2px 8px rgba(15,23,42,0.04)',
                 }}
               >
-                <Icon size={18} className="text-white" />
-                {/* Node Label — always white, always visible */}
+                <Icon size={18} className={isExpanded || isAutoFocused ? "text-[#2563EB]" : "text-[#475569]"} />
+                {/* Node Label — active is blue, inactive is slate */}
                 <div className="absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap">
-                  <span className="text-[9px] font-mono font-semibold uppercase tracking-wider text-white">
+                  <span className={`text-[9px] font-mono font-semibold uppercase tracking-wider ${isExpanded || isAutoFocused ? "text-[#2563EB]" : "text-[#475569]"}`}>
                     {item.title.split(' ')[0]}
                   </span>
                 </div>
@@ -246,39 +246,39 @@ export default function RadialOrbitalTimeline({
                   >
                     <div className="rounded-xl overflow-hidden"
                       style={{
-                        background: '#0B121C',
-                        border: '1px solid rgba(170,255,0,0.2)',
-                        boxShadow: '0 20px 40px rgba(0,0,0,0.6), 0 0 0 1px rgba(170,255,0,0.05)',
+                        background: '#FFFFFF',
+                        border: '1px solid rgba(37,99,235,0.2)',
+                        boxShadow: '0 20px 40px rgba(15,23,42,0.1), 0 0 0 1px rgba(37,99,235,0.05)',
                       }}
                     >
                       <div className="p-4">
                         <div className="flex justify-between items-center mb-2">
                           <span className="text-[9px] font-mono font-bold uppercase tracking-widest px-2 py-1 rounded"
                             style={{
-                              backgroundColor: `${getStatusColor(item.status)}20`,
+                              backgroundColor: `${getStatusColor(item.status)}15`,
                               color: getStatusColor(item.status),
                             }}
                           >
                             {item.status.replace('-', ' ')}
                           </span>
-                          <span className="text-[10px] font-mono text-white/40">
+                          <span className="text-[10px] font-mono text-[#475569]/70">
                             {item.date}
                           </span>
                         </div>
-                        <h3 className="text-sm font-semibold text-white mb-3">
+                        <h3 className="text-sm font-semibold text-[#0F172A] mb-3">
                           {item.title}
                         </h3>
-                        <div className="text-[10px] font-mono text-white/40 uppercase tracking-widest mb-2 flex items-center gap-1.5">
-                          <Zap size={8} className="text-[#AAFF00]" />
+                        <div className="text-[10px] font-mono text-[#475569]/70 uppercase tracking-widest mb-2 flex items-center gap-1.5">
+                          <Zap size={8} className="text-[#2563EB]" />
                           Signal Volume — {item.energy}%
                         </div>
-                        <div className="w-full h-1 bg-white/5 rounded-full overflow-hidden">
+                        <div className="w-full h-1 bg-[#E2E8F0] rounded-full overflow-hidden">
                           <motion.div
                             initial={{ width: 0 }}
                             animate={{ width: `${item.energy}%` }}
                             transition={{ duration: 0.6 }}
                             className="h-full rounded-full"
-                            style={{ background: 'linear-gradient(to right, rgba(170,255,0,0.5), #AAFF00)' }}
+                            style={{ background: 'linear-gradient(to right, rgba(37,99,235,0.5), #2563EB)' }}
                           />
                         </div>
                       </div>

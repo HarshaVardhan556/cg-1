@@ -47,19 +47,10 @@ const socials = [
   },
   {
     label: 'Twitter / X',
-    href: '#',
+    href: 'https://twitter.com/cogneradatalabs',
     svg: (
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-      </svg>
-    ),
-  },
-  {
-    label: 'YouTube',
-    href: '#',
-    svg: (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.47a2.78 2.78 0 0 0-1.95 1.95C1 8.12 1 12 1 12s0 3.88.46 5.58a2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95C23 15.88 23 12 23 12s0-3.88-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z" />
       </svg>
     ),
   },
@@ -81,14 +72,14 @@ export default function Footer() {
     <footer
       className="relative overflow-hidden"
       style={{
-        background: 'linear-gradient(180deg, #081220 0%, #050C16 100%)',
+        background: '#F1F5F9',
       }}
     >
       {/* Top accent line */}
       <div
         className="absolute top-0 left-0 right-0 h-px"
         style={{
-          background: 'linear-gradient(90deg, transparent 0%, rgba(16,185,129,0.4) 35%, rgba(170,255,0,0.25) 65%, transparent 100%)',
+          background: 'linear-gradient(90deg, transparent 0%, rgba(37,99,235,0.4) 35%, rgba(96,165,250,0.25) 65%, transparent 100%)',
         }}
       />
 
@@ -97,8 +88,8 @@ export default function Footer() {
         className="absolute inset-0 pointer-events-none"
         style={{
           backgroundImage: `
-            linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px)
+            linear-gradient(rgba(15,23,42,0.015) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(15,23,42,0.015) 1px, transparent 1px)
           `,
           backgroundSize: '56px 56px',
         }}
@@ -109,21 +100,21 @@ export default function Footer() {
         {/* Main grid */}
         <div
           className="pt-20 pb-14 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-10"
-          style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}
+          style={{ borderBottom: '1px solid #E2E8F0' }}
         >
           {/* Brand column */}
           <div className="col-span-2 lg:col-span-2">
             <Link href="/" className="flex items-center gap-3 mb-5 group w-fit">
               <div className="relative">
-                <div className="absolute inset-0 bg-[#AAFF00]/10 blur-md rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-[#2563EB]/10 blur-md rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <img src="/logo.png" alt="Cognera" className="w-9 h-9 object-contain relative z-10 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110" />
               </div>
-              <span className="font-bold text-[18px] text-white group-hover:text-white/90 transition-colors tracking-tight">
+              <span className="font-bold text-[18px] text-[#0F172A] group-hover:text-[#2563EB] transition-colors tracking-tight">
                 Cognera™
               </span>
             </Link>
 
-            <p className="text-white/55 text-[13px] leading-relaxed max-w-[240px] mb-8">
+            <p className="text-[#475569] text-[13px] leading-relaxed max-w-[240px] mb-8">
               Privacy-first behavioral intelligence for modern mobile product teams. Zero PII. Built for India.
             </p>
 
@@ -134,13 +125,19 @@ export default function Footer() {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-200 hover:bg-white/[0.1]"
+                  className="w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-200 hover:bg-slate-100 cursor-pointer"
                   style={{
-                    border: '1px solid rgba(255,255,255,0.15)',
-                    color: 'rgba(255,255,255,0.55)',
+                    border: '1px solid #E2E8F0',
+                    color: '#475569',
                   }}
-                  onMouseEnter={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.9)')}
-                  onMouseLeave={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.55)')}
+                  onMouseEnter={e => {
+                    e.currentTarget.style.color = '#2563EB'
+                    e.currentTarget.style.borderColor = '#2563EB'
+                  }}
+                  onMouseLeave={e => {
+                    e.currentTarget.style.color = '#475569'
+                    e.currentTarget.style.borderColor = '#E2E8F0'
+                  }}
                 >
                   {svg}
                 </a>
@@ -149,13 +146,13 @@ export default function Footer() {
 
             {/* Contact */}
             <div>
-              <p className="text-[10px] font-mono text-white/40 uppercase tracking-[0.2em] mb-2 font-bold">
+              <p className="text-[10px] font-mono text-[#475569]/60 uppercase tracking-[0.2em] mb-2 font-bold">
                 Contact
               </p>
               <a
                 href="mailto:contact@cogneradatalabs.com"
-                className="text-[13px] font-medium transition-colors duration-200"
-                style={{ color: '#AAFF00' }}
+                className="text-[13px] font-medium transition-colors duration-200 cursor-pointer"
+                style={{ color: '#2563EB' }}
                 onMouseEnter={e => (e.currentTarget.style.opacity = '0.8')}
                 onMouseLeave={e => (e.currentTarget.style.opacity = '1')}
               >
@@ -168,8 +165,7 @@ export default function Footer() {
           {Object.entries(footerLinks).map(([section, links]) => (
             <div key={section}>
               <h4
-                className="text-[10px] font-mono font-bold uppercase tracking-[0.22em] mb-5"
-                style={{ color: 'rgba(255,255,255,0.45)' }}
+                className="text-[10px] font-mono font-bold uppercase tracking-[0.22em] mb-5 text-[#0F172A]"
               >
                 {section}
               </h4>
@@ -179,9 +175,9 @@ export default function Footer() {
                     key={l.label}
                     href={l.href}
                     className="block text-[13px] font-medium transition-colors duration-200"
-                    style={{ color: 'rgba(255,255,255,0.58)' }}
-                    onMouseEnter={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.9)')}
-                    onMouseLeave={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.58)')}
+                    style={{ color: '#475569' }}
+                    onMouseEnter={e => (e.currentTarget.style.color = '#2563EB')}
+                    onMouseLeave={e => (e.currentTarget.style.color = '#475569')}
                   >
                     {l.label}
                   </Link>
@@ -194,8 +190,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="py-6 flex flex-col md:flex-row justify-between items-center gap-4">
           <p
-            className="text-[12px] font-mono tracking-wide"
-            style={{ color: 'rgba(255,255,255,0.35)' }}
+            className="text-[12px] font-mono tracking-wide text-[#475569]/60"
           >
             Copyright Cognera™ Data Labs © {new Date().getFullYear()} · All Rights Reserved
           </p>
@@ -208,9 +203,9 @@ export default function Footer() {
                 key={l.label}
                 href={l.href}
                 className="text-[12px] font-mono tracking-wide transition-colors duration-200"
-                style={{ color: 'rgba(255,255,255,0.38)' }}
-                onMouseEnter={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.72)')}
-                onMouseLeave={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.38)')}
+                style={{ color: '#475569' }}
+                onMouseEnter={e => (e.currentTarget.style.color = '#2563EB')}
+                onMouseLeave={e => (e.currentTarget.style.color = '#475569')}
               >
                 {l.label}
               </Link>

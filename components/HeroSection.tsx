@@ -22,21 +22,7 @@ export default function HeroSection() {
       <div
         className="absolute inset-0 z-0"
         style={{
-          background: `
-            radial-gradient(ellipse 80% 50% at 60% 35%, rgba(180,100,30,0.55) 0%, rgba(120,60,15,0.3) 30%, transparent 65%),
-            linear-gradient(180deg, #0D1B2A 0%, #162030 15%, #25180A 45%, #080C10 75%, #000000 100%)
-          `,
-        }}
-      />
-
-      {/* Dark vignette edges */}
-      <div
-        className="absolute inset-0 z-0 pointer-events-none"
-        style={{
-          background: `
-            radial-gradient(ellipse 100% 100% at 0% 50%, rgba(0,0,0,0.5) 0%, transparent 50%),
-            radial-gradient(ellipse 100% 100% at 100% 50%, rgba(0,0,0,0.4) 0%, transparent 50%)
-          `,
+          background: '#F8FAFC',
         }}
       />
 
@@ -45,8 +31,8 @@ export default function HeroSection() {
         className="absolute inset-0 z-0 pointer-events-none"
         style={{
           backgroundImage: `
-            linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px)
+            linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px)
           `,
           backgroundSize: '72px 72px',
         }}
@@ -64,7 +50,7 @@ export default function HeroSection() {
             <motion.line
               key={`h${i}`}
               x1="200" y1={y} x2="1440" y2={y}
-              stroke={i % 2 === 0 ? 'rgba(16,185,129,0.12)' : 'rgba(170,255,0,0.07)'}
+              stroke={i % 2 === 0 ? 'rgba(37,99,235,0.08)' : 'rgba(96,165,250,0.05)'}
               strokeWidth="1"
               initial={{ pathLength: 0 }}
               animate={{ pathLength: 1 }}
@@ -73,9 +59,9 @@ export default function HeroSection() {
           ))}
 
           {[
-            { d: 'M 400 800 C 600 600 900 300 1440 180', color: 'rgba(16,185,129,0.2)', width: 1.5 },
-            { d: 'M 200 700 C 500 500 850 400 1440 350', color: 'rgba(170,255,0,0.12)', width: 1 },
-            { d: 'M 0 600 C 300 400 700 500 1100 200 T 1440 100', color: 'rgba(16,185,129,0.1)', width: 0.8 },
+            { d: 'M 400 800 C 600 600 900 300 1440 180', color: 'rgba(37,99,235,0.12)', width: 1.5 },
+            { d: 'M 200 700 C 500 500 850 400 1440 350', color: 'rgba(96,165,250,0.08)', width: 1 },
+            { d: 'M 0 600 C 300 400 700 500 1100 200 T 1440 100', color: 'rgba(37,99,235,0.06)', width: 0.8 },
           ].map((path, i) => (
             <motion.path
               key={`p${i}`}
@@ -96,7 +82,7 @@ export default function HeroSection() {
             <motion.circle
               key={`n${i}`}
               cx={node.cx} cy={node.cy} r={i % 3 === 0 ? 2.5 : 1.8}
-              fill={i % 2 === 0 ? '#AAFF00' : '#10B981'}
+              fill={i % 2 === 0 ? '#2563EB' : '#60A5FA'}
               initial={{ opacity: 0, scale: 0 }}
               animate={{ opacity: [0, 0.9, 0.5], scale: [0, 1.8, 1] }}
               transition={{ duration: 1.5, delay: 1.5 + i * 0.25, repeat: Infinity, repeatDelay: 4 + i * 0.5 }}
@@ -116,7 +102,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.85, ease: [0.23, 1, 0.32, 1] }}
-            className="text-white font-bold leading-none mb-16"
+            className="text-[#0F172A] font-bold leading-none mb-16"
             style={{
               fontSize: 'clamp(30px, 8vw, 82px)',
               letterSpacing: '-0.035em',
@@ -124,14 +110,7 @@ export default function HeroSection() {
             }}
           >
             Engineered for <br className="hidden sm:block" />
-            <span
-              style={{
-                background: 'linear-gradient(135deg, #00E87A 0%, #AAFF00 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
-            >
+            <span className="bg-gradient-to-r from-[#2563EB] to-[#60A5FA] bg-clip-text text-transparent">
               Behavioral Intelligence.
             </span>
           </motion.h1>
@@ -141,7 +120,7 @@ export default function HeroSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.9, duration: 0.7 }}
-            className="font-mono text-white/45 text-sm md:text-base mb-6 max-w-xl leading-relaxed"
+            className="font-mono text-[#475569] text-sm md:text-base mb-6 max-w-xl leading-relaxed"
             style={{ letterSpacing: '0.01em' }}
           >
             Powering decisions through privacy-first user analytics.
@@ -159,8 +138,8 @@ export default function HeroSection() {
             <Link
               href="/get-started"
               aria-label="Start your free trial of Cognera"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold text-[12px] tracking-[0.14em] uppercase px-7 py-4 sm:py-3.5 rounded-xl transition-all duration-200 hover:opacity-90 active:scale-95 text-center"
-              style={{ background: '#AAFF00', color: '#080C10' }}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold text-[12px] tracking-[0.14em] uppercase px-7 py-4 sm:py-3.5 rounded-xl transition-all duration-200 hover:opacity-90 active:scale-95 text-center shadow-[0_4px_12px_rgba(37,99,235,0.2)]"
+              style={{ background: '#2563EB', color: '#FFFFFF' }}
             >
               Start Free Trial
             </Link>
@@ -168,7 +147,7 @@ export default function HeroSection() {
             <Link
               href="/company/contact"
               aria-label="Request a personalized demo from our sales team"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold text-[12px] tracking-[0.14em] uppercase px-7 py-4 sm:py-3.5 rounded-xl border border-white/30 hover:border-white/50 text-white/80 hover:text-white transition-all duration-200 hover:bg-white/[0.06] text-center"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold text-[12px] tracking-[0.14em] uppercase px-7 py-4 sm:py-3.5 rounded-xl border border-slate-200 text-[#475569] hover:bg-slate-100 hover:text-slate-900 transition-all duration-200 text-center"
             >
               Request Demo
             </Link>
@@ -179,22 +158,22 @@ export default function HeroSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.5 }}
-            className="grid grid-cols-2 md:flex md:flex-wrap items-start md:items-center gap-x-8 gap-y-8 md:gap-10 mt-4 pt-4 border-t border-white/[0.07]"
+            className="grid grid-cols-2 md:flex md:flex-wrap items-start md:items-center gap-x-8 gap-y-8 md:gap-10 mt-4 pt-4 border-t border-slate-200/80"
           >
             {[
-              { num: '500M+', label: 'Sessions Analyzed' },
-              { num: '<2ms', label: 'Signal Latency' },
-              { num: 'Zero', label: 'PII Stored' },
-              { num: '15+', label: 'Verticals Served' },
+              { num: 'Zero PII', label: 'Stored or Ingested' },
+              { num: 'DPDP 2023', label: 'Architecturally Compliant' },
+              { num: '<10ms', label: 'Signal Edge Latency' },
+              { num: 'India-First', label: 'Sovereign Hosting' },
             ].map((stat, i) => (
-              <div key={i} className="flex flex-col gap-1.5">
+              <div key={i} className="flex flex-col gap-1.5 p-4 rounded-xl border border-slate-200/80 bg-white shadow-[0_4px_20px_rgba(15,23,42,0.04)] min-w-[140px] md:min-w-0 flex-1">
                 <span
-                  className="font-bold text-white leading-none"
+                  className="font-bold text-[#2563EB] leading-none"
                   style={{ fontSize: 'clamp(20px, 2.5vw, 28px)', letterSpacing: '-0.02em' }}
                 >
                   {stat.num}
                 </span>
-                <span className="text-[10px] font-mono text-white/28 uppercase tracking-[0.18em] leading-tight max-w-[100px] md:max-w-none">
+                <span className="text-[10px] font-mono text-[#475569] uppercase tracking-[0.12em] leading-tight max-w-[120px] md:max-w-none">
                   {stat.label}
                 </span>
               </div>
@@ -207,7 +186,7 @@ export default function HeroSection() {
       {/* Bottom fade */}
       <div
         className="absolute bottom-0 left-0 right-0 h-40 pointer-events-none z-[2]"
-        style={{ background: 'linear-gradient(to bottom, transparent, rgba(0,0,0,0.65))' }}
+        style={{ background: 'linear-gradient(to bottom, transparent, #F8FAFC)' }}
       />
     </section>
   )

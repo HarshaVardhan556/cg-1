@@ -74,7 +74,7 @@ export default function IndustriesSection({ className = '' }: { className?: stri
   return (
     <section
       className={`relative overflow-hidden ${className}`}
-      style={{ background: '#010D26' }}
+      style={{ background: '#F1F5F9' }}
     >
       {/* Subtle graph background */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -89,14 +89,14 @@ export default function IndustriesSection({ className = '' }: { className?: stri
               key={i}
               x1={i * 96} y1="0"
               x2={i * 96} y2="700"
-              stroke="#FFFFFF"
+              stroke="#0F172A"
               strokeOpacity="0.05"
               strokeWidth="0.5"
             />
           ))}
           <polyline
             points="0,650 180,520 360,400 540,300 720,220 900,155 1080,100 1260,58 1440,28"
-            stroke="#AAFF00"
+            stroke="#2563EB"
             strokeWidth="2"
             fill="none"
             strokeLinecap="round"
@@ -117,36 +117,28 @@ export default function IndustriesSection({ className = '' }: { className?: stri
           <span
             className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.22em] px-4 py-2 rounded-full border mb-6"
             style={{
-              background: 'rgba(16,185,129,0.1)',
-              borderColor: 'rgba(16,185,129,0.2)',
-              color: '#10B981',
+              background: 'rgba(37,99,235,0.1)',
+              borderColor: 'rgba(37,99,235,0.2)',
+              color: '#2563EB',
             }}
           >
             By Industry
           </span>
 
           <h2
-            className="font-bold leading-tight mb-4"
+            className="font-bold leading-tight mb-4 text-[#0F172A]"
             style={{
               fontSize: 'clamp(28px, 4.5vw, 48px)',
               letterSpacing: '-0.03em',
-              color: '#FFFFFF',
             }}
           >
             Built for the teams and products{' '}
-            <span
-              style={{
-                background: 'linear-gradient(135deg, #10B981 0%, #AAFF00 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
-            >
+            <span className="bg-gradient-to-r from-[#2563EB] to-[#60A5FA] bg-clip-text text-transparent">
               that move fast.
             </span>
           </h2>
 
-          <p className="text-white/50 text-[15px] max-w-xl leading-relaxed">
+          <p className="text-[#475569] text-[15px] max-w-xl leading-relaxed">
             Cognera adapts to your vertical. Pre-built behavioral frameworks tailored to your specific engagement and privacy requirements.
           </p>
         </motion.div>
@@ -161,26 +153,26 @@ export default function IndustriesSection({ className = '' }: { className?: stri
                 key={ind.id}
                 onClick={() => setActiveTab(ind.id)}
                 suppressHydrationWarning
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-250"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-250 cursor-pointer"
                 style={
                   isActive
                     ? {
-                        background: '#10B981',
-                        color: '#010614',
-                        border: '1px solid #10B981',
-                        boxShadow: '0 4px 12px rgba(16,185,129,0.2)',
-                      }
+                      background: '#2563EB',
+                      color: '#FFFFFF',
+                      border: '1px solid #2563EB',
+                      boxShadow: '0 4px 12px rgba(37,99,235,0.2)',
+                    }
                     : {
-                        background: 'transparent',
-                        color: 'rgba(255,255,255,0.4)',
-                        border: '1px solid rgba(255,255,255,0.12)',
-                      }
+                      background: 'transparent',
+                      color: 'rgba(15,23,42,0.6)',
+                      border: '1px solid rgba(15,23,42,0.12)',
+                    }
                 }
               >
                 <TabIcon
                   size={14}
                   strokeWidth={isActive ? 2 : 1.5}
-                  style={{ color: isActive ? '#010614' : 'rgba(255,255,255,0.35)' }}
+                  style={{ color: isActive ? '#FFFFFF' : 'rgba(15,23,42,0.5)' }}
                 />
                 {ind.name}
               </button>
@@ -196,11 +188,9 @@ export default function IndustriesSection({ className = '' }: { className?: stri
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -14 }}
             transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
-            className="rounded-2xl overflow-hidden"
+            className="rounded-2xl overflow-hidden bg-white border border-[#E2E8F0]"
             style={{
-              background: 'linear-gradient(140deg, #040816 0%, #010614 100%)',
-              border: '1px solid rgba(255,255,255,0.06)',
-              boxShadow: '0 32px 80px rgba(0,0,0,0.5)',
+              boxShadow: '0 32px 80px rgba(15,23,42,0.06)',
             }}
           >
             <div className="grid lg:grid-cols-2">
@@ -211,19 +201,19 @@ export default function IndustriesSection({ className = '' }: { className?: stri
                   <div
                     className="w-11 h-11 rounded-xl flex items-center justify-center"
                     style={{
-                      background: 'rgba(170,255,0,0.1)',
-                      border: '1px solid rgba(170,255,0,0.2)',
+                      background: 'rgba(37,99,235,0.1)',
+                      border: '1px solid rgba(37,99,235,0.2)',
                     }}
                   >
-                    <CurrentIcon size={20} strokeWidth={1.5} className="text-[#AAFF00]" />
+                    <CurrentIcon size={20} strokeWidth={1.5} className="text-[#2563EB]" />
                   </div>
-                  <span className="text-[10px] font-mono font-bold text-white/25 uppercase tracking-[0.22em]">
+                  <span className="text-[10px] font-mono font-bold text-[#475569]/60 uppercase tracking-[0.22em]">
                     {current.name} Solution
                   </span>
                 </div>
 
                 <h3
-                  className="font-bold text-white mb-5 leading-tight"
+                  className="font-bold text-[#0F172A] mb-5 leading-tight"
                   style={{
                     fontSize: 'clamp(22px, 2.5vw, 30px)',
                     letterSpacing: '-0.022em',
@@ -232,7 +222,7 @@ export default function IndustriesSection({ className = '' }: { className?: stri
                   {current.title}
                 </h3>
 
-                <p className="text-white/40 text-[14px] leading-relaxed max-w-md">
+                <p className="text-[#475569] text-[14px] leading-relaxed max-w-md">
                   {current.description}
                 </p>
 
@@ -240,14 +230,14 @@ export default function IndustriesSection({ className = '' }: { className?: stri
                 <div className="mt-10 flex flex-col sm:flex-row items-center gap-6">
                   <div
                     className="h-px w-12 hidden sm:block"
-                    style={{ background: 'linear-gradient(90deg, #AAFF00, transparent)' }}
+                    style={{ background: 'linear-gradient(90deg, #2563EB, transparent)' }}
                   />
-                  <Link 
+                  <Link
                     href={`/solutions/${current.id}`}
-                    className="inline-flex items-center gap-2 text-[11px] font-mono font-bold text-[#AAFF00] uppercase tracking-[0.2em] group/btn"
+                    className="inline-flex items-center gap-2 text-[11px] font-mono font-bold text-[#2563EB] uppercase tracking-[0.2em] group/btn"
                   >
                     Explore {current.name} Solutions
-                    <div className="w-5 h-5 rounded-full border border-[#AAFF00]/40 flex items-center justify-center group-hover/btn:bg-[#AAFF00] group-hover/btn:text-[#010614] transition-all duration-300">
+                    <div className="w-5 h-5 rounded-full border border-[#2563EB]/40 flex items-center justify-center group-hover/btn:bg-[#2563EB] group-hover/btn:text-white transition-all duration-300">
                       <ChevronRight size={12} strokeWidth={3} />
                     </div>
                   </Link>
@@ -256,7 +246,7 @@ export default function IndustriesSection({ className = '' }: { className?: stri
 
               {/* Right: metrics */}
               <div
-                className="p-8 md:p-12 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-white/5"
+                className="p-8 md:p-12 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-[#E2E8F0]"
               >
                 <div className="space-y-9">
                   {current.metrics.map((m, i) => (
@@ -266,17 +256,13 @@ export default function IndustriesSection({ className = '' }: { className?: stri
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.08 + i * 0.1, ease: [0.23, 1, 0.32, 1] }}
                     >
-                      <p className="text-[10px] font-mono text-white/25 uppercase tracking-[0.18em] mb-2">
+                      <p className="text-[10px] font-mono text-[#475569]/60 uppercase tracking-[0.18em] mb-2">
                         {m.label}
                       </p>
                       <p
-                        className="font-bold tracking-tight leading-none"
+                        className="font-bold tracking-tight leading-none bg-gradient-to-r from-[#2563EB] to-[#60A5FA] bg-clip-text text-transparent"
                         style={{
                           fontSize: 'clamp(30px, 4vw, 48px)',
-                          background: 'linear-gradient(135deg, #10B981 0%, #AAFF00 100%)',
-                          WebkitBackgroundClip: 'text',
-                          WebkitTextFillColor: 'transparent',
-                          backgroundClip: 'text',
                           letterSpacing: '-0.03em',
                         }}
                       >
@@ -287,7 +273,7 @@ export default function IndustriesSection({ className = '' }: { className?: stri
                 </div>
 
                 {/* CTA */}
-                <p className="text-[10px] font-mono text-white/20 mt-10 tracking-wider">
+                <p className="text-[10px] font-mono text-[#475569]/40 mt-10 tracking-wider">
                   DPDP VALIDATED · ZERO PII · GDPR READY
                 </p>
               </div>
