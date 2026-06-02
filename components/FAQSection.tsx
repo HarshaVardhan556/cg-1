@@ -35,7 +35,7 @@ export default function FAQSection({ className = "" }: { className?: string }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section className={`py-16 md:py-20 px-6 bg-[#F1F5F9] relative overflow-hidden ${className}`}>
+    <section className={`py-24 md:py-32 px-6 relative overflow-hidden ${className}`} style={{ background: '#F5F4EC' }}>
       {/* Ascending graph lines background — like the reference image */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <svg
@@ -58,7 +58,7 @@ export default function FAQSection({ className = "" }: { className?: string }) {
           {/* Ascending trend line */}
           <polyline
             points="0,560 160,470 320,390 480,315 640,250 800,192 960,142 1120,100 1280,65 1440,35"
-            stroke="#2563EB"
+            stroke="#0B4FFF"
             strokeWidth="2.5"
             fill="none"
             strokeLinecap="round"
@@ -67,8 +67,8 @@ export default function FAQSection({ className = "" }: { className?: string }) {
           {/* Data nodes on the trend line */}
           {[
             [0, 560], [160, 470], [320, 390], [480, 315], [640, 250], [800, 192], [960, 142], [1120, 100], [1280, 65], [1440, 35]
-          ].map(([x, y], i) => (
-            <circle key={i} cx={x} cy={y} r="3" fill="#2563EB" opacity="0.5" />
+            ].map(([x, y], i) => (
+            <circle key={i} cx={x} cy={y} r="3" fill="#0B4FFF" opacity="0.4" />
           ))}
           {/* Bar columns underneath */}
           {Array.from({ length: 22 }).map((_, i) => {
@@ -96,15 +96,15 @@ export default function FAQSection({ className = "" }: { className?: string }) {
 
         {/* Heading */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-[0.3em] px-5 py-2.5 rounded-full border border-[#E2E8F0] bg-white text-[#475569]/70 mb-8 shadow-sm">
-            <HelpCircle size={14} className="text-[#2563EB]" /> Common Questions
+          <div className="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-[0.3em] px-5 py-2.5 rounded-full border mb-8" style={{ borderColor: '#E2E1D3', background: '#FFFFFF', color: '#888' }}>
+            <HelpCircle size={14} style={{ color: '#0B4FFF' }} /> Common Questions
           </div>
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-[#0F172A] tracking-tight leading-tight mb-6">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight mb-6" style={{ color: '#0D0D0D', letterSpacing: '-0.03em' }}>
             Frequently Asked{' '}
             <br />
-            <span className="text-[#2563EB]">Questions</span>
+            <span style={{ color: '#0B4FFF' }}>Questions</span>
           </h2>
-          <p className="text-[#475569] text-sm font-body leading-relaxed max-w-xl mx-auto">
+          <p className="text-sm leading-relaxed max-w-xl mx-auto" style={{ color: '#4A4A4A' }}>
             Everything you need to know about what Cognera shows, how it works, and how it protects your users.
           </p>
         </div>
@@ -114,17 +114,18 @@ export default function FAQSection({ className = "" }: { className?: string }) {
           {faqs.map((faq, idx) => (
             <div
               key={idx}
-              className={`rounded-3xl border transition-all duration-500 overflow-hidden ${openIndex === idx ? 'bg-white border-[#2563EB]/20 shadow-xl scale-[1.01]' : 'bg-white border-[#E2E8F0] hover:bg-slate-50'}`}
+              className={`rounded-2xl border transition-all duration-500 overflow-hidden ${openIndex === idx ? 'border-[#0B4FFF]/20 shadow-md' : 'border-[#E2E1D3] hover:bg-[#F5F4EC]'}`}
+              style={{ background: '#FFFFFF' }}
             >
               <button
                 onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
                 suppressHydrationWarning
                 className="w-full flex items-center justify-between p-5 md:p-6 text-left group cursor-pointer"
               >
-                <span className={`text-base font-display font-semibold tracking-tight leading-tight transition-colors duration-500 ${openIndex === idx ? 'text-[#0F172A]' : 'text-[#475569] group-hover:text-[#0F172A]'}`}>
+                <span className={`text-base font-semibold tracking-tight leading-tight transition-colors duration-500 ${openIndex === idx ? '' : 'group-hover:text-[#0D0D0D]'}`} style={{ color: openIndex === idx ? '#0D0D0D' : '#4A4A4A' }}>
                   {faq.question}
                 </span>
-                <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-500 ${openIndex === idx ? 'bg-[#2563EB] text-white rotate-180 shadow-md' : 'bg-slate-100 text-[#475569]/40 group-hover:bg-slate-200'}`}>
+                <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-500 ${openIndex === idx ? 'rotate-180' : ''}`} style={{ background: openIndex === idx ? '#0B4FFF' : '#F5F4EC', color: openIndex === idx ? 'white' : '#888' }}>
                   <ChevronDown size={16} strokeWidth={2.5} />
                 </div>
               </button>
@@ -139,8 +140,8 @@ export default function FAQSection({ className = "" }: { className?: string }) {
                     className="overflow-hidden"
                   >
                     <div className="px-5 md:px-6 pb-6">
-                      <div className="h-px w-full bg-gradient-to-r from-[#2563EB]/20 via-transparent to-transparent mb-8" />
-                      <p className="text-[#475569] text-sm leading-relaxed font-body">
+                      <div className="h-px w-full mb-8" style={{ background: 'linear-gradient(90deg, rgba(11,79,255,0.2) 0%, transparent 100%)' }} />
+                      <p className="text-sm leading-relaxed" style={{ color: '#4A4A4A' }}>
                         {faq.answer}
                       </p>
                     </div>

@@ -4,16 +4,16 @@ import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Link from "next/link";
-import { 
-  ArrowRight, 
-  ShoppingBag, 
-  GraduationCap, 
-  Building2, 
-  Wallet, 
-  Gamepad2, 
-  Stethoscope, 
-  Users2, 
-  Rocket 
+import {
+  ArrowRight,
+  ShoppingBag,
+  GraduationCap,
+  Building2,
+  Wallet,
+  Gamepad2,
+  Stethoscope,
+  Users2,
+  Rocket
 } from "lucide-react";
 
 const SOLUTIONS_DATA = [
@@ -95,7 +95,7 @@ const Visualizer = ({ activeId }: { activeId: string }) => {
   return (
     <div className="relative w-full h-full min-h-[400px] bg-[#050A10] rounded-3xl border border-white/10 overflow-hidden flex items-center justify-center">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(16,185,129,0.05),transparent_70%)]" />
-      
+
       <AnimatePresence mode="wait">
         <motion.div
           key={activeId}
@@ -284,24 +284,23 @@ export default function SolutionsHub() {
                 <motion.div
                   key={solution.id}
                   onMouseEnter={() => setActiveId(solution.id)}
-                  className={`group relative p-8 rounded-[2rem] border transition-all duration-500 cursor-pointer ${
-                    activeId === solution.id 
-                      ? "bg-white/5 border-white/20 shadow-2xl" 
+                  className={`group relative p-8 rounded-[2rem] border transition-all duration-500 cursor-pointer ${activeId === solution.id
+                      ? "bg-white/5 border-white/20 shadow-2xl"
                       : "border-transparent hover:bg-white/[0.02]"
-                  }`}
+                    }`}
                 >
                   <Link href={solution.href} className="flex items-center justify-between">
                     <div className="flex gap-6 items-center">
-                      <div 
+                      <div
                         className="w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-500"
-                        style={{ 
+                        style={{
                           background: activeId === solution.id ? `${solution.color}20` : "rgba(255,255,255,0.05)",
                           border: `1px solid ${activeId === solution.id ? `${solution.color}40` : "rgba(255,255,255,0.1)"}`
                         }}
                       >
-                        <solution.icon 
-                          size={24} 
-                          style={{ color: activeId === solution.id ? solution.color : "rgba(255,255,255,0.3)" }} 
+                        <solution.icon
+                          size={24}
+                          style={{ color: activeId === solution.id ? solution.color : "rgba(255,255,255,0.3)" }}
                         />
                       </div>
                       <div>
@@ -311,12 +310,12 @@ export default function SolutionsHub() {
                         </p>
                       </div>
                     </div>
-                    
+
                     <div className={`transition-all duration-500 ${activeId === solution.id ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"}`}>
                       <ArrowRight size={24} style={{ color: solution.color }} />
                     </div>
                   </Link>
-                  
+
                   <AnimatePresence>
                     {activeId === solution.id && (
                       <motion.div
@@ -337,14 +336,14 @@ export default function SolutionsHub() {
 
             <div className="sticky top-32 h-fit">
               <Visualizer activeId={activeId} />
-              
+
               <div className="mt-8 p-8 rounded-3xl bg-gradient-to-br from-white/5 to-transparent border border-white/10 backdrop-blur-xl">
                 <h4 className="text-lg font-bold mb-4">Vertical-Specific SDKs</h4>
                 <p className="text-sm text-white/40 leading-relaxed mb-6">
                   Each industry module comes with specialized hooks and pre-computed behavioral models out-of-the-box.
                 </p>
-                <Link 
-                  href="/resources/docs" 
+                <Link
+                  href="/resources/docs"
                   className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#10B981] hover:text-[#AAFF00] transition-colors"
                 >
                   View Deployment Guide <ArrowRight size={14} />

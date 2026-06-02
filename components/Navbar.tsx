@@ -136,14 +136,12 @@ const mobileSimpleLinks = [
 function Logo() {
   return (
     <div className="relative group">
-      {/* Background glow */}
-      <div className="absolute inset-0 bg-[#2563EB]/10 blur-md rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       <motion.div
         animate={{ scale: [1, 1.05, 1] }}
         transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         className="relative"
       >
-        <img src="/logo.png" alt="Cognera Logo" className="w-8 h-8 object-contain drop-shadow-[0_0_8px_rgba(37,99,235,0.2)]" />
+        <img src="/logo.png" alt="Cognera Logo" className="w-8 h-8 object-contain" />
       </motion.div>
     </div>
   )
@@ -186,10 +184,10 @@ function DropdownPanel({
       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
       className={mobile ? 'p-2 rounded-xl' : 'rounded-2xl'}
       style={{
-        background: mobile ? undefined : 'rgba(255, 255, 255, 0.98)',
+        background: mobile ? undefined : 'rgba(10, 11, 15, 0.96)',
         backdropFilter: mobile ? undefined : 'blur(24px)',
-        border: mobile ? undefined : '1px solid #E2E8F0',
-        boxShadow: mobile ? undefined : '0 24px 64px rgba(15, 23, 42, 0.08)',
+        border: mobile ? undefined : '1px solid rgba(255, 255, 255, 0.08)',
+        boxShadow: mobile ? undefined : '0 24px 64px rgba(0, 0, 0, 0.4)',
         width: mobile ? 'auto' : '100%',
         overflow: 'hidden',
       }}
@@ -203,7 +201,7 @@ function DropdownPanel({
                 value={searchTerm}
                 onChange={(e) => onSearchChange?.(e.target.value)}
                 placeholder={`Search ${config.label.toLowerCase()}...`}
-                className="w-full h-9 pl-9 pr-3 rounded-lg bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 outline-none focus:border-[#2563EB]/40 transition-colors"
+                className="w-full h-9 pl-9 pr-3 rounded-lg bg-[rgba(255,255,255,0.04)] border border-[rgba(255,255,255,0.08)] text-sm text-[#F0F2FF] placeholder:text-[#888] outline-none focus:border-[#0B4FFF]/40 transition-colors"
               />
             </div>
           ) : null}
@@ -223,12 +221,12 @@ function DropdownPanel({
                         <Link
                           key={item.name}
                           href={item.href}
-                          className="group flex flex-col px-3 py-2 rounded-lg hover:bg-slate-50 transition-all duration-200 relative overflow-hidden"
+                          className="group flex flex-col px-3 py-2 rounded-lg hover:bg-[rgba(255,255,255,0.03)] transition-all duration-200 relative overflow-hidden"
                           onClick={onNavigate}
                         >
-                          <div className="absolute left-0 top-1.5 bottom-1.5 w-[3px] bg-[#2563EB] opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-r-full" />
-                          <span className="block text-[14px] font-semibold text-slate-900 group-hover:text-[#2563EB] transition-colors duration-200 pl-2">{item.name}</span>
-                          <span className="block text-[13px] text-slate-500 mt-0.5 leading-snug pl-2 group-hover:text-slate-700 transition-colors duration-200">{item.description}</span>
+                          <div className="absolute left-0 top-1.5 bottom-1.5 w-[3px] bg-[#0B4FFF] opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-r-full" />
+                          <span className="block text-[14px] font-semibold text-[#F0F2FF] group-hover:text-[#0B4FFF] transition-colors duration-200 pl-2">{item.name}</span>
+                          <span className="block text-[13px] text-slate-400 mt-0.5 leading-snug pl-2 group-hover:text-[#F0F2FF]/80 transition-colors duration-200">{item.description}</span>
                         </Link>
                       )
                     })}
@@ -243,18 +241,18 @@ function DropdownPanel({
           <div
             className="rounded-xl p-4 h-fit flex flex-col justify-start"
             style={{
-              background: 'rgba(15, 23, 42, 0.02)',
-              border: '1px solid #E2E8F0',
-            }}
-          >
-            <div className="w-7 h-7 rounded-md bg-[#2563EB]/10 flex items-center justify-center mb-3">
-              <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
-            </div>
-            <p className="text-sm font-semibold text-slate-800 mb-1.5">{config.featured.title}</p>
-            <p className="text-xs text-slate-500 leading-relaxed mb-4 flex-1">{config.featured.description}</p>
-            <Link href={config.featured.ctaHref} onClick={onNavigate} className="text-sm text-[#2563EB] font-semibold hover:text-[#1D4ED8] transition-colors duration-200 inline-flex items-center gap-1">
-              {config.featured.ctaLabel}
-            </Link>
+            background: 'rgba(255, 255, 255, 0.02)',
+            border: '1px solid rgba(255, 255, 255, 0.08)',
+          }}
+        >
+          <div className="w-7 h-7 rounded-md bg-[#0B4FFF]/20 flex items-center justify-center mb-3">
+            <Sparkles className="w-3.5 h-3.5 text-[#0B4FFF]" />
+          </div>
+          <p className="text-sm font-semibold text-[#F0F2FF] mb-1.5">{config.featured.title}</p>
+          <p className="text-xs text-slate-455 leading-relaxed mb-4 flex-1">{config.featured.description}</p>
+          <Link href={config.featured.ctaHref} onClick={onNavigate} className="text-sm text-[#0B4FFF] font-semibold hover:text-white transition-colors duration-200 inline-flex items-center gap-1">
+            {config.featured.ctaLabel}
+          </Link>
           </div>
         )}
       </div>
@@ -323,23 +321,23 @@ export default function Navbar({ theme = 'dark' }: { dark?: boolean; theme?: 'da
           height: '56px',
           borderRadius: '14px',
           border: scrolled
-            ? '1px solid #E2E8F0'
-            : '1px solid rgba(15, 23, 42, 0.06)',
+            ? '1px solid rgba(255, 255, 255, 0.12)'
+            : '1px solid rgba(255, 255, 255, 0.06)',
           background: scrolled
-            ? 'rgba(255, 255, 255, 0.98)'
-            : 'rgba(255, 255, 255, 0.85)',
+            ? 'rgba(10, 11, 15, 0.96)'
+            : 'rgba(10, 11, 15, 0.75)',
           backdropFilter: 'blur(24px)',
           WebkitBackdropFilter: 'blur(24px)',
           boxShadow: scrolled
-            ? '0 12px 48px rgba(15, 23, 42, 0.05)'
-            : '0 4px 20px rgba(15, 23, 42, 0.03)',
+            ? '0 12px 48px rgba(0, 0, 0, 0.3)'
+            : '0 4px 20px rgba(0, 0, 0, 0.1)',
         }}
       >
         <div className="h-full px-5 flex items-center justify-between gap-6">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
             <Logo />
-            <span className="font-bold text-[15px] tracking-tight group-hover:opacity-80 transition-opacity text-slate-900">
+            <span className="font-bold text-[15px] tracking-tight group-hover:opacity-80 transition-opacity" style={{ color: '#F0F2FF' }}>
               Cognera™
             </span>
           </Link>
@@ -364,10 +362,10 @@ export default function Navbar({ theme = 'dark' }: { dark?: boolean; theme?: 'da
                     className="absolute top-full left-1/2 -translate-x-1/2 mt-3 rounded-2xl z-[120]"
                     style={{
                       width: '860px',
-                      background: 'rgba(255, 255, 255, 0.98)',
+                      background: 'rgba(10, 11, 15, 0.98)',
                       backdropFilter: 'blur(24px)',
-                      border: '1px solid #E2E8F0',
-                      boxShadow: '0 24px 64px rgba(15, 23, 42, 0.08)',
+                      border: '1px solid rgba(255, 255, 255, 0.08)',
+                      boxShadow: '0 24px 64px rgba(0, 0, 0, 0.4)',
                     }}
                     onMouseEnter={cancelClose}
                     onMouseLeave={scheduleClose}
@@ -391,8 +389,8 @@ export default function Navbar({ theme = 'dark' }: { dark?: boolean; theme?: 'da
                     className="flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-semibold transition-all duration-200 relative group/navbtn"
                     style={{
                       color: (desktopOpen === menu.label || isActive)
-                        ? '#2563EB'
-                        : '#334155',
+                        ? '#0B4FFF'
+                        : '#FFFFFF',
                     }}
                   >
                     {menu.label}
@@ -406,7 +404,7 @@ export default function Navbar({ theme = 'dark' }: { dark?: boolean; theme?: 'da
                     <span
                       className="absolute bottom-0 left-3 right-3 h-[1.5px] rounded-full transition-all duration-200"
                       style={{
-                        background: '#2563EB',
+                        background: '#0B4FFF',
                         transform: (desktopOpen === menu.label || isActive) ? 'scaleX(1)' : 'scaleX(0)',
                         transformOrigin: 'left',
                         opacity: desktopOpen === menu.label ? 1 : (isActive ? 0.7 : 0),
@@ -419,33 +417,29 @@ export default function Navbar({ theme = 'dark' }: { dark?: boolean; theme?: 'da
 
             <Link
               href="/company/about"
-              className={`px-3 py-1.5 text-[13px] font-semibold transition-colors duration-200 relative group/aboutlink ${
-                pathname === '/company/about'
-                  ? 'text-[#2563EB]'
-                  : 'text-[#334155] hover:text-[#2563EB]'
-              }`}
+              className={`px-3 py-1.5 text-[13px] font-semibold transition-colors duration-200 relative group/aboutlink ${pathname === '/company/about'
+                  ? 'text-[#0B4FFF]'
+                  : 'text-white hover:opacity-80'
+                }`}
             >
               About
               <span
-                className={`absolute bottom-0 left-3 right-3 h-[1.5px] rounded-full bg-[#2563EB] transition-transform duration-200 origin-left ${
-                  pathname === '/company/about' ? 'scale-x-100 opacity-100' : 'scale-x-0 group-hover/aboutlink:scale-x-100 opacity-80'
-                }`}
+                className={`absolute bottom-0 left-3 right-3 h-[1.5px] rounded-full bg-[#0B4FFF] transition-transform duration-200 origin-left ${pathname === '/company/about' ? 'scale-x-100 opacity-100' : 'scale-x-0 group-hover/aboutlink:scale-x-100 opacity-80'
+                  }`}
               />
             </Link>
 
             <Link
               href="/company/contact"
-              className={`px-3 py-1.5 text-[13px] font-semibold transition-colors duration-200 relative group/contactlink ${
-                pathname === '/company/contact'
-                  ? 'text-[#2563EB]'
-                  : 'text-[#334155] hover:text-[#2563EB]'
-              }`}
+              className={`px-3 py-1.5 text-[13px] font-semibold transition-colors duration-200 relative group/contactlink ${pathname === '/company/contact'
+                  ? 'text-[#0B4FFF]'
+                  : 'text-white hover:opacity-80'
+                }`}
             >
               Contact
               <span
-                className={`absolute bottom-0 left-3 right-3 h-[1.5px] rounded-full bg-[#2563EB] transition-transform duration-200 origin-left ${
-                  pathname === '/company/contact' ? 'scale-x-100 opacity-100' : 'scale-x-0 group-hover/contactlink:scale-x-100 opacity-80'
-                }`}
+                className={`absolute bottom-0 left-3 right-3 h-[1.5px] rounded-full bg-[#0B4FFF] transition-transform duration-200 origin-left ${pathname === '/company/contact' ? 'scale-x-100 opacity-100' : 'scale-x-0 group-hover/contactlink:scale-x-100 opacity-80'
+                  }`}
               />
             </Link>
           </div>
@@ -455,11 +449,11 @@ export default function Navbar({ theme = 'dark' }: { dark?: boolean; theme?: 'da
             {user ? (
               <button
                 onClick={handleLogout}
-                className="px-5 h-9 rounded-lg font-bold text-[12px] tracking-[0.1em] uppercase flex items-center transition-all duration-200 hover:opacity-90 active:scale-95 cursor-pointer"
+                className="px-5 h-9 rounded-full font-bold text-[12px] tracking-[0.1em] uppercase flex items-center transition-all duration-200 hover:opacity-90 active:scale-95 cursor-pointer"
                 style={{
-                  background: 'rgba(15, 23, 42, 0.05)',
-                  border: '1px solid rgba(15, 23, 42, 0.1)',
-                  color: '#0F172A',
+                  background: 'rgba(255, 255, 255, 0.08)',
+                  border: '1px solid rgba(255, 255, 255, 0.15)',
+                  color: '#F0F2FF',
                   letterSpacing: '0.08em',
                 }}
               >
@@ -468,14 +462,13 @@ export default function Navbar({ theme = 'dark' }: { dark?: boolean; theme?: 'da
             ) : (
               <Link
                 href="/company/contact"
-                className="px-5 h-9 rounded-lg font-bold text-[12px] tracking-[0.1em] uppercase flex items-center transition-all duration-200 hover:opacity-90 active:scale-95"
+                className="px-5 h-9 rounded-full font-semibold text-[13px] flex items-center transition-all duration-200 hover:opacity-90 active:scale-95"
                 style={{
-                  background: '#2563EB',
-                  color: '#FFFFFF',
-                  letterSpacing: '0.08em',
+                  background: '#0B4FFF',
+                  color: '#F0EFE3',
                 }}
               >
-                Book a Demo
+                Request a Demo
               </Link>
             )}
           </div>
@@ -484,20 +477,20 @@ export default function Navbar({ theme = 'dark' }: { dark?: boolean; theme?: 'da
           <div className="flex lg:hidden items-center gap-3">
             {!user && (
               <Link
-                href="/company/contact"
-                className="px-3.5 h-8 rounded-lg font-bold text-[10px] tracking-[0.05em] uppercase flex items-center transition-all duration-200 hover:opacity-90 active:scale-95"
-                style={{
-                  background: '#2563EB',
-                  color: '#FFFFFF',
-                }}
-              >
-                Book Demo
-              </Link>
+              href="/company/contact"
+              className="px-3.5 h-8 rounded-full font-semibold text-[12px] flex items-center transition-all duration-200 hover:opacity-90 active:scale-95"
+              style={{
+                background: '#0B4FFF',
+                color: '#F0EFE3',
+              }}
+            >
+              Demo
+            </Link>
             )}
             <button
               onClick={() => setIsMobileMenuOpen(true)}
               suppressHydrationWarning
-              className="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 transition-colors"
+              className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 border border-white/10 transition-colors"
               aria-label="Open mobile navigation menu"
               aria-expanded={isMobileMenuOpen}
             >
@@ -525,20 +518,20 @@ export default function Navbar({ theme = 'dark' }: { dark?: boolean; theme?: 'da
               transition={{ type: 'spring', damping: 30, stiffness: 200 }}
               className="absolute top-0 left-0 bottom-0 w-full max-w-[340px] px-5 pt-6 pb-8 flex flex-col"
               style={{
-                background: 'rgba(255, 255, 255, 0.98)',
+                background: 'rgba(10, 11, 15, 0.98)',
                 backdropFilter: 'blur(20px)',
-                borderRight: '1px solid #E2E8F0',
+                borderRight: '1px solid rgba(255, 255, 255, 0.08)',
               }}
             >
               <div className="flex justify-between items-center mb-7">
                 <div className="flex items-center gap-2.5">
                   <Logo />
-                  <span className="font-bold text-base text-slate-900 tracking-tight">Cognera™</span>
+                  <span className="font-bold text-base text-[#F0F2FF] tracking-tight">Cognera™</span>
                 </div>
                 <button
                   onClick={() => setIsMobileMenuOpen(false)}
                   suppressHydrationWarning
-                  className="p-1.5 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors border border-slate-200"
+                  className="p-1.5 text-slate-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors border border-white/10"
                   aria-label="Close mobile navigation menu"
                 >
                   <X size={18} />
@@ -549,11 +542,11 @@ export default function Navbar({ theme = 'dark' }: { dark?: boolean; theme?: 'da
                 {dropdowns.map((menu) => {
                   const isActive = isMenuLinkActive(menu.label)
                   return (
-                    <div key={menu.label} className={`rounded-xl border transition-all duration-200 ${isActive ? 'border-[#2563EB]/25 bg-slate-50/50' : 'border-slate-200 bg-white'}`}>
+                    <div key={menu.label} className={`rounded-xl border transition-all duration-200 ${isActive ? 'border-[#0B4FFF]/25 bg-white/5' : 'border-white/10 bg-white/2'}`}>
                       <button
                         onClick={() => setMobileOpen((prev) => (prev === menu.label ? null : menu.label))}
                         suppressHydrationWarning
-                        className={`w-full px-4 py-3 flex items-center justify-between text-sm font-medium transition-colors ${isActive ? 'text-[#2563EB]' : 'text-slate-700'}`}
+                        className={`w-full px-4 py-3 flex items-center justify-between text-sm font-medium transition-colors ${isActive ? 'text-[#0B4FFF]' : 'text-slate-300'}`}
                       >
                         {menu.label}
                         <ChevronDown className={`w-4 h-4 transition-transform text-slate-400 ${mobileOpen === menu.label ? 'rotate-180' : ''}`} />
@@ -582,11 +575,10 @@ export default function Navbar({ theme = 'dark' }: { dark?: boolean; theme?: 'da
                       key={item.name}
                       href={item.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className={`block px-4 py-3 rounded-xl border text-sm font-medium transition-all duration-200 ${
-                        isActive
-                          ? 'border-[#2563EB]/30 bg-[#2563EB]/5 text-[#2563EB]'
-                          : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
-                      }`}
+                      className={`block px-4 py-3 rounded-xl border text-sm font-medium transition-all duration-200 ${isActive
+                          ? 'border-[#0B4FFF]/30 bg-[#0B4FFF]/5 text-[#0B4FFF]'
+                          : 'border-white/10 bg-white/2 text-slate-300 hover:bg-white/5'
+                        }`}
                     >
                       {item.name}
                     </Link>
@@ -598,7 +590,7 @@ export default function Navbar({ theme = 'dark' }: { dark?: boolean; theme?: 'da
                 {user ? (
                   <button
                     onClick={() => { handleLogout(); setIsMobileMenuOpen(false); }}
-                    className="text-center text-slate-700 border border-slate-200 rounded-xl py-3 text-sm font-medium w-full hover:bg-slate-50 transition-colors"
+                    className="text-center text-slate-350 border border-white/10 rounded-xl py-3 text-sm font-medium w-full hover:bg-white/5 transition-colors"
                   >
                     Log Out
                   </button>
@@ -607,17 +599,17 @@ export default function Navbar({ theme = 'dark' }: { dark?: boolean; theme?: 'da
                     <Link
                       href="/login"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="text-center text-slate-700 border border-slate-200 rounded-xl py-3 text-sm font-medium hover:bg-slate-50 transition-colors"
+                      className="text-center text-slate-350 border border-white/10 rounded-xl py-3 text-sm font-medium hover:bg-white/5 transition-colors"
                     >
                       Log In
                     </Link>
                     <Link
                       href="/company/contact"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="text-center font-bold text-[12px] py-3 rounded-xl tracking-[0.08em] uppercase transition-all hover:opacity-90"
-                      style={{ background: '#2563EB', color: '#FFFFFF' }}
+                      className="text-center font-semibold text-[13px] py-3 rounded-full transition-all hover:opacity-90"
+                      style={{ background: '#0B4FFF', color: '#F0EFE3' }}
                     >
-                      Book a Demo
+                      Request a Demo
                     </Link>
                   </>
                 )}

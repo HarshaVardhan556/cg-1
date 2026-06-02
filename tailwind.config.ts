@@ -9,57 +9,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // ─── Terminal Industries Design System ───
-        'electric-lime':    '#AAFF00',  // Terminal Industries primary CTA
-        'deep-dark':        '#0A0F1E',  // Deep navy background
-        'section-light':    '#F5F4F0',  // Terminal off-white section bg
-        'section-dark':     '#051525',  // Terminal dark teal section bg
-
-        // ─── Cognera Brand ───
-        'midnight-navy':    '#0A0F1E',
-        'iridescent-pearl': '#F8FAFB',
-        'luminous-emerald': '#10B981',
-        'warm-gold':        '#F59E0B',
-        'soft-slate':       '#64748B',
-
-        // Brand aliases
-        'brand-emerald':  '#10B981',
-        'brand-gold':     '#F59E0B',
-        'brand-navy':     '#0A0F1E',
-        'brand-lime':     '#AAFF00',
-
-        // Light sections
-        'light-bg':       '#F5F4F0',
-        'light-card':     '#FFFFFF',
-        'light-border':   '#E2E8F0',
-        'light-text':     '#0A0F1E',
-        'light-muted':    '#64748B',
-
-        // Legacy
-        'brand-pink':     '#D288F2',
-        'brand-violet':   '#7B6CD9',
-        'brand-electric': '#10B981',
-        'brand-slate':    '#1E293B',
-        'brand-creme':    '#F8FAFB',
-        'brand-purple':   '#270F59',
-
-        cognera: {
-          bg:         '#0A0F1E',
-          'bg-soft':  '#0F1A2E',
-          primary:    '#10B981',
-          secondary:  '#AAFF00',
-          accent:     '#F59E0B',
-          text:       '#F8FAFB',
-          'text-sec': '#64748B',
-          muted:      '#94A3B8',
-          border:     '#1A2540',
-        }
+        // ─── Auxia-inspired Cognera Design System ───
+        'cream': '#F0EFE3',           // Page background
+        'cream-alt': '#F5F4EC',       // Alternate section bg
+        'cream-card': '#FFFFFF',      // Cards
+        'royal': '#0B4FFF',           // Primary accent blue
+        'royal-dark': '#0040D4',      // Hover state
+        'navy': '#0D1B3E',            // Dark CTA section
+        'ink': '#0D0D0D',             // Headlines
+        'body': '#4A4A4A',            // Body copy
+        'muted': '#888888',           // Labels, captions
+        'warm-border': '#E2E1D3',     // Borders, dividers
+        'warm-hover': '#E8E7DA',      // Hover bg
       },
       fontFamily: {
-        display: ['var(--font-jakarta)', 'sans-serif'],
-        body:    ['var(--font-inter)', 'sans-serif'],
-        serif:   ['var(--font-playfair)', 'Georgia', 'serif'],
-        mono:    ['var(--font-jetbrains)', 'JetBrains Mono', 'monospace'],
+        display: ['var(--font-jakarta)', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        body: ['var(--font-inter)', 'Inter', 'system-ui', 'sans-serif'],
+        mono: ['DM Mono', 'JetBrains Mono', 'Consolas', 'monospace'],
       },
       spacing: {
         18: '4.5rem',
@@ -67,41 +33,33 @@ const config: Config = {
         30: '7.5rem',
       },
       boxShadow: {
-        'premium':     '0 10px 30px rgba(0,0,0,0.08)',
-        'hero-ui':     '0 30px 80px rgba(0,0,0,0.12)',
-        'brand-glow':  '0 0 32px rgba(123,108,217,0.4)',
-        'brand-glow2': '0 8px 32px rgba(123,108,217,0.25)',
+        'auxia': '0 6px 13px 0 rgba(0,0,0,0.18), 0 25px 25px 0 rgba(0,0,0,0.14)',
+        'auxia-sm': '0 2px 8px 0 rgba(0,0,0,0.06)',
+        'auxia-md': '0 4px 20px 0 rgba(0,0,0,0.08)',
+        'royal': '0 4px 20px rgba(11,79,255,0.25)',
       },
       animation: {
-        'float':       'float 6s ease-in-out infinite',
-        'pulse-glow':  'pulseGlow 3s ease-in-out infinite',
-        'orbit-spin':  'orbitSpin 25s linear infinite',
-        'orbit-rev':   'orbitSpin 40s linear infinite reverse',
-        'shimmer':     'shimmer 3s linear infinite',
-        'data-stream': 'dataStream 4s ease-in-out infinite',
+        'scroll-left': 'scrollLeft 55s linear infinite',
+        'flow-line': 'flowLine 2s ease-in-out forwards',
+        'fade-up': 'fadeUp 0.6s ease-out forwards',
+        'pulse-dot': 'pulseDot 2s ease-in-out infinite',
       },
       keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%':      { transform: 'translateY(-12px)' },
+        scrollLeft: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-33.333%)' },
         },
-        pulseGlow: {
-          '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
-          '50%':      { opacity: '0.8', transform: 'scale(1.05)' },
+        flowLine: {
+          '0%': { strokeDashoffset: '1000' },
+          '100%': { strokeDashoffset: '0' },
         },
-        orbitSpin: {
-          from: { transform: 'rotate(0deg)' },
-          to:   { transform: 'rotate(360deg)' },
+        fadeUp: {
+          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
         },
-        shimmer: {
-          '0%':   { backgroundPosition: '-200% center' },
-          '100%': { backgroundPosition: '200% center' },
-        },
-        dataStream: {
-          '0%':   { strokeDashoffset: '1000', opacity: '0' },
-          '10%':  { opacity: '1' },
-          '90%':  { opacity: '1' },
-          '100%': { strokeDashoffset: '0', opacity: '0' },
+        pulseDot: {
+          '0%, 100%': { opacity: '0.3', transform: 'scale(0.9)' },
+          '50%': { opacity: '1', transform: 'scale(1.1)' },
         },
       },
     },

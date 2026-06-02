@@ -48,7 +48,7 @@ export default function ProductPageTemplate({
 }: ProductPageProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const { scrollY } = useScroll()
-  
+
   const heroOpacity = useTransform(scrollY, [0, 400], [1, 0])
   const heroY = useTransform(scrollY, [0, 400], [0, 100])
 
@@ -92,7 +92,7 @@ export default function ProductPageTemplate({
               <Link href="/get-started"
                 className="btn-terminal-green h-15 px-12 rounded-2xl flex items-center justify-center gap-4 text-base shadow-[0_0_30px_rgba(170,255,0,0.25)] group"
               >
-                Initalize Free Trial 
+                Initalize Free Trial
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link href="/company/contact"
@@ -110,7 +110,7 @@ export default function ProductPageTemplate({
         <div className="max-w-[1360px] mx-auto">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-12">
             {stats.map((s, i) => (
-              <motion.div 
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -144,7 +144,7 @@ export default function ProductPageTemplate({
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map((f, i) => (
-              <motion.div 
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, scale: 0.98 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -180,7 +180,7 @@ export default function ProductPageTemplate({
             <p className="text-white/40 text-xl leading-relaxed mt-10 max-w-sm font-medium">
               Our engineering-first approach ensures you go from integration to first insight in under 12 minutes.
             </p>
-            
+
             <div className="mt-14 inline-flex items-center gap-4 px-6 py-3 rounded-2xl border border-[#AAFF00]/10 bg-[#AAFF00]/5">
               <ShieldCheck size={20} className="text-[#AAFF00]" />
               <p className="text-[10px] font-mono font-black text-white/40 uppercase tracking-[0.25em]">Validated Sync Protocol</p>
@@ -189,7 +189,7 @@ export default function ProductPageTemplate({
 
           <div className="space-y-6">
             {steps.map((step, i) => (
-              <motion.div 
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -220,14 +220,14 @@ export default function ProductPageTemplate({
       {/* ─── FINAL ACTION PACK ─── */}
       <section className="py-48 px-8 md:px-16 lg:px-20 relative overflow-hidden bg-[#080A12]">
         <div className="max-w-[1360px] mx-auto">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             className="surface-elevated p-20 md:p-32 rounded-[4rem] relative overflow-hidden border-white/[0.03] shadow-2xl text-center group"
           >
             <div className="ambient-glow top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#AAFF00]/10 pointer-events-none group-hover:scale-110 transition-transform duration-1000" />
-            
+
             <div className="relative z-10">
               <h2 className="text-white font-bold mb-10 leading-[0.95] tracking-tighter" style={{ fontSize: 'clamp(40px, 7vw, 84px)' }}>
                 {ctaTitle}
@@ -235,7 +235,7 @@ export default function ProductPageTemplate({
               <p className="text-white/40 text-xl md:text-2xl leading-relaxed mb-16 max-w-3xl mx-auto font-medium">
                 {ctaDesc}
               </p>
-              
+
               <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Link href="/get-started"

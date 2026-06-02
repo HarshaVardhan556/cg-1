@@ -73,7 +73,7 @@ export default function ResourcePageTemplate({
               <Sparkles size={12} className="text-[#AAFF00]" />
               {badge}
             </span>
-            
+
             <h1 className="text-white font-bold mb-8 leading-[0.9] text-balance animate-reveal"
               style={{ fontSize: 'clamp(48px, 8vw, 96px)', letterSpacing: '-0.045em' }}>
               {headline} <br />
@@ -81,7 +81,7 @@ export default function ResourcePageTemplate({
                 {headlineAccent}
               </span>
             </h1>
-            
+
             <p className="text-white/40 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto font-medium mb-14">
               {subhead}
             </p>
@@ -89,8 +89,8 @@ export default function ResourcePageTemplate({
             <div className="relative max-w-2xl mx-auto group">
               <div className="absolute inset-0 bg-[#AAFF00]/5 blur-2xl opacity-0 group-focus-within:opacity-100 transition-opacity" />
               <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-[#AAFF00] transition-colors" size={20} />
-              <input 
-                type="text" 
+              <input
+                type="text"
                 placeholder="Search protocol index..."
                 className="w-full h-18 bg-white/[0.02] border border-white/10 rounded-2xl pl-16 pr-8 text-white text-lg font-medium focus:outline-none focus:border-[#AAFF00]/40 focus:bg-white/[0.04] transition-all relative z-10"
               />
@@ -127,7 +127,7 @@ export default function ResourcePageTemplate({
               >
                 <Link href={card.href} className="group glass-card p-12 h-full flex flex-col relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-[#AAFF00]/5 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
-                  
+
                   <div className="flex justify-between items-start mb-12">
                     <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-white/30 group-hover:text-[#AAFF00] group-hover:border-[#AAFF00]/30 group-hover:bg-[#AAFF00]/10 transition-all duration-500">
                       {card.icon}
@@ -142,7 +142,7 @@ export default function ResourcePageTemplate({
                   <h3 className="text-white font-bold text-2xl mb-5 tracking-tight group-hover:text-white transition-colors">
                     {card.title}
                   </h3>
-                  
+
                   <p className="text-white/35 text-[16px] leading-relaxed mb-12 flex-1 group-hover:text-white/50 transition-colors">
                     {card.desc}
                   </p>
@@ -173,14 +173,14 @@ export default function ResourcePageTemplate({
       {featuredTitle && (
         <section className="py-40 px-8 md:px-16 lg:px-20 relative overflow-hidden bg-[#060810] border-t border-white/[0.03]" style={{ order: getOrder('featured') }}>
           <div className="max-w-[1360px] mx-auto">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="surface-elevated p-16 md:p-24 rounded-[3.5rem] relative overflow-hidden group shadow-2xl border-white/[0.04]"
             >
               <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#AAFF00]/5 blur-[120px] rounded-full group-hover:scale-110 transition-transform duration-1000" />
-              
+
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-20 relative z-10">
                 <div className="max-w-xl">
                   <div className="flex items-center gap-4 text-[#AAFF00] font-mono text-[11px] font-black uppercase tracking-[0.4em] mb-8">
@@ -198,7 +198,7 @@ export default function ResourcePageTemplate({
                   <Link href={featuredHref || '/get-started'}
                     className="btn-terminal-green h-20 px-16 rounded-[2rem] flex items-center justify-center gap-5 text-xl shadow-[0_0_50px_rgba(170,255,0,0.25)] group"
                   >
-                    {featuredCta || 'Execute Access'} 
+                    {featuredCta || 'Execute Access'}
                     <ArrowUpRight size={26} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                   </Link>
                 </motion.div>

@@ -1,6 +1,20 @@
 @import "tailwindcss";
 @config "../tailwind.config.ts";
 
+/* ─── AUXIA-INSPIRED BASE STYLES ─── */
+::selection {
+  background: #0B4FFF;
+  color: #F0EFE3;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 /* ─── PRODUCTS PAGE VISUAL PANEL ─── */
 @keyframes barGrow {
   from {
@@ -608,7 +622,8 @@ body {
 }
 
 /* ─── UTILITY CLASSES ─── */
-.bg-clip-text, [class*="bg-clip-text"] {
+.bg-clip-text,
+[class*="bg-clip-text"] {
   -webkit-background-clip: text !important;
   background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
@@ -1165,4 +1180,9 @@ textarea::placeholder {
 /* Global Transition classes */
 .transition-premium {
   transition: all 0.3s var(--ease-out-expo);
+}
+
+.dot-matrix-cream {
+  background-image: radial-gradient(#D8D7C9 1px, transparent 1px);
+  background-size: 32px 32px;
 }

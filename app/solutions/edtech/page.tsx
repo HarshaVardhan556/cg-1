@@ -13,7 +13,7 @@ const ATTENTION_DATA = [
   { time: "0–5m", score: 92, label: "Intro Hook" },
   { time: "5–15m", score: 87, label: "Core Concept" },
   { time: "15–25m", score: 61, label: "Practice Zone" },
-  { time: "25–35m", score: 38, label: <><AlertTriangle size={12} className="inline mr-1"/> Fatigue Drop</> },
+  { time: "25–35m", score: 38, label: <><AlertTriangle size={12} className="inline mr-1" /> Fatigue Drop</> },
   { time: "35–45m", score: 72, label: "Quiz Revival" },
   { time: "45–60m", score: 55, label: "Wrap-up" },
 ];

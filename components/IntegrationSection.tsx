@@ -39,15 +39,10 @@ const steps = [
 export default function IntegrationSection({ className = "" }: { className?: string }) {
   return (
     <section
-      className={`py-16 md:py-20 px-6 relative overflow-hidden ${className}`}
+      className={`py-24 md:py-32 px-6 relative overflow-hidden ${className}`}
       style={{
-        background: '#F8FAFC',
-        backgroundImage: `
-          linear-gradient(#F8FAFC 0%, #F1F5F9 100%),
-          linear-gradient(rgba(15,23,42,0.02) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(15,23,42,0.02) 1px, transparent 1px)
-        `,
-        backgroundSize: 'cover, 48px 48px, 48px 48px',
+        background: '#08090C',
+        borderBottom: '1px solid rgba(255,255,255,0.04)',
       }}
     >
       {/* Grid pattern overlay */}
@@ -55,8 +50,8 @@ export default function IntegrationSection({ className = "" }: { className?: str
         className="absolute inset-0 pointer-events-none"
         style={{
           backgroundImage: `
-            linear-gradient(rgba(15,23,42,0.02) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(15,23,42,0.02) 1px, transparent 1px)
+            linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)
           `,
           backgroundSize: '48px 48px',
         }}
@@ -66,16 +61,16 @@ export default function IntegrationSection({ className = "" }: { className?: str
 
         {/* Section Heading */}
         <div className="text-center mb-12">
-          <span className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.15em] px-4 py-2 rounded-full border mb-6 bg-[#2563EB]/10 border-[#2563EB]/20 text-[#2563EB]">
+          <span className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.15em] px-4 py-2 rounded-full border mb-6 bg-[#0B4FFF]/10 border-[#0B4FFF]/25 text-[#0B4FFF]">
             Pipeline Architecture
           </span>
           <h2 className="text-3xl md:text-4xl font-display font-bold tracking-tight mb-4 leading-tight">
-            <span className="text-[#0F172A]">From Raw Signals to </span>
-            <span className="bg-gradient-to-r from-[#2563EB] to-[#60A5FA] bg-clip-text text-transparent inline-block">
+            <span className="text-[#F0F2FF]">From Raw Signals to </span>
+            <span className="bg-gradient-to-r from-[#0B4FFF] to-[#60A5FA] bg-clip-text text-transparent inline-block">
               Enterprise Clarity
             </span>
           </h2>
-          <p className="text-[#475569] text-sm font-body max-w-xl mx-auto leading-relaxed">
+          <p className="text-slate-400 text-sm font-body max-w-xl mx-auto leading-relaxed">
             A secure, high-velocity infrastructure that turns mobile behavior into your most valuable competitive asset.
           </p>
         </div>
@@ -86,15 +81,15 @@ export default function IntegrationSection({ className = "" }: { className?: str
           {/* Connecting line */}
           <div className="hidden md:block absolute top-[28px] left-[10%] right-[10%] h-[2px] z-0"
             style={{
-              background: 'linear-gradient(90deg, rgba(37,99,235,0.6) 0%, rgba(96,165,250,0.5) 100%)',
+              background: 'linear-gradient(90deg, rgba(11,79,255,0.6) 0%, rgba(96,165,250,0.5) 100%)',
             }}
           >
             {/* Animated traveling dot */}
             <motion.div
               className="absolute top-0 w-3 h-3 rounded-full -translate-y-[5px]"
               style={{
-                background: '#2563EB',
-                boxShadow: '0 0 12px rgba(37,99,235,0.8)',
+                background: '#0B4FFF',
+                boxShadow: '0 0 12px rgba(11,79,255,0.8)',
               }}
               animate={{ left: ['0%', '100%'] }}
               transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
@@ -118,29 +113,29 @@ export default function IntegrationSection({ className = "" }: { className?: str
                   <motion.div
                     className="w-14 h-14 rounded-full flex items-center justify-center mb-4 cursor-default transition-all duration-300 group-hover:scale-110"
                     style={{
-                      background: 'linear-gradient(135deg, #2563EB, #60A5FA)',
-                      border: '2px solid rgba(37,99,235,0.2)',
-                      boxShadow: '0 0 24px rgba(37,99,235,0.1), 0 0 48px rgba(37,99,235,0.05)',
+                      background: 'linear-gradient(135deg, #0B4FFF, #3B82F6)',
+                      border: '2px solid rgba(11,79,255,0.2)',
+                      boxShadow: '0 0 24px rgba(11,79,255,0.15), 0 0 48px rgba(11,79,255,0.05)',
                     }}
                     whileHover={{
-                      boxShadow: '0 0 32px rgba(37,99,235,0.3), 0 0 64px rgba(37,99,235,0.15)',
+                      boxShadow: '0 0 32px rgba(11,79,255,0.35), 0 0 64px rgba(11,79,255,0.2)',
                     }}
                   >
                     <Icon className="w-6 h-6 text-white" strokeWidth={1.5} />
                   </motion.div>
 
                   {/* Step number */}
-                  <p className="font-mono text-xs text-[#2563EB] uppercase tracking-widest mb-2">
+                  <p className="font-mono text-xs text-[#0B4FFF] uppercase tracking-widest mb-2">
                     STEP {step.id}
                   </p>
 
                   {/* Step title */}
-                  <h3 className="font-display font-semibold text-base text-[#0F172A] mb-2 leading-tight">
+                  <h3 className="font-display font-semibold text-base text-[#F0F2FF] mb-2 leading-tight">
                     {step.title}
                   </h3>
 
                   {/* Step description */}
-                  <p className="text-xs text-[#475569] leading-relaxed max-w-[160px]">
+                  <p className="text-xs text-slate-400 leading-relaxed max-w-[160px]">
                     {step.description}
                   </p>
 
@@ -148,9 +143,9 @@ export default function IntegrationSection({ className = "" }: { className?: str
                   <div
                     className="mt-3 px-3 py-1 text-xs font-mono rounded-full"
                     style={{
-                      border: '1px solid rgba(37,99,235,0.2)',
-                      color: '#2563EB',
-                      background: 'rgba(37,99,235,0.08)',
+                      border: '1px solid rgba(11,79,255,0.2)',
+                      color: '#0B4FFF',
+                      background: 'rgba(11,79,255,0.08)',
                     }}
                   >
                     {step.badge}
@@ -166,26 +161,26 @@ export default function IntegrationSection({ className = "" }: { className?: str
           initial={{ opacity: 0, scale: 0.98 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="mt-16 p-8 md:p-10 rounded-2xl bg-white border border-[#E2E8F0] shadow-xl flex flex-col lg:grid lg:grid-cols-[1fr_auto] items-center justify-between gap-8 relative overflow-hidden"
+          className="mt-16 p-8 md:p-10 rounded-2xl bg-white/2 border border-white/5 shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col lg:grid lg:grid-cols-[1fr_auto] items-center justify-between gap-8 relative overflow-hidden"
         >
-          <div className="absolute inset-0 light-grid opacity-10 pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse,rgba(11,79,255,0.04)_0%,transparent_70%)] pointer-events-none" />
 
           <div className="flex items-center gap-8 relative z-10">
             <div
               className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0"
-              style={{ background: 'rgba(37,99,235,0.08)', border: '1px solid rgba(37,99,235,0.2)' }}
+              style={{ background: 'rgba(11,79,255,0.08)', border: '1px solid rgba(11,79,255,0.2)' }}
             >
-              <ShieldCheck size={26} className="text-[#2563EB]" strokeWidth={2} />
+              <ShieldCheck size={26} className="text-[#0B4FFF]" strokeWidth={2} />
             </div>
             <div>
-              <h3 className="text-xl font-display font-semibold text-[#0F172A] mb-1 tracking-tight">Scale with Confidence</h3>
-              <p className="text-[#475569] text-xs font-mono uppercase tracking-widest">DPDP Validated • ISO 27001 • SOC2 Type II</p>
+              <h3 className="text-xl font-display font-semibold text-[#F0F2FF] mb-1 tracking-tight">Scale with Confidence</h3>
+              <p className="text-slate-400 text-xs font-mono uppercase tracking-widest">DPDP Validated • ISO 27001 • SOC2 Type II</p>
             </div>
           </div>
 
           <Link
             href="/get-started"
-            className="w-full sm:w-auto relative z-10 flex items-center justify-center gap-2 px-8 py-3 rounded-lg font-display font-semibold text-sm text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-all hover:scale-105 active:scale-95 shadow-lg text-center"
+            className="w-full sm:w-auto relative z-10 flex items-center justify-center gap-2 px-8 py-3 rounded-lg font-display font-semibold text-sm text-white bg-[#0B4FFF] hover:bg-[#0040D4] transition-all hover:scale-105 active:scale-95 shadow-lg text-center"
           >
             Watch Demo <ArrowRight className="w-4 h-4" />
           </Link>

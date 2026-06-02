@@ -5,20 +5,20 @@ import { ShieldCheck } from 'lucide-react'
 
 const categories = [
   { name: 'Entertainment', color: '#FF6B6B', size: 44, orbit: 160, speed: 25, startAngle: 0 },
-  { name: 'Social',        color: '#4ECDC4', size: 36, orbit: 160, speed: 25, startAngle: 45 },
-  { name: 'Productivity',  color: '#45B7D1', size: 40, orbit: 160, speed: 25, startAngle: 90 },
-  { name: 'Gaming',        color: '#96CEB4', size: 34, orbit: 160, speed: 25, startAngle: 135 },
-  { name: 'Finance',       color: '#FFEAA7', size: 38, orbit: 160, speed: 25, startAngle: 180 },
-  { name: 'Health',        color: '#DDA0DD', size: 36, orbit: 160, speed: 25, startAngle: 225 },
-  { name: 'Education',     color: '#98D8C8', size: 38, orbit: 160, speed: 25, startAngle: 270 },
-  { name: 'Comms',         color: '#7B6CD9', size: 42, orbit: 160, speed: 25, startAngle: 315 },
-  { name: 'Shopping',      color: '#F8A5C2', size: 32, orbit: 240, speed: 40, startAngle: 20 },
-  { name: 'Travel',        color: '#6C5CE7', size: 34, orbit: 240, speed: 40, startAngle: 80 },
-  { name: 'News',          color: '#A29BFE', size: 30, orbit: 240, speed: 40, startAngle: 140 },
-  { name: 'Food',          color: '#FD79A8', size: 32, orbit: 240, speed: 40, startAngle: 200 },
-  { name: 'Sports',        color: '#55EFC4', size: 34, orbit: 240, speed: 40, startAngle: 260 },
-  { name: 'Tools',         color: '#74B9FF', size: 30, orbit: 240, speed: 40, startAngle: 320 },
-  { name: 'Other',         color: '#B2BEC3', size: 28, orbit: 240, speed: 40, startAngle: 50 },
+  { name: 'Social', color: '#4ECDC4', size: 36, orbit: 160, speed: 25, startAngle: 45 },
+  { name: 'Productivity', color: '#45B7D1', size: 40, orbit: 160, speed: 25, startAngle: 90 },
+  { name: 'Gaming', color: '#96CEB4', size: 34, orbit: 160, speed: 25, startAngle: 135 },
+  { name: 'Finance', color: '#FFEAA7', size: 38, orbit: 160, speed: 25, startAngle: 180 },
+  { name: 'Health', color: '#DDA0DD', size: 36, orbit: 160, speed: 25, startAngle: 225 },
+  { name: 'Education', color: '#98D8C8', size: 38, orbit: 160, speed: 25, startAngle: 270 },
+  { name: 'Comms', color: '#7B6CD9', size: 42, orbit: 160, speed: 25, startAngle: 315 },
+  { name: 'Shopping', color: '#F8A5C2', size: 32, orbit: 240, speed: 40, startAngle: 20 },
+  { name: 'Travel', color: '#6C5CE7', size: 34, orbit: 240, speed: 40, startAngle: 80 },
+  { name: 'News', color: '#A29BFE', size: 30, orbit: 240, speed: 40, startAngle: 140 },
+  { name: 'Food', color: '#FD79A8', size: 32, orbit: 240, speed: 40, startAngle: 200 },
+  { name: 'Sports', color: '#55EFC4', size: 34, orbit: 240, speed: 40, startAngle: 260 },
+  { name: 'Tools', color: '#74B9FF', size: 30, orbit: 240, speed: 40, startAngle: 320 },
+  { name: 'Other', color: '#B2BEC3', size: 28, orbit: 240, speed: 40, startAngle: 50 },
 ]
 
 const innerCategories = categories.filter(c => c.orbit === 160)
@@ -44,14 +44,14 @@ export default function CategoryOrbit() {
       >
         <defs>
           <linearGradient id="coreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%"   stopColor="#270F59" />
+            <stop offset="0%" stopColor="#270F59" />
             <stop offset="100%" stopColor="#7B6CD9" />
           </linearGradient>
           <filter id="glow">
-            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+            <feGaussianBlur stdDeviation="3" result="coloredBlur" />
             <feMerge>
-              <feMergeNode in="coloredBlur"/>
-              <feMergeNode in="SourceGraphic"/>
+              <feMergeNode in="coloredBlur" />
+              <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
         </defs>

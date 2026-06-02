@@ -83,10 +83,10 @@ const userTypes = [
 
 function PhoneMockup() {
   const systemFont = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-  
+
   return (
     <div className="relative flex items-center justify-center" style={{ height: 520 }}>
-      
+
       {/* Purple radial glow */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -121,7 +121,7 @@ function PhoneMockup() {
             className="absolute top-3 left-1/2 -translate-x-1/2 z-10"
             style={{ width: 80, height: 22, background: '#111', borderRadius: 12 }}
           />
-          
+
           {/* Screen content */}
           <div className="absolute inset-0" style={{ background: '#111', paddingTop: 52, fontFamily: systemFont }}>
             <div className="px-5 mb-6 mt-4">
@@ -190,7 +190,7 @@ function PhoneMockup() {
 
           {/* Screen */}
           <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, #0A0A12 0%, #0D0D1A 100%)', paddingTop: 50, fontFamily: systemFont }}>
-            
+
             {/* Status bar */}
             <div className="flex justify-between items-center px-6 mb-3">
               <span style={{ fontSize: 11, fontWeight: 600, color: '#fff' }}>9:41</span>
@@ -210,7 +210,7 @@ function PhoneMockup() {
                   <div className="flex items-center gap-2">
                     <div style={{ width: 26, height: 26, borderRadius: 8, background: 'linear-gradient(135deg, #270F59, #7B6CD9)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </div>
                     <span style={{ fontSize: 11, fontWeight: 700, color: '#fff' }}>Cognera</span>

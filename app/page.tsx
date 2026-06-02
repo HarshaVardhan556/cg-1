@@ -10,7 +10,7 @@ import IntegrationSection from "@/components/IntegrationSection";
 import CapabilitiesSection from "@/components/CapabilitiesSection";
 import IndustriesSection from "@/components/IndustriesSection";
 import FAQSection from "@/components/FAQSection";
-import TrustSecuritySection from "@/components/TrustSecuritySection";
+import CTASection from "@/components/CTASection";
 import RadialOrbitalTimeline from "@/components/ui/radial-orbital-timeline";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -88,7 +88,7 @@ export default function Home() {
     : null;
 
   return (
-    <main className="flex flex-col overflow-x-clip bg-[#F8FAFC] text-[#475569]">
+    <main className="flex flex-col overflow-x-clip" style={{ background: '#F0EFE3', color: '#4A4A4A' }}>
       <Navbar dark={false} />
 
       {/* ─── HERO & LOGOS ─── */}
@@ -101,35 +101,32 @@ export default function Home() {
 
       {/* ─── BEHAVIOR INTELLIGENCE PIPELINE / ORBIT ─── */}
       <section
-        className="py-20 md:py-32 px-8 md:px-16 lg:px-20 overflow-hidden relative"
-        style={{ background: '#F1F5F9' }}
+        className="pt-20 md:pt-32 pb-10 md:pb-14 px-8 md:px-16 lg:px-20 overflow-hidden relative"
+        style={{ background: '#F5F4EC' }}
       >
-        {/* Radial gradient background */}
+        {/* Fine grid */}
         <div
           className="absolute inset-0 -z-10 pointer-events-none"
           style={{
-            background: `
-        radial-gradient(ellipse 60% 60% at 65% 50%, rgba(37,99,235,0.04) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 40% at 30% 30%, rgba(96,165,250,0.03) 0%, transparent 60%)
-      `,
+            backgroundImage: 'linear-gradient(#E2E1D3 1px, transparent 1px), linear-gradient(90deg, #E2E1D3 1px, transparent 1px)',
+            backgroundSize: '72px 72px',
+            opacity: 0.3,
           }}
         />
-        <div className="absolute inset-0 light-grid pointer-events-none opacity-20" />
-        <div className="absolute inset-0 noise-overlay opacity-[0.015] pointer-events-none" />
 
         <div className="max-w-[1320px] mx-auto relative z-10">
           <div className="grid lg:grid-cols-[0.45fr_0.55fr] gap-12 lg:gap-16 items-center">
             {/* Left Column */}
             <div className="flex flex-col gap-8">
               <div>
-                <span className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.15em] px-4 py-2 rounded-full border mb-6 bg-[#2563EB]/10 border-[#2563EB]/20 text-[#2563EB]">
+                <span className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.15em] px-4 py-2 rounded-full border mb-6" style={{ background: 'rgba(11,79,255,0.08)', borderColor: 'rgba(11,79,255,0.2)', color: '#0B4FFF' }}>
                   Signal Evolution
                 </span>
-                <h2 className="text-3xl md:text-4xl font-display font-bold text-[#0F172A] tracking-tight mb-5 leading-tight">
+                <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-5 leading-tight" style={{ color: '#0D0D0D', letterSpacing: '-0.025em' }}>
                   Intelligence <br />
-                  <span className="bg-gradient-to-r from-[#2563EB] to-[#60A5FA] bg-clip-text text-transparent">In Fluid Motion</span>
+                  <span style={{ color: '#0B4FFF' }}>In Fluid Motion</span>
                 </h2>
-                <p className="text-[#475569] font-body text-sm md:text-base leading-relaxed max-w-md">
+                <p className="text-sm md:text-base leading-relaxed max-w-md" style={{ color: '#4A4A4A' }}>
                   Experience the transition of a raw behavioral signal to actionable clarity. Interact with the orbital core to explore.
                 </p>
               </div>
@@ -142,17 +139,18 @@ export default function Home() {
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.98, y: -10 }}
                     transition={{ duration: 0.4, ease: "easeOut" }}
-                    className="bg-white shadow-xl rounded-2xl p-6 relative overflow-hidden border border-[#E2E8F0]"
+                    className="rounded-2xl p-6 relative overflow-hidden border"
+                    style={{ background: '#FFFFFF', border: '1px solid #E2E1D3', boxShadow: '0 4px 16px rgba(0,0,0,0.04)' }}
                   >
                     <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#2563EB] to-transparent" />
                     <div className="flex items-start gap-4 mb-5">
-                      <div className="w-10 h-10 rounded-xl bg-[#2563EB]/10 text-[#2563EB] flex items-center justify-center border border-[#2563EB]/30">
+                      <div className="w-10 h-10 rounded-xl flex items-center justify-center border" style={{ background: 'rgba(11,79,255,0.08)', borderColor: 'rgba(11,79,255,0.2)', color: '#0B4FFF' }}>
                         <activeNode.icon size={18} />
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center justify-between mb-1">
-                          <h3 className="text-base font-display font-semibold text-[#0F172A] uppercase tracking-tight">{activeNode.title}</h3>
-                          <span className="text-[9px] font-mono font-semibold uppercase tracking-widest px-2 py-1 rounded-full bg-[#2563EB] text-white">{activeNode.status}</span>
+                          <h3 className="text-base font-semibold uppercase tracking-tight" style={{ color: '#0D0D0D' }}>{activeNode.title}</h3>
+                          <span className="text-[9px] font-mono font-semibold uppercase tracking-widest px-2 py-1 rounded-full" style={{ background: '#0B4FFF', color: 'white' }}>{activeNode.status}</span>
                         </div>
                         <p className="text-[10px] font-mono text-[#475569]/70 uppercase tracking-widest">{activeNode.category} • {activeNode.date}</p>
                       </div>
@@ -198,11 +196,11 @@ export default function Home() {
       {/* ─── CAPABILITIES SECTION ─── */}
       <CapabilitiesSection />
 
-      {/* ─── TRUST & SECURITY SECTION ─── */}
-      <TrustSecuritySection />
-
       {/* ─── FAQ SECTION ─── */}
       <FAQSection />
+
+      {/* ─── CTA ─── */}
+      <CTASection />
 
       {/* ─── FOOTER ─── */}
       <Footer />

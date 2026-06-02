@@ -36,7 +36,7 @@ export default function SolutionPageLayout({
 }: SolutionPageProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const { scrollY } = useScroll()
-  
+
   const heroOpacity = useTransform(scrollY, [0, 400], [1, 0])
   const heroScale = useTransform(scrollY, [0, 400], [1, 1.05])
   const heroY = useTransform(scrollY, [0, 400], [0, 100])
@@ -62,14 +62,14 @@ export default function SolutionPageLayout({
       <section className="relative pt-44 pb-32 overflow-hidden border-b border-white/[0.03]" style={{ order: getOrder('hero') }}>
         {/* Animated Background Layers */}
         <div className="absolute inset-0 z-0">
-          <motion.div 
+          <motion.div
             style={{ opacity: heroOpacity, scale: heroScale, y: heroY }}
             className="absolute inset-0"
           >
             <div className="absolute top-[-10%] right-[-10%] w-[800px] h-[800px] rounded-full blur-[140px] opacity-20"
               style={{ background: `radial-gradient(circle, ${accent} 0%, transparent 70%)` }} />
             <div className="ambient-glow top-0 left-0 bg-[#AAFF00]/20" />
-            
+
             {/* Fine Grid & Noise */}
             <div className="absolute inset-0 dark-grid opacity-[0.2]" />
             <div className="absolute inset-0 noise-overlay opacity-[0.03]" />
@@ -77,8 +77,8 @@ export default function SolutionPageLayout({
         </div>
 
         <div className="relative z-10 max-w-[1360px] mx-auto px-8 md:px-16 lg:px-20">
-          <Link 
-            href="/solutions" 
+          <Link
+            href="/solutions"
             className="group inline-flex items-center gap-2 text-[11px] font-mono font-black uppercase tracking-[0.4em] mb-12 text-white/30 hover:text-[#AAFF00] transition-all duration-300"
           >
             <ChevronLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
@@ -114,7 +114,7 @@ export default function SolutionPageLayout({
                 <Link href="/get-started"
                   className="btn-terminal-green h-15 px-12 rounded-2xl flex items-center justify-center gap-4 text-base shadow-[0_0_30px_rgba(170,255,0,0.2)] group"
                 >
-                  Initiate Trial 
+                  Initiate Trial
                   <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <Link href="/company/contact"
@@ -144,7 +144,7 @@ export default function SolutionPageLayout({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {outcomes.map((o, i) => (
-              <motion.div 
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -158,7 +158,7 @@ export default function SolutionPageLayout({
                 <p className="text-sm font-mono font-black uppercase tracking-[0.3em] text-white/30 group-hover:text-[#AAFF00] transition-colors">
                   {o.label}
                 </p>
-                
+
                 {/* Decorative background element */}
                 <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-[#10B981]/5 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-1000" />
               </motion.div>
@@ -193,7 +193,7 @@ export default function SolutionPageLayout({
 
           <div className="grid gap-6">
             {bullets.map((b, i) => (
-              <motion.div 
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -225,7 +225,7 @@ export default function SolutionPageLayout({
 
           <div className="grid md:grid-cols-3 gap-16 relative">
             {howItWorks.map((step, i) => (
-              <motion.div 
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -258,7 +258,7 @@ export default function SolutionPageLayout({
 
           <div className="grid md:grid-cols-2 gap-8">
             {useCases.map((uc, i) => (
-              <motion.div 
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, scale: 0.98 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -297,7 +297,7 @@ export default function SolutionPageLayout({
             <p className="text-white/40 text-xl md:text-2xl leading-relaxed mb-16 max-w-3xl mx-auto font-medium">
               Join the new generation of product teams using high-fidelity behavioral signals to drive sustainable, cross-platform growth.
             </p>
-            
+
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
               <Link href="/get-started"
                 className="btn-terminal-green h-16 px-14 rounded-2xl flex items-center justify-center gap-5 text-xl shadow-[0_0_40px_rgba(170,255,0,0.3)] group"
